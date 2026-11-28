@@ -13,8 +13,12 @@ from starlette.applications import Starlette
 
 import server
 from hindsight import Hindsight
-from inner_self_store import Brain, InnerSelfStore, MemoryTurn
-from narrator_context import estimate_input, world_sources
+from inner_self_store import Brain, InnerSelfStore, MemoryTurn, ScopedThought, turn_keys
+from narrator_context import SOURCE_SECTIONS, estimate_input, scoped_world_sources
+from observations import (
+    ObservationCapture, ObservationEvent, ObservationGrant, SourceSpan,
+    observation_basis, observation_event_id, project_observations,
+)
 
 
 def exchange(action, reply):
@@ -29,19 +33,19 @@ def setting(root, world_id, name):
     references = [
         ("locations", "gate", {
             "name": f"{name} Gate",
-            "description": f"The green lantern of {name} marks the secret alley.",
+            "public_lore": f"The green lantern of {name} marks the secret alley.",
         }),
-        ("characters", "warden", {"name": "The Warden", "description": f"Protects {name}."}),
+        ("characters", "warden", {"name": "The Warden", "owner_lore": f"Privately protects {name}."}),
         ("factions_and_groups", "guard", {"name": f"{name} Guard"}),
         ("races_and_peoples", "human", {"name": "Human"}),
         ("classes", "scout", {"name": "Scout"}),
         ("alignments", "neutral", {"name": "Neutral"}),
-        ("locations", "dunes", {"name": f"{name} Dunes", "description": "An unrelated desert."}),
+        ("locations", "dunes", {"name": f"{name} Dunes", "public_lore": "An unrelated desert."}),
         ("locations", "medium", {
-            "name": f"{name} Vault", "description": "Medium card detail. " + "x " * 2_100,
+            "name": f"{name} Vault", "public_lore": "Medium card detail. " + "x " * 2_100,
         }),
         ("locations", "huge", {
-            "name": f"{name} Museum", "description": "Oversized catalog detail. " * 12_000,
+            "name": f"{name} Museum", "public_lore": "Oversized catalog detail. " * 12_000,
         }),
     ]
     cards = [
@@ -78,6 +82,7 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         self.reply = "The light changes."
         self.summary = "The group completes its work."
         self.thought = "I must protect the scroll."
+        self.capture_replies = set()
         self.app = Starlette(routes=server.app.routes, exception_handlers=server.app.exception_handlers)
 
         hindsight_http = await self.enterAsyncContext(httpx.AsyncClient(
@@ -138,11 +143,20 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         payload = json.loads(request.content)
         if request.url.path.endswith("/decisions"):
             return httpx.Response(200, json={"answers": {
-                key: {"type": "choice", "choice": "present"} for key in payload["questions"]
+                key: {"type": "choice", "choice": "granted" if key.startswith("observation_grant_") else "present"}
+                for key in payload["questions"]
             }})
         system = payload["messages"][0]["content"]
         if system.startswith("Inner Self NPC discovery"):
-            content = "characters: []\nevents: []"
+            scene = yaml.safe_load(payload["messages"][1]["content"])["narrated_scene"]
+            events = []
+            if scene in self.capture_replies:
+                evidence = {"message": "narrated_scene", "quote": scene}
+                events.append({
+                    "kind": "action", "actor": "The Warden", "content": scene, "source": evidence,
+                    "recipients": [{"character": "The Warden", "via": "acted", "evidence": evidence.copy()}],
+                })
+            content = yaml.safe_dump({"characters": [], "events": events})
         elif system.startswith("Inner Self private thoughts"):
             content = yaml.safe_dump({"thoughts": {"vow": self.thought}})
         elif system.startswith("Inner Self scene memory"):
@@ -165,33 +179,52 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         context = result["context"]
         packed = self.narrations[-1]["messages"]
         world = self.worlds[values.get("world_id", self.world.id)]
-        preamble = context["sections"][:-3]
-        layers = context["sections"][-3:]
-        self.assertEqual([(section["id"], section["content"]) for section in layers], [
-            ("master_prompt", world.master_prompt),
-            ("world_prompt", world.world_prompt),
-            ("prose_layer", world.prose_layer),
-        ])
-        tail = [{"role": "system", "content": section["content"]} for section in layers]
-        selected = [messages[index] for index in context["adventure_indices"]]
-        expected = [*selected, *tail]
-        if preamble:
-            expected.insert(0, {"role": "system", "content": "\n\n".join(section["content"] for section in preamble)})
+        call, = context["writing_calls"]
+        tail = [{"role": "system", "content": layer} for layer in (world.master_prompt, world.world_prompt, world.prose_layer)]
         self.assertEqual(self.narrations[-1]["model"], "typesafe/jev-router")
-        self.assertEqual(packed, expected)
-        self.assertEqual(context["estimated_input_tokens"], estimate_input(packed))
-        self.assertNotIn("input_limit", context)
-        baseline = [messages[-1], *tail]
-        required_preamble = [section["content"] for section in preamble if section["id"] in {"plot", "narration", "retry"}]
-        if required_preamble:
-            baseline.insert(0, {"role": "system", "content": "\n\n".join(required_preamble)})
+        self.assertEqual(call["messages"], packed)
+        self.assertEqual(packed[-3:], tail)
+        self.assertEqual([message["role"] for message in packed], ["system", "user", "system", "system", "system"])
+        self.assertEqual(call["estimated_input_tokens"], estimate_input(packed))
+        self.assertNotIn("adventure_indices", context)
+        preamble = packed[0]["content"]
+        retrieval_start = min((start for heading in SOURCE_SECTIONS.values()
+                               if (start := preamble.find("\n\n" + heading)) >= 0), default=len(preamble))
+        baseline = [{"role": "system", "content": preamble[:retrieval_start]}, packed[-4], *tail]
         retrieved = estimate_input(packed) - estimate_input(baseline)
-        self.assertEqual(context["estimated_retrieval_tokens"], retrieved)
+        self.assertEqual(call["estimated_retrieval_tokens"], retrieved)
         self.assertGreaterEqual(retrieved, 0)
         self.assertLessEqual(retrieved, context["retrieval_limit"])
-        self.assertEqual(packed[-4], messages[-1])
-        self.assertEqual(context["prompt_tokens"], 100)
+        self.assertEqual(call["prompt_tokens"], 100)
         return result
+
+    async def seed_observation(self, history, turn, detail, *, thought=None, summary=None):
+        prefix = history[:2 * turn]
+        previous = await self.world.inner_self.load(self.story_id, prefix[:-2])
+        start = prefix[-1]["content"].index(detail)
+        source = SourceSpan("narrated_scene", start, start + len(detail))
+        event = ObservationEvent(
+            observation_event_id(turn_keys(prefix)[-1], "perception", source), "perception", None,
+            detail, source, (ObservationGrant("warden", "saw", (source,)),),
+        )
+        updates = {}
+        if thought:
+            prior = previous.scoped_brains.get("warden")
+            projected = project_observations((*previous.observations, event), "warden")
+            basis = observation_basis(projected, prior_thoughts=prior.thoughts if prior else None)
+            updates["warden"] = ScopedThought(Brain("The Warden", {"vow": thought}), basis)
+        await self.world.inner_self.save_turn(self.story_id, prefix, MemoryTurn(
+            ("warden",), {}, scene_summary=summary, observations=ObservationCapture("ready", (event,)),
+            scoped_updates=updates,
+        ))
+
+    def recall_payload(self, bank):
+        return next(payload for selected, payload in reversed(self.recalls) if selected == bank)
+
+    def assert_allowlist(self, bank, *documents):
+        payload = self.recall_payload(bank)
+        self.assertEqual(payload["tags_match"], "any_strict")
+        self.assertCountEqual(payload["tags"], [f"scope-doc-{key}" for key in documents] or ["no-eligible-documents"])
 
     async def resume(self, history, *, refresh=False):
         response = await self.http.post("/api/inner-self", json={
@@ -206,11 +239,14 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
     async def test_first_turn_recalls_world_and_cold_adventure_in_parallel(self):
         world_bank = self.bank()
         adventure_bank = self.bank(story_id=self.story_id)
-        self.assertEqual(len(self.indexed[world_bank]), len(world_sources(self.world.references)))
+        catalog = scoped_world_sources(self.world.references)
+        self.assertEqual(self.indexed[world_bank], {key: source.index_record() for key, source in catalog.items()})
+        private = self.indexed_id(world_bank, "Privately protects")
         self.rank(
             world_bank,
             self.indexed_id(world_bank, "green lantern"),
             self.indexed_id(self.bank(world=self.other), "green lantern"),
+            private,
         )
         self.ranks[world_bank].append({
             "document_id": self.indexed_id(world_bank, "unrelated desert"),
@@ -222,97 +258,110 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
             "class": "scout", "faction": "guard", "alignment": "neutral",
         })
         self.assertCountEqual([bank for bank, _ in self.recalls], [world_bank, adventure_bank])
-        self.assertEqual(result["context"]["retrieval"], "ready")
+        self.assert_allowlist(world_bank, *(key for key in catalog if key != private))
+        self.assert_allowlist(adventure_bank)
+        self.assertEqual(result["context"]["writing_calls"][0]["retrieval"], "ready")
         self.assertEqual(result["context"]["retrieval_limit"], 10_000)
-        self.assertEqual(result["context"]["adventure_indices"], [0])
         system = self.narrations[-1]["messages"][0]["content"]
         self.assertIn("green lantern of Dawn City", system)
         self.assertIn("name: Ari", system)
         self.assertNotIn("unrelated desert", system)
         self.assertNotIn("Glass Harbor", system)
+        self.assertNotIn("Privately protects", system)
         self.assertEqual(len(result["context"]["usage"]["hindsight"]["operations"]), 2)
         await self.drain_index()
-        self.assertIn(adventure_bank, self.indexed)
+        self.assertNotIn(adventure_bank, self.indexed)
 
     async def test_resumed_adventure_recalls_old_promise_and_private_thought(self):
         history = exchange("I promise to return through the gate.", "The Warden accepts the promise.")
-        for number in range(2, 7):
+        await self.seed_observation(history, 1, history[-1]["content"], thought="I intend to honor the promise.")
+        for number in range(2, 8):
             history.extend(exchange(f"I inspect crate {number}.", f"Nothing moves around crate {number}."))
-        await self.world.inner_self.save_turn(
-            self.story_id, history[:10], MemoryTurn(
-                ("warden",), {"warden": Brain("The Warden", {"offer": "I intend to honor the promise."})},
-                scene_summary="A promise to return through the gate was made.",
-            ),
-        )
+            summary = "The omniscient GM remembers an undisclosed agreement." if number == 5 else None
+            await self.seed_observation(history, number, history[-1]["content"], summary=summary)
         adventure_bank = self.bank(story_id=self.story_id)
         await self.resume(history)
         self.assertEqual(len(self.indexed[adventure_bank]), 8)
+        adventure_documents = tuple(self.indexed[adventure_bank])
 
         self.rank(
             adventure_bank,
-            self.indexed_id(adventure_bank, "I promise to return through the gate."),
-            self.indexed_id(adventure_bank, "Turns 1"),
+            self.indexed_id(adventure_bank, "The Warden accepts the promise."),
             self.indexed_id(adventure_bank, "I intend to honor the promise."),
         )
         self.ranks[adventure_bank].append({
-            "document_id": self.indexed_id(adventure_bank, "I inspect crate 2."),
+            "document_id": self.indexed_id(adventure_bank, "Nothing moves around crate 2."),
             "scores": {"keyword": None, "semantic": 0.57},
         })
-        result = await self.chat([*history, action("Continue")])
-        self.assertEqual(result["context"]["adventure_indices"], [0, 1, 10, 11, 12])
-        sections = {section["id"]: section["content"] for section in result["context"]["sections"]}
-        self.assertIn("promise to return", sections["scene_memories"])
-        self.assertIn("The Warden", sections["inner_self"])
-        self.assertIn("only for its owner", sections["inner_self"])
-        query = self.recalls[-1][1]["query"]
-        self.assertIn("Continue", query)
-        self.assertIn("crate 6", query)
+        result = await self.chat([*history, action("I ask The Warden how the watch went.")])
+        call, = result["context"]["writing_calls"]
+        self.assertEqual(call["label"], "The Warden")
+        packed = call["messages"][0]["content"]
+        self.assertIn("The Warden accepts the promise.", packed)
+        self.assertIn("I intend to honor the promise.", packed)
+        self.assertNotIn("crate 2", packed)
+        self.assertNotIn("undisclosed agreement", packed)
+        self.assertNotIn("I promise to return through the gate.", packed)
+        self.assert_allowlist(adventure_bank, *adventure_documents)
+        self.assertIn(f"scope-doc-{self.indexed_id(self.bank(), 'Privately protects')}", self.recall_payload(self.bank())["tags"])
+        query = self.recall_payload(adventure_bank)["query"]
+        self.assertIn("how the watch went", query)
+        self.assertIn("crate 7", query)
         self.assertNotIn("promise", query)
 
     async def test_retry_edit_erase_and_new_adventure_reject_stale_index_results(self):
-        prefix = []
-        for number in range(1, 5):
+        prefix = exchange("I look at the gate.", "The Warden watches the gate.")
+        await self.seed_observation(prefix, 1, prefix[-1]["content"])
+        for number in range(2, 5):
             prefix.extend(exchange(f"I walk past post {number}.", f"Post {number} is empty."))
-        fifth = [*prefix, action("I ask for the sign.")]
+        fifth = [*prefix, action("I ask The Warden for the sign.")]
         original = [*fifth, {"role": "assistant", "content": "The Warden shows the rejected spiral."}]
         story_bank = self.bank(story_id=self.story_id)
+        self.capture_replies.add(original[-1]["content"])
         self.summary = "The rejected spiral was shown."
         self.thought = "I fear the rejected spiral."
         await self.resume(original, refresh=True)
         original_ids = list(self.indexed[story_bank])
         self.rank(story_bank, *original_ids)
         self.reply = "The Warden shows the revised diamond."
+        self.capture_replies.add(self.reply)
         self.summary = "The revised diamond was selected."
         self.thought = "I fear the revised diamond."
         result = await self.chat(fifth, retry={
-            "guidance": "Choose a different sign.", "previous_reply": original[-1]["content"],
+            "guidance": "Use more detail.", "previous_reply": original[-1]["content"],
         })
         self.assertNotIn("rejected spiral", str(self.narrations[-1]["messages"][1:]))
         self.assertNotIn("The Warden shows the rejected spiral.", self.narrations[-1]["messages"][0]["content"])
         self.assertNotIn("The rejected spiral was shown.", self.narrations[-1]["messages"][0]["content"])
-        self.assertIn("Choose a different sign.", self.narrations[-1]["messages"][0]["content"])
+        self.assertIn("Use more detail.", self.narrations[-1]["messages"][0]["content"])
+        allowed = self.indexed_id(story_bank, "watches the gate")
+        self.assert_allowlist(story_bank, allowed)
         retried = [*fifth, result["message"]]
         await self.drain_index()
-        self.assertTrue(any("revised diamond" in row["content"] for row in self.indexed[story_bank].values()))
+        self.assertIn("The Warden shows the revised diamond.",
+                      self.indexed[story_bank][self.indexed_id(story_bank, "shows the revised diamond")]["content"])
         self.assertNotEqual(original[-1], retried[-1])
 
         edited = [*fifth, {"role": "assistant", "content": "The Warden shows the final star."}]
+        self.capture_replies.add(edited[-1]["content"])
         self.summary = "The final star was selected."
         self.thought = "I trust the final star."
         await self.resume(edited, refresh=True)
         all_candidates = list(self.indexed[story_bank])
         self.rank(story_bank, *reversed(all_candidates))
         self.reply = "The papers are filed."
-        result = await self.chat([*edited, action("Continue")])
+        await self.chat([*edited, action("I ask The Warden to go on.")])
         system = self.narrations[-1]["messages"][0]["content"]
-        self.assertIn("The final star was selected.", system)
+        self.assertIn("The Warden shows the final star.", system)
         self.assertIn("I trust the final star.", system)
         self.assertNotIn("revised diamond", system)
         self.assertNotIn("rejected spiral", system)
-        self.assertEqual(result["context"]["adventure_indices"][-3:], [8, 9, 10])
+        self.assert_allowlist(story_bank, allowed, self.indexed_id(story_bank, "shows the final star"),
+                              self.indexed_id(story_bank, "I trust the final star"))
 
         await self.resume(prefix)
-        await self.chat([*prefix, action("I decide to leave instead.")])
+        await self.chat([*prefix, action("I tell The Warden I am leaving instead.")])
+        self.assert_allowlist(story_bank, allowed)
         contents = str(self.narrations[-1]["messages"])
         self.assertNotIn("final star", contents)
         self.assertNotIn("revised diamond", contents)
@@ -320,39 +369,42 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
 
         foreign_story_id = str(uuid4())
         self.rank(self.bank(story_id=foreign_story_id), *all_candidates)
-        await self.chat([action("I have just arrived.")], story_id=foreign_story_id)
+        await self.chat([action("I ask The Warden what he saw.")], story_id=foreign_story_id)
+        self.assert_allowlist(self.bank(story_id=foreign_story_id))
         self.assertNotIn("final star", self.narrations[-1]["messages"][0]["content"])
         await self.drain_index()
 
     async def test_retrieval_slider_uses_one_budget_without_restricting_either_bank(self):
         bank = self.bank()
         adventure_bank = self.bank(story_id=self.story_id)
-        full_world = {key: source.index_record() for key, source in world_sources(self.world.references).items()}
-        history = [
-            *exchange("I decode the archive.", "Archived dispatch. " + "x " * 2_100),
-            *exchange("I check the beacon.", "The newest signal stays steady."),
-        ]
+        full_world = {key: source.index_record() for key, source in scoped_world_sources(self.world.references).items()}
+        history = []
+        for part in range(1, 4):
+            detail = f"Archived dispatch {part}. " + "x " * 730
+            history.extend(exchange("I decode the archive.", detail))
+            await self.seed_observation(history, part, detail)
         await self.resume(history)
-        self.rank(adventure_bank, self.indexed_id(adventure_bank, "Archived dispatch."))
+        adventure_documents = tuple(self.indexed[adventure_bank])
+        self.rank(adventure_bank, *adventure_documents)
         self.rank(
             bank,
             self.indexed_id(bank, "Oversized catalog detail."),
             self.indexed_id(bank, "Medium card detail."),
             self.indexed_id(bank, "green lantern"),
         )
-        messages = [*history, action("Find a path.")]
+        messages = [*history, action("I ask The Warden to find a path.")]
         medium_card = full_world[self.indexed_id(bank, "Medium card detail.")]["content"]
         self.assertLess(estimate_input([{"role": "system", "content": medium_card}]), 4_000)
         for cap in (4_000, 32_000):
             with self.subTest(cap=cap):
                 result = await self.chat(messages, settings={"context_tokens": cap})
                 context = result["context"]
+                call, = context["writing_calls"]
                 self.assertEqual(context["retrieval_limit"], cap)
-                self.assertEqual(context["adventure_indices"], [0, 1, 2, 3, 4])
-                self.assertGreater(context["estimated_retrieval_tokens"], 2_000)
-                packed = self.narrations[-1]["messages"]
-                system = packed[0]["content"]
-                self.assertIn("Archived dispatch.", packed[2]["content"])
+                self.assertGreater(call["estimated_retrieval_tokens"], 2_000)
+                system = call["messages"][0]["content"]
+                for part in range(1, 4):
+                    self.assertIn(f"Archived dispatch {part}.", system)
                 self.assertIn("green lantern", system)
                 self.assertNotIn("Oversized catalog detail.", system)
                 self.assertEqual("Medium card detail." in system, cap == 32_000)
@@ -361,34 +413,43 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
                     [(bank, 12_000), (adventure_bank, 12_000)],
                 )
                 self.assertEqual(self.indexed[bank], full_world)
+                self.assert_allowlist(bank, *full_world)
+                self.assert_allowlist(adventure_bank, *adventure_documents)
 
-    async def test_newest_exchange_is_skipped_when_it_would_exceed_the_retrieval_limit(self):
+    async def test_newest_exchange_is_projected_without_raw_transcript_even_when_oversized(self):
         world_bank = self.bank()
         adventure_bank = self.bank(story_id=self.story_id)
-        history = exchange("I review the archive.", "The newest dispatch. " + "x " * 5_000)
+        visible = "The Warden sees the dispatch receipt."
+        history = exchange("I look at the archive.", visible + " Unseen newest dispatch. " + "x " * 5_000)
+        await self.seed_observation(history, 1, visible)
         await self.resume(history)
         self.rank(world_bank, self.indexed_id(world_bank, "green lantern"))
-        self.rank(adventure_bank, self.indexed_id(adventure_bank, "The newest dispatch."))
+        document = self.indexed_id(adventure_bank, visible)
+        self.rank(adventure_bank, document, "a-stale-raw-pair")
 
-        current_action = action("I check the way out.")
+        current_action = action("I ask The Warden about the way out.")
         result = await self.chat([*history, current_action], settings={"context_tokens": 4_000})
-        context = result["context"]
-        self.assertEqual(context["adventure_indices"], [2])
-        packed = self.narrations[-1]["messages"]
+        call, = result["context"]["writing_calls"]
+        packed = call["messages"]
         self.assertEqual(packed[1:-3], [current_action])
         self.assertIn("green lantern", packed[0]["content"])
-        self.assertGreater(context["estimated_retrieval_tokens"], 0)
+        self.assertIn(visible, packed[0]["content"])
+        self.assertNotIn("Unseen newest dispatch", packed[0]["content"])
+        self.assertNotIn("Unseen newest dispatch", self.recall_payload(adventure_bank)["query"])
+        self.assert_allowlist(adventure_bank, document)
+        self.assertGreater(call["estimated_retrieval_tokens"], 0)
 
     async def test_large_required_turn_still_runs_narration_and_memory_triggers(self):
         history = []
         for number in range(1, 5):
             history.extend(exchange(f"I check step {number}.", f"Step {number} remains quiet."))
         self.reply = "The Warden stands beside me."
-        current_action = action("I read the full text. " + "x " * 13_000)
+        current_action = action("I tell The Warden these details: " + "x " * 13_000)
         result = await self.chat([*history, current_action], settings={"context_tokens": 4_000})
-        self.assertGreater(result["context"]["estimated_input_tokens"], 12_000)
+        call, = result["context"]["writing_calls"]
+        self.assertGreater(call["estimated_input_tokens"], 12_000)
         self.assertEqual(result["context"]["retrieval_limit"], 4_000)
-        self.assertEqual(self.narrations[-1]["messages"][-6:-3], [*history[-2:], current_action])
+        self.assertEqual(call["messages"][-4], {**current_action, "content": current_action["content"].rstrip()})
         self.assertEqual(result["inner_self"]["scene_memories"], [
             {"start_turn": 1, "end_turn": 5, "summary": self.summary},
         ])
@@ -402,13 +463,16 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         history = exchange("I hear an old rumor.", "This unrelated old rumor is far away.")
         for number in range(2, 6):
             history.extend(exchange(f"I check step {number}.", f"Step {number} remains quiet."))
+            await self.seed_observation(history, number, history[-1]["content"])
         history[-3]["content"] += " Archived fallback. " + "x " * 2_100
+        # The transcript edit invalidates the latest two old capture keys.
+        await self.seed_observation(history, 5, history[-1]["content"])
         self.timeout = True
         result = await self.chat([
-            *history, action("I look at Dawn City Gate and Dawn City Vault."),
+            *history, action("I look at Dawn City Gate and Dawn City Vault. I ask The Warden to follow."),
         ], settings={"context_tokens": 4_000})
         context = result["context"]
-        self.assertEqual(context["retrieval"], "fallback")
+        self.assertEqual(context["writing_calls"][0]["retrieval"], "fallback")
         contents = str(self.narrations[-1]["messages"])
         self.assertIn("green lantern", contents)
         self.assertIn("Medium card detail.", contents)

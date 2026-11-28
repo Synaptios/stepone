@@ -29,9 +29,12 @@ from inner_self import (
     Reference, build_scene_memory, build_turn_memories,
 )
 from inner_self_store import SCENE_MEMORY_INTERVAL, InnerSelfStore, MemoryState, MemoryTurn, is_story_id, turn_keys
+from knowledge_lore import reserved_canon
+from narrative_scope import TurnPlan, accept_handoff, handoff_instruction, plan_turn, receiver_plan, writer_instruction
 from narrator_context import (
     CONTEXT_DEFAULT, CONTEXT_MAX, CONTEXT_MIN, CONTEXT_STEP, RECALL_CANDIDATE_TOKENS, WORLD_SHARED_TAG, Source,
-    adventure_sources, fallback_sources, pack_prompt, recall_query, school_tag, world_card_content, world_sources,
+    eligible_sources, pack_scoped_prompt, recent_observations, scoped_adventure_sources, scoped_recall_query,
+    scoped_world_sources, world_card_content,
 )
 from turn_usage import UsageLog, post_model, record_model_result, record_observation_capture, token_count, track_model_call
 from world_saves import SaveConflict, SaveNotFound, SaveUnavailable, WorldSaveStore
@@ -55,6 +58,8 @@ CHAT_STREAM_TYPE = "application/x-ndjson"
 MAX_BODY_BYTES = 4 * 1024 * 1024
 OBSERVATION_RESUME_BATCH = 3
 OBSERVATION_JOB_LIMIT = 16
+RECALL_DOCUMENT_LIMIT = 512
+RECALL_SEARCH_TERM = re.compile(r"[\w'-]{3,}")
 MAX_CHARACTER_NAME_LENGTH = 80
 MAX_CUSTOM_GENDER_LENGTH = 50
 SCHOOL_LEVELS = {"university": "University", "high_school": "High school"}
@@ -92,6 +97,11 @@ REPLY_LENGTH_GUIDANCE = {
     "medium": "Aim for 200–350 words in this reply.",
     "long": "Aim for 450–700 words in this reply.",
 }
+SAFE_RETRY_GUIDANCE = re.compile(
+    r"(?:please\s+)?(?:make (?:it|the reply) (?:shorter|longer|more concise)|"
+    r"(?:use|include) (?:more|less) (?:dialogue|description|detail)|(?:shorter|longer))[.!]?",
+    re.IGNORECASE,
+)
 ASSETS = {
     "/": ("index.html", "text/html"),
     "/styles.css": ("styles.css", "text/css"),
@@ -412,7 +422,8 @@ def retry_section(retry: object) -> dict[str, str]:
     if not isinstance(previous_reply, str) or not previous_reply.strip():
         raise HTTPException(400, "Send the previous narrator reply to retry this turn.")
 
-    inputs = json.dumps({"guidance": guidance}, ensure_ascii=False, indent=2)
+    guidance = guidance.strip()
+    inputs = json.dumps({"guidance": guidance if SAFE_RETRY_GUIDANCE.fullmatch(guidance) else ""}, ensure_ascii=False, indent=2)
     return {
         "id": "retry",
         "title": "Retry guidance",
@@ -431,8 +442,9 @@ def build_system_sections(world: World, character_context, *, narration: str) ->
     sections = []
     if character_context:
         plot_essentials, _ = character_context
+        public_fields = {"name", "school", "school_level", "starting_location"}
         profile = yaml.safe_dump(
-            {key: value for key, value in plot_essentials.items() if key != "context_scope"},
+            {key: value for key, value in plot_essentials.items() if key in public_fields},
             allow_unicode=True, sort_keys=False,
         )
         opening = (
@@ -450,8 +462,9 @@ def build_system_sections(world: World, character_context, *, narration: str) ->
             "title": "Plot Essentials",
             "content": (
                 "Plot Essentials\n\n"
-                f"Use these fields as player-character data. {opening} "
-                f"Follow the conversation for subsequent travel.\n\n{profile.rstrip()}"
+                f"Use these fields as player-character and campaign setup. {opening} "
+                "Only treat details as known to a character when the scene establishes their access. "
+                f"Follow established observations for subsequent travel.\n\n{profile.rstrip()}"
             ),
         })
     if narration:
@@ -483,8 +496,8 @@ class IndexJob:
 def bank_id(app: Starlette, world_id: str, story_id: str | None = None) -> str:
     namespace = getattr(app.state, "hindsight_namespace", "stepone")
     if story_id:
-        return f"{namespace}-adventure-{world_id}-{story_id}"
-    return f"{namespace}-world-{world_id}"
+        return f"{namespace}-scoped-v2-adventure-{world_id}-{story_id}"
+    return f"{namespace}-scoped-v2-world-{world_id}"
 
 
 def queue_index(app: Starlette, job: IndexJob, *, report=None) -> None:
@@ -494,7 +507,7 @@ def queue_index(app: Starlette, job: IndexJob, *, report=None) -> None:
     key = (job.world_id, job.story_id)
     pending = app.state.hindsight_pending
     if key in pending:
-        pending[key] = job
+        pending[key] = replace(job, sources={**pending[key].sources, **job.sources})
         return
     try:
         queue.put_nowait(key)
@@ -527,45 +540,53 @@ async def run_index_worker(app: Starlette) -> None:
             queue.task_done()
 
 
+def recall_tags(sources: dict[str, Source], query: str) -> tuple[str, ...]:
+    if len(sources) <= RECALL_DOCUMENT_LIMIT:
+        return tuple(f"scope-doc-{key}" for key in sources)
+    terms = set(RECALL_SEARCH_TERM.findall(query.casefold()))
+    ranked = sorted(sources.values(), key=lambda source: (
+        len(terms.intersection(RECALL_SEARCH_TERM.findall(source.content.casefold()))), source.order or 0,
+    ), reverse=True)
+    return tuple(f"scope-doc-{source.id}" for source in ranked[:RECALL_DOCUMENT_LIMIT])
+
+
 async def ranked_context_sources(
-    app: Starlette, world: World, story_id: str | None, conversation: list[dict[str, str]],
-    memories: MemoryState | None, character_context, *, report,
+    app: Starlette, world: World, story_id: str | None, plan: TurnPlan, memories: MemoryState | None,
+    character_context, *, opening: bool, turn_number: int, report,
 ) -> tuple[list[Source], str]:
     catalog = getattr(app.state, "hindsight_catalogs", {}).get(world.id)
     if catalog is None:
-        catalog = world_sources(world.references, scoped=bool(world.schools))
-    adventure = adventure_sources(conversation, memories)
+        catalog = scoped_world_sources(world.references)
+    adventure = eligible_sources(scoped_adventure_sources(memories, plan.speakers), plan.speakers)
     hindsight = getattr(app.state, "hindsight", None)
     world_ids, adventure_ids = None, None
     profile, selected = character_context or ({}, {})
-    scope_tags = ()
-    if profile.get("context_scope") == "low":
-        selected_school = next(iter(selected["schools"]))
-        scope_tags = (WORLD_SHARED_TAG, school_tag(selected_school))
-    eligible_catalog = (
-        {key: source for key, source in catalog.items() if source.scope_tag in scope_tags}
-        if scope_tags else catalog
-    )
-    opening = len(conversation) == 1 and bool(profile)
+    school_id = next(iter(selected["schools"])) if profile.get("context_scope") == "low" else None
+    eligible_catalog = eligible_sources(catalog, plan.speakers, school_id=school_id)
+    if world.schools and not profile:
+        eligible_catalog = {key: source for key, source in eligible_catalog.items() if source.scope_tag == WORLD_SHARED_TAG}
     starting_scene = ""
-    if opening:
-        starting_scene = profile["school"] if world.schools else ", ".join(
-            profile[key] for key in ("starting_location", "faction", "race", "class")
-        )
-    query = recall_query(conversation, starting_scene=starting_scene)
+    if opening and profile:
+        starting_scene = profile["school"] if world.schools else profile.get("starting_location", "")
+    recent = recent_observations(adventure.values())
+    query = scoped_recall_query(plan.current, recent, starting_scene=starting_scene)
     world_pending = adventure_pending = False
     if hindsight:
         world_bank = bank_id(app, world.id)
-        world_recall = hindsight.recall(
-            world_bank, query, RECALL_CANDIDATE_TOKENS, scope="world", report=report, tags=scope_tags,
-        )
+        # Even an empty projection is queried under a tag no indexed source can possess.
+        # An empty, unfiltered Recall request would search the whole bank.
+        async def recall(bank, sources, scope):
+            tags = recall_tags(sources, query) or ("no-eligible-documents",)
+            ids = await hindsight.recall(bank, query, RECALL_CANDIDATE_TOKENS, scope=scope, report=report, tags=tags)
+            return None if ids is None else [source_id for source_id in ids if f"scope-doc-{source_id}" in tags]
+
+        world_recall = recall(world_bank, eligible_catalog, "world")
         if story_id:
             story_bank = bank_id(app, world.id, story_id)
             if hindsight.needs_index(story_bank, adventure):
-                queue_index(app, IndexJob(world.id, story_id, len(conversation) // 2, adventure), report=report)
+                queue_index(app, IndexJob(world.id, story_id, turn_number, adventure), report=report)
             world_ids, adventure_ids = await asyncio.gather(
-                world_recall,
-                hindsight.recall(story_bank, query, RECALL_CANDIDATE_TOKENS, scope="adventure", report=report),
+                world_recall, recall(story_bank, adventure, "adventure"),
             )
             adventure_pending = hindsight.needs_index(story_bank, adventure)
         else:
@@ -584,22 +605,32 @@ async def ranked_context_sources(
         )
     ]
     adventure_matches = [adventure[key] for key in adventure_ids or () if key in adventure]
+    # Only public opening references can seed retrieval from profile choices.
     profile_patterns = [
         pattern for section, record_id, _, pattern in world.references
-        if record_id in selected.get(section, {})
+        if section in {"schools", "locations"} and record_id in selected.get(section, {})
     ]
-    fallback = list(fallback_sources(
-        eligible_catalog, adventure, conversation, profile_patterns, memories,
-        use_world=world_pending or not world_matches,
-        use_adventure=adventure_pending or adventure_ids is None,
-    ))
+    fallback = [
+        source for source in eligible_catalog.values()
+        if (world_pending or not world_matches) and source.pattern
+        and (source.pattern.search(query) or source.pattern in profile_patterns)
+    ]
+    if adventure_pending or adventure_ids is None:
+        relevant = set(RECALL_SEARCH_TERM.findall(query.casefold()))
+        older = sorted(adventure.values(), key=lambda source: len(
+            relevant.intersection(RECALL_SEARCH_TERM.findall(source.content.casefold()))
+        ), reverse=True)
+        fallback.extend(source for source in older[:8] if relevant.intersection(
+            RECALL_SEARCH_TERM.findall(source.content.casefold())
+        ))
     ranked = [
         source for pair in zip_longest(adventure_matches, world_matches)
         for source in pair if source is not None
     ]
-    latest_exchange = next((source for source in reversed(adventure.values()) if source.pair_index is not None), None)
-    if latest_exchange is not None:
-        ranked.insert(0, latest_exchange)
+    ranked[:0] = sorted(
+        (source for source in adventure.values() if source.order is not None),
+        key=lambda source: source.order, reverse=True,
+    )[:3]
     if opening and world.schools:
         ranked[:0] = [
             source for source in eligible_catalog.values()
@@ -626,7 +657,7 @@ async def lifespan(app: Starlette):
     app.state.hindsight = None
     app.state.hindsight_jobs = None
     app.state.hindsight_catalogs = {
-        world.id: world_sources(world.references, scoped=bool(world.schools))
+        world.id: scoped_world_sources(world.references)
         for world in app.state.worlds.values()
     }
     async with httpx.AsyncClient(timeout=15) as hindsight_client, httpx.AsyncClient(
@@ -876,7 +907,11 @@ async def queue_adventure_snapshot(
     if not getattr(app.state, "hindsight_jobs", None) or not conversation:
         return
     state = await load_memories(world, story_id, conversation)
-    sources = adventure_sources(conversation, state)
+    audiences = {(), *((npc_id,) for npc_id in state.present)} if state else {()}
+    sources = {
+        key: source for audience in sorted(audiences)
+        for key, source in scoped_adventure_sources(state, audience).items()
+    }
     if app.state.hindsight.needs_index(bank_id(app, world.id, story_id), sources):
         queue_index(app, IndexJob(world.id, story_id, len(conversation) // 2, sources), report=report)
 
@@ -942,6 +977,7 @@ async def update_memories(
         not current.recorded or current.status != "ready"
         or current.turn_observations is None or current.turn_observations.status != "ready"
         or bool(set(current.present) - current.turn_scoped_updates.keys())
+        or bool(current.turn_identities.keys() - set(current.turn_presence_checked))
     )
     if scene_end is None and not needs_npc_update:
         return memory_report(current)
@@ -1027,12 +1063,12 @@ def queue_observation_replay(
                 state = await load_memories(world, story_id, messages)
                 if state is None:
                     return
-                missing = [
-                    number for number, turn_key in enumerate(keys, 1)
+                eligible = list(enumerate(keys[:-1] if exclude_latest else keys, 1))
+                missing = sorted([
+                    (number, turn_key) for number, turn_key in eligible
                     if state.observation_statuses.get(turn_key) != "ready" or turn_key in state.stale_scoped_turns
-                    if not exclude_latest or number < len(keys)
-                ][:limit]
-                for number in missing:
+                ], key=lambda item: (state.observation_statuses.get(item[1]) not in (None, "unprocessed"), item[0]))[:limit]
+                for number, _ in sorted(missing):
                     prefix = messages[:number * 2]
                     expected_keys = keys[:number]
 
@@ -1311,7 +1347,15 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
     retrieval_limit = retrieval_context_limit(settings)
     thought_words = thought_word_limit(settings)
     scene_memory_words = scene_memory_word_limit(settings)
-    character_context = await resolve_adventure_character(world, story_id, payload)
+    character_context = None
+    if not world.schools or story_id:
+        try:
+            character_context = await resolve_adventure_character(world, story_id, payload)
+        except HTTPException as error:
+            if not world.schools or error.status_code not in (404, 503):
+                raise
+            # A missing save can still have a stateless public reply.
+            story_id = None
     revision = retry_section(payload["retry"]) if "retry" in payload else None
     app = request.app
     required = build_system_sections(world, character_context, narration=narration)
@@ -1319,43 +1363,97 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
         required.append(revision)
     layers = prompt_layers(world)
     async def turn_events(stream: bool) -> AsyncGenerator[dict, None]:
+        turn_number = (len(conversation) + 1) // 2
         async with app.state.usage_log.record(
             operation="retry" if revision else "turn", world_id=world.id,
-            story_id=story_id, turn_number=(len(conversation) + 1) // 2,
+            story_id=story_id, turn_number=turn_number,
         ) as attempt:
             memories = await load_memories(world, story_id, conversation[:-1]) if story_id else None
-            ranked, retrieval = await ranked_context_sources(
-                app, world, story_id, conversation, memories, character_context,
-                report=attempt.record_hindsight,
-            )
-            prompt = pack_prompt(required, conversation, ranked, retrieval_limit, layers=layers)
-            model_payload = narration_payload(app.state.model, prompt.messages)
-            if stream:
+            plan = plan_turn(conversation[-1]["content"], world.references, memories)
+            writing_calls = []
+
+            async def prepare(view: TurnPlan, *, handoff: bool = False):
+                ranked, retrieval = await ranked_context_sources(
+                    app, world, story_id, view, memories, character_context,
+                    opening=turn_number == 1 and not writing_calls, turn_number=turn_number,
+                    report=attempt.record_hindsight,
+                )
+                instructions = writer_instruction(view)
+                if view.owner and reserved_canon(world.references, view.owner, view.current):
+                    instructions += " Leave the requested reserved detail unresolved. The character may decline to answer."
+                if handoff:
+                    instructions += "\n\n" + handoff_instruction(view)
+                prompt = pack_scoped_prompt(
+                    [*required, {"id": "viewpoint", "title": "Writing scope", "content": instructions}],
+                    view.current, ranked, retrieval_limit, layers=layers, speakers=view.speakers,
+                )
+                record = {
+                    "label": ", ".join(view.speaker_names) or "Public scene",
+                    "model": app.state.model, "status": "failed", "messages": prompt.messages,
+                    "prompt_tokens": None, "completion_tokens": None, "retrieval": retrieval,
+                    "estimated_retrieval_tokens": prompt.estimated_retrieval_tokens,
+                    "estimated_input_tokens": prompt.estimated_input_tokens,
+                }
+                writing_calls.append(record)
+                return narration_payload(app.state.model, prompt.messages), record
+
+            def record_result(record, result):
+                model = result.get("model")
+                usage = result.get("usage")
+                record.update(
+                    model=model if isinstance(model, str) and model.strip() else app.state.model,
+                    status="ok", prompt_tokens=reported_tokens(usage, "prompt_tokens"),
+                    completion_tokens=reported_tokens(usage, "completion_tokens"),
+                )
+
+            model_payload, first = await prepare(plan, handoff=bool(plan.receiver))
+            if plan.receiver:
+                raw, result = await narrate(app.state.openrouter, model_payload)
+                record_result(first, result)
+                handoff = accept_handoff(raw, plan)
+                if handoff is None:
+                    # Plain prose is already written in the owner's scope. A broken structured
+                    # reply cannot safely be shown or used as evidence for a receiver.
+                    if raw.lstrip().startswith(("{", "[", "```")):
+                        raise HTTPException(502, "The narrator could not finish the exchange. Try again.")
+                    content = raw
+                    follow_up = None
+                else:
+                    content = handoff.rendered_prose
+                    follow_up = receiver_plan(plan, handoff)
+                if stream:
+                    yield {"type": "delta", "text": content}
+                if follow_up is not None:
+                    try:
+                        next_payload, second = await prepare(follow_up)
+                        reply_beat, next_result = await narrate(app.state.openrouter, next_payload)
+                    except HTTPException:
+                        pass  # The verified first passage is a complete stopping point.
+                    else:
+                        record_result(second, next_result)
+                        content += "\n\n" + reply_beat
+                        if stream:
+                            yield {"type": "delta", "text": "\n\n" + reply_beat}
+            elif stream:
                 async with aclosing(narrate_stream(app.state.openrouter, model_payload)) as parts:
                     async for part in parts:
                         if isinstance(part, str):
                             yield {"type": "delta", "text": part}
                         else:
                             content, result = part
-                yield {"type": "finalizing"}
+                record_result(first, result)
             else:
                 content, result = await narrate(app.state.openrouter, model_payload)
-            model = result.get("model")
-            usage = result.get("usage")
+                record_result(first, result)
+            if stream:
+                yield {"type": "finalizing"}
             reply = {"role": "assistant", "content": content}
             response_body = {
                 "type": "done",
                 "message": reply,
                 "context": {
-                    "model": model if isinstance(model, str) and model.strip() else app.state.model,
-                    "prompt_tokens": reported_tokens(usage, "prompt_tokens"),
-                    "completion_tokens": reported_tokens(usage, "completion_tokens"),
-                    "sections": prompt.sections,
-                    "adventure_indices": prompt.adventure_indices,
                     "retrieval_limit": retrieval_limit,
-                    "estimated_retrieval_tokens": prompt.estimated_retrieval_tokens,
-                    "estimated_input_tokens": prompt.estimated_input_tokens,
-                    "retrieval": retrieval,
+                    "writing_calls": writing_calls,
                 },
             }
             if story_id:

@@ -108,14 +108,14 @@ class WorldTests(unittest.IsolatedAsyncioTestCase):
                     ("world_prompt", world_prompt),
                     ("prose_layer", self.shared_layers["prose_layer"]),
                 ]
-                self.assertEqual([(section["id"], section["content"]) for section in context["sections"]], layers)
-                self.assertEqual(context["adventure_indices"], [0])
-                self.assertEqual(self.narrations[-1], [action, *[
+                call = context["writing_calls"][0]
+                self.assertEqual(call["messages"], self.narrations[-1])
+                self.assertEqual(self.narrations[-1][-4:], [action, *[
                     {"role": "system", "content": content} for _, content in layers
                 ]])
-                self.assertEqual(context["estimated_retrieval_tokens"], 0)
+                self.assertEqual(call["estimated_retrieval_tokens"], 0)
                 if world_id == "glass_harbor":
-                    self.assertGreater(context["estimated_input_tokens"], 4_000)
+                    self.assertGreater(call["estimated_input_tokens"], 4_000)
 
     async def test_world_scoped_narration_and_memory_with_identical_transcript(self):
         character = {

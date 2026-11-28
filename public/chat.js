@@ -1462,6 +1462,27 @@ function updateStory(fromTurn) {
 }
 
 function normalizeContext(value) {
+  if (Array.isArray(value?.writing_calls) && value.writing_calls.length) {
+    const writingCalls = [];
+    for (const call of value.writing_calls) {
+      if (!usageLabel(call?.model) || !usageLabel(call?.label) || !['ok', 'failed'].includes(call?.status)
+        || !Array.isArray(call.messages) || !call.messages.length
+        || call.messages.some((message) => !['system', 'user', 'assistant'].includes(message?.role)
+          || typeof message?.content !== 'string')) return null;
+      writingCalls.push({
+        label: call.label, model: call.model, status: call.status,
+        messages: call.messages.map(({ role, content }) => ({ role, content })),
+        retrieval: Object.hasOwn(retrievalLabels, call.retrieval) ? call.retrieval : null,
+        prompt_tokens: usageCount(call.prompt_tokens), completion_tokens: usageCount(call.completion_tokens),
+        estimated_retrieval_tokens: usageCount(call.estimated_retrieval_tokens),
+        estimated_input_tokens: usageCount(call.estimated_input_tokens),
+      });
+    }
+    return {
+      writing_calls: writingCalls, retrieval_limit: usageCount(value.retrieval_limit), edited: value.edited === true,
+      usage: normalizeCallUsage(value.usage), edit_usage: normalizeCallUsage(value.edit_usage),
+    };
+  }
   if (typeof value?.model !== 'string' || !value.model.trim() || !Array.isArray(value.sections)) {
     return null;
   }
@@ -1541,6 +1562,9 @@ function normalizeCallUsage(usage) {
       http_status: usageCount(value?.http_status),
       status: usageLabel(value?.status),
     })) : [],
+    observations: Array.isArray(usage.observations) ? usage.observations.map((row) => ({
+      status: usageLabel(row?.status), events: usageCount(row?.events), rejected_grants: usageCount(row?.rejected_grants),
+    })) : [],
     hindsight: normalizeHindsightUsage(usage.hindsight),
   };
 }
@@ -1607,6 +1631,9 @@ function renderUsage(section, usage, emptyNote) {
     ['Combined call time', formatTime(totals.latency_ms)],
   ];
   if (elapsed_ms !== null) values.push(['Elapsed time', formatTime(elapsed_ms)]);
+  for (const capture of usage.observations ?? []) {
+    values.push(['Observation capture', `${capture.status ?? '—'} · ${formatCount(capture.events)} events · ${formatCount(capture.rejected_grants)} rejected grants`]);
+  }
   if (hindsight) {
     values.push(['Memory model cost (USD)', markIncomplete(
       formatCost(hindsight.memory_model_cost), hindsight.memory_model_cost_unreported,
@@ -1728,6 +1755,11 @@ function renderContextReport() {
   contextSections.replaceChildren();
   if (!lastContext) return;
 
+  if (lastContext.writing_calls) {
+    renderWritingCalls(lastContext);
+    return;
+  }
+
   const input = history.slice(0, -1);
   const adventure = lastContext.adventure_indices === null ? input
     : lastContext.adventure_indices.map((index) => input[index]).filter(Boolean);
@@ -1801,11 +1833,54 @@ function renderContextReport() {
   }
 }
 
+function renderWritingCalls(context) {
+  const calls = context.writing_calls;
+  const sum = (field) => calls.every((call) => call[field] !== null)
+    ? calls.reduce((total, call) => total + call[field], 0) : null;
+  const counts = (value) => value === null ? '—' : numberFormat.format(value);
+  contextPromptTokens.textContent = counts(sum('prompt_tokens'));
+  contextCompletionTokens.textContent = counts(sum('completion_tokens'));
+  contextModel.textContent = [...new Set(calls.map((call) => call.model))].join(', ');
+  contextEdited.hidden = !context.edited;
+  contextInputLimit.parentElement.hidden = true;
+  const metrics = [
+    [contextRetrievalLimit, context.retrieval_limit, ''],
+    [contextEstimatedRetrieval, sum('estimated_retrieval_tokens'), '≈'],
+    [contextEstimatedInput, sum('estimated_input_tokens'), '≈'],
+  ];
+  for (const [element, value, prefix] of metrics) {
+    element.parentElement.hidden = value === null;
+    element.textContent = value === null ? '' : prefix + counts(value);
+  }
+  contextRetrieval.hidden = true;
+
+  for (const [index, call] of calls.entries()) {
+    const details = document.createElement('details');
+    details.className = 'context-section';
+    const summary = document.createElement('summary');
+    summary.className = 'context-section-summary';
+    const label = document.createElement('span');
+    label.className = 'context-section-name';
+    label.textContent = `Writing call ${index + 1} · ${call.label}`;
+    const model = document.createElement('span');
+    model.className = 'context-section-estimate';
+    model.textContent = call.status === 'failed' ? 'Failed' : call.model;
+    summary.append(label, model);
+    const input = renderContextSection({ id: 'writing-call', messages: call.messages });
+    const usage = document.createElement('p');
+    usage.className = 'context-usage-note';
+    usage.textContent = `${counts(call.prompt_tokens)} input tokens · ${counts(call.completion_tokens)} output tokens. ${retrievalLabels[call.retrieval] ?? ''}`;
+    input.prepend(usage);
+    details.append(summary, input);
+    contextSections.append(details);
+  }
+}
+
 function renderContextSection(section) {
   const content = document.createElement('div');
   content.className = 'context-section-content';
 
-  if (section.id !== 'adventure') {
+  if (!section.messages) {
     const text = document.createElement('pre');
     text.textContent = section.content;
     content.append(text);
@@ -1817,7 +1892,7 @@ function renderContextSection(section) {
     turn.className = 'context-message';
     const role = document.createElement('p');
     role.className = 'context-message-role';
-    role.textContent = message.role === 'user' ? 'You' : 'Narrator';
+    role.textContent = { user: 'You', assistant: 'Narrator', system: 'System' }[message.role];
     const text = document.createElement('pre');
     text.textContent = message.content;
     turn.append(role, text);

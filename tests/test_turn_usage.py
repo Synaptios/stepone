@@ -77,7 +77,8 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(request.headers["accept"], "text/event-stream")
             self.assertTrue(payload["stream_options"]["include_usage"])
             self.assertEqual(payload["messages"][-4:], [
-                self.action, *({"role": "system", "content": content} for content in self.prompt_layers.values()),
+                {"role": "user", "content": "I greet Batman and Superman."},
+                *({"role": "system", "content": content} for content in self.prompt_layers.values()),
             ])
             return httpx.Response(
                 200, headers={"content-type": "text/event-stream; charset=utf-8"},
@@ -154,13 +155,15 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
         done = events[-1]
         self.assertEqual(done["type"], "done")
         self.assertEqual(done["message"], {"role": "assistant", "content": "Batman and Superman greet me."})
-        self.assertEqual(done["context"]["model"], "test/narrator-stream")
-        self.assertEqual(done["context"]["prompt_tokens"], 100)
-        self.assertEqual(done["context"]["completion_tokens"], 40)
+        writing = done["context"]["writing_calls"][0]
+        self.assertEqual(writing["model"], "test/narrator-stream")
+        self.assertEqual(writing["prompt_tokens"], 100)
+        self.assertEqual(writing["completion_tokens"], 40)
         self.assertEqual(
-            [(section["id"], section["content"]) for section in done["context"]["sections"][-3:]],
-            list(self.prompt_layers.items()),
+            writing["messages"][-3:],
+            [{"role": "system", "content": value} for value in self.prompt_layers.values()],
         )
+        self.assertNotIn("Private story test line.", str(writing["messages"]))
         self.assertEqual(done["inner_self"]["status"], "ready")
         calls = done["context"]["usage"]["calls"]
         self.assertCountEqual([call["kind"] for call in calls], ["narrator", "discovery", "presence", "thoughts", "thoughts"])
@@ -192,9 +195,10 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.status_code, 200, response.text)
         turn = response.json()
         usage = turn["context"]["usage"]
-        self.assertEqual(turn["context"]["prompt_tokens"], 100)
-        self.assertEqual(turn["context"]["completion_tokens"], 40)
-        narration = next(section["content"] for section in turn["context"]["sections"] if section["id"] == "narration")
+        writing = turn["context"]["writing_calls"][0]
+        self.assertEqual(writing["prompt_tokens"], 100)
+        self.assertEqual(writing["completion_tokens"], 40)
+        narration = writing["messages"][0]["content"]
         self.assertIn("80–150", narration)
         self.assertNotIn("headings", narration)
 

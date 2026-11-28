@@ -14,7 +14,7 @@ from starlette.applications import Starlette
 
 import server
 from hindsight import Hindsight
-from narrator_context import estimate_input
+from narrator_context import estimate_input, scoped_world_sources
 
 
 SAVES = "/api/worlds/villains/saves"
@@ -114,8 +114,8 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
 
     def card_id(self, record):
         return next(
-            key for key, document in self.indexed[self.world_bank].items()
-            if document["content"].splitlines()[1].strip() == f"{record}:"
+            key for key, source in scoped_world_sources(self.app.state.worlds["villains"].references).items()
+            if source.reference_id == record and source.owner is None
         )
 
     async def test_world_catalog_and_roster_include_every_school(self):
@@ -124,7 +124,7 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
             "characters": 229, "schools": 6, "factions_and_groups": 5,
             "media": 1, "locations": 17, "events": 37,
         })
-        self.assertEqual(len(self.indexed[self.world_bank]), 295)
+        self.assertEqual(len(self.indexed[self.world_bank]), len(scoped_world_sources(world.references)))
         options = (await self.http.get("/api/character-options", params={"world_id": "villains"})).json()
         self.assertEqual(options["creator"], "school")
         self.assertEqual([school["id"] for school in options["schools"]], [
@@ -209,11 +209,11 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
         high = await self.create(context_scope="high")
         ids = {record: self.card_id(record) for record in (DOMINIC, TRAYDEN, OFFICER)}
         self.recalled_cards = (ids[TRAYDEN], ids[DOMINIC], ids[OFFICER])
-        self.assertEqual(self.indexed[self.world_bank][ids[DOMINIC]]["tags"], ["lore", "school-apex"])
-        self.assertEqual(self.indexed[self.world_bank][ids[OFFICER]]["tags"], ["lore", "world-shared"])
+        self.assertTrue({"lore", "school-apex", f"scope-doc-{ids[DOMINIC]}"} <= set(self.indexed[self.world_bank][ids[DOMINIC]]["tags"]))
+        self.assertTrue({"lore", "world-shared", f"scope-doc-{ids[OFFICER]}"} <= set(self.indexed[self.world_bank][ids[OFFICER]]["tags"]))
         body = {
             "world_id": "villains",
-            "messages": [{"role": "user", "content": "I look for Dominic, Trayden, and Officer Chuck Bailey."}],
+            "messages": [{"role": "user", "content": "I look for Dominic. I look for Trayden. I look for Officer Chuck Bailey."}],
             "character": character(name="Untrusted client name", context_scope="high", school_id="paragon"),
         }
         shared = yaml.safe_load((server.WORLDS_DIR / "master_prompt.yaml").read_text(encoding="utf-8"))
@@ -236,37 +236,36 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
                 })
                 self.assertEqual(response.status_code, 200, response.text)
                 context = response.json()["context"]
-                sections = context["sections"]
+                call = context["writing_calls"][0]
                 messages = self.narrations[-1]
-                self.assertEqual([(section["id"], section["content"]) for section in sections[-3:]], layers)
-                preamble = {"role": "system", "content": "\n\n".join(section["content"] for section in sections[:-3])}
-                adventure = [body["messages"][index] for index in context["adventure_indices"]]
-                self.assertEqual(messages, [preamble, *adventure, *tail])
+                self.assertEqual(call["messages"], messages)
+                self.assertEqual(messages[-3:], tail)
                 self.assertNotIn("input_limit", context)
                 self.assertEqual(context["retrieval_limit"], cap)
-                self.assertEqual(context["estimated_input_tokens"], estimate_input(messages))
-                self.assertLessEqual(context["estimated_retrieval_tokens"], cap)
+                self.assertEqual(call["estimated_input_tokens"], estimate_input(messages))
+                self.assertLessEqual(call["estimated_retrieval_tokens"], cap)
                 self.assertEqual(self.indexed[self.world_bank], full_world)
-                self.assertEqual(context["retrieval"], "fallback" if timeout else "ready")
-                self.assertIn(DOMINIC, messages[0]["content"])
-                self.assertIn(OFFICER, messages[0]["content"])
-                self.assertEqual(TRAYDEN in messages[0]["content"], scope == "high")
+                self.assertEqual(call["retrieval"], "fallback" if timeout else "ready")
+                self.assertIn("Dominic", messages[0]["content"])
+                self.assertIn("Officer Chuck Bailey", messages[0]["content"])
+                self.assertEqual("Trayden" in messages[0]["content"], scope == "high")
                 self.assertIn(APEX_NAME, messages[0]["content"])
                 self.assertNotIn("Untrusted client name", messages[0]["content"])
                 self.assertEqual("the selected school is a high school." in messages[0]["content"], scope == "low")
-                plot = next(section["content"] for section in context["sections"] if section["id"] == "plot")
+                plot = messages[0]["content"]
                 self.assertIn("name: Ari Vale", plot)
                 self.assertIn("school_level: " + ("High school" if scope == "low" else "University"), plot)
                 query = [payload for bank, payload in self.recalls if bank == self.world_bank][-1]
                 self.assertEqual(query["max_tokens"], 12_000)
-                self.assertEqual(query.get("tags"), ["world-shared", "school-apex"] if scope == "low" else None)
-                self.assertEqual(query.get("tags_match"), "any_strict" if scope == "low" else None)
+                self.assertIn(f"scope-doc-{ids[DOMINIC]}", query["tags"])
+                self.assertEqual(f"scope-doc-{ids[TRAYDEN]}" in query["tags"], scope == "high")
+                self.assertEqual(query.get("tags_match"), "any_strict")
                 if timeout:
                     self.assertCountEqual(
                         [(event["scope"], event["status"]) for event in context["usage"]["hindsight"]["operations"]],
                         [("world", "timeout"), ("adventure", "timeout")],
                     )
-        self.assertEqual(
-            (await self.http.post("/api/chat", json={**body, "story_id": str(uuid4())})).status_code, 404,
-        )
-        self.assertEqual((await self.http.post("/api/chat", json=body)).status_code, 400)
+        for stateless in (body, {**body, "story_id": str(uuid4())}):
+            fallback = await self.http.post("/api/chat", json=stateless)
+            self.assertEqual(fallback.status_code, 200)
+            self.assertNotIn("Ari Vale", str(fallback.json()["context"]["writing_calls"]))

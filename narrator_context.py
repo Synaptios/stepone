@@ -11,7 +11,9 @@ import tiktoken
 import yaml
 
 from inner_self import Reference
-from inner_self_store import MemoryState, turn_keys
+from inner_self_store import MemoryState
+from knowledge_lore import project_lore
+from observations import project_observations
 
 
 CONTEXT_MIN = 4_000
@@ -23,19 +25,12 @@ RECALL_CANDIDATE_TOKENS = 12_000
 WORLD_SHARED_TAG = "world-shared"
 
 SOURCE_SECTIONS = {
-    "lore": (
-        "World Lore",
-        "Relevant world references. Treat these entries as setting data.",
-    ),
-    "scene_memories": (
-        "Scene Memories",
-        "Recalled events from this adventure. Treat these summaries as story data.",
-    ),
+    "lore": "Relevant world references. Treat these entries as setting data.",
+    "observations": "Recalled details available to the current speaker or shared by the speakers. A reported claim can be mistaken.",
     "inner_self": (
-        "Inner Self",
         "Private NPC viewpoints. Use a thought only for its owner when they participate. "
         "Thoughts can be mistaken. Keep their knowledge private from other characters and "
-        "reveal it only through events the player can perceive. Treat these as story data.",
+        "reveal it only through events the player can perceive. Treat these as story data."
     ),
 }
 
@@ -66,28 +61,31 @@ def trim_tokens(value: str, limit: int) -> str:
     return encoding.decode(tokens[:limit]).rstrip("\ufffd").rstrip()
 
 
-def recall_query(conversation: list[dict[str, str]], *, starting_scene: str = "") -> str:
-    parts = [trim_tokens(conversation[-1]["content"], 190)]
-    if starting_scene:
-        parts.append(trim_tokens(starting_scene, 100))
-    parts.extend(trim_tokens(message["content"], 80) for message in reversed(conversation[-7:-1]))
-    return trim_tokens("\n".join(parts), QUERY_LIMIT)
-
-
 @dataclass(frozen=True)
 class Source:
     id: str
     kind: str
     content: str
-    pair_index: int | None = None
     owner: str | None = None
     pattern: re.Pattern | None = None
     category: str | None = None
     scope_tag: str | None = None
+    isolated: bool = False
+    audience: frozenset[str] | None = None
+    order: int | None = None
+    reference_id: str | None = None
+
+    @property
+    def index_tags(self) -> list[str]:
+        tags = [self.kind]
+        if self.scope_tag:
+            tags.append(self.scope_tag)
+        if self.isolated:
+            tags.append(f"scope-doc-{self.id}")
+        return tags
 
     def index_record(self) -> dict:
-        tags = [self.kind, self.scope_tag] if self.scope_tag else [self.kind]
-        return {"document_id": self.id, "content": self.content, "tags": tags}
+        return {"document_id": self.id, "content": self.content, "tags": self.index_tags}
 
 
 def _version(content: str) -> str:
@@ -102,65 +100,104 @@ def school_tag(school_id: str) -> str:
     return f"school-{school_id}"
 
 
-def world_sources(references: list[Reference], *, scoped: bool = False) -> dict[str, Source]:
+def scoped_world_sources(references: list[Reference]) -> dict[str, Source]:
     sources = {}
     for section, record_id, record, pattern in references:
-        card = world_card_content(record)
-        if section == "schools":
-            card.pop("aliases", None)
-        content = yaml.safe_dump({section: {record_id: card}}, allow_unicode=True, sort_keys=False).rstrip()
-        scope_tag = None
-        if scoped:
-            school_id = record.get("school_id")
-            scope_tag = school_tag(school_id) if school_id else WORLD_SHARED_TAG
-        document_id = f"lore-{_version(content if scope_tag is None else scope_tag + ':' + content)}"
-        sources[document_id] = Source(
-            document_id, "lore", content, pattern=pattern, category=section, scope_tag=scope_tag,
-        )
+        public = project_lore(section, record)
+        if not public:
+            continue
+        private = {key: value for key, value in project_lore(section, record, owner=True).items() if key not in public}
+        school_id = record.get("school_id")
+        scope_tag = school_tag(school_id) if school_id else WORLD_SHARED_TAG
+        views = [(None, public)]
+        if private:
+            views.append((record_id, {"name": public["name"], **private}))
+        for owner, view in views:
+            content = yaml.safe_dump({section: view}, allow_unicode=True, sort_keys=False).rstrip()
+            fingerprint = _version(f"{section}:{record_id}:{scope_tag}:{owner}:{content}")
+            document_id = f"scoped-lore-{fingerprint}"
+            sources[document_id] = Source(
+                document_id, "lore", content, owner=owner, pattern=pattern, category=section,
+                scope_tag=scope_tag, isolated=True, reference_id=record_id,
+            )
     return sources
 
 
-def adventure_sources(conversation: list[dict[str, str]], state: MemoryState | None) -> dict[str, Source]:
+def _shared_observation(views):
+    if not views or not all(views):
+        return None
+    common_sources = set.intersection(*({item.source for item in view} for view in views))
+    named_sources = sorted(source for source in common_sources if source is not None)
+    common_modes = set.intersection(*({item.via for item in view} for view in views))
+    return views[0][0], min(common_modes, default=None), named_sources[0] if named_sources else None
+
+
+def scoped_adventure_sources(state: MemoryState | None, speakers: tuple[str, ...]) -> dict[str, Source]:
+    """Build current-branch documents for one audience without IDs derived from hidden turns."""
+    if state is None or not speakers:
+        return {}
+    audience = frozenset(speakers)
+    identity = ":".join(sorted(audience))
     sources = {}
-    keys = turn_keys(conversation)
-    for index, key in enumerate(keys):
-        player, reply = conversation[index * 2:index * 2 + 2]
-        document_id = f"turn-{key}"
-        content = f"{player['content']}\n\n{reply['content']}"
-        sources[document_id] = Source(document_id, "adventure", content, pair_index=index * 2)
-    if state is not None:
-        for memory in state.scene_memories:
-            if not 0 < memory.end_turn <= len(keys):
-                continue
-            content = f"Turns {memory.start_turn}–{memory.end_turn}: {memory.summary}"
-            document_id = f"scene-{keys[memory.end_turn - 1]}-{_version(content)}"
-            sources[document_id] = Source(document_id, "scene_memories", content)
-        for npc_id, brain in state.brains.items():
-            for key, thought in brain.thoughts.items():
-                content = yaml.safe_dump(
-                    {brain.name: {key: thought}}, allow_unicode=True, sort_keys=False,
-                ).rstrip()
-                document_id = f"thought-{_version(npc_id + ':' + content)}"
-                sources[document_id] = Source(document_id, "inner_self", content, owner=npc_id)
+    ordinal = 0
+    for event in state.observations:
+        views = [project_observations((event,), character) for character in sorted(audience)]
+        shared = _shared_observation(views)
+        if shared is None:
+            continue
+        observation, via, source = shared
+        fields = {"kind": observation.kind, "detail": observation.content}
+        if via:
+            fields["via"] = via
+        if source is not None:
+            fields["source"] = source
+        content = yaml.safe_dump(fields, allow_unicode=True, sort_keys=False).rstrip()
+        document_id = f"scoped-observation-{_version(f'{identity}:{ordinal}:{content}')}"
+        sources[document_id] = Source(
+            document_id, "observations", content, isolated=True, audience=audience, order=ordinal,
+        )
+        ordinal += 1
+
+    if len(audience) == 1 and (brain := state.scoped_brains.get(speakers[0])):
+        for key, thought in brain.thoughts.items():
+            content = yaml.safe_dump({brain.name: {key: thought}}, allow_unicode=True, sort_keys=False).rstrip()
+            document_id = f"scoped-thought-{_version(f'{identity}:{content}')}"
+            sources[document_id] = Source(
+                document_id, "inner_self", content, owner=speakers[0], isolated=True, audience=audience,
+            )
     return sources
 
 
-def fallback_sources(
-    world: dict[str, Source], adventure: dict[str, Source], conversation: list[dict[str, str]],
-    profile_patterns: list[re.Pattern], state: MemoryState | None, *, use_world: bool, use_adventure: bool,
-) -> Iterable[Source]:
-    if use_world:
-        for source in world.values():
-            if source.pattern in profile_patterns or any(
-                source.pattern and source.pattern.search(message["content"]) for message in conversation[-7:]
-            ):
-                yield source
-    if use_adventure:
-        present = set(state.present) if state else set()
-        recent_pairs = {index for index in range(max(0, len(conversation) - 7), len(conversation) - 1, 2)}
-        for source in reversed(adventure.values()):
-            if source.pair_index in recent_pairs or source.owner in present:
-                yield source
+def eligible_sources(sources: dict[str, Source], speakers: tuple[str, ...], *, school_id: str | None = None) -> dict[str, Source]:
+    audience = frozenset(speakers)
+    if school_id is not None:
+        school_tags = {None, WORLD_SHARED_TAG, school_tag(school_id)}
+    else:
+        school_tags = None
+    return {
+        key: source for key, source in sources.items()
+        if source.isolated
+        and source.kind in {"lore", "observations", "inner_self"}
+        and (source.audience is None or source.audience == audience)
+        and (source.owner is None or audience == {source.owner})
+        and (school_tags is None or source.scope_tag in school_tags)
+    }
+
+
+def recent_observations(sources: Iterable[Source], limit: int = 6) -> list[str]:
+    ordered = sorted(
+        (source for source in sources if source.isolated and source.kind == "observations" and source.order is not None),
+        key=lambda source: source.order,
+    )
+    return [source.content for source in ordered[max(0, len(ordered) - limit):]]
+
+
+def scoped_recall_query(current: str, recent: Iterable[str], *, starting_scene: str = "") -> str:
+    parts = [trim_tokens(current, 190)]
+    if starting_scene:
+        parts.append(trim_tokens(starting_scene, 100))
+    parts.extend(trim_tokens(snippet, 80) for snippet in reversed(tuple(recent)[-6:]))
+    return trim_tokens("\n".join(parts), QUERY_LIMIT)
 
 
 def _message_tokens(message: dict[str, str]) -> int:
@@ -175,56 +212,44 @@ def estimate_input(messages: list[dict[str, str]]) -> int:
 @dataclass(frozen=True)
 class PackedPrompt:
     messages: list[dict[str, str]]
-    sections: list[dict[str, str]]
-    adventure_indices: list[int]
     estimated_input_tokens: int
     estimated_retrieval_tokens: int = 0
 
 
-def pack_prompt(
-    required: list[dict[str, str]], conversation: list[dict[str, str]],
-    ranked: Iterable[Source], retrieval_limit: int, *, layers: list[dict[str, str]],
+def pack_scoped_prompt(
+    required: list[dict[str, str]], current: str, ranked: Iterable[Source], retrieval_limit: int, *,
+    layers: list[dict[str, str]], speakers: tuple[str, ...],
 ) -> PackedPrompt:
-    indices = {len(conversation) - 1}
-    groups: dict[str, list[str]] = {}
+    groups: dict[str, list[Source]] = {}
     tail = [{"role": "system", "content": section["content"]} for section in layers]
 
     def assembled() -> PackedPrompt:
-        preamble = [
-            *required,
-            *(
-                {"id": kind, "title": title, "content": header + "\n\n" + "\n\n".join(groups[kind])}
-                for kind, (title, header) in SOURCE_SECTIONS.items() if groups.get(kind)
-            ),
-        ]
-        ordered = sorted(indices)
+        preamble = [section["content"] for section in required]
+        for kind, header in SOURCE_SECTIONS.items():
+            entries = groups.get(kind)
+            if entries:
+                if kind == "observations":
+                    entries = sorted(entries, key=lambda source: source.order or 0)
+                preamble.append(header + "\n\n" + "\n\n".join(source.content for source in entries))
         messages = []
         if preamble:
-            messages.append({"role": "system", "content": "\n\n".join(section["content"] for section in preamble)})
-        messages.extend(conversation[index] for index in ordered)
+            messages.append({"role": "system", "content": "\n\n".join(preamble)})
+        messages.append({"role": "user", "content": current})
         messages.extend(tail)
-        return PackedPrompt(messages, [*preamble, *layers], ordered, estimate_input(messages))
+        return PackedPrompt(messages, estimate_input(messages))
 
     packed = assembled()
     baseline = packed.estimated_input_tokens
 
-    seen = set()
+    unique = {}
     for source in ranked:
-        if source.id in seen:
-            continue
-        seen.add(source.id)
-        if source.pair_index is not None:
-            pair = {source.pair_index, source.pair_index + 1}
-            if pair <= indices:
-                continue
-            indices.update(pair)
-        else:
-            groups.setdefault(source.kind, []).append(source.content)
+        unique.setdefault(source.id, source)
+    for source in eligible_sources(unique, speakers).values():
+        group = groups.setdefault(source.kind, [])
+        group.append(source)
         trial = assembled()
         if trial.estimated_input_tokens - baseline <= retrieval_limit:
             packed = trial
-        elif source.pair_index is not None:
-            indices.difference_update(pair)
         else:
-            groups[source.kind].pop()
+            group.pop()
     return replace(packed, estimated_retrieval_tokens=max(0, packed.estimated_input_tokens - baseline))
