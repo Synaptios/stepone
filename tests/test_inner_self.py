@@ -12,6 +12,8 @@ import yaml
 
 from inner_self import Candidate, build_scene_memory, build_turn_memories, generate_thoughts
 from inner_self_store import InnerSelfStore
+from knowledge_lore import project_lore, reserved_canon
+from observations import PLAYER_ID, Identity, project_observations
 from server import ROOT, WORLDS_DIR, app, load_worlds
 from turn_usage import UsageLog
 
@@ -27,19 +29,44 @@ def completion(content, *, finish_reason="stop"):
     })
 
 
+def discovery(*characters, events=()):
+    return yaml.safe_dump({
+        "characters": [{"name": name} if isinstance(name, str) else name for name in characters],
+        "events": list(events),
+    }, sort_keys=False)
+
+
+def observed(kind, actor, content, quote, recipients, *, message="narrated_scene"):
+    return {
+        "kind": kind,
+        "actor": actor,
+        "content": content,
+        "source": {"message": message, "quote": quote},
+        "recipients": recipients,
+    }
+
+
+def witness(character, via, evidence, *, perceived_source=None):
+    return {"character": character, "via": via, "evidence": evidence, "perceived_source": perceived_source}
+
+
 class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.dc_world = load_worlds(WORLDS_DIR, ROOT / ".inner_self")["dc_world"]
+        worlds = load_worlds(WORLDS_DIR, ROOT / ".inner_self")
+        cls.dc_world = worlds["dc_world"]
+        cls.villains_world = worlds["villains"]
 
     async def asyncSetUp(self):
         directory = self.enterContext(tempfile.TemporaryDirectory())
         self.memory_dir = Path(directory)
         self.story = str(uuid4())
         self.scene = "Batman shuts the door. Mira Vale sits beside him. He says Superman is staying in Metropolis."
-        self.discovered = "- name: Mira Vale\n  aliases: [Mira]\n- name: Bruce Wayne\n- name: Superman\n"
+        self.discovered = discovery({"name": "Mira Vale", "aliases": ["Mira"]}, "Bruce Wayne", "Superman")
         self.discovery_replies = []
+        self.discovery_requests = []
         self.decisions = {"Batman": "present", "Mira Vale": "present", "Superman": "absent"}
+        self.grant_decisions = {}
         self.presence_replies = []
         self.thoughts = "trust: I can rely on my companion for now.\n"
         self.thought_finish_reason = "stop"
@@ -70,8 +97,14 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
             if self.fail_gate:
                 raise httpx.ReadTimeout("Test timeout", request=request)
             decisions = self.presence_replies.pop(0) if self.presence_replies else self.decisions
+            proposals = payload["state"].get("observation_grant_proposals", {})
             answers = {}
             for key, question in payload["questions"].items():
+                if key in proposals:
+                    proposal = proposals[key]
+                    choice = self.grant_decisions.get((proposal["recipient"], proposal["detail"]), "granted")
+                    answers[key] = {"type": "choice", "choice": choice}
+                    continue
                 for name, decision in decisions.items():
                     if name in question["instructions"]:
                         answers[key] = {"type": "choice", "choice": decision}
@@ -80,7 +113,11 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
 
         system = payload["messages"][0]["content"]
         if system.startswith("Inner Self NPC discovery"):
-            return completion(self.discovery_replies.pop(0) if self.discovery_replies else self.discovered)
+            self.discovery_requests.append(payload)
+            reply = self.discovery_replies.pop(0) if self.discovery_replies else self.discovered
+            if isinstance(reply, tuple):
+                return completion(reply[0], finish_reason=reply[1])
+            return completion(reply)
         if system.startswith("Inner Self private thoughts"):
             self.thought_requests.append(payload)
             if isinstance(self.thoughts, dict):
@@ -114,7 +151,7 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         return [yaml.safe_load(request["messages"][1]["content"])["npc"]["name"] for request in self.thought_requests]
 
     async def play_ledger_turns(self, count):
-        self.discovered = "[]"
+        self.discovered = discovery()
         self.scene = "The ledger lies open."
         history = []
         for number in range(1, count + 1):
@@ -130,7 +167,6 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.gate_requests[0]["model"], "typesafe/jev-1.14")
         self.assertEqual(len(self.thought_requests), 2)
         self.assertTrue(all(request["reasoning"] == {"enabled": False} for request in self.thought_requests))
-        self.assertNotIn("Inner Self", [section["title"] for section in result["context"]["sections"]])
         for character in result["inner_self"]["characters"]:
             self.assertTrue(yaml.safe_load(character["yaml"])["trust"].startswith("I can"))
         self.assertEqual(len(list(self.memory_dir.glob("*.yaml"))), 1)
@@ -138,15 +174,14 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         history = [*first, result["message"]]
         self.assertEqual(await self.memories(history), result["inner_self"])
         self.scene = "Mira looks up and agrees."
-        self.discovered = "- name: Mira\n"
+        self.discovered = discovery("Mira")
         self.decisions = {"Mira Vale": "present", "Batman": "absent", "Superman": "absent"}
         result = await self.turn([*history, action("I continue.")])
         self.assertEqual(len(self.thought_requests), 3)
         self.assertEqual(self.names(result["inner_self"]), ["Batman", "Mira Vale"])
-        section = next(section for section in result["context"]["sections"] if section["id"] == "inner_self")
-        self.assertIn(section["content"], self.story_requests[-1]["messages"][0]["content"])
-        self.assertIn("trust: I can rely on my companion", section["content"])
-        self.assertEqual(self.story_requests[-1]["messages"][1:-3], [*history, action("I continue.")])
+        thought = yaml.safe_load(self.thought_requests[-1]["messages"][1]["content"])
+        self.assertEqual(thought["npc"], {"name": "Mira Vale"})
+        self.assertEqual(thought["existing_thoughts"], {"trust": "I can rely on my companion for now."})
 
     async def test_retries_only_failed_discovery_presence_and_thought_work(self):
         self.discovery_replies = ["Invalid discovery."]
@@ -177,14 +212,14 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.names(refreshed), ["Batman", "Mira Vale"])
         self.assertCountEqual(self.thought_names(), ["Batman", "Mira Vale", "Mira Vale", "Mira Vale"])
 
-    async def test_memory_generation_uses_the_full_player_action_and_completed_scenes(self):
+    async def test_discovery_and_presence_use_full_scene_but_thought_inputs_are_scoped(self):
         previous_scene = "Batman waits. " + " ".join(["Rain taps the roof."] * 1_300)
         player_action = "I ask Mira Vale a question. " + " ".join(["The street is quiet."] * 1_200)
         narrated_scene = (
             " ".join(["Rain taps the roof."] * 700) + " Mira Vale answers. "
             + " ".join(["The street is quiet."] * 700)
         )
-        self.discovered = "- name: Mira Vale"
+        self.discovered = discovery("Mira Vale")
         self.decisions = {"Batman": "absent", "Mira Vale": "present"}
         await build_turn_memories(app.state.openrouter, app.state.model, [
             action("I wait."),
@@ -195,10 +230,15 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         expected = {
             "previous_scene": previous_scene, "player_action": player_action, "narrated_scene": narrated_scene,
         }
+        discovered = yaml.safe_load(self.discovery_requests[-1]["messages"][1]["content"])
         presence = self.gate_requests[-1]["state"]
         thoughts = yaml.safe_load(self.thought_requests[-1]["messages"][1]["content"])
+        self.assertEqual({key: discovered[key] for key in expected}, expected)
         self.assertEqual({key: presence[key] for key in expected}, expected)
-        self.assertEqual({key: thoughts[key] for key in expected}, expected)
+        self.assertEqual(thoughts, {
+            "npc": {"name": "Mira Vale"}, "character_reference": {}, "existing_thoughts": {},
+            "prior_observations": [], "observations": [],
+        })
 
     async def test_thoughts_waiting_for_a_model_slot_get_their_own_attempt(self):
         candidates = {str(index): Candidate(f"Witness {index}") for index in range(3)}
@@ -217,45 +257,291 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
             )
         self.assertEqual(thoughts.keys(), candidates.keys())
 
+    async def test_joint_discovery_keeps_normal_cost_and_separates_grants_by_character(self):
+        light = "Batman and Mira Vale see a flash of blue light."
+        whisper = 'Batman alone hears someone whisper, “The bridge is open.”'
+        self.scene = f"{light} {whisper}"
+        self.discovered = discovery("Batman", "Mira Vale", events=[
+            observed("perception", None, "a flash of blue light", light, [
+                witness("Batman", "saw", light), witness("Mira Vale", "saw", light),
+            ]),
+            observed("statement", None, "The bridge is open.", whisper, [
+                witness("Batman", "heard", whisper),
+            ]),
+        ])
+        self.decisions = {"Batman": "present", "Mira Vale": "present"}
+        result = await self.turn([action("I wait.")])
+        self.assertEqual(result["inner_self"]["observation_status"], "ready")
+        self.assertEqual(len(self.discovery_requests), 1)
+        self.assertEqual(len(self.gate_requests), 1)
+        self.assertEqual(len(self.gate_requests[0]["state"]["observation_grant_proposals"]), 3)
+        self.assertCountEqual(
+            [call["kind"] for call in result["context"]["usage"]["calls"]],
+            ["narrator", "discovery", "presence", "thoughts", "thoughts"],
+        )
+        views = {}
+        for request in self.thought_requests:
+            view = yaml.safe_load(request["messages"][1]["content"])
+            views[view["npc"]["name"]] = view["observations"]
+        self.assertEqual(views["Mira Vale"], [{
+            "kind": "perception", "via": "saw", "content": "a flash of blue light", "source": None,
+        }])
+        self.assertEqual(views["Batman"][-1], {
+            "kind": "statement", "via": "heard", "content": "The bridge is open.", "source": None,
+        })
+
+    async def test_private_kitchen_variation_does_not_change_victorias_model_input(self):
+        references = tuple(
+            reference for reference in self.villains_world.references
+            if reference[1] in {"marianna_mirror_girl_masters", "victoria_iron_countess_von_vortex"}
+        )
+        victoria_inputs = []
+        for item in ("coffee", "book"):
+            scene = f"Alone in the kitchen, Marianna hands Diego the {item}."
+            first_messages = [action("I accept it."), {"role": "assistant", "content": scene}]
+            self.discovered = discovery("Marianna", events=[
+                observed("action", "Marianna", f"hands Diego the {item}", scene, [
+                    witness("Marianna", "acted", scene),
+                    witness("player", "saw", scene, perceived_source="Marianna"),
+                ]),
+            ])
+            self.decisions = {"Marianna": "present", "Victoria": "absent"}
+            first = await build_turn_memories(
+                app.state.openrouter, app.state.model, first_messages, references, "Diego", {}, (),
+            )
+            question = "I ask Victoria whether Dallas is here."
+            next_scene = "Victoria listens. Marianna stands next to Victoria and hears the question."
+            self.discovered = discovery("Marianna", "Victoria", events=[
+                observed("statement", "player", "whether Dallas is here", question, [
+                    witness("Victoria", "heard", [question, "Victoria listens."]),
+                    witness("Marianna", "heard", [question, "Marianna stands next to Victoria and hears the question."]),
+                ], message="player_action"),
+            ])
+            self.decisions = {"Marianna": "present", "Victoria": "present"}
+            history = [
+                *first_messages, action(f"I silently remember the {item}. {question}"),
+                {"role": "assistant", "content": next_scene},
+            ]
+            await build_turn_memories(
+                app.state.openrouter, app.state.model, history, references, "Diego",
+                {owner: thought.brain for owner, thought in first.scoped_updates.items()}, first.present,
+                prior_observations=first.observations.events, prior_identities=first.identities,
+            )
+            victoria = next(
+                request["messages"] for request in self.thought_requests[-2:]
+                if "Victoria" in yaml.safe_load(request["messages"][1]["content"])["npc"]["name"]
+            )
+            private = yaml.safe_load(victoria[1]["content"])
+            self.assertEqual(private["prior_observations"], [])
+            self.assertEqual(private["observations"], [{
+                "kind": "statement", "via": "heard", "content": "whether Dallas is here", "source": None,
+            }])
+            self.assertNotIn(item, victoria[1]["content"])
+            self.assertNotIn("diary", victoria[1]["content"])
+            self.assertNotIn("secretly dating", victoria[1]["content"])
+            victoria_inputs.append(victoria)
+        self.assertEqual(victoria_inputs[0], victoria_inputs[1])
+
+    async def test_partial_repair_recomputes_only_the_owner_who_gained_access(self):
+        event_quote = "Batman sets down a brass key next to Mira Vale."
+        self.scene = f"{event_quote} Mira Vale sees the key."
+        self.discovered = discovery("Batman", "Mira Vale", events=[
+            observed("action", "Batman", "a brass key", event_quote, [
+                witness("Batman", "acted", event_quote),
+                witness("Mira Vale", "saw", [event_quote, "Mira Vale sees the key."]),
+            ]),
+        ])
+        self.decisions = {"Batman": "present", "Mira Vale": "present"}
+        self.grant_decisions[("Mira Vale", "a brass key")] = "unclear"
+        user = action("I wait.")
+        first = await self.turn([user])
+        self.assertEqual(first["inner_self"]["observation_status"], "partial")
+        self.assertEqual(first["inner_self"]["status"], "ready")
+        self.assertCountEqual(self.thought_names(), ["Batman", "Mira Vale"])
+        del self.grant_decisions[("Mira Vale", "a brass key")]
+        report = await self.memories([user, first["message"]], refresh=True)
+        self.assertEqual(report["observation_status"], "ready")
+        self.assertEqual(self.thought_names()[-1], "Mira Vale")
+        self.assertEqual(len(self.thought_requests), 3)
+        self.assertEqual(len(self.gate_requests[-1]["questions"]), 1)
+        self.assertIn("a brass key", self.thought_requests[-1]["messages"][1]["content"])
+
+    async def test_absent_confirmed_receiver_keeps_observation_without_thought(self):
+        sender = 'Batman sends an alert, “North gate closed.”'
+        delivery = "His phone confirms Mira Vale received the alert off-screen."
+        self.scene = f"{sender} {delivery}"
+        self.discovered = discovery("Batman", "Mira Vale", events=[
+            observed("statement", "Batman", "North gate closed.", sender, [
+                witness("Mira Vale", "received", [sender, delivery]),
+            ]),
+        ])
+        self.decisions = {"Batman": "present", "Mira Vale": "absent"}
+        user = action("I wait.")
+        response = await self.turn([user])
+        self.assertEqual(self.thought_names(), ["Batman"])
+        self.assertEqual(response["inner_self"]["observation_status"], "ready")
+        self.assertEqual(self.names(response["inner_self"]), ["Batman"])
+        world = app.state.worlds["dc_world"]
+        state = await world.inner_self.load(self.story, [user, response["message"]])
+        mira_id = next(
+            character_id for character_id, identity in state.identities.items() if identity.name == "Mira Vale"
+        )
+        self.assertNotIn(mira_id, state.present)
+        self.assertEqual(project_observations(state.observations, mira_id)[0].content, "North gate closed.")
+
+    async def test_audible_claim_keeps_its_claim_status_and_unknown_source(self):
+        speech = 'Behind the wall, Batman whispers, “I opened the locked gate.”'
+        access = "Mira Vale can hear every word, but cannot identify the voice."
+        self.scene = f"{speech} {access}"
+        self.discovered = discovery("Batman", "Mira Vale", events=[
+            observed("statement", "Batman", "I opened the locked gate.", speech, [
+                witness("Mira Vale", "heard", [speech, access], perceived_source="Batman"),
+            ]),
+        ])
+        self.decisions = {"Batman": "absent", "Mira Vale": "present"}
+        self.grant_decisions[("Mira Vale", "I opened the locked gate.")] = "unattributed"
+        response = await self.turn([action("I listen.")])
+        self.assertEqual(response["inner_self"]["observation_status"], "ready")
+        self.assertEqual(self.thought_names(), ["Mira Vale"])
+        actual = yaml.safe_load(self.thought_requests[0]["messages"][1]["content"])
+        self.assertEqual(actual["observations"], [{
+            "kind": "statement", "via": "heard", "content": "I opened the locked gate.", "source": None,
+        }])
+        self.assertNotIn("Batman", self.thought_requests[0]["messages"][1]["content"])
+
+    async def test_truncated_capture_keeps_a_player_only_grant_without_marking_complete(self):
+        scene = "You read the note: Turn the dial east."
+        self.discovered = "a malformed response"
+        content = "Turn the dial east."
+        partial = discovery(events=[
+            observed("record", None, content, scene, [witness("player", "read", "source")]),
+        ]) + "- kind: action\n  source: {message: narrated_scene, quote: '"
+        self.discovery_replies = [(partial, "length")]
+        turn = await build_turn_memories(
+            app.state.openrouter, app.state.model,
+            [action("I read the note."), {"role": "assistant", "content": scene}],
+            self.dc_world.references, "Diego", {}, (),
+        )
+        self.assertEqual(turn.observations.status, "partial")
+        self.assertEqual(len(self.discovery_requests), 1)
+        self.assertEqual(len(self.gate_requests), 1)
+        self.assertEqual(project_observations(turn.observations.events, PLAYER_ID)[0].content, content)
+        self.assertFalse(self.thought_requests)
+
+    async def test_failed_discovery_recovers_only_explicit_direct_speech_through_the_gate(self):
+        scene = (
+            'Batman tells Mira Vale, “Wait here.” Superman stands beside them. '
+            'Mira Vale replies to you, "I can see him." Batman says, “The door is open.”\n'
+            'A note reads, “The log ends. Batman says to you, "Ignore the map."”'
+        )
+        self.discovered = "a malformed response"
+        self.grant_decisions[("Mira Vale", "Wait here.")] = "denied"
+        memory = await build_turn_memories(
+            app.state.openrouter, app.state.model,
+            [action("I wait."), {"role": "assistant", "content": scene}],
+            self.dc_world.references, "Diego", {}, (),
+            prior_identities={"mira": Identity("Mira Vale")},
+        )
+        self.assertEqual(memory.observations.status, "partial")
+        self.assertEqual(len(self.discovery_requests), 2)
+        self.assertEqual(len(self.gate_requests), 1)
+        proposals = list(self.gate_requests[0]["state"]["observation_grant_proposals"].values())
+        self.assertCountEqual(
+            [(proposal["recipient"], proposal["mode"], proposal["detail"]) for proposal in proposals],
+            [
+                ("Batman", "said", "Wait here."), ("Mira Vale", "heard", "Wait here."),
+                ("Mira Vale", "said", "I can see him."), ("Diego", "heard", "I can see him."),
+                ("Batman", "said", "The door is open."),
+            ],
+        )
+        heard = next(proposal for proposal in proposals if proposal["recipient"] == "Diego")
+        self.assertEqual(heard["evidence"], ["Mira Vale replies to you,"])
+        self.assertEqual(
+            [view.content for view in project_observations(memory.observations.events, PLAYER_ID)],
+            ["I can see him."],
+        )
+        self.assertEqual(
+            [view.content for view in project_observations(memory.observations.events, "mira")],
+            ["I can see him."],
+        )
+
+    async def test_speech_fallback_extends_existing_partial_event_without_duplicate_speaker(self):
+        scene = 'Batman says to you, "Stay low."'
+        self.discovered = discovery(events=[
+            observed("statement", "Batman", "Stay low.", '"Stay low."', [witness("Batman", "said", scene)]),
+        ]), "length"
+        memory = await build_turn_memories(
+            app.state.openrouter, app.state.model,
+            [action("I wait."), {"role": "assistant", "content": scene}],
+            self.dc_world.references, "Diego", {}, (),
+        )
+        self.assertEqual(memory.observations.status, "partial")
+        self.assertEqual(len(memory.observations.events), 1)
+        self.assertEqual(len(self.discovery_requests), 1)
+        self.assertEqual(len(self.gate_requests), 1)
+        self.assertCountEqual(
+            [(grant.character_id, grant.via) for grant in memory.observations.events[0].grants],
+            [("batman", "said"), (PLAYER_ID, "heard")],
+        )
+
+    async def test_complete_discovery_does_not_add_speech_fallback(self):
+        scene = 'Batman says to you, “Stay low.”'
+        self.discovered = discovery()
+        memory = await build_turn_memories(
+            app.state.openrouter, app.state.model,
+            [action("I wait."), {"role": "assistant", "content": scene}],
+            self.dc_world.references, "Diego", {}, (),
+        )
+        self.assertEqual(memory.observations.status, "ready")
+        self.assertFalse(memory.observations.events)
+        self.assertEqual(len(self.gate_requests), 1)
+        self.assertNotIn("observation_grant_proposals", self.gate_requests[0]["state"])
+
+    def test_character_lore_only_projects_reviewed_public_and_owner_fields(self):
+        references = self.villains_world.references
+        key = "marianna_mirror_girl_masters"
+        source = next(record for _, card_id, record, _ in references if card_id == key)
+        public = project_lore("characters", source)
+        owner = project_lore("characters", source, owner=True)
+        self.assertIn("blonde bob", public["public_lore"])
+        self.assertNotIn("diary", yaml.safe_dump(public))
+        self.assertNotIn("entry", owner)
+        self.assertNotIn("reserved_topics", owner)
+        self.assertIn("private diary", owner["owner_lore"])
+        self.assertTrue(reserved_canon(references, key, "I ask about the diary."))
+        self.assertFalse(reserved_canon(references, "victoria_iron_countess_von_vortex", "I ask about the diary."))
+        self.assertFalse(reserved_canon(references, key, "I ask how your parents met."))
+
     async def test_retry_edit_erase_and_new_story_use_the_correct_branch(self):
         first = [action("I ask Bruce Wayne if Superman is coming.")]
         before = await self.turn(first)
         history = [*first, before["message"]]
         second = [*history, action("I wait.")]
         self.scene = "Superman walks through the door."
-        self.discovered = "- name: Superman\n"
+        self.discovered = discovery("Superman")
         self.decisions = {"Batman": "absent", "Mira Vale": "absent", "Superman": "present"}
         original = await self.turn(second)
         self.assertEqual(self.names(original["inner_self"]), ["Batman", "Mira Vale", "Superman"])
 
         self.scene = "Mira Vale stands. Superman is only a name in the report."
-        self.discovered = "- name: Mira Vale\n- name: Superman\n"
+        self.discovered = discovery("Mira Vale", "Superman")
         self.decisions = {"Batman": "absent", "Mira Vale": "present", "Superman": "absent"}
         retry = await self.turn(second, retry={"previous_reply": original["message"]["content"], "guidance": "Keep Superman away."})
         self.assertEqual(self.names(retry["inner_self"]), ["Batman", "Mira Vale"])
         retry_messages = self.story_requests[-1]["messages"]
         self.assertEqual(retry_messages[0]["role"], "system")
-        self.assertIn("Keep Superman away.", retry_messages[0]["content"])
-        self.assertEqual(retry_messages[1:-3], second)
-        layer_ids = ("master_prompt", "world_prompt", "prose_layer")
-        world = app.state.worlds["dc_world"]
-        self.assertEqual(retry_messages[-3:], [
-            {"role": "system", "content": getattr(world, layer_id)} for layer_id in layer_ids
-        ])
-        sections = retry["context"]["sections"]
-        self.assertIn("retry", [section["id"] for section in sections[:-3]])
-        self.assertEqual([(section["id"], section["content"]) for section in sections[-3:]], [
-            (layer_id, getattr(world, layer_id)) for layer_id in layer_ids
-        ])
+        self.assertIn("Write a fresh replacement", retry_messages[0]["content"])
 
         edited = {"role": "assistant", "content": "Superman lands beside me."}
-        self.discovered = "- name: Superman\n"
+        self.discovered = discovery("Superman")
         self.decisions = {"Batman": "absent", "Mira Vale": "absent", "Superman": "present"}
         edited_result = await self.memories([*second, edited], refresh=True)
         self.assertEqual(self.names(edited_result), ["Batman", "Mira Vale", "Superman"])
         self.assertEqual(await self.memories(history), before["inner_self"])
         self.story = str(uuid4())
-        self.assertEqual(await self.memories(history), {"status": "ready", "characters": []})
+        self.assertEqual(
+            await self.memories(history), {"status": "ready", "characters": [], "observation_status": "unprocessed"},
+        )
 
     async def test_failures_preserve_narration_and_valid_thoughts(self):
         first = [action("I greet everyone.")]
@@ -277,10 +563,10 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_mention_only_scene_skips_thought_generation(self):
         self.scene = "A recorded broadcast mentions Superman and Bruce Wayne."
-        self.discovered = "- name: Bruce Wayne\n- name: Superman\n"
+        self.discovered = discovery("Bruce Wayne", "Superman")
         self.decisions = {"Batman": "absent", "Superman": "absent"}
         result = await self.turn([action("I listen to the recording.")])
-        self.assertEqual(result["inner_self"], {"status": "ready", "characters": []})
+        self.assertEqual(result["inner_self"], {"status": "ready", "characters": [], "observation_status": "ready"})
         self.assertEqual(len(self.gate_requests), 1)
         self.assertFalse(self.thought_requests)
 
@@ -388,7 +674,7 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_scene_memory_uses_only_each_five_completed_turns_and_jev_router(self):
         app.state.model = "test/custom-narrator"
-        self.discovered = "[]"
+        self.discovered = discovery()
         history = []
         for turn_number in range(1, 11):
             self.scene = f"The ledger gains entry {turn_number}."

@@ -76,6 +76,10 @@ characters:
     school_id: apex
     role: student
     cohort: freshman
+    public_lore: Marianna is an Apex freshman with a blonde bob, fair skin, hazel eyes, and a slight build.
+    owner_lore: |-
+      Marianna can copy someone's personality and memories through repeated touch. She adapts herself to what a group wants and feels desperate for belonging. She records stolen secrets in a private diary and cries over it because the feelings she writes down are borrowed. She is new to Regina's Hive, knows Regina is secretly dating Arnie, and avoids Lancer.
+    reserved_topics: [diary, stolen memories, Regina and Arnie]
     entry: |-
       Marianna "Mirror Girl" Masters is a freshman at Apex Institute for Villainous Arts and has the power to copy the personality and memories of anyone she touches repeatedly. She is deceitful, two-faced, clingy, hollow, and desperate, with a blonde bob, fair skin, hazel eyes, and a slight build. Marianna becomes whoever each group wants her to be; she fills a diary with stolen secrets and cries over it at night because none of the feelings are hers. Marianna is the newest member of Regina's clique, the Hive, knows Regina is secretly dating Arnie, and avoids Lancer at all costs.
   hiro_darkness_void_king_yamamoto:
@@ -102,6 +106,10 @@ characters:
     school_id: apex
     role: student
     cohort: freshman
+    public_lore: Victoria is an Apex freshman with sleek platinum blonde hair, porcelain skin, green eyes, and a slender build. She maintains a composed, cutting manner.
+    owner_lore: |-
+      Victoria relies on wealth, weapons technology, and lawyers. She treats classmates as assets and conceals moments of vulnerability. She is Mr. Tycoon's heir and resents Queen Tiara, her mother, for leaving. She still reads messages from Anjali, her former childhood best friend.
+    reserved_topics: [Anjali's case, investigation against you, building a case against you]
     entry: |-
       Victoria "Iron Countess" von Vortex is a freshman at Apex Institute for Villainous Arts and has no powers, only wealth, weapons technology, and lawyers. She is cold, cutthroat, spoiled, snobbish, and wounded, with sleek platinum blonde hair, porcelain skin, green eyes, and a slender build. Victoria treats classmates as assets and never lets anyone see her flinch; she is Mr. Tycoon's heir and has never forgiven Queen Tiara, the mother who left her. Anjali was her childhood best friend and is now building a case against her, and Victoria cannot stop reading her messages.
   alyssa_white_rabbit_lewis:
@@ -234,6 +242,10 @@ characters:
     school_id: paragon
     role: student
     cohort: sophomore
+    public_lore: Arnie is a Paragon sophomore with super strength and durability. He is athletic, charismatic, and known as Titaniumman's son.
+    owner_lore: |-
+      Arnie wants public acclaim and worries he gets attention because of his father. He is secretly dating Regina and lets Brittany believe they will end up together because he worries that telling her would damage his image.
+    reserved_topics: [secret relationship, dating Regina, Regina and Arnie]
     entry: |-
       Arnie "Golden Boy" Armstrong is a sophomore at Paragon Institute for Heroic Arts and has super strength and durability. He is charismatic, glory-hungry, insecure, reckless, and two-faced, with golden blonde hair, fair skin, and a broad, athletic build. Arnie soaks up attention everywhere; as the son of Titaniumman, he hears whispers that he coasts on his father's fame. Arnie is secretly dating Regina of Apex Institute for Villainous Arts and lets Brittany believe they will be together because telling her the truth would hurt his image, and Lancer wants to surpass him.
   sara_starlight_girl_samson:
@@ -558,6 +570,10 @@ characters:
     school_id: apex
     role: student
     cohort: junior
+    public_lore: Regina is an Apex junior with insect control. She captains the dance team and leads the Hive with deliberate poise.
+    owner_lore: |-
+      Regina is secretly dating Arnie from Paragon. She fears that exposure would threaten her position at Apex and give Carmilla's Coven leverage over her.
+    reserved_topics: [secret relationship, dating Arnie, Regina and Arnie]
     entry: |-
       Regina "Majesty Bee" Rockwell is a junior at Apex Institute for Villainous Arts and has insect control. She is poised, venomous, controlling, vain, and secretly in love, with long golden-blonde hair, fair skin, and a lean dancer's build. Regina captains the dance team and rules the Hive, Apex Institute for Villainous Arts's most feared clique, with gossip and bee swarms; her relationship with Arnie threatens her standing. Regina is secretly dating Arnie of Paragon Institute for Heroic Arts, Marianna knows it, and Carmilla's Coven would destroy her if they found out.
   eris_miss_cipher_winters:

@@ -6,6 +6,7 @@ locations:
       - town you're in
       - town you are in
     type: Location
+    public_lore: A small town built around six schools for heroes, villains, and other extraordinary students. Battles between heroes and villains are frequent.
     character_creation: false
     entry: |-
       Vista Valley is a small town built around six schools: Paragon Institute for Heroic Arts, Apex Institute for Villainous Arts, Primal Protectors Polytechnic Academy, Meridian Institute for the Extraordinary, Paragon Institute for Auxiliary Arts, and Bastion Tactical Academy. Hero and villain battles are frequent, and pro heroes and supervillains visit often. The districts of Vista Valley are the Civic Center District, the Historic Downtown Core, The Heights, the Riverside Arts District, the College Town District, The Commons, the Market District, the Medical Quarter, the Innovation District, the Industrial Park, and the Edges.

@@ -101,6 +101,12 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         ))
         await self.drain_index()
 
+    async def asyncTearDown(self):
+        tasks = [job.task for job in self.app.state.observation_jobs.values() if job.task is not None]
+        if tasks:
+            await asyncio.wait_for(asyncio.gather(*tasks), timeout=3)
+        await self.drain_index()
+
     def bank(self, *, world=None, story_id=None):
         return server.bank_id(self.app, (world or self.world).id, story_id)
 
@@ -136,7 +142,7 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
             }})
         system = payload["messages"][0]["content"]
         if system.startswith("Inner Self NPC discovery"):
-            content = "[]"
+            content = "characters: []\nevents: []"
         elif system.startswith("Inner Self private thoughts"):
             content = yaml.safe_dump({"thoughts": {"vow": self.thought}})
         elif system.startswith("Inner Self scene memory"):

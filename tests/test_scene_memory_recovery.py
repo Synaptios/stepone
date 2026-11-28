@@ -1,3 +1,4 @@
+import asyncio
 import json
 import tempfile
 import unittest
@@ -11,6 +12,7 @@ from starlette.applications import Starlette
 
 import server
 from inner_self_store import Brain, MemoryTurn
+from observations import ObservationCapture
 from turn_usage import UsageLog
 
 
@@ -181,3 +183,38 @@ class SceneMemoryRecoveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await world.inner_self.load(story_id, history)).scene_memories, ())
         self.assertEqual((await world.inner_self.load(story_id, changed)).scene_memories, ())
         self.queue_snapshot.assert_not_awaited()
+
+    async def test_observation_resume_replays_three_prefixes_without_regenerating_scene_memory(self):
+        history = completed_turns(6)
+        world = self.app.state.worlds["dc_world"]
+        self.app.state.model = server.JEV_ROUTER_MODEL
+        self.app.state.observation_jobs = {}
+        self.app.state.observation_slots = asyncio.Semaphore(1)
+        await world.inner_self.save_turn(self.story, history[:10], MemoryTurn((), {}, scene_summary="Prior summary."))
+        started, finish = asyncio.Event(), asyncio.Event()
+        visited = []
+
+        async def capture(_client, _model, prefix, *_args, **_kwargs):
+            visited.append(prefix)
+            started.set()
+            await finish.wait()
+            return MemoryTurn((), {}, observations=ObservationCapture("ready"))
+
+        request = {"story_id": self.story, "messages": history, "resume": True}
+        with patch.object(server, "build_turn_memories", capture):
+            response = await self.http.post("/api/inner-self", json=request)
+            self.assertEqual(response.status_code, 200)
+            await asyncio.wait_for(started.wait(), 2)
+            await self.http.post("/api/inner-self", json=request)
+            self.assertEqual(len(self.app.state.observation_jobs), 1)
+            job = next(iter(self.app.state.observation_jobs.values()))
+            finish.set()
+            await asyncio.wait_for(job.task, 4)
+
+        self.assertEqual(visited, [history[:2], history[:4], history[:6]])
+        self.assertEqual(self.requests, [])
+        state = await world.inner_self.load(self.story, history)
+        self.assertEqual([(row.end_turn, row.summary) for row in state.scene_memories], [(5, "Prior summary.")])
+        self.assertEqual(list(state.observation_statuses.values()).count("ready"), 3)
+        records = [json.loads(line) for line in self.usage_path.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([row["turn_number"] for row in records if row["operation"] == "observation_backfill"], [1, 2, 3])

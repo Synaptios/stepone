@@ -158,6 +158,7 @@ class AttemptUsage:
     def __init__(self):
         self.calls = []
         self.hindsight_events = []
+        self.observation_events = []
         self.started = perf_counter()
         self.report = None
 
@@ -167,6 +168,14 @@ class AttemptUsage:
 
 
 _attempt: ContextVar[AttemptUsage | None] = ContextVar("model_call_attempt", default=None)
+
+
+def record_observation_capture(status: str, events: int, rejected_grants: int) -> None:
+    attempt = _attempt.get()
+    if attempt is not None:
+        attempt.observation_events.append({
+            "status": status, "events": events, "rejected_grants": rejected_grants,
+        })
 
 
 def record_model_result(call: dict, status_code: int, result: object, *, complete: bool = True) -> None:
@@ -255,7 +264,9 @@ class UsageLog:
                 "calls": attempt.calls,
                 "hindsight": _hindsight_report(attempt.calls, attempt.hindsight_events),
             }
-            if attempt.calls or attempt.hindsight_events:
+            if attempt.observation_events:
+                attempt.report["observations"] = attempt.observation_events
+            if attempt.calls or attempt.hindsight_events or attempt.observation_events:
                 entry = {
                     "recorded_at": datetime.now(UTC).isoformat(),
                     "operation": operation,

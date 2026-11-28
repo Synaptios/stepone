@@ -4,7 +4,7 @@ import logging
 import os
 import re
 import unicodedata
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import aclosing, asynccontextmanager
 from dataclasses import asdict, dataclass, replace
 from itertools import zip_longest
@@ -28,12 +28,12 @@ from inner_self import (
     SCENE_MEMORY_WORDS_STEP, THOUGHT_WORDS_DEFAULT, THOUGHT_WORDS_MAX, THOUGHT_WORDS_MIN, THOUGHT_WORDS_STEP,
     Reference, build_scene_memory, build_turn_memories,
 )
-from inner_self_store import SCENE_MEMORY_INTERVAL, InnerSelfStore, MemoryState, MemoryTurn, is_story_id
+from inner_self_store import SCENE_MEMORY_INTERVAL, InnerSelfStore, MemoryState, MemoryTurn, is_story_id, turn_keys
 from narrator_context import (
     CONTEXT_DEFAULT, CONTEXT_MAX, CONTEXT_MIN, CONTEXT_STEP, RECALL_CANDIDATE_TOKENS, WORLD_SHARED_TAG, Source,
     adventure_sources, fallback_sources, pack_prompt, recall_query, school_tag, world_card_content, world_sources,
 )
-from turn_usage import UsageLog, post_model, record_model_result, token_count, track_model_call
+from turn_usage import UsageLog, post_model, record_model_result, record_observation_capture, token_count, track_model_call
 from world_saves import SaveConflict, SaveNotFound, SaveUnavailable, WorldSaveStore
 
 ROOT = Path(__file__).resolve().parent
@@ -53,6 +53,8 @@ HOST = "127.0.0.1"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 CHAT_STREAM_TYPE = "application/x-ndjson"
 MAX_BODY_BYTES = 4 * 1024 * 1024
+OBSERVATION_RESUME_BATCH = 3
+OBSERVATION_JOB_LIMIT = 16
 MAX_CHARACTER_NAME_LENGTH = 80
 MAX_CUSTOM_GENDER_LENGTH = 50
 SCHOOL_LEVELS = {"university": "University", "high_school": "High school"}
@@ -632,20 +634,25 @@ async def lifespan(app: Starlette):
         timeout=httpx.Timeout(90, connect=10),
     ) as client:
         app.state.openrouter = client
-        if not url:
-            yield
-            return
-        app.state.hindsight = Hindsight(hindsight_client, url, api_key)
-        app.state.hindsight_jobs = asyncio.Queue(maxsize=16)
-        app.state.hindsight_pending = {}
-        index_worker = asyncio.create_task(run_index_worker(app))
-        for world_id, catalog in app.state.hindsight_catalogs.items():
-            queue_index(app, IndexJob(world_id, None, 0, catalog))
+        app.state.observation_jobs = {}
+        app.state.observation_slots = asyncio.Semaphore(2)
+        index_worker = None
+        if url:
+            app.state.hindsight = Hindsight(hindsight_client, url, api_key)
+            app.state.hindsight_jobs = asyncio.Queue(maxsize=16)
+            app.state.hindsight_pending = {}
+            index_worker = asyncio.create_task(run_index_worker(app))
+            for world_id, catalog in app.state.hindsight_catalogs.items():
+                queue_index(app, IndexJob(world_id, None, 0, catalog))
         try:
             yield
         finally:
-            index_worker.cancel()
-            await asyncio.gather(index_worker, return_exceptions=True)
+            workers = [job.task for job in app.state.observation_jobs.values() if job.task is not None]
+            if index_worker is not None:
+                workers.append(index_worker)
+            for worker in workers:
+                worker.cancel()
+            await asyncio.gather(*workers, return_exceptions=True)
             app.state.hindsight = None
             app.state.hindsight_jobs = None
 
@@ -823,6 +830,7 @@ async def school_save(request: Request) -> JSONResponse:
             raise HTTPException(404, "That adventure could not be found.") from None
         except SaveUnavailable:
             raise HTTPException(503, "The adventure could not be saved. Try again.") from None
+        note_observation_branch(request.app, world, story_id, updated["messages"])
         return JSONResponse({"revision": updated["revision"]}, headers={"Cache-Control": "no-store"})
     return JSONResponse(save, headers={"Cache-Control": "no-store"})
 
@@ -894,6 +902,7 @@ def memory_report(
         report["scene_memories"] = [asdict(memory) for memory in state.scene_memories]
     if scene_memory_failed:
         report["scene_memory_status"] = "unavailable"
+    report["observation_status"] = state.turn_observations.status if state.turn_observations else "unprocessed"
     return report
 
 
@@ -908,6 +917,8 @@ async def update_memories(
     thought_words: int,
     scene_memory_words: int,
     catch_up_scene_memories: bool = False,
+    with_scene_summary: bool = True,
+    still_current: Callable[[], Awaitable[bool]] | None = None,
 ) -> dict:
     if prior is None:
         prior = await load_memories(world, story_id, conversation[:-2])
@@ -919,13 +930,19 @@ async def update_memories(
 
     turn_number = len(conversation) // 2
     saved_scene_ends = {memory.end_turn for memory in current.scene_memories}
-    scene_end = turn_number if turn_number % SCENE_MEMORY_INTERVAL == 0 and turn_number not in saved_scene_ends else None
-    if scene_end is None and catch_up_scene_memories:
+    scene_end = turn_number if (
+        with_scene_summary and turn_number % SCENE_MEMORY_INTERVAL == 0 and turn_number not in saved_scene_ends
+    ) else None
+    if scene_end is None and with_scene_summary and catch_up_scene_memories:
         scene_end = next((
             end for end in range(SCENE_MEMORY_INTERVAL, turn_number + 1, SCENE_MEMORY_INTERVAL)
             if end not in saved_scene_ends
         ), None)
-    needs_npc_update = not current.recorded or current.status != "ready"
+    needs_npc_update = (
+        not current.recorded or current.status != "ready"
+        or current.turn_observations is None or current.turn_observations.status != "ready"
+        or bool(set(current.present) - current.turn_scoped_updates.keys())
+    )
     if scene_end is None and not needs_npc_update:
         return memory_report(current)
 
@@ -935,8 +952,12 @@ async def update_memories(
         if needs_npc_update:
             npc_update = tasks.create_task(build_turn_memories(
                 app.state.openrouter, app.state.model, conversation, world.references,
-                player_name, prior.brains, prior.present,
-                thought_words=thought_words, completed_updates=current.turn_updates,
+                player_name, prior.scoped_brains, prior.present,
+                thought_words=thought_words, prior_observations=prior.observations,
+                current_capture=current.turn_observations, completed_scoped=current.turn_scoped_updates,
+                current_identities=current.turn_identities, current_present=current.present,
+                current_status=current.status, prior_identities=prior.identities,
+                current_presence_checked=current.turn_presence_checked,
             ))
         if scene_end is not None:
             scene_update = tasks.create_task(build_scene_memory(
@@ -944,6 +965,11 @@ async def update_memories(
             ))
 
     turn = npc_update.result() if npc_update else MemoryTurn(current.present, {}, current.status)
+    if turn.observations is not None:
+        capture = turn.observations
+        record_observation_capture(capture.status, len(capture.events), capture.rejected_grants)
+    if still_current is not None and not await still_current():
+        return memory_report(current)
     scene_summary = scene_update.result() if scene_update else None
     scene_memory_failed = scene_end is not None and scene_summary is None
     if scene_summary is not None and scene_end != turn_number:
@@ -957,7 +983,7 @@ async def update_memories(
         else:
             current = await load_memories(world, story_id, conversation) or current
         scene_summary = None
-    if scene_summary is None and (not needs_npc_update or (turn.status == "unavailable" and current.recorded)):
+    if scene_summary is None and not needs_npc_update:
         return memory_report(current, scene_memory_failed=scene_memory_failed)
     try:
         state = await world.inner_self.save_turn(story_id, conversation, replace(turn, scene_summary=scene_summary))
@@ -967,6 +993,79 @@ async def update_memories(
     return memory_report(state, scene_memory_failed=scene_memory_failed)
 
 
+@dataclass
+class ObservationReplay:
+    active_keys: tuple[str, ...]
+    task: asyncio.Task | None = None
+
+
+def note_observation_branch(app: Starlette, world: World, story_id: str, messages: list[dict[str, str]]) -> None:
+    job = getattr(app.state, "observation_jobs", {}).get((world.id, story_id))
+    if job is not None:
+        job.active_keys = tuple(turn_keys(messages))
+
+
+def queue_observation_replay(
+    app: Starlette, world: World, story_id: str, messages: list[dict[str, str]],
+    player_name: str | None, *, limit: int, thought_words: int, exclude_latest: bool = False,
+) -> None:
+    jobs = getattr(app.state, "observation_jobs", None)
+    if jobs is None or not messages:
+        return
+    key = world.id, story_id
+    keys = tuple(turn_keys(messages))
+    if key in jobs:
+        jobs[key].active_keys = keys
+        return
+    if len(jobs) >= OBSERVATION_JOB_LIMIT:
+        return
+    job = jobs[key] = ObservationReplay(keys)
+
+    async def replay():
+        try:
+            async with app.state.observation_slots:
+                state = await load_memories(world, story_id, messages)
+                if state is None:
+                    return
+                missing = [
+                    number for number, turn_key in enumerate(keys, 1)
+                    if state.observation_statuses.get(turn_key) != "ready" or turn_key in state.stale_scoped_turns
+                    if not exclude_latest or number < len(keys)
+                ][:limit]
+                for number in missing:
+                    prefix = messages[:number * 2]
+                    expected_keys = keys[:number]
+
+                    async def current():
+                        if job.active_keys[:number] != expected_keys:
+                            return False
+                        if world.schools:
+                            try:
+                                save = await load_school_save(world, story_id)
+                            except HTTPException:
+                                return False
+                            return save["messages"][:number * 2] == prefix
+                        return True
+
+                    if not await current():
+                        break
+                    async with app.state.usage_log.record(
+                        operation="observation_backfill", world_id=world.id, story_id=story_id, turn_number=number,
+                    ):
+                        await update_memories(
+                            app, world, story_id, prefix, player_name, None, thought_words=thought_words,
+                            scene_memory_words=SCENE_MEMORY_WORDS_DEFAULT, with_scene_summary=False, still_current=current,
+                        )
+                if missing and job.active_keys[:len(keys)] == keys:
+                    await queue_adventure_snapshot(app, world, story_id, messages)
+        except (OSError, ValueError, HTTPException) as error:
+            LOGGER.warning("Could not backfill observations (%s)", type(error).__name__)
+        finally:
+            jobs.pop(key, None)
+
+    job.task = asyncio.create_task(replay())
+
+
 async def inner_self(request: Request) -> JSONResponse:
     check_request_origin(request)
     payload = await read_chat_payload(request)
@@ -974,15 +1073,17 @@ async def inner_self(request: Request) -> JSONResponse:
     story_id = read_story_id(payload)
     conversation = read_conversation(payload, completed=True)
     refresh = payload.get("refresh", False)
-    if not isinstance(refresh, bool):
+    resume = payload.get("resume", False)
+    if not isinstance(refresh, bool) or not isinstance(resume, bool) or (refresh and resume):
         raise HTTPException(400, "Send a valid refresh preference.")
-    if refresh:
+    if refresh or resume:
         settings = payload.get("settings", {})
         thought_words = thought_word_limit(settings)
         scene_memory_words = scene_memory_word_limit(settings)
     character_context = None
-    if world.schools or (refresh and conversation):
+    if world.schools or ((refresh or resume) and conversation):
         character_context = await resolve_adventure_character(world, story_id, payload)
+    note_observation_branch(request.app, world, story_id, conversation)
     if refresh and conversation:
         player_name = character_context[0]["name"] if character_context else None
         async with request.app.state.usage_log.record(
@@ -1000,6 +1101,11 @@ async def inner_self(request: Request) -> JSONResponse:
     else:
         report = memory_report(await load_memories(world, story_id, conversation))
         await queue_adventure_snapshot(request.app, world, story_id, conversation)
+        if resume:
+            queue_observation_replay(
+                request.app, world, story_id, conversation, character_context[0]["name"] if character_context else None,
+                limit=OBSERVATION_RESUME_BATCH, thought_words=thought_words,
+            )
     return JSONResponse(report, headers={"Cache-Control": "no-store"})
 
 
@@ -1255,12 +1361,18 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
             if story_id:
                 player_name = character_context[0]["name"] if character_context else None
                 completed = [*conversation, reply]
+                note_observation_branch(app, world, story_id, completed)
                 response_body["inner_self"] = await update_memories(
                     app, world, story_id, completed, player_name, memories,
                     thought_words=thought_words, scene_memory_words=scene_memory_words,
                     catch_up_scene_memories=revision is None,
                 )
                 await queue_adventure_snapshot(app, world, story_id, completed, report=attempt.record_hindsight)
+                if revision is None:
+                    queue_observation_replay(
+                        app, world, story_id, completed, player_name,
+                        limit=1, thought_words=thought_words, exclude_latest=True,
+                    )
         response_body["context"]["usage"] = attempt.report
         yield response_body
 

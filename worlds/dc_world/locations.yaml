@@ -511,6 +511,7 @@ locations:
     aliases:
       - Gotham
     type: city
+    public_lore: A dark New Jersey city of gothic cathedrals, art deco towers, and narrow alleys. Batman operates here.
     region: New Jersey, on the East Coast of the United States
     description: A crime-ridden city with a history of corruption, and the home of Batman.
     atmosphere: Gothic cathedrals, art deco towers, narrow alleys, perpetual darkness, gargoyles, smokestacks,
@@ -674,6 +675,7 @@ locations:
   metropolis:
     name: Metropolis
     type: city
+    public_lore: A bright East Coast city of art deco towers and broad parks. The Daily Planet publishes here, and Superman protects the city.
     region: East Coast, United States
     description: A bustling global center of culture and commerce, and the city associated with Superman.
     atmosphere: Bright skyscrapers, art deco and modern architecture, broad parks, and green spaces.

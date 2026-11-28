@@ -97,7 +97,7 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
             }})
         prompt = payload["messages"][0]["content"]
         if prompt.startswith("Inner Self NPC discovery"):
-            content = "[]"
+            content = "characters: []\nevents: []"
         else:
             self.narrations.append(payload["messages"])
             content = "The bell rings."

@@ -20,7 +20,7 @@ def write_world(root, world_id, name, memory, *, prompt_key="world_prompt", prom
             "world": {"name": name, "description": f"Explore {name}."},
             prompt_key: f"Run a story in {name}.{prompt_addition}  \n\n",
         },
-        "characters.yaml": {"characters": {"keeper": {"name": "The Keeper", "summary": memory}}},
+        "characters.yaml": {"characters": {"keeper": {"name": "The Keeper", "owner_lore": memory}}},
         "factions_and_groups.yaml": {"factions_and_groups": {"guild": {"name": f"{name} Guild"}}},
         "races_and_peoples.yaml": {"races_and_peoples": {"human": {"name": f"{name} Human"}}},
         "classes_and_alignments.yaml": {"classes": {"scout": {"name": f"{name} Scout"}}, "alignments": {"neutral": {"name": "Neutral"}}},
@@ -73,10 +73,10 @@ class WorldTests(unittest.IsolatedAsyncioTestCase):
         messages = payload["messages"]
         system = messages[0]["content"]
         if system.startswith("Inner Self NPC discovery"):
-            return completion("[]")
+            return completion("characters: []\nevents: []")
         if system.startswith("Inner Self private thoughts"):
             task = yaml.safe_load(messages[1]["content"])
-            return completion(yaml.safe_dump({"thoughts": {"origin": task["character_reference"]["summary"]}}))
+            return completion(yaml.safe_dump({"thoughts": {"origin": task["character_reference"]["owner_lore"]}}))
         self.narrations.append(messages)
         return completion("The Keeper opens the door.")
 
@@ -132,7 +132,7 @@ class WorldTests(unittest.IsolatedAsyncioTestCase):
         history = {"story_id": common["story_id"], "messages": [action, dc["message"]]}
         other_history = {**history, "world_id": "glass_harbor"}
         empty = await self.http.post("/api/inner-self", json=other_history)
-        self.assertEqual(empty.json(), {"status": "ready", "characters": []})
+        self.assertEqual(empty.json(), {"status": "ready", "characters": [], "observation_status": "unprocessed"})
 
         harbor = await self.http.post("/api/chat", json={**common, "world_id": "glass_harbor"})
         self.assertEqual(harbor.status_code, 200, harbor.text)

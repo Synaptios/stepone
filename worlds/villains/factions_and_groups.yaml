@@ -6,6 +6,7 @@ schools:
       - (A)
     type: School
     school_id: apex
+    public_lore: A Vista Valley university that trains villains. The colors are red and silver, the mascot is a dragon, and uniforms are red and gray.
     description: The villains' academy. Ambitious students learn to take what they want and answer to no one.
     entry: |-
       Apex Institute for Villainous Arts is a university that trains villains. The school colors of Apex Institute for Villainous Arts are red and silver, the mascot is a Dragon, and students wear red and gray uniforms.
@@ -23,6 +24,7 @@ schools:
       - (P)
     type: School
     school_id: paragon
+    public_lore: A Vista Valley university that trains heroes. The colors are blue and gold, the mascot is a griffin, and uniforms are blue and gray.
     description: The heroes' academy. Train to defend Vista Valley and live up to the glory and duty of being a
       hero.
     entry: |-

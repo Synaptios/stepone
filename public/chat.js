@@ -301,6 +301,13 @@ eraseTurn.addEventListener('click', () => {
   error.textContent = '';
   updateStory(contexts.length);
   setInnerSelf(history.length ? null : emptyInnerSelf);
+  if (!activeSchoolSave && storyId && !innerSelfLoading) {
+    // The browser owns the DC transcript, so tell any recovery job which prefix is still active.
+    fetch('/api/inner-self', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ story_id: storyId, world_id: selectedWorld.id, messages: history }),
+    }).catch(() => {});
+  }
   if (!history.length) takeTurn.focus();
   scrollToLatest();
 });
@@ -715,7 +722,7 @@ function setInnerSelf(value) {
   if (!innerSelf && (innerSelfPanel.open || sceneMemoriesPanel.open)) loadInnerSelf();
 }
 
-async function loadInnerSelf(refresh = false) {
+async function loadInnerSelf(refresh = false, { resume = false } = {}) {
   if (!selectedWorld) return;
   const revision = ++innerSelfRevision;
   innerSelf = null;
@@ -726,8 +733,9 @@ async function loadInnerSelf(refresh = false) {
   let usage;
   try {
     const payload = { story_id: getStoryId(), messages: history, world_id: selectedWorld.id };
-    if (refresh) {
-      payload.refresh = true;
+    if (refresh || resume) {
+      if (refresh) payload.refresh = true;
+      if (resume) payload.resume = true;
       payload.settings = getNarrationSettings();
       if (profile && !activeSchoolSave) payload.character = profile.character;
     }
@@ -1308,7 +1316,7 @@ function restoreStoryView(resume) {
       }
     }
   }
-  const memoryReady = !innerSelf && !innerSelfLoading ? loadInnerSelf() : null;
+  const memoryReady = !innerSelf && !innerSelfLoading ? loadInnerSelf(false, { resume: true }) : null;
   if (sameStory && !resume.atLatest && Number.isFinite(resume.scrollTop)) {
     scrollArea.scrollTop = resume.scrollTop;
   } else {

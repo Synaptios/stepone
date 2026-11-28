@@ -92,7 +92,7 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
         messages = payload["messages"]
         system = messages[0]["content"]
         if system.startswith("Inner Self NPC discovery"):
-            return completion("test/discovery-model", "[]", 29, 11, 0.002)
+            return completion("test/discovery-model", "characters: []\nevents: []", 29, 11, 0.002)
         if system.startswith("Inner Self private thoughts"):
             subject = yaml.safe_load(messages[1]["content"])["npc"]["name"]
             if subject == "Batman":

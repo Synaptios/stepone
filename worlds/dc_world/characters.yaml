@@ -96,6 +96,10 @@ characters:
       - Bruce Wayne
     species: Human
     home: Gotham City
+    public_lore: Gotham's masked detective is methodical and guards his plans closely.
+    owner_lore: |-
+      Batman is Bruce Wayne. Thomas and Martha Wayne were murdered in Crime Alley when he was a child. Alfred Pennyworth raised him. Bruce maintains his civilian identity separately and refuses to kill.
+    reserved_topics: [secret identity, under the cowl, behind the mask, your real name]
     summary: Thomas and Martha Wayne were murdered in Crime Alley when Bruce was a child. Alfred Pennyworth
       raised him and is now deceased in this account. Bruce trained around the world in martial arts, detective
       work, and stealth.
@@ -320,6 +324,10 @@ characters:
       - Clark Kent
     species: Kryptonian
     home: Metropolis
+    public_lore: Metropolis's protector is known for kindness and putting civilians first.
+    owner_lore: |-
+      Superman is Kal-El and lives as Clark Kent, a Daily Planet reporter. Jonathan and Martha Kent raised him in Smallville. Lois Lane is his wife, and Jon Kent is their son.
+    reserved_topics: [secret identity, your real name, your civilian name]
     summary: The last son of Krypton, raised by Jonathan and Martha Kent in Smallville. Clark reports for the
       Daily Planet, is married to Lois Lane, and is Jon Kent's father.
     appearances:
