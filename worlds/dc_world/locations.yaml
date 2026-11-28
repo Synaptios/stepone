@@ -1,0 +1,1176 @@
+locations:
+  apokolips:
+    name: Apokolips
+    type: planet
+    parent_location: fourth_world
+    description: Darkseid rules this planet-sized factory, where enslaved people build weapons and war machines.
+      From Apokolips he pursues the Anti-Life Equation to conquer free will.
+    atmosphere: Endless fire pits, red polluted skies, dark smog, cracked and smoking ground, brutalist metal
+      fortresses, and slave quarters.
+    residents:
+      - Darkseid (ruler)
+      - Desaad (torturer)
+      - Granny Goodness (overseer of the Female Furies)
+      - Steppenwolf (general)
+      - Kalibak (Darkseid's son)
+      - Grail (Darkseid's daughter)
+      - Female Furies (including Lashina, Stompa, and Mad Harriet, with Big Barda often aligned with heroes)
+      - Parademons
+    factions:
+      - Darkseid's Forces
+      - Female Furies
+      - Parademons
+    conditional_allies:
+      - Heroes can temporarily ally with Darkseid.
+    landmarks:
+      darkseids_throne_room:
+        name: Darkseid's Throne Room
+        description: The seat of Darkseid's power.
+      armagetto:
+        name: Armagetto
+        description: A vast slum inhabited by some of Apokolips's most oppressed people.
+      fire_pits_of_apokolips:
+        name: Fire Pits of Apokolips
+        description: Sites of torture and Parademon creation.
+      x_pit:
+        name: X-Pit
+        aliases:
+          - X‑Pit
+        description: A gladiatorial arena used for executions.
+      the_core:
+        name: The Core
+        description: The planet's central power source.
+      the_black_hound:
+        name: The Black Hound
+        aliases:
+          - Black Hound
+        description: A prison ship.
+      executioners_watchtower:
+        name: Executioner's Watchtower
+        description: An observation post.
+    entry: |-
+      Apokolips
+
+      Location: Fourth World, a hellish dimension apart from the regular universe
+
+      Overview: Apokolips is a fiery, industrial nightmare ruled by Darkseid. It is a planet‑sized factory of tyranny, where lower beings are enslaved to build weapons and war machines. From here Darkseid seeks the Anti‑Life Equation to conquer all free will.
+
+      Scenery and Aesthetic: Endless fire pits, dark smog, brutalist metal fortresses, slave quarters. Red polluted sky, cracked smoking ground.
+
+      Residents:
+      - Darkseid (Lord of Apokolips)
+      - Desaad (torturer)
+      - Granny Goodness (overseer of Female Furies)
+      - Steppenwolf (military general)
+      - Kalibak (Darkseid's son)
+      - Grail (Darkseid's daughter)
+      - Female Furies (e.g., Big Barda, Lashina, Stompa, Mad Harriet – though Barda is often a hero)
+      - Parademons (endless army)
+      - Notable Villains: All of the above; also, any hero who temporarily allies with Darkseid
+
+      Key Locations:
+      - Darkseid's Throne Room: Seat of Darkseid's power.
+      - Armagetto: Massive slum where lowly beings suffer.
+      - Fire Pits of Apokolips: Torture and Parademon creation.
+      - X‑Pit: Gladiatorial arena for execution.
+      - The Core: Central power source.
+      - The Black Hound: Prison ship.
+      - Executioner's Watchtower: Observation post.
+    trigger_keys: Apokolips, Darkseid's planet, Fire pits, Fourth World, Armagetto
+
+  fourth_world:
+    name: Fourth World
+    type: realm
+    description: A dimension apart from the regular universe, associated with the twin worlds of Apokolips and New Genesis.
+
+  new_genesis:
+    name: New Genesis
+    type: planet
+    parent_location: fourth_world
+    description: Home to New Gods led by Highfather. The twin world of Apokolips.
+    factions: [Highfather's New Gods]
+    residents: [Highfather, New Gods of New Genesis]
+
+  godsphere:
+    name: Godsphere
+    type: realm
+    description: The realm in which the New Gods' true forms exist. Their avatars interact with mortal universes.
+
+  phantom_zone:
+    name: Phantom Zone
+    type: dimension
+    description: A timeless prison dimension where Kryptonians exile dangerous criminals. Inmates become incorporeal,
+      ghost-like observers who are unable to interact with the physical universe. Escape requires specialized
+      Kryptonian technology, such as a Phantom Zone projector.
+    atmosphere: A barren, dark void that distorts vision.
+    entry: |-
+      The Phantom Zone is a timeless, otherworldly prison dimension used by Kryptonians to exile dangerous criminals. Inmates exist as incorporeal, ghost-like observers, unable to interact with the physical universe. It appears as a barren, dark void where vision is distorted. The Zone is inescapable without specialized Kryptonian technology, such as a Phantom Zone projector.
+    trigger_keys: Phantom Zone, Zone, Kryptonian prison, Phantom Zone projector, Jor-El's projector
+
+  themyscira:
+    name: Themyscira
+    aliases:
+      - Paradise Island
+      - Themyscira (Paradise Island)
+    type: island_nation
+    region: Aegean Sea
+    parent_location: aegean_sea
+    description: A secluded, utopian island nation of immortal Amazon warriors, hidden by magical barriers.
+      Wonder Woman was born and raised there.
+    atmosphere: Lush Mediterranean forests, pristine beaches, ancient Greek temples, and marble palaces.
+    factions:
+      - Themysciran Amazons
+    residents:
+      - Wonder Woman
+      - Queen Hippolyta (ruler and Wonder Woman's mother)
+      - Donna Troy (Troia, sometimes)
+      - Nubia (Wonder Woman's sister in this reference)
+      - Philippus (general)
+    adversaries:
+      - Ares
+      - Circe
+      - Medusa
+      - Cheetah (occasionally)
+      - Monsters at Doom's Doorway
+      - Hercules (when corrupted)
+    landmarks:
+      themyscira_city:
+        name: Themyscira City
+        aliases:
+          - City of Amazons
+        description: The island's main settlement.
+      palace_of_hippolyta:
+        name: Palace of Hippolyta
+        description: The royal palace.
+      temple_of_athena:
+        name: Temple of Athena
+        description: A sacred temple.
+      dooms_doorway:
+        name: Doom's Doorway
+        description: A sealed gateway to the underworld that contains monsters.
+        connects_to: the_underworld
+      themysciran_arena:
+        name: Themysciran Arena
+        description: A warrior training ground.
+      purple_ray_healing_chamber:
+        name: Purple Ray Healing Chamber
+        description: A chamber housing Amazon healing technology.
+    entry: |-
+      Themyscira (Paradise Island)
+
+      Location: Aegean Sea, hidden by magical barriers
+
+      Overview: Themyscira is a hidden island nation, home to the immortal Amazon warrior women. It is a utopian society isolated from the outside world and the birthplace of Wonder Woman.
+
+      Scenery and Aesthetic: Lush Mediterranean landscape, pristine beaches, ancient Greek temples, marble palaces, dense forests, timeless mythical beauty.
+
+      Residents:
+      - Wonder Woman (Diana of Themyscira)
+      - Queen Hippolyta (mother)
+      - Donna Troy (Troia, sometimes)
+      - Nubia (sister)
+      - Philippus (general)
+      - Notable Villains: Ares (war god), Circe, Medusa, Cheetah (occasional), Doom's Doorway monsters, Hercules (corrupted)
+
+      Key Locations:
+      - Themyscira City (City of Amazons): Main settlement.
+      - Palace of Hippolyta: Royal palace.
+      - Temple of Athena: Sacred temple.
+      - Doom's Doorway: Gateway to the underworld, sealed to contain monsters.
+      - Themysciran Arena: Warrior training ground.
+      - Purple Ray Healing Chamber: Amazon healing technology.
+    trigger_keys: Themyscira, Paradise Island, Amazon island, Wonder Woman's home, Amazons
+
+  aegean_sea:
+    name: Aegean Sea
+    type: sea
+    parent_location: earth
+    description: Themyscira lies in the Aegean Sea, concealed behind magical barriers.
+
+  olympus:
+    name: Olympus
+    type: divine realm
+    description: The realm associated with the Olympian Gods. Ares uses it as a route for divine teleportation,
+      alongside battlefields.
+    factions:
+      - Olympian Gods
+    entry: |-
+      Olympus
+
+      Location: Extra-dimensional realm (attached to Mount Olympus in Greece)
+
+      Overview: Olympus is the divine realm of the Olympian gods, ruled by Zeus. It exists outside normal space-time, accessible only through magic or divine intervention. It is the seat of power for gods such as Ares, Athena, Aphrodite, and Hera, and serves as a neutral ground and battleground for divine politics.
+
+      Scenery and Aesthetic: Majestic golden palaces, marble temples, gardens of eternal flowers, floating islands, ethereal clouds, and a sky that shifts with the moods of Zeus. The architecture is classical Greek, but scaled to godly proportions.
+
+      Residents:
+      - Olympian gods: Zeus, Hera, Poseidon, Hades, Athena, Ares, Aphrodite, Apollo, Artemis, Hermes, Hephaestus, Demeter, Dionysus, Hestia, Eris
+      - Demigods: Hercules, Wonder Woman (sometimes), Cassie Sandsmark (Wonder Girl)
+      - Servants: Muses, Furies, Nymphs, Centaurs
+      - Notable Villains: Ares (often), Hera (to heroes), Hades (occasionally)
+
+      Key Locations:
+      - Throne of Zeus (great hall of the gods)
+      - Forge of Hephaestus (where divine weapons are crafted)
+      - Temple of Athena (wisdom and strategy)
+      - Gardens of Aphrodite (love and beauty)
+      - Underworld entrance (via Hades' domain)
+      - Palace of Hera
+      - Halls of War (Ares’ domain)
+      - Mount Olympus peak
+
+      Threat Level: Multiversal (gods can affect entire realities, but are often bound by divine rules)
+    trigger_keys: Olympus, Mount Olympus, Olympian gods, Greek gods, Zeus’ realm
+
+  the_underworld:
+    name: The Underworld
+    type: realm
+    description: The realm beyond Doom's Doorway on Themyscira. The passage is sealed to contain monsters.
+
+  oa:
+    name: Oa
+    type: planet
+    region: Center of the universe
+    description: Headquarters of the Guardians of the Universe and the Green Lantern Corps. The Central Power
+      Battery on Oa fuels Green Lantern rings.
+    atmosphere: Stark, alien terrain with barren rock, immense geometric structures, floating towers, and the
+      massive Central Power Battery.
+    factions:
+      - Guardians of the Universe
+      - Green Lantern Corps
+      - Green Lantern Honor Guard
+    notable_items:
+      - Book of Oa
+    residents_and_allies:
+      - Guardians of the Universe
+      - Green Lantern Corps (including Hal Jordan, John Stewart, Guy Gardner, and Kyle Rayner)
+      - Green Lantern Honor Guard
+      - Mogo (living planet)
+    adversaries:
+      - Sinestro (former Lantern)
+      - Parallax (entity)
+      - Krona
+      - Black Hand
+      - Manhunters (rogue robots)
+      - The Children of the White Lobe
+    landmarks:
+      central_power_battery:
+        name: Central Power Battery
+        item: central_power_battery
+      guardians_tower:
+        name: The Citadel
+        aliases:
+          - Guardians' Tower
+        description: A command center.
+      sciencells:
+        name: Sciencells
+        description: A prison for enemies of the Green Lantern Corps.
+      warriors_bar:
+        name: Warrior's Bar
+        description: A cantina for off-duty Lanterns.
+      the_crypt:
+        name: The Crypt
+        description: A memorial for fallen Lanterns.
+      the_lost_sector:
+        name: The Lost Sector
+        description: A forbidden zone.
+    entry: |-
+      Oa
+
+      Location: Centre of the Universe
+
+      Overview: Oa is a planet at the centre of the universe, headquarters of the Guardians of the Universe and the Green Lantern Corps. It is the location of the Central Power Battery, which fuels every Green Lantern ring.
+
+      Scenery and Aesthetic: A barren, rocky world covered with immense geometric structures, floating towers, and the massive Central Power Battery. Stark, alien, and awe‑inspiring.
+
+      Residents:
+      - Guardians of the Universe (immortal beings)
+      - Green Lantern Corps (thousands of Lanterns, including Hal Jordan, John Stewart, Guy Gardner, Kyle Rayner)
+      - Green Lantern Honor Guard
+      - Mogo (living planet)
+      - Notable Villains: Sinestro (former Lantern), Parallax (entity), Krona, Black Hand, Manhunters (rogue robots), The Children of the White Lobe
+
+      Key Locations:
+      - Central Power Battery: Source of all Green Lantern power.
+      - The Citadel (Guardians' Tower): Command center.
+      - Sciencells: Prison for Green Lantern enemies.
+      - Book of Oa: Ancient law book.
+      - Warrior's Bar: Cantina for off‑duty Lanterns.
+      - The Crypt: Memorial for fallen Lanterns.
+      - The Lost Sector: Forbidden zone.
+    trigger_keys: Oa, Green Lantern homeworld, Guardian planet, Central Power Battery
+
+  mogo:
+    name: Mogo
+    type: living_planet
+    description: A living planet associated with Oa and the Green Lantern Corps.
+
+  heaven:
+    name: Heaven
+    aliases:
+      - Silver City
+    type: realm
+    region: Extradimensional realm above the known multiverse
+    description: The domain of the Presence and the archangels, and the source of divine light and order. It
+      stands opposite Hell. Angelic hosts guard the souls of the righteous. Entry is possible through death,
+      divine intervention, or magic.
+    atmosphere: White marble cathedrals, golden spires, silver clouds, shadowless light, and endless gardens.
+    factions:
+      - Archangels
+      - Angelic hosts
+    residents:
+      - The Presence
+      - Elaine Belloc (successor to the Throne of Heaven)
+      - Archangels Michael, Gabriel, Raphael, and Uriel (Lucifer formerly)
+      - Angelic hosts (Cherubs, Seraphim, Thrones, Dominions, and Virtues)
+      - Righteous souls
+    adversaries:
+      - Lucifer (rebellious)
+      - The Great Evil Beast
+    landmarks:
+      throne_of_the_presence:
+        name: The Throne of the Presence
+        aliases:
+          - Throne of Heaven
+      gates_of_heaven:
+        name: Gates of Heaven
+        description: Guarded by Michael.
+      silver_city_towers:
+        name: Silver City towers
+      paradise_gardens:
+        name: Paradise Gardens
+      great_archive:
+        name: The Great Archive
+        aliases:
+          - Great Archive
+        item: book_of_destiny
+    entry: |-
+      Heaven (Silver City)
+
+      Location: Extra-dimensional realm (above the known multiverse)
+
+      Overview: Heaven, also called the Silver City, is the domain of the Presence and the archangels. It is the source of divine light and order, opposite to Hell. Souls of the righteous reside here, guarded by angelic hosts. Accessible only by death, divine intervention, or magical means.
+
+      Scenery and Aesthetic: Endless white marble cathedrals, golden spires, silver clouds, glowing light, infinite gardens. No shadows.
+
+      Residents:
+      - The Presence (God)
+      - Elaine Belloc (successor to the Throne of Heaven)
+      - Archangels: Michael, Lucifer (formerly), Gabriel, Raphael, Uriel
+      - Angels: Cherubs, Seraphim, Thrones, Dominions, Virtues
+      - Righteous souls
+      - Notable Villains: Lucifer (rebellious), The Great Evil Beast
+
+      Key Locations:
+      - The Throne of the Presence
+      - Gates of Heaven (guarded by Michael)
+      - Silver City towers
+      - Paradise Gardens
+      - The Great Archive (Book of Destiny)
+    trigger_keys: Heaven, Silver City, Paradise, The Presence’s domain, Angelic realm
+
+  hell:
+    name: Hell
+    type: realm
+    description: The realm opposite Heaven, the Silver City.
+
+  the_dreaming:
+    name: The Dreaming
+    type: realm
+    description: Morpheus rules this realm. His reality warping and omniscience apply within the Dreaming, and he is more vulnerable outside it.
+    ruler: Dream (Morpheus)
+    associates: [Lucien (librarian), Matthew the Raven, Cain, Abel]
+
+  terminus:
+    name: Terminus
+    type: planet
+    description: The homeworld of the Terminans.
+
+  earth:
+    name: Earth
+    type: planet
+    description: The setting includes Earth and its parallel counterparts across the multiverse.
+
+  central_city:
+    name: Central City
+    type: city
+    region: Midwestern United States (Missouri and Kansas area)
+    description: Home of Barry Allen's Flash and a center of scientific innovation, unusual speed-related phenomena,
+      and crime by the Rogues.
+    atmosphere: A bright, modern metropolis of wide boulevards, gleaming science facilities, the iconic Flash
+      Museum, and flashes of red and yellow speedster lightning.
+    factions:
+      - Flash Family
+      - The Rogues
+      - Central City Police Department
+      - S.T.A.R. Labs
+    residents:
+      - The Flash (Barry Allen)
+      - Iris West
+      - Kid Flash (Wallace West, sometimes)
+    adversaries:
+      - Reverse-Flash (Eobard Thawne)
+      - Zoom (Hunter Zolomon)
+      - Gorilla Grodd
+      - Captain Cold
+      - Mirror Master
+      - Weather Wizard
+      - Trickster
+      - Abra Kadabra
+      - Top
+      - Golden Glider
+      - Heat Wave
+      - Pied Piper (sometimes a hero)
+      - The Rogues
+    nearby_locations:
+      - keystone_city
+    landmarks:
+      flash_museum:
+        name: Flash Museum
+        description: A museum dedicated to the Flash and the Rogues.
+      star_labs_central:
+        name: S.T.A.R. Labs Central
+        aliases:
+          - STAR Labs Central
+        description: A scientific research facility.
+      star_labs_facility:
+        name: S.T.A.R. Labs
+        description: A second laboratory facility listed in Central City.
+      ccpd:
+        name: Central City Police Department
+        aliases:
+          - CCPD
+        description: The department houses Barry Allen's forensic lab.
+      iron_heights:
+        name: Iron Heights Penitentiary
+        aliases:
+          - Iron Heights
+        description: A maximum-security prison for speedster villains.
+      flash_of_two_worlds_statue:
+        name: Flash of Two Worlds statue
+        description: Commemorates the first meeting of Barry Allen and Jay Garrick.
+    entry: |-
+      Central City
+
+      Location: United States, Midwest (Missouri/Kansas)
+
+      Overview: Central City is a vibrant, fast‑paced metropolis known as the home of The Flash. It is a hub of scientific innovation, often struck by bizarre speed‑related phenomena and criminal activity from the Rogues.
+
+      Scenery and Aesthetic: Modern, optimistic, clean, wide boulevards, gleaming science facilities, and the iconic Flash Museum. Bright and forward‑looking, bathed in red and yellow speedster lightning.
+
+      Residents:
+      - The Flash (Barry Allen)
+      - Iris West
+      - Kid Flash (Wallace West, sometimes)
+      - The Flash (Jay Garrick, in nearby Keystone City)
+      - Notable Villains: Reverse‑Flash (Eobard Thawne), Zoom (Hunter Zolomon), Gorilla Grodd, Captain Cold, Mirror Master, Weather Wizard, Trickster, Abra Kadabra, Top, Golden Glider, Heat Wave, Pied Piper (sometimes hero), The Rogues
+
+      Key Locations:
+      - Flash Museum: Museum dedicated to Flash's history and Rogues.
+      - STAR Labs Central: Scientific research facility.
+      - Central City Police Department (CCPD): Barry's forensic lab.
+      - Iron Heights Penitentiary: Maximum-security prison for speedster villains.
+      - Keystone City: Twin city of Central, home to Jay Garrick.
+      - S.T.A.R. Labs: Another lab facility.
+      - The Flash of Two Worlds statue: Commemorating the first meeting of Barry and Jay.
+    trigger_keys: Central City, Flash's city, Speedster city, CCPD, Flash Museum
+
+  keystone_city:
+    name: Keystone City
+    type: city
+    description: Central City's twin city and home of the Flash, Jay Garrick.
+    residents:
+      - The Flash (Jay Garrick)
+    entry: |-
+      Keystone City
+
+      Location: United States, Midwest (Kansas, twin city of Central)
+
+      Overview: Keystone City is the home of Jay Garrick, the original Flash (Golden Age). It is the twin city of Central City, often connected by bridges. Keystone is slightly older and more industrial.
+
+      Scenery and Aesthetic: Older architecture, brick buildings, factories, and a nostalgic feel. Less flashy than Central City, but still vibrant.
+
+      Residents:
+      - Jay Garrick (The Flash)
+      - Joan Garrick (wife)
+      - Jesse Quick (Jesse Chambers, daughter of Jay)
+      - Max Mercury (speedster mentor, sometimes)
+      - Notable Villains: The Rivals, The Thinker, The Fiddler, The Shade (anti‑hero?), The Turtle.
+
+      Key Locations:
+      - Garrick Residence: Jay and Joan's home.
+      - Keystone City Hall: Historic building.
+      - Keystone Industrial District: Factories.
+      - Flash Museum Keystone: Smaller museum dedicated to Jay.
+      - S.T.A.R. Labs Keystone: Scientific lab.
+      - The Flash of Two Worlds statue: At the bridge connecting to Central.
+    trigger_keys: Keystone City, Jay Garrick's city, Keystone Flash, Twin City of Central
+
+  gotham_city:
+    name: Gotham City
+    aliases:
+      - Gotham
+    type: city
+    region: New Jersey, on the East Coast of the United States
+    description: A crime-ridden city with a history of corruption, and the home of Batman.
+    atmosphere: Gothic cathedrals, art deco towers, narrow alleys, perpetual darkness, gargoyles, smokestacks,
+      and neon-lit nightclubs.
+    factions:
+      - Bat Family
+      - Gotham City Police Department
+      - Court of Owls
+      - Gotham Rogues
+    residents:
+      - Batman (Bruce Wayne)
+      - Nightwing (Dick Grayson, also in Blüdhaven)
+      - Batgirl (Barbara Gordon)
+      - Robin (Damian Wayne and Tim Drake)
+      - Red Hood (Jason Todd)
+      - Orphan (Cassandra Cain)
+      - Spoiler (Stephanie Brown)
+      - Signal (Duke Thomas)
+      - Catwoman (Selina Kyle, sometimes a villain)
+      - Alfred Pennyworth (deceased in this reference)
+      - Commissioner James Gordon
+    adversaries:
+      - Joker
+      - Two-Face
+      - Penguin
+      - Riddler
+      - Bane
+      - Ra's al Ghul
+      - Scarecrow
+      - Poison Ivy
+      - Mr. Freeze
+      - Harley Quinn
+      - Black Mask
+      - Hush
+      - Anarky
+      - Court of Owls
+      - The Ventriloquist
+      - Mad Hatter
+      - Clayface
+      - Killer Croc
+      - Solomon Grundy
+      - Professor Pyg
+      - Zsasz
+    nearby_locations:
+      - slaughter_swamp
+    landmarks:
+      wayne_manor:
+        name: Wayne Manor
+        description: Batman's home.
+      batcave:
+        name: Batcave
+        description: Batman's base of operations.
+      arkham_asylum:
+        name: Arkham Asylum
+        description: A psychiatric hospital for the criminally insane.
+      gcpd_headquarters:
+        name: GCPD Headquarters
+        aliases:
+          - Major Crimes Unit
+        description: Police headquarters and home of the Major Crimes Unit, associated with Commissioner Gordon.
+      crime_alley:
+        name: Crime Alley
+        description: The site of Thomas and Martha Wayne's murders.
+      iceberg_lounge:
+        name: Iceberg Lounge
+        description: Penguin's nightclub and criminal hub.
+      ace_chemicals:
+        name: Ace Chemicals
+        description: The site associated with a version of Joker's origin.
+      robinson_park:
+        name: Robinson Park
+        description: Poison Ivy's territory.
+      amusement_mile:
+        name: Amusement Mile
+        description: A run-down boardwalk.
+      the_narrows:
+        name: The Narrows
+        description: A poor, flooded district.
+      blackgate_penitentiary:
+        name: Blackgate Penitentiary
+        aliases:
+          - Blackgate
+        description: A maximum-security prison.
+    entry: |-
+      Gotham City
+
+      Location: United States, East Coast (New Jersey)
+
+      Overview: Gotham City is a dark, crime-ridden metropolis known for its gothic architecture and corrupt history. It is the home of Batman and his war on crime.
+
+      Scenery and Aesthetic: Gothic cathedrals, art deco skyscrapers, narrow alleys, perpetual darkness, gargoyles, smokestacks, and neon signs of seedy nightclubs.
+
+      Residents:
+      - Batman (Bruce Wayne)
+      - Nightwing (Dick Grayson, also in Blüdhaven)
+      - Batgirl (Barbara Gordon)
+      - Robin (Damian Wayne, Tim Drake)
+      - Red Hood (Jason Todd)
+      - Orphan (Cassandra Cain)
+      - Spoiler (Stephanie Brown)
+      - Signal (Duke Thomas)
+      - Catwoman (Selina Kyle, sometimes villain)
+      - Alfred Pennyworth (deceased)
+      - Commissioner James Gordon
+      - Notable Villains: Joker, Two-Face, Penguin, Riddler, Bane, Ra's al Ghul, Scarecrow, Poison Ivy, Mr. Freeze, Harley Quinn, Black Mask, Hush, Anarky, Court of Owls, The Ventriloquist, Mad Hatter, Clayface, Killer Croc, Solomon Grundy, Professor Pyg, Zsasz
+
+      Key Locations:
+      - Wayne Manor and Batcave: Batman's home and base.
+      - Arkham Asylum: Psychiatric hospital for the criminally insane.
+      - GCPD Headquarters (Major Crimes Unit): Police station with Commissioner Gordon.
+      - Crime Alley: Where Bruce Wayne's parents were murdered.
+      - Iceberg Lounge: Penguin's nightclub and criminal hub.
+      - Ace Chemicals: Site of Joker's origin.
+      - Robinson Park: Poison Ivy's territory.
+      - Amusement Mile: Run-down boardwalk.
+      - The Narrows: Poor, flooded district.
+      - Blackgate Penitentiary: Maximum-security prison.
+    trigger_keys: Gotham, Gotham City, Batman's city, Dark Knight's home, Arkham
+
+  slaughter_swamp:
+    name: Slaughter Swamp
+    type: swamp
+    region: Just outside Gotham City
+    description: The swamp outside Gotham where the Legion of Doom keeps its base.
+    factions: [Legion of Doom]
+    landmarks:
+      hall_of_doom:
+        name: Hall of Doom
+        description: The Legion of Doom's base of operations.
+
+  bludhaven:
+    name: Blüdhaven
+    aliases:
+      - Bludhaven
+    type: city
+    description: A city associated with Nightwing.
+    entry: |-
+      Blüdhaven
+
+      Location: United States, East Coast (near Gotham City)
+
+      Overview: Blüdhaven is a gritty, industrial city south of Gotham, known as the home of Nightwing (Dick Grayson). It is a smaller, rougher, and even more corrupt city than Gotham, often used as a dumping ground for organized crime.
+
+      Scenery and Aesthetic: Dark, polluted, industrial waterfront, decaying buildings, smokestacks, and a lower‑tech feel compared to Gotham. Fewer gothic spires, more factories.
+
+      Residents:
+      - Nightwing (Dick Grayson)
+      - Blockbuster (villain, main enemy)
+      - The Redeemer (sometimes)
+      - Notable Villains: Blockbuster (Roland Desmond), The Nightwing villain group (e.g., Brutale, Double Dare, Torque, Lady Vic, Shrike), Deathstroke (occasional)
+
+      Key Locations:
+      - Blüdhaven Police Department: Corrupt police force.
+      - The Cauldron: Industrial district.
+      - The Circus (Fleming Park): Where Dick Grayson once performed.
+      - Nightwing's Apartment: His home.
+      - The Docks: Smuggling hub.
+      - Haley's Circus (travels through sometimes).
+    trigger_keys: Blüdhaven, Nightwing's city, Bludhaven, Blockbuster's territory
+
+  metropolis:
+    name: Metropolis
+    type: city
+    region: East Coast, United States
+    description: A bustling global center of culture and commerce, and the city associated with Superman.
+    atmosphere: Bright skyscrapers, art deco and modern architecture, broad parks, and green spaces.
+    factions:
+      - Daily Planet
+      - LexCorp
+      - Metropolis Police Department
+      - S.T.A.R. Labs
+      - Project Cadmus
+      - Intergang
+    residents:
+      - Superman (Clark Kent)
+      - Lois Lane
+      - Jimmy Olsen
+      - Perry White
+      - Supergirl (sometimes)
+      - Steel (John Henry Irons)
+    adversaries:
+      - Lex Luthor
+      - Brainiac
+      - General Zod
+      - Doomsday
+      - Metallo
+      - Parasite
+      - Livewire
+      - Toyman
+      - Bizarro
+      - Mxyzptlk
+      - Intergang
+    landmarks:
+      daily_planet:
+        name: Daily Planet Building
+        aliases:
+          - Daily Planet
+        description: Headquarters of the newspaper where Clark Kent works.
+      lexcorp_tower:
+        name: LexCorp Tower
+        description: The corporate headquarters of Lex Luthor's conglomerate.
+      metropolis_police_department:
+        name: Metropolis Police Department
+        aliases:
+          - MPD
+        description: The city's main law enforcement agency.
+      centennial_park:
+        name: Centennial Park
+        description: A public park featuring a Superman statue.
+      suicide_slum:
+        name: Suicide Slum
+        description: A dangerous, impoverished district.
+      star_labs_metropolis:
+        name: S.T.A.R. Labs Metropolis
+        description: A scientific research facility.
+      project_cadmus:
+        name: Project Cadmus
+        description: An underground genetics lab.
+    entry: |-
+      Metropolis
+
+      Location: United States, East Coast
+
+      Overview: Metropolis is a bustling, iconic city known for its skyscrapers and status as a global center of commerce and culture. It is famously associated with Superman.
+
+      Scenery and Aesthetic: The city is characterized by its towering skyscrapers and modern architecture. It combines a vibrant urban landscape with expansive parks and green spaces, reflecting its status as a major cultural and economic hub.
+
+      Residents:
+      - Superman (Clark Kent)
+      - Lois Lane
+      - Jimmy Olsen
+      - Perry White
+      - Supergirl (sometimes)
+      - Steel (John Henry Irons)
+      - Notable Villains: Lex Luthor, Brainiac, General Zod, Doomsday, Metallo, Parasite, Livewire, Toyman, Bizarro, Mxyzptlk, Intergang
+
+      Key Locations:
+      - Daily Planet Building: Headquarters of the major newspaper where Clark Kent works.
+      - LexCorp Tower: The corporate headquarters of Lex Luthor's conglomerate.
+      - Metropolis Police Department (MPD): The city's main law enforcement agency.
+      - Centennial Park: A large urban park with a famous Superman statue.
+      - Suicide Slum: The dangerous, impoverished district.
+      - S.T.A.R. Labs Metropolis: Scientific research facility.
+      - Project Cadmus: Underground genetics lab.
+    trigger_keys: Metropolis, City of Tomorrow, Superman's city, Daily Planet, LexCorp
+
+  smallville:
+    name: Smallville
+    type: settlement
+    description: The home of Jonathan and Martha Kent, who raised Superman there.
+    entry: |-
+      Smallville
+
+      Location: United States, Kansas (rural)
+
+      Overview: Smallville is a quiet rural town, the childhood home of Clark Kent (Superman). It is where he learned to control his powers and where the Kent Farm still stands. Despite its peaceful appearance, it has hosted alien encounters and metahuman battles.
+
+      Scenery and Aesthetic: Expansive cornfields, rustic farmhouses, a small downtown main street, and wide open skies. Wholesome and simple, a contrast to big cities.
+
+      Residents:
+      - Clark Kent (Superman, childhood)
+      - Jonathan and Martha Kent (deceased)
+      - Superboy (Jon Kent, sometimes)
+      - Conner Kent (Superboy, occasionally)
+      - Lana Lang (childhood friend)
+      - Pete Ross (childhood friend)
+      - Notable Villains: Brainiac (when invaded), General Zod (crashed ship), Lex Luthor (early visits), various metahuman threats attracted to the town.
+
+      Key Locations:
+      - Kent Farm: The family farm where Clark grew up.
+      - Smallville High School: Clark's high school.
+      - LuthorCorp Plant (later LexCorp): Industrial facility.
+      - The Talon: Coffee shop/meeting place.
+      - Smallville Hospital: Local medical center.
+      - Lake Smallville: Recreational area.
+      - Smallville Cemetery: Where Ma and Pa Kent are buried.
+      - Crater of Clark's spaceship: Where his pod landed.
+    trigger_keys: Smallville, Superman's hometown, Kent Farm, Smallville Kansas
+
+  krypton:
+    name: Krypton
+    type: planet
+    description: Superman's Kryptonian homeworld.
+
+  washington_dc:
+    name: Washington, D.C.
+    aliases:
+      - Washington DC
+    type: city
+    description: A possible home of Wonder Woman, depending on the continuity.
+    entry: |-
+      Washington, D.C.
+
+      Location: United States, East Coast (District of Columbia)
+
+      Overview: Washington, D.C. is the capital of the United States and a central hub for political power in the DC Universe. It is home to the federal government, iconic national monuments, and the Hall of Justice, the public‑facing headquarters of the Justice League. It also houses the genetics research laboratory Cadmus.
+
+      Scenery and Aesthetic: The city features grand neoclassical architecture, wide avenues, and the National Mall with its famous monuments (Washington Monument, Lincoln Memorial, U.S. Capitol, White House). The Hall of Justice stands as a majestic, fortress‑like building with a large arched facade, glass windows, and a grand fountain, often with the Batmobile or Wonder Woman's invisible jet parked outside.
+
+      Residents:
+      - Wonder Woman (Diana Prince)
+      - Wonder Girl (Cassie Sandsmark)
+      - Justice League members (rotating: Superman, Batman, The Flash, Green Lantern (Hal Jordan/John Stewart), Martian Manhunter, Aquaman, Cyborg, etc.)
+      - Amanda Waller (head of A.R.G.U.S.)
+      - President of the United States (in‑universe)
+      - Directors of FBI, CIA, DEO, A.R.G.U.S.
+      - Notable Villains: Lex Luthor (corporate/political plots), Darkseid (invasions), Brainiac (attacks), The Joker (major threats), The Key, Prometheus, Black Manta, Ocean Master, Doctor Polaris, Eclipso, The Ultra‑Humanite, The Thinker, Professor Ivo, Silver Ghost, Joker's Daughter
+
+      Key Locations:
+      - Hall of Justice (Justice League base & museum)
+      - U.S. Capitol, White House, Supreme Court, Pentagon
+      - National Mall, Washington Monument, Lincoln Memorial
+      - Cadmus (secret genetics lab)
+      - A.R.G.U.S. Headquarters, FBI HQ, STAR Labs D.C.
+      - Dulles Airport, Union Station, Georgetown
+    trigger_keys: ' Washington D.C., D.C., Washington, Hall of Justice, U.S. Capitol, Cadmus, A.R.G.U.S.'
+
+  gateway_city:
+    name: Gateway City
+    type: city
+    description: A possible home of Wonder Woman, depending on the continuity.
+    entry: |-
+      Gateway City
+
+      Location: United States, West Coast (likely California)
+
+      Overview: Gateway City is a coastal metropolis associated with Wonder Woman for a period. It has a rich Greek heritage and often features mythological events.
+
+      Scenery and Aesthetic: Mediterranean-influenced architecture, hills, waterfront, and sunny climate. More modern than Themyscira but with a strong Grecian flair.
+
+      Residents:
+      - Wonder Woman (Diana Prince, used her civilian identity here)
+      - Donna Troy (Troia, sometime resident)
+      - Cassie Sandsmark (Wonder Girl II)
+      - Helena Sandsmark (Cassie's mother, archaeologist)
+      - Notable Villains: Doctor Psycho, The Silver Swan, White Magician, Decay, Mayfly, The Titans of Myth.
+
+      Key Locations:
+      - Gateway City Museum of Antiquities: Where Diana worked.
+      - Sandsmark Residence: Home of Cassie and Helena.
+      - Gateway City University: School for Cassie.
+      - Gateway Harbor: Waterfront.
+      - The Aegean Casino: Nightspot.
+      - Mount Olympus (adjacent dimension accessible from Gateway).
+    trigger_keys: Gateway City, Cassie Sandsmark's city, Gateway Museum
+
+  atlantis:
+    name: Atlantis
+    type: underwater_location
+    description: An underwater setting inhabited by Atlanteans.
+    entry: |-
+      Atlantis
+
+      Location: Atlantic Ocean, underwater
+
+      Overview: Atlantis is a vast underwater kingdom, home to the Atlantean race. Once a mighty surface empire, it sank into the sea and adapted to aquatic life. Ruled by King Aquaman, it is technologically advanced but often isolationist.
+
+      Scenery and Aesthetic: Bioluminescent coral cities, domed buildings, ancient ruins, deep ocean trenches. Architecture blends classical Atlantean design with advanced aquatic engineering.
+
+      Residents:
+      - Aquaman (Arthur Curry)
+      - Mera (queen)
+      - Tempest (Garth)
+      - Dolphin
+      - Lagoon Boy
+      - Notable Villains: Black Manta, Ocean Master (Orm), The Trench, King Shark, Scavenger, The Widowhood, Corrupt Atlantean nobles, Deep Six
+
+      Key Locations:
+      - Poseidonis: The capital city.
+      - Palace of the King: Royal residence.
+      - Triton's Trench: Deep‑sea prison.
+      - The Drift: Lawless wilderness area.
+      - Xebel: Sub‑kingdom of Atlantean exiles, ruled by Mera's father (sometimes enemy).
+      - The Grave: Maximum-security prison.
+      - Temple of Poseidon: Religious center.
+    trigger_keys: Atlantis, Aquaman's kingdom, Poseidonis, underwater city, Atlantean capital
+
+  watchtower:
+    name: The Watchtower
+    aliases:
+      - Watchtower
+    type: space_station
+    description: A space station.
+    entry: |-
+      Watchtower
+      Location: Moon (Earth orbit)
+
+      Overview: The Watchtower is the primary space‑based headquarters of the Justice League. Orbiting the Moon, it serves as a global defense station, monitoring planetary and extraterrestrial threats. Equipped with advanced technology and teleportation systems, it allows rapid response anywhere on Earth or beyond.
+
+      Scenery and Aesthetic: A massive, angular structure with a combination of gleaming metal, dark panels, and glowing energy cores. Inside: corridors lined with computer banks, a central command bridge, medical bay, training rooms, and a greenhouse for oxygen recycling. Large viewing windows overlook the Earth and stars.
+
+      Residents:
+      - Justice League members (rotating roster): Superman, Batman, Wonder Woman, The Flash (Barry Allen), Green Lantern (Hal Jordan, John Stewart), Martian Manhunter, Aquaman, Cyborg, Zatanna, Green Arrow, Black Canary, Hawkgirl, Hawkman, Black Lightning, Vixen, Atom, Plastic Man, Firestorm, Icon, others
+      - Support staff (occasional): Snapper Carr, Oracle (via remote), Alfred (deceased, but sometimes holographic)
+      - Notable Villains (infiltrators/attackers): Darkseid, Brainiac, Starro, Despero, The Key, Prometheus
+
+      Key Locations:
+      - Command Center: Main bridge with holographic monitors and global threat detection.
+      - Javelin Hanger: Houses Javelin‑class spacecraft and emergency escape vehicles.
+      - Transporter Pads: Teleportation system to Earth (Hall of Justice, various cities) and space.
+      - Medical Bay: Advanced healing and life‑support chambers, often tended by robotic units or Doctor Mid‑Nite.
+      - Training Simulator: Holographic room for combat practice.
+      - Zeta Tube Hub: Zeta‑beam teleportation network, connecting to other League facilities.
+      - Greenhouse/Oxygen Farm: Hydroponic area for sustainable life support.
+      - Living Quarters: Private rooms for permanent residents.
+      - Science Wing: Research labs led by Mr. Terrific, the Atom, or Batman.
+      - Trophy Room: Display of captured alien weapons and memorabilia
+    trigger_keys: Watchtower, Justice League satellite, Moon base, JL Watchtower
+
+
+  happy_harbor:
+    name: Happy Harbor
+    entry: |-
+      Happy Harbor
+
+      Location: United States, East Coast (Rhode Island)
+
+      Overview: Happy Harbor is a small coastal town, home to the original Justice League headquarters (the Secret Sanctuary). It later served as the base for Young Justice (the Cave).
+
+      Scenery and Aesthetic: Picturesque seaside town with a lighthouse, rocky coast, and small downtown. Hidden beneath the lighthouse is the Justice League's first cave base.
+
+      Residents:
+      - Young Justice team (often based here)
+      - Snapper Carr (former sidekick)
+      - Notable Villains: The Injustice League (sometimes), The Joker (once), T.O. Morrow (attacks).
+
+      Key Locations:
+      - Secret Sanctuary (Justice League Cave): Hidden beneath the town, now abandoned.
+      - Mount Justice (the Cave): Young Justice headquarters.
+      - Happy Harbor Lighthouse: Entry point to the cave.
+      - Superpowered hangout spots (e.g., local diner).
+    trigger_keys: Happy Harbor, Justice League cave, Young Justice cave, Mount Justice
+
+  star_city:
+    name: Star City
+    entry: |-
+      Star City
+
+      Location: United States, West Coast (Northern California)
+
+      Overview: Star City is a forested metropolis, home of Green Arrow (Oliver Queen). It is known for its high crime rate, corrupt politics, and large green spaces. The city is a battleground for social justice and class war.
+
+      Scenery and Aesthetic: Mix of modern skyscrapers and dense forests, hills, and parks. A darker, rainier, and more political city than Coast City.
+
+      Residents:
+      - Green Arrow (Oliver Queen)
+      - Black Canary (Dinah Lance)
+      - Roy Harper (Arsenal, formerly Speedy, also in Titans)
+      - Mia Dearden (Speedy II)
+      - Connor Hawke (Green Arrow II, his son)
+      - Notable Villains: Merlyn, Count Vertigo, China White, Brick, Komodo, Dark Archer (Malcolm Merlyn), Clock King, Cupid
+
+      Key Locations:
+      - Queen Mansion: Oliver Queen's family estate.
+      - The Glades: Run-down, impoverished district.
+      - Sherwood Florist: Dinah Lance's flower shop.
+      - Star City Forest: Large wooded area.
+      - Green Arrow's Arrowcave (various hideouts).
+      - Star City Police Department (SCPD).
+      - The Star City Zoo.
+    trigger_keys: Star City, Green Arrow's city, Starling City, Queen Mansion, Glades
+
+  coast_city:
+    name: Coast City
+    entry: |-
+      Coast City
+
+      Location: United States, West Coast (California)
+
+      Overview: Coast City is a sunny coastal metropolis, home of Hal Jordan (Green Lantern). It is known for its aerospace industry, Ferris Air, and its dramatic destruction and rebirth during the "Emerald Twilight" and "Reign of the Supermen" storylines.
+
+      Scenery and Aesthetic: Modern, sunny, beaches, palm trees, aerospace factories, and a rebuilt downtown. Coastal, relaxed, but with a military-industrial edge.
+
+      Residents:
+      - Hal Jordan (Green Lantern)
+      - Carol Ferris (Star Sapphire, love interest)
+      - Tom Kalmaku (mechanic, friend)
+      - Notable Villains: Hector Hammond, Black Hand (sometimes), Shark, Sonar, Effigy, The Manhunters, Star Sapphire (Carol when corrupted)
+
+      Key Locations:
+      - Ferris Air: Aircraft company run by Carol Ferris.
+      - Coast City Air Force Base: Where Hal served.
+      - Coast City Bay: Harbor area.
+      - Coast City Museum: Site of many battles.
+      - The Green Lantern Memorial: Memorial for destroyed Coast City (later rebuilt).
+      - Hal Jordan's apartment: His home.
+    trigger_keys: Coast City, Hal Jordan's city, Ferris Air, Coast City California
+
+  new_york_city:
+    name: New York City
+    entry: |-
+      New York City
+
+      Location: United States, East Coast (New York)
+
+      Overview: New York City is a major metropolis known for its towering skyscrapers, vibrant cultural scene, and global financial influence. Unlike fictional Metropolis or Gotham, it exists in the DC Universe as home to numerous heroes and a frequent battleground.
+
+      Scenery and Aesthetic: Iconic skyline including the Empire State Building, Times Square, Central Park, Statue of Liberty, and five boroughs (Manhattan, Brooklyn, Queens, Bronx, Staten Island). A bustling, diverse, fast‑paced urban environment.
+
+      Residents:
+      - Static (Virgil Hawkins)
+      - Nightwing (Dick Grayson)
+      - Superboy (Conner Kent)
+      - Miss Martian
+      - Booster Gold
+      - Blue Beetle (Jaime Reyes)
+      - Power Girl
+      - The Manhattan Guardian
+      - The Atom
+      - Sandman (Wesley Dodds)
+      - Hawkwoman (Kendra Saunders)
+      - Tim Drake
+      - Cassie Sandsmark
+      - Bart Allen
+      - Notable Villains: Ultra‑Humanite, Clock King, Doctor Sivana, Star Sapphire, Professor Ivo, Deathstroke, Ravager, Joker's Daughter, Silver Ghost
+
+      Key Locations:
+      - Starrware Laboratories: Power Girl's tech company in Manhattan.
+      - New York Stock Exchange: Frequent target for villain heists.
+      - United Nations Headquarters: Site of alien diplomacy and peace conferences.
+      - Titans Tower (former): Original East Coast Teen Titans base.
+      - JSA Headquarters: Battery Park, Manhattan (former Justice Society base).
+      - Dodds Mansion: Former Justice Society headquarters.
+      - Brooklyn Navy Yard: Historic shipyard, site of super‑powered battles.
+      - Metropolis International Airport (LaGuardia): Primary airport hub.
+      - Central Park: Large park hosting hero/villain battles.
+      - Statue of Liberty: Iconic landmark, symbolic target for world conquerors.
+    trigger_keys: New York City, NYC, Manhattan, Titans Tower former, Starrware Labs
+
+  san_francisco:
+    name: San Francisco
+    entry: |-
+      San Francisco
+
+      Location: United States, West Coast (California)
+
+      Overview: San Francisco is a major West Coast city known for its hilly terrain, iconic Golden Gate Bridge, diverse culture, and progressive values. In the DC Universe, it has served as the home base for the Teen Titans (Titans Tower in the Bay) and various heroes protecting Northern California.
+
+      Scenery and Aesthetic: Rolling hills, Victorian architecture (Painted Ladies), cable cars, fog rolling in from the Pacific, the Golden Gate Bridge, Alcatraz Island, and a bustling waterfront. A unique blend of urban density and natural beauty.
+
+      Residents:
+      - Teen Titans / Titans (various eras): Nightwing, Starfire, Raven, Beast Boy, Cyborg, Donna Troy, Flash (Wally West), Superboy (Conner Kent), Miss Martian, Ravager, Robin (Damian Wayne)
+      - Static (Virgil Hawkins, sometimes operates in the Bay Area)
+      - Pantha (formerly Titans member)
+      - Red Star (sometimes based here)
+      - Notable Villains: Deathstroke, Brother Blood, H.I.V.E., Fearsome Five, Blackfire, Red X, The Reach (infiltration attempts), Doctor Light (Arthur Light), Holocaust
+
+      Key Locations:
+      - Titans Tower (San Francisco Bay): Iconic T‑shaped headquarters located on a man‑made island in the bay.
+      - Golden Gate Bridge: Frequent backdrop for superhero battles and dramatic entrances.
+      - Alcatraz Island: Former prison, sometimes used as a villain hideout or metahuman detention site.
+      - Fisherman's Wharf: Tourist hub, often a target for aquatic or tech‑based villains.
+      - Chinatown: Dense cultural district, occasionally the site of mystical or martial arts conflicts.
+      - Lombard Street: Famous "crooked street," featured in car chases.
+      - Palace of Fine Arts: Majestic domed structure used for events or villain lairs.
+      - San Francisco International Airport (SFO): Gateway for incoming threats or hero arrivals.
+      - Bay Bridge: Connects San Francisco to Oakland, often used for mass transit attacks.
+      - Telegraph Hill (Coit Tower): Overlooks the city, sometimes a surveillance point.
+    trigger_keys: San Francisco, SF, Bay Area, Titans Tower SF, Golden Gate Bridge
+
+  house_of_mystery:
+    name: House of Mystery
+    entry: |-
+      Location: Extra-dimensional (simultaneously exists in Kentucky, USA, and the Dreaming realm)
+
+      Overview: The House of Mystery is a sentient, extra-dimensional structure that serves as a repository for stories, particularly horrific ones, and the base of operations for the Justice League Dark. Its origins are unknown, and it constantly shifts its appearance and interior layout. It is the abode of Cain, caretaker and storyteller, and is closely tied to the Dreaming and other mystical realms.
+
+      Scenery and Aesthetic: A dark, gothic mansion that can appear in multiple locations simultaneously, including a graveyard (next to the House of Secrets) and a roadside coaching inn in Kentucky. Its architecture is indeterminate and changes periodically; rooms constantly shift, and one never enters the same room twice. The exterior is often described as having frightening eyes and teeth, giving it a monstrous appearance.
+
+      Residents:
+      - Cain (caretaker, storyteller)
+      - John Constantine (owner, often uses it as base)
+      - Justice League Dark members (Zatanna, Deadman, Swamp Thing, etc.)
+      - Other supernatural allies (such as Elvira, who served as temporary caretaker)
+      - Notable Villains: Various magical and demonic threats (e.g., Destiny, Felix Faust)
+
+      Key Locations:
+      - The Graveyard (adjacent to the House of Secrets)
+      - The Library (vast collection of magical and horror books)
+      - The Bar (a two-bar tavern area where patrons can eat, drink, and tell stories)
+      - Various shifting rooms (including a vast library, prison cells, and a medical bay)
+      - The Void of Time (a timeless pocket dimension accessible within the house)
+    trigger_keys: House of Mystery, Mystery House, Justice League Dark base, Cain's house, Constantine's house,
+      extra-
+
+  space:
+    name: Space
+    entry: |-
+      Space
+
+      Location: The cosmos beyond Earth's atmosphere, including the Sol system, the universe, and dimensional gaps.
+
+      Overview: Outer space is the infinite void where stars, planets, black holes, and cosmic entities reside. It is the domain of the Green Lantern Corps, intergalactic conquerors, and god‑like beings. Space is both a battleground for universe‑saving events and a home to ancient alien civilizations.
+
+      Scenery and Aesthetic: Endless blackness dotted with stars, nebulae, galaxies, derelict spaceships, and the occasional planet. Regions range from the Oan solar system (Oa) to the fiery void of Apokolips and the ethereal glow of the Source Wall.
+
+      Residents:
+      - Green Lantern Corps (thousands of Lanterns, Guardians of the Universe)
+      - Justice League (in space missions)
+      - Lobo (bounty hunter)
+      - Darkseid (Apokolips)
+      - Highfather (New Genesis)
+      - Brainiac (wandering collector)
+      - Starro the Conqueror
+      - Supergirl (sometimes)
+      - Mon‑El (Legion of Super‑Heroes)
+      - The Omega Men
+      - Notable Villains: Starro, The Reach, The Citadel, The Manhunters, Kryptonians (Phantom Zone), The Cthulhu‑like beings of the Bleed
+
+      Key Locations:
+      - Oa (planet, Green Lantern Corps headquarters)
+      - Central Power Battery (Oa)
+      - Warworld (Mongul’s mobile planet)
+      - The Source Wall (edge of reality)
+      - The Bleed (dimensional gap)
+      - Rann (planet, Adam Strange’s home)
+      - Thanagar (home of Hawkman/Hawkwoman)
+      - The Vega System (Larfleeze’s territory)
+      - Krypton’s remains
+      - Apokolips and New Genesis (Fourth World)
+      - The Green Lantern Crypt (Oa)
+      - The Dark Sector (forbidden region)
+      - The Ghost Sector (concealed space)
+
+      Threat Level: Cosmic to Multiversal. Space contains threats that can destroy entire solar systems, galaxies, and realities.
+    trigger_keys: ': Space, Outer Space, Oa, Source Wall, Warworld, Vega System, Rann, Thanagar'
+
+  source_wall:
+    name: Source Wall
+    entry: |-
+      A colossal, ancient structure at the edge of the DC multiverse. It is a barrier that separates the known universe from the unknowable Source, the supreme creative force. The Source Wall appears as an immense stone wall covered in the frozen, fossilized bodies of gods and cosmic beings who tried to breach it. It is the ultimate boundary; anyone who touches it is usually absorbed or trapped. The Source Wall contains the secrets of creation and the origin of the multiverse. It is guarded by the Monitor, the Anti‑Monitor (originally), and various cosmic entities.
+    trigger_keys: Source Wall, Source, Wall of the Source, Edge of the universe, Cosmic barrier
+    character_creation: false
+
+  national_city:
+    name: National City
+    entry: |-
+      National City
+
+      Location: United States, West Coast (California, in or near Los Angeles)
+
+      Overview: National City is a sunny coastal metropolis and the home of Supergirl (Kara Zor-El). It's a global hub of fashion, technology, and alien culture, known for its gleaming skyscrapers and a vibrant, modern atmosphere. The city first appeared in the Supergirl TV series and was later integrated into DC comics continuity.
+
+      Scenery and Aesthetic: A bright, modern city characterized by its sweeping skyline, palm-lined boulevards, and a prominent waterfront port. Its architecture is sleek and futuristic, reflecting its status as a center for media and tech innovation.
+
+      Residents:
+      - Kara Zor-El (Supergirl/Kara Danvers)
+      - Nia Nal (Dreamer)
+      - Alex Danvers (DEO Agent)
+      - J'onn J'onzz (Martian Manhunter)
+      - Cat Grant (media mogul)
+      - Notable Villains: Lex Luthor, Reign, Red Daughter, Manchester Black, Agent Liberty, Ben Lockwood (Agent Liberty), Maxwell Lord, Silver Banshee, Livewire, Psi, Parasite, Vartox, Reactron, Red Tornado
+
+      Key Locations:
+      - CatCo Worldwide Media: The skyscraper headquarters of Cat Grant's influential media empire, where Kara Danvers works as a reporter.
+      - The DEO (Department of Extranormal Operations) HQ (destroyed) & The Scabbard (replacement base): The government agency's main base of operations for dealing with alien threats; later replaced by the Tower.
+      - The Tower: The "Superfriends'" base of operations, run by Alex Danvers after Lena Luthor purchased the DEO.
+      - National City Port: A major trade center and common site for alien landings and cargo shipments.
+      - Al's Dive Bar: A popular alien bar run by a bartender named Al, a refuge for extraterrestrials living on Earth.
+      - National City University: An institution of higher learning.
+      - John Jones, Private Investigator: J'onn J'onzz's private detective agency.
+      - Luthor Corp / L-Corp: The local headquarters of Lex and Lena Luthor's global conglomerate.
+    trigger_keys: National City, Supergirl's city, The Tower, CatCo

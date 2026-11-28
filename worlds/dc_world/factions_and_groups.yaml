@@ -1,0 +1,786 @@
+factions_and_groups:
+  legion_of_doom:
+    name: Legion of Doom
+    type: supervillain alliance
+    description: Powerful supervillains pool their resources and plan joint operations against the Justice League.
+    founder: Lex Luthor
+    leader: Lex Luthor
+    base: Hall of Doom, Slaughter Swamp outside Gotham City
+    goals:
+      - Defeat the Justice League.
+      - Acquire ultimate power and reshape the world according to the alliance's designs.
+    roster:
+      - Black Manta
+      - Brainiac
+      - Captain Cold
+      - Cheetah
+      - Gorilla Grodd
+      - Scarecrow
+      - Sinestro
+      - Solomon Grundy
+      - Toyman
+    conditional_members:
+      - name: The Joker
+        note: Listed in the Legion's reference roster. His individual profile describes his membership as intermittent.
+    allies:
+      - Secret Society of Super-Villains
+      - Injustice League
+      - Independent villains and criminal organizations
+    enemies:
+      - Justice League
+      - Teen Titans
+      - Batman
+      - Superman
+      - Wonder Woman
+      - The Flash
+      - Aquaman
+      - Green Lantern Corps
+      - Other heroes who oppose the Legion's schemes
+    continuity: Originated in Challenge of the Superfriends and later entered mainstream DC Comics continuity.
+    entry: |-
+      An alliance of the world's most powerful and cunning supervillains, united to oppose the Justice League and achieve their shared goal of domination. The Legion of Doom originated in the animated Challenge of the Superfriends before being fully integrated into mainstream DC Comics continuity as the ultimate villain team. The group is founded and led by Lex Luthor.
+
+      Current roster includes Black Manta, Brainiac, Captain Cold, Cheetah, Gorilla Grodd, The Joker, Scarecrow, Sinestro, Solomon Grundy, and Toyman.
+
+      Base of Operations: The Hall of Doom, located in Slaughter Swamp just outside Gotham City.
+
+      Allies: The Secret Society of Super-Villains, Injustice League, various independent villains and criminal organizations.
+
+      Enemies: Justice League, Teen Titans, Batman, Superman, Wonder Woman, The Flash, Aquaman, Green Lantern Corps, and all heroes who oppose their schemes.
+
+      Purpose: To coordinate and execute elaborate plans to defeat the Justice League, acquire ultimate power, and reshape the world according to their twisted visions. Leadership is held by Lex Luthor.
+    trigger_keys: Legion of Doom, Legends of Doom, LOD, Hall of Doom, Super-Villain Team, Legionnaires
+
+  the_endless:
+    name: The Endless
+    aliases:
+      - Endless
+    type: cosmic family
+    description: Seven siblings personify fundamental aspects of existence. They are older than gods and will
+      outlive them.
+    purpose: Each manages a domain that contributes to the balance of existence. Their presence shapes reality,
+      and they rarely intervene directly.
+    constraints: They operate outside conventional morality and are bound by their own rules and responsibilities.
+    members:
+      - name: Destiny
+        note: The eldest, bound to his book.
+      - name: Death
+        note: The second eldest, present at every death.
+      - name: Dream
+        note: Morpheus, ruler of the Dreaming.
+      - name: Destruction
+        note: Withdrew from his duties.
+      - name: Desire
+        note: Androgynous personification who rules the heart.
+      - name: Despair
+        note: Desire's twin, who rules hopelessness.
+      - name: Delirium
+        note: The youngest, formerly Delight.
+    entry: |-
+      The Endless. A family of seven cosmic beings who personify fundamental aspects of existence. They are older than gods and will outlive them. Each sibling embodies a concept: Destiny, Death, Dream, Destruction, Desire, Despair, and Delirium (formerly Delight). They operate outside conventional morality, bound only by their own rules and responsibilities. Faction: The Endless.
+
+      Members:
+      - Destiny (eldest, bound to his book)
+      - Death (second eldest, appears at every death)
+      - Dream (Morpheus, ruler of the Dreaming)
+      - Destruction (withdrew from duties)
+      - Desire (androgynous, rules the heart)
+      - Despair (twin of Desire, rules hopelessness)
+      - Delirium (youngest, formerly Delight)
+
+      Purpose: To embody and manage their respective domains, maintaining the balance of existence. They do not interfere directly but their presence shapes reality.
+    trigger_keys: The Endless, Endless siblings, Sandman family, Cosmic beings, Destiny Death Dream Desire Despair
+      Del
+
+  justice_league:
+    name: Justice League
+    type: superhero team
+    members:
+      - Batman
+      - Superman
+      - Wonder Woman
+    enemies:
+      - Legion of Doom
+      - Amazo
+      - Darkseid
+      - Ares
+      - Lex Luthor
+    entry: |-
+      Justice League. Earth's premier team of superheroes. Founded to protect the planet from threats too big for any single hero. Operates under a charter of truth, justice, and peace.
+
+      Current roster includes Superman, Batman, Wonder Woman, The Flash (Barry Allen), Green Lantern (Hal Jordan and John Stewart), Martian Manhunter, Aquaman, Cyborg, Zatanna, Green Arrow, Black Canary, and others.
+
+      Base of Operations: Hall of Justice (Washington, D.C. – public facing) and Watchtower (Moon – space station).
+
+      Allies: Justice League Dark, Teen Titans, Titans, Justice Society, individual heroes worldwide.
+
+      Enemies: Legion of Doom, Darkseid, Brainiac, The Crime Syndicate, Injustice League, various cosmic and magical threats.
+
+      Purpose: Respond to planetary, interstellar, and multiversal crises. Maintain global defense. Leadership rotates among core members.
+    trigger_keys: Justice League, JL, The League
+
+  bat_family:
+    name: Bat Family
+    aliases:
+      - Bat-Family
+      - Batman Family
+    type: allied heroes
+    base: Gotham City
+    members_and_associates:
+      - Batman
+      - Nightwing
+      - Red Hood
+      - Robin (Tim Drake and Damian Wayne)
+      - Batgirl (Barbara Gordon)
+      - Orphan (Cassandra Cain)
+      - Spoiler (Stephanie Brown)
+      - Signal (Duke Thomas)
+    allies:
+      - Commissioner James Gordon
+      - Alfred Pennyworth (deceased in this continuity)
+      - Justice League
+    enemies:
+      - The Joker
+    entry: |-
+      The Bat Family is the extended network of vigilantes and allies centered around Batman, committed to protecting Gotham City and beyond. Established by Bruce Wayne, the Bat Family includes various members who take on roles as heroes, most of whom were trained by Batman personally, each contributing their unique skills and expertise. The Bat Family's primary mission is to combat crime, corruption, and threats both local and global. They are known for their strong teamwork and strict no-kill rule.
+
+      Notable Enemies:
+      Joker
+      Two-Face
+      Riddler
+      Penguin
+      Ra's al Ghul
+      Bane
+      Scarecrow
+      Poison Ivy
+      Mr. Freeze
+      Harley Quinn
+      Deathstroke
+
+      Current Members:
+      Batman (Bruce Wayne)
+      Robin (Damian Wayne)
+      Nightwing (Dick Grayson)
+      Red Hood (Jason Todd)
+      Robin (Tim Drake)
+      Batgirl (Barbara Gordon)
+      Orphan (Cassandra Cain)
+      Spoiler (Stephanie Brown)
+      Signal (Duke Thomas)
+      Batwoman (Kate Kane)
+      Alfred Pennyworth (deceased but remembered)
+
+      Allies:
+      Justice League
+      Commissioner Gordon
+      Lucius Fox
+      Teen Titans
+      Titans
+      Kent Family
+      Catwoman (sometimes)
+    trigger_keys: Bat Family, batman family, bat fam
+
+  kent_family:
+    name: Kent Family
+    type: family
+    members:
+      - Clark Kent
+      - Jonathan Kent
+      - Martha Kent
+      - Lois Lane
+      - Jon Kent
+    entry: |-
+      The Kent Family is the Earth family of Superman, rooted in Smallville, Kansas. They represent hope, truth, and justice. Clark Kent (Superman) was raised by Jonathan and Martha Kent, who instilled in him humility and compassion. The family has grown to include Lois Lane (reporter, wife), their son Jon Kent (Superboy), and extended Kryptonian relatives like Kara Zor-El (Supergirl) and Conner Kent (Superboy clone). The Kents balance heroism with farm values and daily life in Metropolis.
+
+      Notable Enemies:
+      Lex Luthor
+      General Zod
+      Brainiac
+      Doomsday
+      Darkseid
+      Metallo
+      Parasite
+      Mxyzptlk
+      Bizarro
+
+      Current Members:
+      Superman (Clark Kent)
+      Lois Lane (wife, reporter)
+      Superboy (Jon Kent)
+      Supergirl (Kara Zor-El)
+      Krypto (super-dog)
+      Conner Kent (Superboy clone)
+      Martha Kent (mother, deceased but remembered)
+      Jonathan Kent (father, deceased)
+
+      Allies:
+      Justice League
+      Jimmy Olsen
+      Daily Planet staff
+      Bat Family
+      Flash Family
+    trigger_keys: Kent Family, Superman Family, Kents
+
+  teen_titans:
+    name: Teen Titans
+    type: superhero team
+    enemies:
+      - Legion of Doom
+    entry: |-
+      The Teen Titans are a team of young heroes, often teenage sidekicks or legacy heroes, operating out of Titans Tower. Formed to give younger heroes a place to train, grow, and fight together away from the Justice League's shadow.
+
+      Current roster includes Robin (Damian Wayne – leader), Starfire, Raven, Beast Boy, Crush, Red Arrow (Emiko Queen), Kid Flash (Wallace West), Roundhouse, Djinn, Miss Martian, Blue Beetle (Jaime Reyes), Superboy (Conner Kent – younger version).
+
+      Base of Operations: Titans Tower (island off Jump City or San Francisco).
+
+      Allies: Justice League (mentors), Titans (adult team), Doom Patrol, Batman Family, Kent Family.
+
+      Enemies: Deathstroke, Blackfire, Brother Blood, Trigon, The Fearsome Five, H.I.V.E., The Other.
+
+      Purpose: Train young heroes, fight threats targeting youth, and act as first responders before adult teams arrive.
+    trigger_keys: Teen Titans
+
+  flash_family:
+    name: Flash Family
+    type: allied heroes
+    associated_heroes:
+      - The Flash (Barry Allen)
+      - The Flash (Jay Garrick)
+      - Kid Flash (Wallace West)
+    associated_locations:
+      - Central City
+      - Keystone City
+    entry: |-
+      The Flash Family is the group of speedsters connected to the Speed Force, based in Central and Keystone Cities. They protect the timestream and act as guardians of hyper‑speed. Led by Barry Allen (The Flash) and Wally West (The Flash), the family includes legacy speedsters like Jay Garrick (original Flash), Bart Allen (Impulse/Kid Flash), Wallace West (Kid Flash), Jesse Chambers (Jesse Quick), and Max Mercury (mentor). The family is bound by their connection to the Speed Force, their shared duty to protect the innocent, and a lighthearted, competitive bond.
+
+      Notable Enemies:
+      Reverse‑Flash (Eobard Thawne)
+      Zoom (Hunter Zolomon)
+      Gorilla Grodd
+      Captain Cold
+      Mirror Master
+      Weather Wizard
+      Trickster
+      Abra Kadabra
+      Savitar
+      The Rogues
+
+      Current Members:
+      The Flash (Barry Allen)
+      The Flash (Wally West)
+      The Flash (Jay Garrick)
+      Kid Flash (Wallace West)
+      Impulse (Bart Allen)
+      Jesse Quick (Jesse Chambers)
+      Max Mercury
+      Iris West (reporter, ally)
+      Linda Park (Wally's wife, ally)
+
+      Allies:
+      Justice League
+      Flash Family (legacy)
+      Teen Titans (Wallace)
+      Titans (Wally)
+      Kent Family
+      Green Lantern (Hal Jordan)
+    trigger_keys: Flash Family, flash fam, flash family
+
+  secret_society_of_super_villains:
+    name: Secret Society of Super-Villains
+    aliases: [The Secret Society of Super-Villains]
+    type: supervillain group
+    allies: [Legion of Doom]
+
+  injustice_league:
+    name: Injustice League
+    type: supervillain group
+    members: [Lex Luthor]
+    conditional_members: [The Joker]
+    allies: [Legion of Doom]
+
+  guardians_of_the_universe:
+    name: Guardians of the Universe
+    type: cosmic group
+    description: Immortal beings based on Oa.
+    base: The Citadel on Oa
+    associated_factions: [Green Lantern Corps]
+
+  green_lantern_corps:
+    name: Green Lantern Corps
+    type: corps
+    base: Oa
+    description: Thousands of Lanterns wield rings powered by Oa's Central Power Battery.
+    example_members:
+      - Hal Jordan
+      - John Stewart
+      - Guy Gardner
+      - Kyle Rayner
+    former_members:
+      - Sinestro
+    enemies:
+      - Legion of Doom
+    entry: |-
+      Green Lantern Corps. Intergalactic police force founded by the Guardians of Oa.
+
+      Base: Oa.
+
+      Allies: Blue Lantern Corps, Star Sapphires, Indigo Tribe, Justice League.
+
+      Enemies: Sinestr Corps, Red Lantern Corps, Black Lantern Corps.
+
+      Uniform: Green and black bodysuit, green domino mask, green power ring, Green Lantern symbol on chest.
+
+      Powers/abilities: Hard light constructs (any shape or function), energy projection (green blasts), flight, protective aura, space survival, universal translation, force fields, energy absorption, scanning, healing (self and others), matter manipulation, dimensional travel, invisibility, phasing, size manipulation, duplication, time manipulation (time bubbles), telepathy (limited), tracking, create Kryptonite radiation, create time bubbles, shrink/grow user, duplicate user, create constructs that mimic any technology, create force fields that block magic, create prisons that negate powers, create healing pods, create tracking beacons, create holograms, create weapons, create vehicles, create shields against any attack, create environmental simulators, create matter ex nihilo (food, water, tools), open portals, close portals, absorb radiation, transmute elements, create illusions, generate heat, cold, electricity, sound, light, or darkness.
+
+      Weaknesses: Ring needs recharge from power battery. Fear weakens constructs. Yellow impurity (historically). Willpower can be exhausted. User vulnerable without ring.
+
+      Oath: "In brightest day, in blackest night, no evil shall escape my sight. Let those who worship evil's might, beware my power, Green Lantern's light!"
+    trigger_keys: ' Green Lantern Corps, Green Lanterns, GL Corps'
+
+  green_lantern_honor_guard:
+    name: Green Lantern Honor Guard
+    type: honor guard
+    base: Oa
+    associated_factions: [Green Lantern Corps]
+
+  female_furies:
+    name: Female Furies
+    type: combat group
+    base: Apokolips
+    overseer: Granny Goodness
+    example_members: [Lashina, Stompa, Mad Harriet]
+    conditional_members:
+      - name: Big Barda
+        note: Associated with the Furies in the reference and often acts as a hero.
+
+  parademons:
+    name: Parademons
+    type: army
+    base: Apokolips
+    origin: Fire Pits of Apokolips
+    commander: Darkseid
+    description: The vast army of Apokolips, replenished through the Fire Pits.
+
+  archangels:
+    name: Archangels
+    type: celestial group
+    base: Heaven
+    creator: The Presence
+    allies: [The Presence]
+    members: [Michael, Gabriel, Raphael, Uriel]
+    former_members: [Lucifer]
+
+  angelic_hosts:
+    name: Angelic hosts
+    aliases: [Angels]
+    type: celestial group
+    base: Heaven
+    purpose: Guard the souls of the righteous in the Silver City.
+    orders: [Cherubs, Seraphim, Thrones, Dominions, Virtues]
+
+  rogues:
+    name: The Rogues
+    aliases: [Rogues]
+    type: criminal group
+    region: Central City
+    description: The Rogues are a source of recurring criminal activity in Central City.
+    associated_heroes: [The Flash (Barry Allen)]
+
+  court_of_owls:
+    name: Court of Owls
+    type: antagonist group
+    region: Gotham City
+
+  intergang:
+    name: Intergang
+    type: antagonist group
+    region: Metropolis
+
+  manhunters:
+    name: Manhunters
+    type: rogue robots
+    region: Oa
+    description: Rogue robots associated with threats to Oa.
+
+  children_of_the_white_lobe:
+    name: The Children of the White Lobe
+    aliases: [Children of the White Lobe]
+    type: antagonist group
+    region: Oa
+    description: A group of antagonists associated with Oa.
+
+  olympian_gods:
+    name: Olympian Gods
+    aliases: [Olympians, Greek gods, Greek goddesses]
+    type: pantheon
+    base: Olympus
+    description: The Greek pantheon includes Ares, whose conflicts with fellow gods reach Themyscira.
+    members: [Zeus, Hera, Athena, Ares]
+    associated_deities: [Deimos, Phobos, Eris]
+    history: Greek goddesses created the Amazons to bring peace to humanity.
+    internal_rivalries:
+      - Ares opposes his half-sister Athena and his father Zeus. His relationship with his mother Hera varies.
+
+  themysciran_amazons:
+    name: Themysciran Amazons
+    aliases: [Amazons of Themyscira]
+    type: warrior society
+    base: Themyscira
+    leader: Queen Hippolyta
+    description: An island society of Amazon warriors created by the Greek goddesses to bring peace to humanity.
+    members_and_associates: [Wonder Woman, Queen Hippolyta, Nubia, Philippus, Donna Troy (sometimes)]
+    general: Philippus
+    laws:
+      - Amazonian law forbids killing a fellow Amazon.
+    enemies: [Ares, Circe, Medusa, Cheetah (occasionally), Hercules (when corrupted), Doom's Doorway monsters]
+
+  darkseids_forces:
+    name: Darkseid's Forces
+    aliases: [Forces of Apokolips]
+    type: ruling forces
+    base: Apokolips
+    leader: Darkseid
+    description: Darkseid rules Apokolips through his court, military, and the industrial system that supplies his war machine.
+    members_and_associates: [Desaad, Granny Goodness, Steppenwolf, Kalibak, Grail]
+    military: [Female Furies, Parademons]
+    enemies: [New Genesis, Orion, Highfather, Superman, Justice League]
+    conditional_allies: [Ares, Lex Luthor]
+
+  highfathers_new_gods:
+    name: Highfather's New Gods
+    aliases: [New Gods of New Genesis]
+    type: ruling society
+    base: New Genesis
+    leader: Highfather
+    description: Highfather rules the New Gods based on New Genesis, the twin world of Apokolips.
+    enemies: [Darkseid]
+
+  the_furies:
+    name: The Furies
+    type: adversaries
+    description: A group of adversaries of Dream.
+    enemies: [Dream]
+
+  dooms_doorway_monsters:
+    name: Doom's Doorway Monsters
+    type: contained creatures
+    base: Doom's Doorway, Themyscira
+    description: Creatures contained behind the sealed gateway linking Themyscira to the Underworld.
+    enemies: [Themysciran Amazons]
+
+  gotham_rogues:
+    name: Gotham Rogues
+    type: criminal underworld
+    region: Gotham City
+    description: Gotham's villains operate across the city. Some ally with Joker temporarily.
+    associated_heroes: [Batman, Bat Family]
+
+  lexcorp:
+    name: LexCorp
+    type: corporation
+    base: LexCorp Tower, Metropolis
+    chief_executive: Lex Luthor
+    description: Lex Luthor's industrial conglomerate is headquartered at LexCorp Tower.
+
+  daily_planet:
+    name: Daily Planet
+    type: newspaper
+    base: Daily Planet Building, Metropolis
+    description: The Metropolis newspaper where Clark Kent works as a reporter.
+    associates: [Clark Kent]
+
+  star_labs:
+    name: S.T.A.R. Labs
+    aliases: [STAR Labs]
+    type: research organization
+    description: A scientific research organization with facilities in Central City and Metropolis.
+    locations: [S.T.A.R. Labs Central, S.T.A.R. Labs Metropolis]
+
+  project_cadmus:
+    name: Project Cadmus
+    type: research project
+    base: Metropolis
+    description: An underground genetics lab in Metropolis.
+
+  gotham_city_police_department:
+    name: Gotham City Police Department
+    aliases: [GCPD]
+    type: law enforcement
+    base: GCPD Headquarters, Gotham City
+    description: Gotham's police department includes the Major Crimes Unit.
+    commissioner: James Gordon
+    units: [Major Crimes Unit]
+
+  central_city_police_department:
+    name: Central City Police Department
+    aliases: [CCPD]
+    type: law enforcement
+    base: Central City
+    description: The Central City Police Department houses Barry Allen's forensic lab.
+    associates: [Barry Allen]
+
+  metropolis_police_department:
+    name: Metropolis Police Department
+    aliases: [MPD]
+    type: law enforcement
+    base: Metropolis
+    description: The main law enforcement agency serving Metropolis.
+
+  titans:
+    name: Titans
+    entry: |-
+      The Titans are an adult superhero team composed of former Teen Titans who have grown up and operate more independently than the Justice League. Led by Nightwing, they handle planetary‑level threats with a focus on family, redemption, and legacy.
+
+      Current roster includes Nightwing (Dick Grayson – leader), Raven, Starfire, Beast Boy, Cyborg, Donna Troy, The Flash (Wally West), Tempest (Garth), Arsenal (Roy Harper), Miss Martian, Superboy (Conner Kent), Ravager (Rose Wilson), Robin (Damian Wayne).
+
+      Base of Operations: Titans Tower (Blüdhaven or San Francisco).
+
+      Allies: Justice League, Batman Family, Teen Titans, Doom Patrol, Superman Family.
+
+      Enemies: Deathstroke, Blackfire, Trigon, Brother Blood, H.I.V.E., Church of Blood.
+
+      Purpose: Handle planetary threats, serve as a bridge between the Teen Titans and the Justice League, and focus on family, redemption, and legacy.
+    trigger_keys: Titans, Titans team, Nightwing team
+
+  young_justice:
+    name: Young Justice
+    entry: |-
+      Young Justice is a team of teen superheroes that operates alongside the Justice League but with more independence. Unlike the Teen Titans, who focus on training and found family, Young Justice acts as a covert operations unit, handling missions that require discretion and teamwork.
+
+      Current roster includes Superboy (Conner Kent), Impulse (Bart Allen), Wonder Girl (Cassie Sandsmark), Miss Martian (M'gann M'orzz), Robin (Tim Drake), Arrowette (Cissie King-Jones), Secret (Greta Hayes), and others.
+
+      Base of Operations: The Cave (Happy Harbor, Rhode Island) and the Biosphere (Mount Justice ruins).
+
+      Allies: Justice League (mentors), Teen Titans, Titans, Batman Family, kent Family.
+
+      Enemies: The Light (a cabal of supervillains including Lex Luthor, Vandal Savage, Queen Bee, etc.), Darkseid, Reach, Brainiac, Deathstroke.
+
+      Purpose: Conduct covert missions, infiltrate enemy organizations, and protect the world from threats too big for one hero but too subtle for the full Justice League.
+    trigger_keys: oung Justice, YJ, Young Justice team
+
+  sinestro_corps:
+    name: Sinestro Corps
+    entry: |-
+      Sinestro Corps. Military force wielding yellow light of fear, founded by Sinestro.
+
+      Base: Qward.
+
+      Allies: Weaponers of Qward.
+
+      Enemies: Green Lantern Corps, Blue Lantern Corps, Star Sapphires, Red Lanterns, Black Lanterns.
+
+      Uniform: Yellow and black bodysuit, yellow domino mask, yellow power ring, Sinestro Corps symbol.
+
+      Powers/abilities: Hard light constructs (weapon‑like, aggressive), energy projection (yellow blasts), flight (FTL), protective aura, space survival, universal translation, force fields, energy absorption, fear empowerment (stronger when target afraid), fear detection (sense fear), fear inducement (project terror), teleportation, dimensional travel, intangibility, invisibility, pain projection, nightmare creation, shadow manipulation, phasing, scanning, tracking.
+
+      Weaknesses: Fear can be overcome by courage or willpower. Rings need recharge from yellow battery. Hope (Blue) neutralizes fear. Reliant on entity Parallax. Overwhelming love or compassion disrupts fear.
+
+      Oath: "In blackest day, in brightest night, beware your fears made into light. Let those who try to stop what's right, burn like my power, Sinestro's might!"
+    trigger_keys: Sinestro Corps, Yellow Lanterns
+
+  red_lantern_corps:
+    name: Red Lantern Corps
+    entry: |-
+      Red Lantern Corps. Brutal force harnessing red light of rage, founded by Atrocitus.
+
+      Base: Ysmault.
+
+      Allies: None (temporary alliances).
+
+      Enemies: Green Lantern Corps, Sinestro Corps, Blue Lantern Corps, all other corps.
+
+      Uniform: Red and black bodysuit, red power ring, Red Lantern symbol, often torn and stained.
+
+      Powers/abilities: Flight, protective aura, space survival, universal translation, energy projection (red blasts), corrosive plasma spew (from mouth, melts constructs, drains rings), rage empowerment (stronger when angrier), pain suppression, superhuman strength and durability, blood tracking, heart extraction, blood magic, regenerative blood, limited constructs (only Atrocitus and some), life drain, rage detection, rage inducement, blood manipulation, fire generation (red flames), acid generation.
+
+      Weaknesses: Rage overwhelms reason (animalistic). Blood replaced by plasma — dependent on ring to live. Cannot create standard constructs. Hope (Blue) neutralizes rage. Rings need recharge from red battery.
+
+      Oath: "With blood and rage of crimson red, ripped from a corpse so freshly dead, together with our hellish hate, we'll burn you all — that is your fate!"
+    trigger_keys: ' Red Lantern Corps, Rage Lanterns'
+
+  blue_lantern_corps:
+    name: Blue Lantern Corps
+    entry: |-
+      Blue Lantern Corps. Organization using blue light of hope, founded by Ganthet and Sayd.
+
+      Base: Odym (later Elpis).
+
+      Allies: Green Lantern Corps (symbiotic), Star Sapphires, Indigo Tribe.
+
+      Enemies: Sinestro Corps, Red Lantern Corps, Black Lanterns.
+
+      Uniform: Blue and black bodysuit, blue power ring, Blue Lantern symbol.
+
+      Powers/abilities: Flight, protective aura, space survival, universal translation, energy projection (blue blasts), healing (self and others, physical and emotional), hope empowerment (stronger when spreading hope), supercharge Green Lantern rings (double power), neutralize Red Lantern rings (purify rage), create constructs of target's desires (limited, needs Green nearby), hope detection, emotional support, artificial intelligence (ring AI), limited constructs (only flight and shields without Green), teleportation, empathy, calming aura, resurrection (limited, with Green help).
+
+      Weaknesses: Rings are non‑functional for offense without a Green Lantern nearby (only flight and shields work). Cannot create constructs alone. Cannot function in overwhelming fear or rage. Rings need recharge from blue battery.
+
+      Oath: "In fearful day, in raging night, with strong hearts full, our souls ignite. When all seems lost in the War of Light, look to the stars — for hope burns bright!
+    trigger_keys: Blue Lantern Corps, Blue Lanterns
+
+  indigo_tribe:
+    name: Indigo Tribe
+    entry: |-
+      Indigo Tribe. Corps wielding indigo light of compassion, recruiting the universe's worst criminals for rehabilitation.
+
+      Base: Nok.
+
+      Allies: All lanterns (neutral mediator), Green Lantern Corps.
+
+      Enemies: Black Lantern Corps.
+
+      Uniform: Indigo and black bodysuit, indigo power ring, Indigo Tribe symbol, often carries a power staff.
+
+      Powers/abilities: Indigo light manipulation (constructs shaped as spirals), flight, protective aura, space survival, universal translation, emotional spectrum emulation (copy any other lantern's light), teleportation (unique ability), healing (physical and emotional), compassion inducement (force compassion on others), empathy, telepathy, divination, exorcism, magical protection, power channeling via staff, bond sharing (share emotions with target), limited resurrection (through compassion), energy absorption, scanning, invisibility, phasing, size manipulation.
+
+      Weaknesses: Rings force compassion on wearers (mental enslavement). Cannot function fully without power staff. May lose original identity over time. Vulnerable to overwhelming rage or fear.
+
+      Oath: "T'nk nok nef juz sey mok, t'nk nok nef juz sey rok. Koolen, nok geydah t'stanka — s'k nok nef juz sey rok."
+    trigger_keys: Indigo Tribe, Indigo Lanterns
+
+  orange_lantern_corps:
+    name: Orange Lantern Corps
+    entry: |-
+      Orange Lantern Corps. Sole wielder: Larfleeze.
+
+      Base: Vega system.
+
+      Allies: None (consumes all).
+
+      Enemies: All other lantern corps (especially Green).
+
+      Uniform: Orange and black bodysuit, orange power ring, Orange Lantern symbol (often tattered).
+
+      Powers/abilities: Orange light constructs (permanent, "real" duplicates of consumed beings), energy projection (orange blasts), flight, protective aura, space survival, universal translation, energy absorption (absorb other lantern energies), avarice empowerment (stronger when greedy), construct army (summon hundreds of consumed victims), power theft (steal other lantern rings), possession (via constructs), greed detection, avarice inducement, limited matter manipulation, life drain, invisibility, phasing, regeneration.
+
+      Weaknesses: Avarice is corrupting; Larfleeze mentally unstable and obsessive. Cannot share power (anyone else who tries becomes a construct). Orange light has no counter‑emotion. Constructs limited by imagination. Rings need recharge from orange battery.
+
+      Oath: "What's mine is mine and mine and mine. And mine and mine and mine! Not yours!"
+    trigger_keys: Orange Lantern Corps, Orange Lanterns
+
+  black_lantern_corps:
+    name: Black Lantern Corps
+    entry: |-
+      Black Lantern Corps. Force of undead revenants wielding black light of death, controlled by Nekron.
+
+      Base: Dead Zone / Black Central Power Battery.
+
+      Allies: Nekron, Black Hand.
+
+      Enemies: All living beings; all emotional spectrum.
+
+      Uniform: Black bodysuit, black power ring, Black Lantern symbol, decomposed corpse appearance.
+
+      Powers/abilities: Flight, space survival, universal translation, complete darkness manipulation, emotional energy absorption (must harvest hearts of the living), reanimation of the dead (create Black Lanterns from corpses), black constructs (formed from necrotic matter), regeneration via death energy, resurrection (self and others), death detection, life force draining, possession (of living bodies), shadow manipulation, intangibility, teleportation, energy projection (black blasts), fear inducement, despair projection.
+
+      Weaknesses: Cannot feel emotions; must harvest emotions by ripping out hearts. Rings need recharging by stealing emotional energy. Vulnerable to White Lanterns (life) and extreme willpower. Can be killed by destroying the heart.
+
+      Oath: "The Blackest Night falls from the skies, the darkness grows as all light dies. We crave your hearts and your demise, by my black hand — the dead shall rise!"
+    trigger_keys: Black Lantern Corps, Black Lanterns
+
+  white_lantern_corps:
+    name: White Lantern Corps
+    entry: |-
+      White Lantern Corps. Temporary corps wielding white light of life, formed to combat Blackest Night.
+
+      Base: None fixed.
+
+      Allies: All living beings.
+
+      Enemies: Black Lantern Corps, Nekron.
+
+      Uniform: White and black bodysuit, white power ring, White Lantern symbol.
+
+      Powers/abilities: White light constructs (pure life energy), energy projection (white blasts), flight, protective aura, space survival, universal translation, resurrection (bring the dead back to life), reality manipulation (limited), all seven emotional spectrum powers (if mastered), life detection, death negation, purification (destroy Black Lanterns), healing (any wound, any illness), immortality (while wielding white light), matter creation, existence restoration, teleportation, dimensional travel, time manipulation (limited).
+
+      Weaknesses: White light is unstable and temporary; members eventually lose power. Requires mastery over all seven emotions to wield permanently. Rings need recharge from the Life Entity. Overuse can cause loss of identity.
+
+      Oath: "In brightest day, there is a light, to drive away the endless night. For life and hope, eternal bright, the White Lantern burns against the blight!"
+    trigger_keys: White Lantern Corps, White Lanterns
+
+  legion_of_super_heroes:
+    name: Legion of Super-Heroes
+    entry: |-
+      A team of teenage superheroes from the 30th and 31st centuries, based on Earth and operating across the United Planets. Founded by Cosmic Boy, Saturn Girl, and Lightning Lad after being inspired by Superboy. They protect the future from threats that could alter the timeline.
+
+      Current roster includes Cosmic Boy, Saturn Girl, Lightning Lad, Mon-El, Brainiac 5, Ultra Boy, Phantom Girl, Chameleon Boy, Invisible Kid, Triplicate Girl, Shrinking Violet, Colossal Boy, Matter-Eater Lad, Bouncing Boy, Dream Girl, Star Boy, Timber Wolf, Sun Boy, Element Lad, Lightning Lass, Shadow Lass, Ferro Lad, Wildfire, Dawnstar, Blok, Polar Boy, Magnetic Kid, White Witch, and others. Superboy (Superman) and Supergirl have also been members in different eras.
+
+      Base of Operations: Legion Clubhouse (Metropolis, 30th century), Legion Outpost (Earth's moon), Legion World (mobile planetoid).
+
+      Allies: Superman, Supergirl, Justice League, Justice Society, Legion of Substitute Heroes, Time Institute (Rip Hunter).
+
+      Enemies: Fatal Five (Emerald Empress, Mano, Persuader, Tharok, Validus), Time Trapper, Darkseid, Mordru, Sun-Eater, Legion of Super-Villains, Composite Man, Computo, Durlans, The Blight.
+
+      Purpose: Protect the United Planets from threats too large for any single hero, defend the timeline from changes, and uphold the legacy of the 21st‑century heroes who inspired them. Leadership rotates democratically among members.
+    trigger_keys: ' Legion of Super-Heroes, LSH, 30th century heroes, United Planets, Legionnaires'
+
+  justice_league_dark:
+    name: Justice League Dark
+    entry: |-
+      A team of supernatural heroes and magical protectors who deal with threats that conventional heroes cannot handle, such as dark magic, demonic invasions, curses, and reality-breaking arcane events. They operate in the shadows, often unknown to the public, and serve as the last line of defense against mystical catastrophes.
+
+      Current roster includes Zatanna, John Constantine, Wonder Woman (Sometimes), Doctor Fate, Swamp Thing, Deadman, Detective Chimp, Ragman, Man-Bat, Nightmare Nurse, Frankenstein, and the Phantom Stranger.
+
+      Base of Operations: The House of Mystery (a sentient, extra-dimensional mansion) and the House of Secrets.
+
+      Allies: Justice League, Justice League International, Justice Society, Shadowpact, Sentinels of Magic.
+
+      Enemies: The Upside-Down Man, Circe, Klarion the Witch Boy, Felix Faust, Eclipso, The Otherkind, Mordru, Nick Necro, and corrupt magicians.
+
+      Purpose: To defend reality from supernatural, occult, and magical threats that cannot be defeated by conventional means. To investigate and contain dark artifacts, demonic possessions, and reality-warping spells.
+    trigger_keys: Justice League Dark, JLD, Dark Justice, Magic Justice League, House of Mystery
+
+  arrow_family:
+    name: Arrow Family
+    entry: |-
+      The Arrow Family is the extended network of archers and vigilantes centered around Green Arrow (Oliver Queen), based primarily in Star City. They fight for social justice, often targeting corrupt corporations, politicians, and organized crime. Unlike the Bat-Family, the Arrow Family has a looser no‑kill rule and often uses lethal force when necessary. They emphasize street-level heroism, community protection, and redemption.
+
+      Notable Enemies:
+      Merlyn, Count Vertigo, Deathstroke, Dark Archer (Malcolm Merlyn), Komodo, China White, Brick, Cupid, Clock King
+
+      Current Members:
+      Green Arrow (Oliver Queen)
+      Black Canary (Dinah Lance)
+      Arsenal (Roy Harper)
+      Speedy (Mia Dearden)
+      Red Arrow (Emiko Queen)
+      Connor Hawke (Green Arrow II)
+
+      Allies:
+      Justice League
+      Birds of Prey
+      Teen Titans (Roy Harper)
+      Bat Family (sometimes)
+    trigger_keys: Arrow Family, Green Arrow family, Star City vigilantes, Queen family
+
+  outlaws:
+    name: Outlaws
+    aliases:
+      - Outlaw
+    entry: |-
+      Outlaws. A loose-knit team of anti-heroes and reformed villains, often operating outside the moral codes of traditional hero teams. Founded by Red Hood (Jason Todd), the Outlaws embrace lethal force and unconventional methods to take down threats that the Justice League or Batman might avoid. The roster often includes metahumans, assassins, and outcasts who trust each other more than the mainstream hero community.
+
+      Current roster includes Red Hood (Jason Todd), Arsenal (Roy Harper), Starfire (Koriand'r), Bizarro, Artemis of Bana-Mighdall, and occasionally other strays like Crux or Essence.
+
+      Base of Operations: Safehouses in Gotham, Star City, or mobile locations.
+
+      Allies: Bat Family (sometimes), Arsenal’s network, Artemis’ Amazon contacts.
+
+      Enemies: Black Mask, Deathstroke, H.I.V.E., The Underbroker, Solomon Grundy, and various crime cartels.
+
+      Purpose: To fight crime and corruption using lethal force when necessary, protect each other as a found family, and handle threats too messy or morally gray for mainstream heroes.
+    trigger_keys: Outlaws, Red Hood team, Dark Trinity, Anti-hero team
+
+  unaffiliated:
+    name: Unaffiliated
+    entry: |-
+      None. A character who operates independently, belonging to no formal team, faction, or organization. They answer to no leader, follow no group code, and owe allegiance to no cause beyond their own. This path offers complete freedom but also isolation.
+
+      Base of Operations: Varies (safehouses, streets, mobile).
+
+      Allies: None permanent (temporary partnerships for mutual benefit).
+
+      Enemies: Varies (anyone who crosses them).
+
+      Purpose: To pursue personal goals without compromise, survive by their own rules, and answer to no authority. Lone wolves may be heroes, villains, anti-heroes, or neutrals — but they always work alone.
+    trigger_keys: None, Lone wolf, Independent, Solo, No faction, Unaffiliated

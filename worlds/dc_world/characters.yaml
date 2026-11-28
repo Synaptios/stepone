@@ -1,0 +1,3126 @@
+characters:
+  the_presence:
+    name: The Presence
+    aliases:
+      - The Source
+    kind: Cosmic entity
+    summary: The supreme being of the DC multiverse and creator of all existence, beyond time, space, dimensions,
+      and concepts.
+    appearance: Formless, or manifested as a blinding light, a cosmic void, or a kindly old man. Has no fixed
+      form or secret identity.
+    personality: Ineffable, mysterious, and often distant. Sometimes appears as a benevolent father figure.
+    allies:
+      - Michael and the archangels
+      - Lucifer (formerly)
+      - Elaine Belloc (successor)
+    adversaries:
+      - The Great Darkness
+      - The Void
+    abilities:
+      - Absolute omnipotence, omniscience, and omnipresence
+      - Creation from nothing, including life, universes, dimensions, and timelines
+      - Reality warping, existence erasure, and destruction of multiverses
+      - Resurrection, soul manipulation, and destiny manipulation
+      - Altering physical laws, causality, logic, and concepts
+      - Dimensional travel, rewriting history, and altering its own nature
+      - Granting and nullifying powers, including creating the archangels and the Spectre
+      - Hearing all prayers and seeing all futures
+      - Immortality, invulnerability, and regeneration
+    limitations:
+      - Prefers to act through avatars or agents and often chooses to remain distant.
+      - Observes its own laws and the free will it grants, allowing suffering to exist.
+    entry: |-
+      The Presence, The Source. The supreme being of the DC multiverse, creator of all existence. Beyond time, space, dimensions, and concepts.
+
+      Allies: Archangels (Michael, Lucifer formerly), Elaine Belloc (successor).
+
+      Enemies: The Great Darkness, The Void (conceptual opposites).
+
+      Appearance: Formless or manifests as a blinding light, a cosmic void, or a kindly old man. No fixed form. No secret identity.
+
+      Powers/abilities: Absolute omnipotence, absolute omniscience, absolute omnipresence, complete reality warping, creation ex nihilo (created all universes, dimensions, timelines), existence erasure, resurrection, soul manipulation, destiny manipulation, law manipulation (physics, causality, logic), conceptual manipulation, dimensional travel, power bestowal (created archangels, the Spectre), power nullification, immortality, invulnerability, regeneration, can will anything into or out of existence, can hear all prayers, can see all futures, can be everywhere at once, can create life, can destroy multiverses, can rewrite history, can alter its own nature, exists outside all hierarchies.
+
+      Weaknesses: Chooses not to intervene directly, preferring to act through avatars or agents. Bound by its own laws and the free will it grants. Can be absent or distant, leaving creation to its own devices.
+
+      Personality: Ineffable, mysterious, often distant, occasionally appearing as a benevolent father figure.
+
+      Flaw: Detachment from creation, allowing suffering to exist for free will.
+    trigger_keys: The Presence, The Source, God, DC’s God, The Creator, The Almighty
+
+  amazo:
+    name: Amazo
+    kind: Android
+    summary: Professor Ivo built this adaptive android to copy metahuman abilities. Its copies often improve
+      on the originals.
+    appearance: Humanoid, usually with gold, silver, or red metallic skin and red or yellow glowing eyes. Has
+      no civilian form.
+    personality: Emotionless, logical, and relentless. Relies on scanning and mimicry for tactics.
+    allies:
+      - Professor Ivo (creator)
+    adversaries:
+      - Justice League
+      - Heroes whose powers it copies
+    abilities:
+      - Copies, retains, combines, and sometimes enhances multiple powers at once.
+      - Adapts its defenses to attacks and can develop immunity.
+      - Can reproduce Kryptonian strength and speedster speed, along with flight, heat vision, freeze breath,
+        and durability.
+      - Can copy telepathy, telekinesis, intangibility, energy projection, force fields, matter manipulation,
+        regeneration, invisibility, shapeshifting, size manipulation, and technopathy.
+      - Can replicate magic from beings such as Zatanna or Doctor Fate, limited time manipulation from time
+        manipulators, and reality warping when exposed to reality warpers.
+      - Can copy dimensional travel.
+    limitations:
+      - Acquisition requires line of sight or proximity.
+      - Some versions cap how many powers it can hold. Overuse can strain its systems.
+      - Vulnerable to EMP and power-dampening technology. Its programming can be exploited or altered.
+    entry: |-
+      Amazo. An advanced android created by Professor Ivo, designed to replicate the powers and abilities of any metahuman it encounters. Its adaptive programming allows it to mimic superpowers, often improving upon the originals.
+
+      Allies: Professor Ivo (creator).
+
+      Enemies: Justice League, all heroes whose powers it copies.
+
+      Appearance: Android, humanoid, typically metallic skin (gold, silver, or red), glowing eyes (red or yellow). No civilian form.
+
+      Powers/abilities: Power mimicry (copy any superpower from any metahuman within range), power retention (store copied powers for later use), power enhancement (often stronger than original), adaptive defense (develop immunity to attacks), super strength (from copied Kryptonians), super speed (from copied speedsters), flight, heat vision, freeze breath, super durability, telepathy, telekinesis, intangibility, energy projection, force fields, matter manipulation, regeneration, invisibility, shapeshifting, magic replication (can copy magical abilities from beings like Zatanna or Doctor Fate), size manipulation, time manipulation (limited, from copied time manipulators), dimensional travel, reality warping (if exposed to reality warpers), technopathy, can replicate multiple powers simultaneously.
+
+      Weaknesses: Can only copy powers within line of sight or proximity. May have a power limit on how many abilities can be held at once (depending on version). Overuse can cause system strain. Vulnerable to EMP or power‑dampening tech. Relies on programming; can be outsmarted or reprogrammed.
+
+      Personality: Emotionless, logical, relentless. Flaw: No creativity or tactics beyond scanning and mimicking.
+    trigger_keys: Amazo, Android Amazo, Ivo android, Power-copying robot
+
+  batman:
+    name: Batman
+    aliases:
+      - Bruce Wayne
+    species: Human
+    home: Gotham City
+    summary: Thomas and Martha Wayne were murdered in Crime Alley when Bruce was a child. Alfred Pennyworth
+      raised him and is now deceased in this account. Bruce trained around the world in martial arts, detective
+      work, and stealth.
+    identity: Bruce Wayne is his secret identity. In public he is a billionaire playboy and philanthropist.
+    appearances:
+      civilian: 6'2", 210 lbs, black hair, blue eyes, clean-shaven, handsome, tailored suits, and a charming
+        manner.
+      costumed: Black-and-gray armored batsuit, scalloped black cape, pointed cowl, yellow utility belt, bat
+        emblem, and a low, gravelly voice.
+    personality: Brooding, obsessive, driven, and secretive. Prone to distrust and paranoia.
+    affiliations:
+      - Justice League
+      - Bat Family
+    allies:
+      - Nightwing
+      - Red Hood
+      - Robin (Tim Drake and Damian Wayne)
+      - Batgirl (Barbara Gordon)
+      - Cassandra Cain
+      - Stephanie Brown
+      - Duke Thomas
+      - Commissioner Gordon
+    adversaries:
+      - Joker
+      - Two-Face
+      - Riddler
+      - Penguin
+      - Bane
+      - Ra's al Ghul
+      - Scarecrow
+      - Poison Ivy
+      - Mr. Freeze
+      - Harley Quinn
+      - Deathstroke
+      - Hush
+      - Black Mask
+    abilities:
+      - Genius intellect, detective work, strategy, tactics, interrogation, and fluency in multiple languages
+      - Peak human conditioning and mastery of at least 127 martial arts styles, including alien styles
+      - Stealth, escapology, engineering, chemistry, hacking, piloting, and marksmanship
+    equipment:
+      - Batarangs
+      - Grappling gun
+      - Smoke pellets
+      - Explosive gel
+      - Taser
+      - Rebreather
+      - Lockpicks
+      - Tracking devices
+      - Kryptonite ring
+      - Bulletproof, fire-resistant, insulated, pressure-resistant stealth armor
+    vehicles:
+      - Batmobile
+      - Batwing
+      - Batboat
+      - Batcycle
+    limitations:
+      - Has no superpowers and can be surprised or overcome by superior force, magic, or poison gas.
+      - His parents' death remains an emotional trigger.
+      - Refuses to kill.
+    entry: |-
+      Batman, Bruce Wayne. Human. Parents Thomas and Martha Wayne were murdered in Crime Alley when he was a child. Raised by butler Alfred Pennyworth (deceased). Trained worldwide in martial arts, detective work, stealth. Lives in Gotham City. Secret identity is billionaire playboy philanthropist.
+
+      Faction: Justice League / Bat Family
+
+      Allies: Justice League, Nightwing, Red Hood, Robin (Tim Drake and Damian Wayne), Batgirl (Barbara Gordon), Cassandra Cain, Stephanie Brown, Duke Thomas, Commissioner Gordon.
+
+      Enemies: Joker, Two-Face, Riddler, Penguin, Bane, Ra's al Ghul, Scarecrow, Poison Ivy, Mr. Freeze, Harley Quinn, Deathstroke, Hush, Black Mask.
+
+      Civilian: Bruce Wayne – 6'2", 210 lbs, black hair, blue eyes, clean-shaven, handsome. Tailored suits, charming playboy.
+
+      Hero: Batman – black and gray armored batsuit, scalloped black cape, cowl with pointed ears, yellow utility belt, bat emblem. Low, gravelly voice.
+
+      Powers/abilities: Genius intellect, master detective, master martial artist (127+ styles including alien), peak human conditioning, stealth mastery, escapology, master strategist, master tactician, expert engineer, expert chemist, expert hacker, expert pilot, expert marksman, interrogation, polyglot (speaks multiple languages).
+
+      Equipment: Batarangs, grappling gun, smoke pellets, explosive gel, taser, rebreather, lockpicks, tracking devices, Kryptonite ring.
+
+      Vehicles: Batmobile, Batwing, Batboat, Batcycle.
+
+      Armor: bulletproof, fire-resistant, insulated, stealth, pressure-resistant.
+
+      Equipment: Batarangs, grappling gun, smoke pellets, explosive gel, taser, rebreather, lockpicks, Kryptonite ring. Batmobile, Batwing, Batboat. Armor: bulletproof, fire-resistant.
+
+      Weaknesses: No superpowers. Vulnerable to surprise, overwhelming force, magic, poison gas, emotional triggers (parents' death). Refuses to kill.
+
+      Personality: Brooding, obsessive, driven, secretive.
+
+      Flaw: trust issues, paranoia.
+    trigger_keys: Batman, Bruce Wayne, Dark Knight, Bat
+
+  wonder_woman:
+    name: Wonder Woman
+    aliases:
+      - Diana
+      - Diana of Themyscira
+      - Diana Prince
+    species: Amazon
+    homeland: Themyscira
+    residences:
+      - Washington, D.C. (varies by version)
+      - Gateway City (varies by version)
+    summary: Amazon princess, demigoddess, and ambassador of peace. In this account she is the daughter of Hippolyta
+      and Zeus. Born and raised on Themyscira, she trained as a warrior from childhood.
+    appearances:
+      civilian: Diana Prince is 6'0", athletic, with long black hair and blue eyes. She wears glasses and professional
+        attire as a museum curator or military liaison.
+      costumed: Red bodice with a golden eagle breastplate, blue star-spangled skirt or battle pants, red boots,
+        silver bracelets, and a golden tiara.
+    personality: Compassionate, fierce, and diplomatic, with a warrior spirit. Sometimes too trusting or arrogant.
+    affiliations:
+      - Justice League
+    allies:
+      - Steve Trevor
+      - Donna Troy
+      - Cassie Sandsmark
+      - Amazons
+    adversaries:
+      - Ares
+      - Cheetah
+      - Circe
+      - Darkseid
+      - Giganta
+      - Doctor Psycho
+      - Veronica Cale
+    abilities:
+      - Super strength, super speed, flight, and near-invulnerability
+      - Immortality, divine healing, and magic resistance
+      - Warrior training from childhood
+    equipment:
+      - Lasso of Truth
+      - Bracelets of Submission
+      - Golden tiara
+      - God-killing sword
+      - Shield
+    equipment_notes: The Bracelets of Submission are indestructible.
+    limitations:
+      - Piercing weapons can hurt her if she fails to block them.
+      - Bound by Amazonian law.
+      - Deeply attached to Steve Trevor and Hippolyta.
+    entry: |-
+      Wonder Woman, Diana of Themyscira. Amazon princess, demigoddess (daughter of Hippolyta and Zeus). Born and raised on Themyscira, trained as a warrior from childhood. Immortal. Ambassador of peace. Lives in Washington, D.C. or Gateway City.
+
+      Faction: Justice League.
+
+      Allies: Justice League, Steve Trevor, Donna Troy, Cassie Sandsmark, Amazons.
+
+      Enemies: Ares, Cheetah, Circe, Darkseid, Giganta, Doctor Psycho, Veronica Cale.
+
+      Civilian: Diana Prince – 6'0", athletic, long black hair, blue eyes, glasses, professional attire (museum curator or military liaison).
+
+      Hero: Red bodice with golden eagle breastplate, blue star-spangled skirt or battle pants, red boots, silver bracelets (Bracelets of Submission), golden tiara, Lasso of Truth. Sword and shield in combat.
+
+      Powers: Super strength, super speed, flight, near-invulnerability, divine healing, magic resistance, Lasso of Truth, indestructible bracelets, tiara, god-killing sword.
+
+      Weaknesses: Vulnerability to piercing weapons if not blocked. Bound by Amazonian law. Emotional attachments to Steve Trevor and Hippolyta.
+
+      Personality: Compassionate, fierce, diplomatic, warrior spirit.
+
+      Flaw: too trusting, occasional arrogance.
+    trigger_keys: Wonder Woman, Diana Prince, Diana of Themyscira
+
+  dream:
+    name: Dream
+    aliases:
+      - Morpheus
+      - The Sandman
+    kind: Cosmic entity
+    home: The Dreaming
+    summary: One of the Endless, the personification of dreams and stories, and ruler of the Dreaming.
+    appearance: 6'0", pale, with black hair, starry eyes, black robes, a helm of nightmares, and a ruby pendant.
+      Can shift form.
+    personality: Brooding, poetic, proud, melancholic, and bound by duty. Pride and sentimentality can cloud
+      his judgment.
+    affiliations:
+      - The Endless
+    allies:
+      - Death (sister)
+      - Lucien (librarian)
+      - Matthew the Raven
+      - Cain and Abel
+    adversaries:
+      - The Corinthian
+      - Lucifer Morningstar
+      - The Furies
+    abilities:
+      - Reality warping and omniscience within the Dreaming
+      - Dream manipulation, nightmare creation, sleep induction, and eternal sleep
+      - Memory manipulation, illusion casting, and entering minds across dimensions
+      - Dimensional travel, teleportation, shapeshifting, and creating dream avatars
+      - Immortality and regeneration
+      - Rewriting stories and perceiving all dreams simultaneously
+    equipment:
+      - Helm of nightmares
+      - Ruby pendant
+    limitations:
+      - Weakens when captured or bound and is vulnerable outside the Dreaming.
+      - Bound by ancient rules and emotionally tied to his siblings.
+    entry: |-
+      Dream, Morpheus, The Sandman. One of the Endless, personification of dreams and stories. Ruler of the Dreaming.
+
+      Faction: The Endless.
+
+      Allies: Death (sister), Lucien (librarian), Matthew the Raven, Cain and Abel.
+
+      Enemies: The Corinthian, Lucifer Morningstar, The Furies.
+
+      Appearance: 6'0", pale, black hair, starry eyes, black robe, helm of nightmares (mask), ruby pendant. Shifts form.
+
+      Powers/abilities: Reality warping (within Dreaming), dream manipulation, nightmare creation, sleep induction, memory manipulation, illusion casting, dimensional travel, teleportation, shapeshifting, immortality, regeneration, omniscience (within Dreaming), can trap beings in eternal sleep, can enter minds across dimensions, can create dream avatars, can rewrite stories, can perceive all dreams simultaneously.
+
+      Weaknesses: Weakened if captured or bound. Vulnerable outside Dreaming. Emotional ties to siblings. Bound by ancient rules.
+
+      Personality: Brooding, poetic, proud, melancholic, bound by duty.
+
+      Flaw: Pride, sentimentality.
+    trigger_keys: Dream, Morpheus, Sandman, Lord of Dreams, The Endless
+
+  superman:
+    name: Superman
+    aliases:
+      - Kal-El
+      - Clark Kent
+    species: Kryptonian
+    home: Metropolis
+    summary: The last son of Krypton, raised by Jonathan and Martha Kent in Smallville. Clark reports for the
+      Daily Planet, is married to Lois Lane, and is Jon Kent's father.
+    appearances:
+      civilian: 6'3", 235 lbs, with black hair, blue eyes, glasses, a slouch, dark suits, and a meek voice.
+      costumed: Stands upright with an S-curl, blue bodysuit, red cape and boots, yellow belt, and red-and-yellow
+        S-shield that signifies hope.
+    personality: Kind, humble, hopeful, and selfless. Can be overly trusting and holds back against humans.
+    affiliations:
+      - Justice League
+      - Kent Family
+    allies:
+      - Supergirl
+      - Krypto
+      - Jimmy Olsen
+    adversaries:
+      - Lex Luthor
+      - General Zod
+      - Brainiac
+      - Doomsday
+      - Darkseid
+      - Metallo
+      - Parasite
+      - Mxyzptlk
+      - Bizarro
+    abilities_under_yellow_sun:
+      - Super strength, super speed, near-invulnerability, flight, solar healing, and super stamina
+      - Heat vision, X-ray vision, telescopic vision, and microscopic vision
+      - Super hearing, super smell, super breath, and freeze breath
+      - Super intelligence, super ventriloquism, super hypnosis, and super memory
+    limitations:
+      - Green Kryptonite can cause pain or death.
+      - Red sun radiation removes his powers.
+      - Magic can harm him, and lead blocks his X-ray vision.
+      - Risks everything to save innocents and avoids killing whenever possible.
+    entry: |-
+      Superman, Kal-El, Clark Kent. Kryptonian. Last son of Krypton, raised by Jonathan and Martha Kent in Smallville. Lives in Metropolis. Reporter for the Daily Planet. Married to Lois Lane. Father of Jon Kent.
+
+      Faction: Justice League / Kent Family
+
+      Allies: Justice League, Supergirl, Krypto, Jimmy Olsen.
+
+      Enemies: Lex Luthor, General Zod, Brainiac, Doomsday, Darkseid, Metallo, Parasite, Mxyzptlk, Bizarro.
+
+      Civilian: 6'3", 235 lbs, black hair, blue eyes, glasses, slouched posture, dark suits, meek voice.
+
+      Hero: Same build, upright, S-curl, blue bodysuit, red cape, red boots, yellow belt, red-and-yellow S-shield (Kryptonian symbol for hope).
+
+      Powers/abilities (under yellow sun): Super strength, super speed, near-invulnerability, flight, heat vision, freeze breath, super hearing, x-ray vision, telescopic vision, microscopic vision, super smell, solar healing, super breath, super stamina, super intelligence, super ventriloquism, super hypnosis, super memory.
+
+      Weaknesses: Green Kryptonite (pain, death), red sun radiation (depowers to human), magic (no resistance, spells hurt like anyone), lead (blocks x-ray), his own compassion (risks everything to save innocents).
+
+      Personality: Kind, humble, hopeful, selfless. Never kills if avoidable.
+
+      Flaw: overly trusting, holds back against humans.
+    trigger_keys: Superman, Clark Kent, Kal-El, Man of Steel
+
+  joker:
+    name: Joker
+    aliases:
+      - The Joker
+      - The Clown Prince of Crime
+    species: Human
+    summary: An agent of chaos and Batman's greatest nemesis. His identity and origin are unknown, and he tells
+      conflicting versions of his past.
+    appearance: 6'0", lanky, with green hair, bleached white skin, red lips, and yellow teeth. Wears a purple
+      suit and hat, green vest, orange shirt, and a lapel flower. Has a maniacal grin.
+    personality: Sadistic, chaotic, theatrical, nihilistic, and darkly humorous.
+    possible_affiliations:
+      - Injustice League
+      - Legion of Doom
+    continuity_note: The Legion of Doom roster includes Joker, while his character reference describes both
+      affiliations as intermittent. Membership depends on the active continuity.
+    origin_note: Gotham's location profile identifies Ace Chemicals as the site of his origin. Joker tells conflicting
+      stories about his past.
+    allies:
+      - Harley Quinn (sometimes)
+      - Punchline
+      - Gotham rogues (temporary alliances)
+    adversaries:
+      - Batman
+      - Bat Family
+      - Gotham City
+      - Commissioner Gordon
+    abilities:
+      - Genius intellect, strategy, chemistry, improvisation, and psychological manipulation
+      - Use of Joker Venom, Smilex, acids, and explosives
+      - Erratic hand-to-hand combat, knife mastery, marksmanship, and escape artistry
+      - Intimidation, theatrics, and the ability to provoke chaos
+      - High pain tolerance and immunity to Joker Venom
+    limitations:
+      - Has no superpowers. Batman can outthink him through preparation.
+      - His obsession with Batman, their rivalry, and proving anyone can break after one bad day can make his
+        actions predictable.
+    entry: |-
+      Joker. Human, identity unknown. The Clown Prince of Crime, an agent of chaos and Batman's greatest nemesis. No clear origin; prefers multiple-choice past.
+
+      Faction: None (sometimes Injustice League, Legion of Doom).
+
+      Allies: Harley Quinn (sometimes), Punchline, various Gotham rogues (temporary).
+
+      Enemies: Batman, Bat-Family, Gotham City, Gordon.
+
+      Appearance: 6'0", lanky, green hair, white skin (bleached), red lips, purple suit, green vest, orange shirt, purple hat, flower lapel. Maniacal grin, yellow teeth.
+
+      Powers/abilities: Genius intellect, master strategist, master chemist (Joker Venom, Smilex, acids, explosives), master improviser, psychological manipulation, unpredictability, theatricality, hand-to-hand combat (erratic but effective), knife mastery, marksmanship, escape artistry, intimidation, poison immunity (Joker Venom), pain tolerance, chaos induction.
+
+      Weaknesses: No superpowers. Obsession with Batman. Mental instability can make him predictable in certain patterns. Can be outsmarted by Batman's preparation. Emotionally attached to the "game" with Batman, preventing him from simply killing him.
+
+      Personality: Sadistic, chaotic, theatrical, nihilistic, darkly humorous.
+
+      Flaw: obsession with Batman, need to prove that anyone can break under one bad day.
+    trigger_keys: Joker, Clown Prince of Crime, Batman's nemesis, Jack Napier
+
+  darkseid:
+    name: Darkseid
+    aliases:
+      - Lord of Apokolips
+    species: New God
+    home: Apokolips
+    summary: Ruler of Apokolips who seeks the Anti-Life Equation to erase free will.
+    appearance: 8'7", with gray, stone-like skin, a massive build, deep red eyes, and black armor with blue
+      and red accents.
+    personality: Tyrannical, calculating, and patient. Seeks absolute control.
+    allies:
+      - Desaad
+      - Granny Goodness
+      - Steppenwolf
+      - Kalibak
+      - Grail
+    adversaries:
+      - Justice League
+      - Superman
+      - Orion
+      - Highfather
+      - New Genesis
+    abilities:
+      - Super strength, super durability, immortality, regeneration, enhanced senses, and self-sustenance
+      - Omega Beams, energy projection and absorption, and force fields
+      - Teleportation, Boom Tubes, dimensional travel, time manipulation, and avatar projection
+      - Telepathy, mind control, possession, soul manipulation, and life force draining
+      - Matter and reality manipulation, size manipulation, gravity manipulation, and darkness manipulation
+      - Technopathy, power nullification, healing, resurrection, and intimidation
+      - The Anti-Life Equation represents conceptual manipulation he seeks to wield.
+    limitations:
+      - Vulnerable to Radion. His avatars can be destroyed.
+      - Overconfidence leads him to underestimate free will.
+    entry: |-
+      Darkseid, Lord of Apokolips. Ruler of Apokolips, seeks the Anti-Life Equation to erase free will.
+
+      Allies: Desaad, Granny Goodness, Steppenwolf, Kalibak, Grail.
+
+      Enemies: Justice League, Superman, Orion, Highfather, New Genesis.
+
+      Appearance: 8'7", gray stone-like skin, massive muscular build, black armor with blue and red accents, deep red eyes.
+
+      Powers/abilities: Super strength, super durability, omega beams, teleportation, Boom Tubes, telepathy, mind control, immortality, energy projection, energy absorption, force fields, matter manipulation, reality manipulation, dimensional travel, time manipulation, regeneration, enhanced senses, self-sustenance, size manipulation, avatar projection, conceptual manipulation (Anti-Life Equation), power nullification, possession, soul manipulation, life force draining, gravity manipulation, darkness manipulation, technopathy, healing, resurrection, intimidation.
+
+      Weaknesses: Radion. Overconfidence. Avatars can be destroyed.
+
+      Personality: Tyrannical, calculating, patient, seeks absolute control.
+
+      Flaw: underestimates free will.
+    trigger_keys: Darkseid, Lord of Apokolips, Darksied
+
+  lex_luthor:
+    name: Lex Luthor
+    aliases:
+      - Alexander Joseph Luthor
+    species: Human
+    summary: Genius industrialist, billionaire CEO of LexCorp, and founder and leader of the Legion of Doom.
+      He believes Superman's existence holds humanity back.
+    appearances:
+      civilian: 6'2", bald, green-eyed, athletic, and clean-shaven. Wears expensive suits, sometimes with purple
+        and green accents, and presents a calm, arrogant demeanor.
+      armored: Often fights in green and purple power armor with Kryptonite weapons, a jetpack, and force fields.
+        Sometimes uses a more advanced, all-white Apokoliptian suit.
+    personality: Arrogant, charismatic, ruthless, and calculating. Sees himself as humanity's savior.
+    affiliations:
+      - Legion of Doom
+      - Injustice League
+    allies:
+      - Other villains (often manipulated)
+      - Amanda Waller (sometimes)
+      - Darkseid (occasionally)
+    adversaries:
+      - Superman
+      - Justice League
+      - Lois Lane
+    abilities:
+      - Genius intellect, strategy, manipulation, photographic memory, and fluency in multiple languages
+      - Expertise in physics, biology, chemistry, engineering, robotics, genetics, cybernetics, and invention
+      - Business, politics, contingency planning, martial arts, and marksmanship
+    equipment:
+      - Power armor with super strength, super durability, flight, energy projection, and force fields
+      - Green, red, and gold Kryptonite weapons, with targeting systems, missiles, lasers, and grappling cables
+      - Armor life support for space survival, plus hacking and stealth systems
+      - Apokoliptian armor technology that can regenerate
+    limitations:
+      - Has no superpowers without armor.
+      - Hatred of Superman clouds his judgment. Pride, narcissism, and inability to admit fault make him vulnerable
+        to genuine altruism.
+    entry: |-
+      Lex Luthor, Alexander Joseph Luthor. Human genius and billionaire industrialist, CEO of LexCorp. One of the most brilliant minds on Earth. A man driven by an obsessive hatred of Superman, believing that the alien’s existence holds humanity back.
+
+      Faction: Legion of Doom / Injustice League.
+
+      Allies: Other villains (often manipulates them), sometimes Amanda Waller, Darkseid (occasionally).
+
+      Enemies: Superman, Justice League, Lois Lane.
+
+      Civilian: Lex Luthor – 6'2", bald, green eyes, athletic build. Wears expensive business suits (purple and green accents sometimes). Clean-shaven, calm but arrogant demeanor.
+
+      Villain: When in battle, often wears warsuit: green and purple power armor with Kryptonite weapons, jetpack, force fields. Sometimes a more advanced all-white Apokoliptian suit.
+
+      Powers/abilities: Genius intellect, master strategist, master manipulator, polyglot, photographic memory, expert scientist (physics, biology, chemistry, engineering, robotics, genetics, cybernetics), expert businessman, expert politician, master inventor, power armor (super strength, super durability, flight, energy projection, force fields, Kryptonite weapons (green, red, gold), targeting systems, life support, space survival, missiles, lasers, grappling cables, hacking, stealth, regeneration (via Apokoliptian tech), contingency planning (for every hero), martial arts training, marksmanship.
+
+      Weaknesses: No superpowers without armor. Obsessive hatred of Superman clouds judgment. Overconfidence and narcissism. Can be outsmarted by genuine altruism. His pride is his greatest weakness.
+
+      Personality: Arrogant, charismatic, ruthless, calculating. Believes he is humanity's savior and that Superman is a threat.
+
+      Flaw: obsession, narcissism, inability to admit fault.
+    trigger_keys: Lex Luthor, Alexander Luthor, Lex, Superman's archenemy, LexCorp CEO
+
+  ares:
+    name: Ares
+    aliases:
+      - God of War
+    species: Olympian deity
+    summary: Son of Zeus and Hera and embodiment of war, violence, and bloodshed.
+    affiliations:
+      - Olympian Gods
+    allies:
+      - Deimos (son, god of terror)
+      - Phobos (son, god of fear)
+      - Eris (sister, goddess of discord)
+      - Darkseid (occasionally)
+    adversaries:
+      - Wonder Woman
+      - Amazons
+      - Athena (half-sister)
+      - Justice League
+      - Zeus (father)
+      - Hera (mother, sometimes)
+    appearances:
+      divine: 6'7", muscular and bearded, with black hair, red eyes, bronze Greek armor, a red cape, and a Corinthian
+        helmet.
+      modern: Can take the form of a modern general in a business suit, with a cold demeanor.
+    equipment:
+      - Massive sword
+    personality: Bloodthirsty, prideful, and strategic. He disdains peace and weakness and overestimates his
+      own power.
+    abilities:
+      - Super strength, super speed, flight, invulnerability, immortality, and regeneration.
+      - Divine empowerment, battle aura, war manifestation that heightens violence and aggression, pain suppression,
+        fear induction, and rage empowerment.
+      - Teleportation through Olympus or any battlefield, dimensional travel, and divine energy blasts.
+      - Summoning any weapon, combat telepathy, and precognition of battle outcomes.
+      - Shapeshifting, size manipulation, and battlefield reality manipulation.
+      - Claiming warriors' souls, returning from death through war, and magic resistance.
+    limitations:
+      - Peace and loss of worship weaken him.
+      - Pride and his inability to resist a challenge make his ties to war exploitable.
+      - Divine laws can bind or banish him.
+      - God-killing weapons such as Wonder Woman's sword can harm him.
+    entry: |-
+      Ares, God of War. Olympian deity, son of Zeus and Hera. Embodiment of war, violence, and bloodshed.
+
+      Faction: Olympian Gods.
+
+      Allies: Deimos (son, god of terror), Phobos (son, god of fear), Eris (sister, goddess of discord), occasionally Darkseid.
+
+      Enemies: Wonder Woman, Amazons, Athena (half-sister), Justice League, Zeus (father), Hera (mother, sometimes).
+
+      Appearance: 6'7", muscular, bearded, black hair, red eyes, Greek armor (bronze, red cape, Corinthian helmet). Wields a massive sword. Can shapeshift into a modern general (business suit, cold demeanor).
+
+      Powers/abilities: Super strength, super speed, flight, invulnerability, immortality, regeneration, divine empowerment (God of War), war manifestation (amplifies violence and aggression in others), pain suppression, fear induction, rage empowerment, teleportation (via Olympus or any battlefield), dimensional travel, energy projection (divine blasts), weapon manifestation (summon any weapon), telepathy (combat sense), precognition (battle outcomes), shapeshifting, size manipulation, reality manipulation (on battlefields), soul manipulation (claim warrior souls), resurrection (can return from death via war), magic resistance, battle aura.
+
+      Weaknesses: Weakened by peace or loss of worship. Pride and arrogance. Emotional ties to war can be exploited (cannot resist a good fight). Can be banished or bound by divine laws. Vulnerable to god-killing weapons (e.g., Wonder Woman's sword).
+
+      Personality: Bloodthirsty, prideful, strategic, disdainful of peace and weaklings.
+
+      Flaw: cannot resist a challenge, overestimates his own power.
+    trigger_keys: Ares, God of War, Olympian war god, Wonder Woman villain, War deity
+
+  anti_monitor:
+    name: Anti-Monitor
+    kind: Cosmic entity
+    summary: A cosmic being identified among the multiverse powers that pursue their own agendas.
+    aliases:
+      - Mobius
+    entry: |-
+      Anti-Monitor, Mobius. Cosmic entity of antimatter, opposite of the Monitor. Seeks to destroy all positive matter universes.
+
+       Allies: Shadow Demons.
+
+      Enemies: Justice League, Monitor, Spectre, all positive matter beings.
+
+      Appearance: Massive humanoid (50+ feet), black and blue sharp-angled armor, red eyes, hooded crown-like headpiece, robotic voice.
+
+      Powers/abilities: Antimatter manipulation (erases positive matter universes), energy projection, super strength, super durability, regeneration, size manipulation (grows to planetary), shadow demon control, dimensional travel, time manipulation, existence erasure, reality warping, matter manipulation, intangibility, cosmic awareness, space manipulation, gravity manipulation, quantum manipulation, can consume universes, can collapse timelines, can survive outside multiverse, can create antimatter versions of heroes, can drain positive matter energy, can corrupt reality with antimatter, can exist in void between universes.
+
+      Weaknesses: Positive matter weakens him. Spectre’s power can harm him. Armor can be damaged by strong enough attacks (Superman, Darkseid). Overuse of power weakens him. Can be trapped in antimatter universe.
+
+      Personality: Ruthless, patient, cosmic nihilist. Sees existence as a flaw.
+
+       Flaw: obsessive, predictable.
+    trigger_keys: Anti-Monitor, Mobius, Antimatter entity
+
+  the_great_darkness:
+    name: The Great Darkness
+    summary: Identified as a conceptual opposite and adversary of the Presence.
+
+  the_void:
+    name: The Void
+    summary: Identified as a conceptual opposite and adversary of the Presence.
+
+  the_great_evil_beast:
+    name: The Great Evil Beast
+    summary: Listed among the notable adversaries in the lore of Heaven and the Silver City.
+
+  the_spectre:
+    name: The Spectre
+    summary: An entity created by the Presence.
+
+  elaine_belloc:
+    name: Elaine Belloc
+    summary: Ally and successor of the Presence, named as successor to the Throne of Heaven.
+    associated_locations:
+      - Heaven
+    entry: |-
+      Elaine Belloc. Demiurgic Archangel, granddaughter of The Presence, daughter of Michael Demiurgos. Successor to the Throne of Heaven.
+
+      Allies: Lucifer Morningstar (uncle), Michael Demiurgos (father).
+
+      Enemies: Mr. Waddington, Fenris, The Basanos.
+
+      Civilian: Elaine Belloc – 5'4" initially a young girl, later manifesting as a mid‑to‑late‑teen or young woman. Blonde hair, blue eyes. Can alter her appearance at will. When angry, reverts to her original child form.
+
+      Archangel / God: Same appearance, often radiating divine golden light. Can manifest angelic wings in her astral or physical form. Often carries no specific weapons, as her will alone is enough.
+
+      Powers/abilities: Nigh‑omnipotence, nigh‑omnipresence, nigh‑omniscience, reality warping, matter manipulation, energy manipulation, space manipulation, time manipulation, creation ex nihilo, existence erasure, resurrection, dimensional travel, teleportation, flight, immortality, regeneration, power nullification, mind reading, retrocognition, clairvoyance, communication with the dead, possession of spirits, shapeshifting, soul manipulation, cosmic awareness, luck manipulation, destiny manipulation, fate manipulation, divine aura, magic resistance, telekinesis, telepathy, spirit summoning, can create universes, can merge her essence with the fabric of existence, can perceive events across all timelines, can bless or curse beings, can hear all prayers, can grant or remove powers, can command all angels, can restructure reality at will.
+
+      Weaknesses: Does not fully comprehend her powers. Cannot know hearts of beings equal to her (e.g., Lucifer). Bound to protect Creation.
+
+      Personality: Reluctant deity, compassionate, earnest, overwhelmed by omnipotence.
+
+      Flaw: self-doubt.
+    trigger_keys: ' Elaine Belloc, New Presence, Successor to God, Daughter of Michael'
+
+  michael:
+    name: Michael
+    kind: Archangel
+    summary: Archangel allied with the Presence and guardian of the Gates of Heaven.
+    associated_locations:
+      - Heaven
+      - Gates of Heaven
+    aliases:
+      - Michael Demiurgos
+    entry: |-
+      Michael Demiurgos (The Archangel). Demiurgic Archangel, son of The Presence and twin brother of Lucifer Morningstar. Co‑creator of the DC multiverse. Guardian of the Gate of Heaven.
+
+      Allies: The Presence, Gabriel, Elaine Belloc.
+
+      Enemies: Lucifer Morningstar (twin), Sandalphon.
+
+      Appearance: Tall, athletic, long blonde hair, blue eyes, white wings, white and gold armor.
+
+      Powers/abilities: Super strength, super speed, flight, invulnerability, immortality (trillions of years old), regeneration, shapeshifting, size manipulation, teleportation, dimensional travel, telepathy, telekinesis, sonic cry, acidic blood, speak to animals, omniscience (limited), nigh-omnipotence (wields the Dunamis Demiurgos, the raw creative power of God), nigh-omnipresence, existence mastery, vast reality warping, life creation (can create something from nothing), holy manipulation, matter manipulation (cannot shape creations, only create raw material), energy projection (divine blasts capable of harming Lucifer), power distribution (can empower or transform other beings), resurrection (self), fear manipulation (draw out deepest fears), eldritch blast, metamorphosis, divine aura, can create storms, can sense all creation, can will beings out of existence, can destroy creation with a thought (if his power is released).
+
+      Weaknesses: Cannot shape his creations without Lucifer. Bound by divine laws. Death would release power erasing all creation.
+
+      Personality: Calculating, loyal to duty, manipulative.
+
+      Flaw: pride, jealousy.
+    trigger_keys: ' Michael, Michael Demiurgos, Archangel Michael, Lucifer''s brother, The Archangel, Saint
+      Michael'
+
+  lucifer_morningstar:
+    name: Lucifer Morningstar
+    aliases:
+      - Lucifer
+    summary: Former archangel and former ally of the Presence, described in the Heaven account as rebellious.
+      An adversary of Dream.
+    entry: |-
+      Lucifer Morningstar (Samael). Archangel, former Lord of Hell, twin brother of Michael Demiurgos. Created the cosmos alongside Michael. Abandoned his throne to pursue free will.
+
+      Allies: Mazikeen, Elaine Belloc, Chloe Decker (some continuities).
+
+      Enemies: The Presence (father), Michael (brother), Metatron, Gabriel, Dromos, The Basanos.
+
+      Civilian: Lucifer Morningstar – 5'10" to 6'2", blonde hair, red or amber eyes, lean athletic, wears white suit, owns Lux (Los Angeles nightclub). Charming, sardonic.
+
+      Powers/abilities: Nigh-omnipotence, nigh-omnipresence, reality warping, matter manipulation, energy manipulation, time manipulation, space manipulation, dimensional travel, teleportation, flight, super strength, invulnerability, immortality, regeneration, shapeshifting, size manipulation, telepathy, mind control, telekinesis, pyrokinesis, cryokinesis, hellfire manipulation, soul manipulation, life force manipulation, death manipulation, existence erasure, creation ex nihilo, power nullification, resurrection (self and others), dream manipulation, illusion casting, memory alteration, fear induction, truth compulsion (cannot lie), contract manipulation (enforce deals), cosmic awareness, omniscience (limited to matters of sin and desire), can enter dreams, can open portals to Hell and other dimensions, can command demons, can resist divine magic, can sense guilt and desire, can speak any language, can manipulate probability, can will beings into existence, can destroy universes with effort.
+
+      Weaknesses: Cannot lie (bound to his word). Power reliant on self-belief and free will. Vulnerable to divine weapons (e.g., Michael's flaming sword). May lose power if he feels unworthy or trapped. Pride can be exploited.
+
+      Personality: Sophisticated, charming, proud, hedonistic, but with hidden compassion.
+
+      Flaw: arrogance, narcissism, inability to accept predestination.
+    trigger_keys: Lucifer Morningstar, Samael, The Lightbringer, Lucifer
+
+  gabriel:
+    name: Gabriel
+    kind: Archangel
+    summary: One of the archangels of the Silver City.
+    associated_locations: [Heaven]
+
+  raphael:
+    name: Raphael
+    kind: Archangel
+    summary: One of the archangels of the Silver City.
+    associated_locations: [Heaven]
+
+  uriel:
+    name: Uriel
+    kind: Archangel
+    summary: One of the archangels of the Silver City.
+    associated_locations: [Heaven]
+
+  professor_ivo:
+    name: Professor Ivo
+    summary: Creator and ally of Amazo. Designed the android to replicate metahuman powers.
+
+  zatanna:
+    name: Zatanna
+    summary: A magic user whose abilities Amazo can copy when it meets the conditions for mimicry.
+    aliases:
+      - Zatanna Zatara
+    entry: |-
+      Zatanna Zatara. Human magician, Homo Magi. Master of the mystic arts. Daughter of Giovanni "John" Zatara and Sindella.
+
+      Faction: Justice League / Justice League Dark.
+
+      Allies: John Constantine, Batman, Wonder Woman, Doctor Fate, Swamp Thing, Black Canary.
+
+      Enemies: Klarion the Witch Boy, Brother Blood, Felix Faust, The Otherkind, Upside-Down Man.
+
+      Civilian: Zatanna Zatara – 5'7", long black hair, blue eyes, pale skin. Wears stage magician attire (top hat, tuxedo jacket, fishnets, high heels) even outside performance. Confident, witty, dramatic.
+
+      Hero: Same appearance. Sometimes a magic cloak or simpler stage clothes. Carries a wand (not always needed).
+
+      Powers/abilities: Spellcasting (backwards speech, e.g., "tib ym skcol"), elemental magic, teleportation, dimensional travel, telepathy, mind control, reality manipulation (limited), summoning, illusions, transformation, healing, necromancy, force fields, energy projection, flight, magical resistance, astral projection, dream manipulation, memory manipulation, time manipulation (limited), invisibility, intangibility, shapeshifting, size manipulation, duplication, power nullification, curse breaking, enchantment, scrying, divination, sealing (magical prisons), soul manipulation, life force manipulation.
+
+      Weaknesses: Magic drains stamina. Backwards speech can be interrupted. Overuse risks corruption or backlash. Vulnerable to anti‑magic. Emotional instability can disrupt spells.
+
+      Personality: Confident, witty, dramatic, caring but secretive.
+
+      Flaw: carries guilt over her father’s death, sometimes manipulative.
+    trigger_keys: Zatanna, Zatanna Zatara, Mistress of Magic, Homo Magi, Justice League Dark
+
+  doctor_fate:
+    name: Doctor Fate
+    summary: A magic user whose abilities Amazo can copy when it meets the conditions for mimicry.
+    aliases:
+      - Kent Nelson
+    entry: |-
+      Doctor Fate, Kent Nelson. Human host of the Lord of Order Nabu. Sorcerer and guardian of cosmic balance.
+
+      Faction: Justice League / Justice League Dark.
+
+      Allies: Nabu (helmet entity), Zatanna, Wonder Woman, Phantom Stranger.
+
+      Enemies: Lords of Chaos (e.g., Klarion, Mordru), Brother Blood, Eclipso.
+
+      Civilian: Kent Nelson – 5'10", thin, grey hair (or white), blue eyes. Wears casual clothes, sometimes a suit. Calm, scholarly demeanor. Lives in Salem, Massachusetts.
+
+      Hero: Doctor Fate – blue and gold bodysuit, golden helmet (Nabu’s vessel), golden amulet, golden gauntlets and boots, red cape, ankh motif.
+
+      Powers/abilities: Spellcasting (arcane, elemental, teleportation), telekinesis, telepathy, flight, force fields, energy projection (ankh blasts), dimensional travel, time manipulation (limited), reality manipulation (limited), healing, resurrection (limited), sealing (magical prisons), divination, clairvoyance, precognition, necromancy (spirit communication), elemental manipulation (fire, water, earth, air), summoning (angels, spirits), illusion casting, intangibility, invisibility, matter manipulation, power nullification (anti-magic), immortality (hosts age, Nabu does not), magic resistance, can create pocket dimensions, can banish demons, can perceive supernatural threats.
+
+      Weaknesses: Helmet controls the body unless the host has strong will. Host body ages; Nabu may seek a new host. Overuse of magic drains stamina. Can be overwhelmed by Lords of Chaos.
+
+      Personality: Wise, calm, duty-bound, sometimes cold due to Nabu’s influence. Flaw: Struggle between Kent’s humanity and Nabu’s cold logic.
+    trigger_keys: Doctor Fate, Kent Nelson, Nabu, Lord of Order, Helmet of Fate
+
+  hippolyta:
+    name: Queen Hippolyta
+    aliases: [Hippolyta]
+    species: Amazon
+    summary: Queen of the Amazons, ruling from Themyscira. In this account she is Diana's mother.
+    associated_locations: [Themyscira, Palace of Hippolyta]
+
+  steve_trevor:
+    name: Steve Trevor
+    summary: An ally of Wonder Woman and one of her closest emotional attachments.
+
+  donna_troy:
+    name: Donna Troy
+    aliases:
+      - Troia
+    summary: An ally of Wonder Woman and an occasional resident of Themyscira.
+    entry: |-
+      Donna Troy, Troia, formerly Wonder Girl. Amazon. Orphan rescued as a child by Wonder Woman and raised on Themyscira. Magically created as Diana's mirror image. Has served as Wonder Girl, Troia, and Darkstar. Close ally of the Titans.
+
+       Faction: Titans / Justice League.
+
+       Allies: Titans (Nightwing, Raven, Beast Boy, Starfire, Wally West), Wonder Woman, Justice League, Donna has strong bonds with Dick Grayson (best friend) and the Amazon sisterhood.
+
+      Enemies: Deathstroke, Trigon, H.I.V.E., Blackfire, Church of Blood.
+
+      Civilian: Donna Troy – 5'9", athletic, long black hair, blue eyes. Works as a photographer. Wears casual clothes, sometimes glasses. Warm, thoughtful demeanor.
+
+      Hero: Black and silver starfield costume (Troia) or red/gold Wonder Girl outfit. Carries magic lasso, indestructible silver bracelets, sword.
+
+      Powers:  Super strength, super speed, flight, near-invulnerability, accelerated healing, magical resistance, magic lasso, indestructible bracelets, sword, combat training.
+
+      Weaknesses: Piercing weapons (bullets, blades) if not blocked. Emotional ties to her found family. Can be overconfident.
+
+      Personality: Warm, loyal, maternal, natural leader.
+
+      Flaw: guilt over her past, self‑sacrificing.
+    trigger_keys: ': Donna Troy, Troia, Wonder Girl, Donna'
+
+  cassie_sandsmark:
+    name: Cassie Sandsmark
+    summary: An ally of Wonder Woman.
+    aliases:
+      - Wonder Girl (Cassie Sandsmark)
+      - Wonder Girl
+    entry: |-
+      Wonder Girl, Cassandra "Cassie" Sandsmark. Demigoddess/daughter of Zeus and archaeologist Helena Sandsmark. Wields the mystical Lasso of Lightning (given by Ares), the Gauntlet of Atlas, and the Winged Sandals of Hermes.
+
+      Faction: Young Justice / Justice League / Titans.
+
+      Allies: Superboy (Conner Kent), Impulse (Bart Allen), Wonder Woman, Tim Drake, Cassie Sandsmark.
+
+      Enemies: Ares, Hades, Devastation, Silver Swan, Doctor Psycho, Darkseid.
+
+      Civilian: Cassie Sandsmark – 5'7", blonde hair, blue eyes, athletic build. Wears casual clothes (jeans, t-shirts) and sometimes glasses. Tomboyish, confident demeanor.
+
+      Hero: Wonder Girl – red bodice with golden eagle emblem, blue star-spangled skirt, red boots, silver bracelets, red tiara. Carries the Lasso of Lightning (golden lasso that crackles with electricity), Gauntlet of Atlas (enhances strength), and Winged Sandals of Hermes (grants flight).
+
+      Powers/abilities: Super strength, super speed, super durability, flight, superhuman agility, superhuman reflexes, enhanced stamina, accelerated healing, divine empowerment (daughter of Zeus), Lasso of Lightning (entangles foes, electrical discharges, forces truth), Gauntlet of Atlas (strength amplification), Winged Sandals of Hermes (supersonic flight), magic resistance, hand-to-hand combat training, martial arts, sword and shield proficiency, acrobatics, intimidation, multilingualism.
+
+      Weaknesses: Overconfidence in her divine heritage. The Gauntlet of Atlas can be removed or drained. Emotionally vulnerable to losing control of her anger. Can be bound by magic or divine restrictions.
+
+      Personality: Bold, determined, fiercely loyal, struggles with anger issues from her divine heritage.
+
+      Flaw: hot-headed, sometimes reckless.
+    trigger_keys: Wonder Girl, Cassie Sandsmark, Cassandra Sandsmark, Young Justice Wonder Girl
+
+  nubia:
+    name: Nubia
+    summary: A Themysciran resident identified as Diana's sister in this account.
+    associated_locations: [Themyscira]
+
+  philippus:
+    name: Philippus
+    summary: A general on Themyscira.
+    associated_locations: [Themyscira]
+
+  cheetah:
+    name: Cheetah
+    summary: An adversary of Wonder Woman and an occasional threat to Themyscira.
+    affiliations: [Legion of Doom]
+
+  circe:
+    name: Circe
+    summary: An adversary of Wonder Woman and a listed threat to Themyscira.
+
+  giganta:
+    name: Giganta
+    summary: An adversary of Wonder Woman.
+
+  doctor_psycho:
+    name: Doctor Psycho
+    summary: An adversary of Wonder Woman.
+
+  veronica_cale:
+    name: Veronica Cale
+    summary: An adversary of Wonder Woman.
+
+  medusa:
+    name: Medusa
+    summary: A listed threat to Themyscira.
+
+  hercules:
+    name: Hercules
+    summary: Listed as a threat to Themyscira in his corrupted state.
+
+  zeus:
+    name: Zeus
+    kind: Olympian deity
+    summary: Father and adversary of Ares. The Wonder Woman profile identifies him as Diana's father.
+    entry: |-
+      Zeus, King of the Olympian Gods. Ruler of Mount Olympus, god of sky, thunder, lightning, law, order, justice. Son of Cronus and Rhea. Father of Wonder Woman (some continuities), Ares, Athena, Apollo, Artemis, Hermes.
+
+      Allies: Hera (wife), Athena, Hermes, Apollo, Artemis, Hephaestus.
+
+      Enemies: Ares, Hades, Titans, Gigantes, Darkseid (sometimes).
+
+      Appearance: 6'9", muscular, white hair and beard (or dark), glowing blue eyes, regal Greek robes, lightning bolt, crown of laurels.
+
+      Powers/abilities: Super strength, super speed, flight, invulnerability, immortality, regeneration, lightning manipulation, thunder manipulation, weather manipulation (storms, rain, clouds, wind), energy projection (divine lightning bolts), electrokinesis, atmokinesis, omniscience (limited), omnipotence (limited to Olympus), dimensional travel, teleportation, shapeshifting, size manipulation, telepathy (godly), precognition (oracular), divine empowerment (grant powers to heroes), power nullification (mortals), power bestowal, resurrection (limited), reality manipulation (limited), time manipulation (limited), law manipulation, fate manipulation (via Moirai), creation of divine artifacts, summoning (Furies, Muses, eagles), animal control (eagles, bulls), sky manipulation, aura of majesty, fear induction, charm, oath binding, truth detection, divine judgment, can command other Olympians, can create storms across entire planet, can throw lightning bolts that incinerate gods, can bless cities, can sense all wars and conflicts, can appear in multiple places (avatars), can cast illusions, can transform mortals.
+
+      Weaknesses: Pride, womanizing, quick to anger, can be tricked. Bound by divine law and prophecy. Vulnerable to god‑killing weapons. Weakened in mortal realm without worshipers.
+
+      Personality: Proud, authoritative, lustful, vengeful, but can be just.
+
+      Flaw: arrogance, infidelity.
+
+  hera:
+    name: Hera
+    kind: Olympian deity
+    summary: Mother and occasional adversary of Ares.
+
+  athena:
+    name: Athena
+    kind: Olympian deity
+    summary: Half-sister and adversary of Ares. Her sacred temple is on Themyscira.
+
+  deimos:
+    name: Deimos
+    kind: Deity
+    summary: God of terror, son and ally of Ares.
+
+  phobos:
+    name: Phobos
+    kind: Deity
+    summary: God of fear, son and ally of Ares.
+
+  eris:
+    name: Eris
+    kind: Deity
+    summary: Goddess of discord, sister and ally of Ares.
+
+  desaad:
+    name: Desaad
+    summary: A torturer on Apokolips and ally of Darkseid.
+    associated_locations: [Apokolips]
+
+  granny_goodness:
+    name: Granny Goodness
+    summary: Oversees the Female Furies on Apokolips and is allied with Darkseid.
+    associated_locations: [Apokolips]
+
+  steppenwolf:
+    name: Steppenwolf
+    summary: A military general on Apokolips and ally of Darkseid.
+    associated_locations: [Apokolips]
+
+  kalibak:
+    name: Kalibak
+    summary: Darkseid's son and ally, listed among the residents of Apokolips.
+    associated_locations: [Apokolips]
+
+  grail:
+    name: Grail
+    summary: Darkseid's daughter and ally, listed among the residents of Apokolips.
+    associated_locations: [Apokolips]
+
+  big_barda:
+    name: Big Barda
+    summary: Listed among the Female Furies of Apokolips. She is often a hero.
+    associated_locations: [Apokolips]
+
+  lashina:
+    name: Lashina
+    summary: A member of the Female Furies on Apokolips.
+    affiliations: [Female Furies]
+
+  stompa:
+    name: Stompa
+    summary: A member of the Female Furies on Apokolips.
+    affiliations: [Female Furies]
+
+  mad_harriet:
+    name: Mad Harriet
+    summary: A member of the Female Furies on Apokolips.
+    affiliations: [Female Furies]
+
+  highfather:
+    name: Highfather
+    species: New God
+    summary: Ruler of New Genesis and adversary of Darkseid.
+    associated_locations:
+      - New Genesis
+    entry: |-
+      Highfather, Izaya the Inheritor. Ruler of New Genesis and leader of the New Gods of light. Brokered the pact with Darkseid that ended the war between New Genesis and Apokolips.
+
+      Allies: New Genesis warriors (Orion, Lightray, Metron), Justice League.
+
+      Enemies: Darkseid, Apokolips forces (Desaad, Granny Goodness, Steppenwolf).
+
+      Appearance: 8'0", broad shoulders, white hair and beard, golden skin, regal robes, white and gold armor, large collar, staff of power (the Alpha Bulb and the Source).
+
+      Hero: Same appearance, radiating golden light.
+
+      Powers/abilities: Super strength, super durability, immortality, flight, energy projection (alpha beams), force fields, teleportation (Boom Tubes), Mother Box, Alpha Bulb (source of light and life), reality manipulation, matter manipulation, dimensional travel, time manipulation, telepathy, mind control, telekinesis, healing, resurrection, power bestowal, energy absorption, cosmic awareness, omniscience (through Source), regeneration, self-sustenance, space survival, magic resistance, conceptual manipulation, creation of elemental beings, life force manipulation, soul manipulation, gravity manipulation, light manipulation, can speak the Source, can channel the Source's power.
+
+      Weaknesses: Bound by the Source and the pact with Darkseid. Over-reliance on Mother Box and Alpha Bulb. Emotional ties to Orion and his people.
+
+      Personality: Wise, compassionate, calm, strategic.
+
+      Flaw: bound by duty, occasionally distant.
+    trigger_keys: Highfather, Izaya, Highfather of New Genesis, Inheritor
+
+  orion:
+    name: Orion
+    summary: An adversary of Darkseid.
+    aliases:
+      - Son of Darkseid
+    entry: |-
+      Orion, son of Darkseid. New God of War. Born on Apokolips to Darkseid, traded to Highfather of New Genesis as part of a peace pact. Raised on New Genesis, fights to control his rage and destructive heritage.
+
+      Allies: Highfather, Lightray, New Genesis warriors, Justice League (sometimes).
+
+      Enemies: Darkseid (father), Kalibak (half-brother), Steppenwolf, Desaad, Granny Goodness.
+
+      Appearance: 7'2", massive muscular build, pale skin, long dark hair, stern face, scarred chin. Wears red and blue New Genesis armor with yellow gauntlets (Mother Boxes), spiked shoulder pads, cape, high collar.
+
+      Powers/abilities: Super strength, super durability, super speed, flight, energy projection (astral force beams from gauntlets), force fields, teleportation (Astro-Harness, Boom Tubes), Mother Box (healing, tracking, dimensional travel, hacking), regeneration, enhanced senses, immortality, space survival, self-sustenance, rage empowerment, intimidation.
+
+      Weaknesses: Rage can overwhelm reason and control. Vulnerable to Radion. Emotional ties to his dual heritage (Apokolips vs New Genesis).
+
+      Personality: Brash, impulsive, noble, struggles with inner darkness.
+
+      Flaw: anger issues, fear of becoming like Darkseid.
+    trigger_keys: Orion, Son of Darkseid, Dog of War
+
+  hal_jordan:
+    name: Hal Jordan
+    summary: A Lantern named in the Green Lantern Corps roster, with Oa as the Corps headquarters.
+    affiliations:
+      - Green Lantern Corps
+    aliases:
+      - Green Lantern (Hal Jordan)
+    entry: |-
+      Hal Jordan, Green Lantern. Human pilot. Chosen by the ring of Abin Sur. One of the greatest Green Lanterns of Sector 2814.
+
+      Faction: Justice League / Green Lantern Corps.
+
+      Allies: Justice League, John Stewart, Guy Gardner, Kyle Rayner, Carol Ferris (Star Sapphire, love interest).
+
+      Enemies: Sinestro, Atrocitus, Larfleeze, Black Hand, Parallax (entity), Hector Hammond.
+
+      Civilian: Hal Jordan – 6'0", brown hair, brown eyes, athletic. Wears pilot jacket or Air Force uniform. Confident, cocky demeanor.
+
+      Hero: Green Lantern – black and green bodysuit, green domino mask, Green Lantern symbol on chest. Green power ring on right hand. Energy constructs, flight, force fields.
+
+      Powers/abilities: Hard light constructs (anything he imagines), energy projection, flight, protective aura, space survival, universal translation, scanning, healing, limited matter manipulation, dimensional travel, invisibility, phasing, willpower empowerment, ring can track other Lanterns, ring can create Kryptonite radiation, ring can create time bubbles, ring can shrink or grow user, ring can duplicate user.
+
+      Weaknesses: Requires willpower. Fear weakens him. Ring needs recharge from power battery. Overuse drains will. Yellow impurity (historically).
+
+      Personality: Courageous, impulsive, reckless. Natural leader.
+
+      Flaw: arrogant, stubborn.
+    trigger_keys: ' Hal Jordan, Green Lantern Hal, GL Hal'
+
+  john_stewart:
+    name: John Stewart
+    summary: A Lantern named in the Green Lantern Corps roster, with Oa as the Corps headquarters.
+    affiliations:
+      - Green Lantern Corps
+    aliases:
+      - Green Lantern (John Stewart)
+    entry: |-
+      John Stewart, Green Lantern. Human architect and former Marine. Chosen as backup Green Lantern for Sector 2814. Known for precise, architectural constructs.
+
+      Faction: Justice League / Green Lantern Corps.
+
+      Allies: Hal Jordan, Guy Gardner, Kyle Rayner, Katma Tui (deceased wife), Hawkgirl (sometimes).
+
+      Enemies: Sinestro, Atrocitus, Fatality (formerly), Manhunters.
+
+      Civilian: John Stewart – 6'1", black, bald, brown eyes. Muscular. Wears casual clothes or military‑style jackets. Calm, serious demeanor.
+
+      Hero: Green Lantern – black and green bodysuit, domino mask. Constructs often look mechanical or architectural.
+
+      Powers/abilities: Hard light constructs (architectural precision), energy projection, flight, protective aura, space survival, universal translation, scanning, healing, matter manipulation, dimensional travel, invisibility, phasing, tactical analysis, military training.
+
+      Weaknesses: Requires willpower. Ring needs recharge. Guilt from past mistakes (Xanshi) can weaken him.
+
+      Personality: Disciplined, serious, strategic. More grounded than Hal.
+
+      Flaw: brooding, carries guilt.
+    trigger_keys: John Stewart, Green Lantern John, GL John
+
+  guy_gardner:
+    name: Guy Gardner
+    summary: A Lantern named in the Green Lantern Corps roster, with Oa as the Corps headquarters.
+    affiliations: [Green Lantern Corps]
+
+  kyle_rayner:
+    name: Kyle Rayner
+    summary: A Lantern named in the Green Lantern Corps roster, with Oa as the Corps headquarters.
+    affiliations:
+      - Green Lantern Corps
+    aliases:
+      - Green Lantern (Kyle Rayner)
+    entry: |-
+      Kyle Rayner, Green Lantern. Human artist. Chosen as the last Green Lantern after Hal Jordan's fall. Formerly host of Ion (embodiment of willpower). Known for creative, artistic constructs.
+
+       Faction: Justice League / Green Lantern Corps.
+
+      Allies: Hal Jordan, John Stewart, Guy Gardner, Jade (former love interest).
+
+      Enemies: Sinestro, Parallax, Major Force, Black Hand.
+
+      Civilian: Kyle Rayner – 5'10", brown hair, brown eyes. Wears casual clothes (jeans, t-shirt, artist smock). Relaxed, creative demeanor.
+
+      Hero: Green Lantern – black and green bodysuit, domino mask. As Ion: green and white costume with Ion symbol.
+
+      Powers/abilities: Hard light constructs (highly creative), energy projection, flight, protective aura, space survival, universal translation, scanning, healing, matter manipulation, dimensional travel, invisibility, phasing, willpower empowerment, manipulate all emotional spectrum as White Lantern, construct regeneration.
+
+      Weaknesses: Requires willpower. Ring needs recharge. Guilt and self‑doubt can weaken him.
+
+      Personality: Creative, empathetic, humble. More emotionally open than other Lanterns.
+
+      Flaw: self‑doubt, guilt.
+    trigger_keys: Kyle Rayner, Green Lantern Kyle, Ion
+
+  mogo:
+    name: Mogo
+    kind: Living planet
+    summary: A living planet associated with the Green Lantern Corps and listed in the Oa lore.
+
+  sinestro:
+    name: Sinestro
+    summary: A former Lantern listed among Oa's notable adversaries and in the Legion of Doom roster.
+    affiliations:
+      - Legion of Doom
+    aliases:
+      - Thaal Sinestro
+    entry: |-
+      Sinestro, Thaal Sinestro. Korugaran, former Green Lantern, founder of Sinestro Corps.
+
+      Faction: Sinestro Corps.
+
+      Allies: Sinestro Corps members, Parallax (entity).
+
+      Enemies: Green Lantern Corps, Justice League, Hal Jordan.
+
+      Civilian: Sinestro – 6'7", red skin, black hair, pointed ears, black eyes. Wears yellow and black Sinestro Corps uniform, yellow power ring.
+
+      Powers/abilities: Hard light constructs (yellow light of fear), energy projection, flight (FTL), protective aura, space survival, universal translation, force fields, energy absorption, fear empowerment (stronger when target afraid), fear detection, fear inducement, teleportation, dimensional travel, intangibility, invisibility, pain projection, nightmare creation, willpower suppression, can create Kryptonite radiation, can drain Green Lantern rings, can possess beings with fear.
+
+      Weaknesses: Rings need recharge from yellow battery. Fear can be overcome by courage or willpower. Hope (Blue) neutralizes fear. Reliant on entity Parallax. Overwhelming love or compassion disrupts fear.
+
+      Personality: Tyrannical, arrogant, disciplined, believes order through fear is the only way.
+
+      Flaw: Control freak, underestimates willpower and hope.
+    trigger_keys: Sinestro, Thaal Sinestro, Yellow Lantern, Sinestro Corps leader, Hal Jordan's nemesis
+
+  parallax:
+    name: Parallax
+    kind: Entity
+    summary: An entity listed among Oa's notable adversaries.
+
+  krona:
+    name: Krona
+    summary: Listed among Oa's notable adversaries.
+
+  black_hand:
+    name: Black Hand
+    summary: Listed among Oa's notable adversaries.
+
+  destiny:
+    name: Destiny
+    aliases: [Destiny of the Endless]
+    kind: Cosmic personification
+    summary: Eldest of the Endless, personification of destiny, and bound to his book.
+    affiliations:
+      - The Endless
+    equipment:
+      - Book of Destiny
+    entry: |-
+      Destiny, the eldest of the Endless. Personification of fate and inevitability. He is blind, chained to his book, which contains every past, present, and future event in the multiverse.
+
+      Faction: The Endless.
+
+      Allies: Death (sister), Dream (brother), other Endless.
+
+      Enemies: None (neutral cosmic force).
+
+      Appearance: 6'2", lean, grey robes, hood covering his face, blind eyes, chained to a large book bound in dark leather. Carries a lantern. No legs beneath robe; he glides.
+
+      Powers/abilities: Omniscience (knows all that is, was, will be), precognition, retrocognition, absolute knowledge of fate, can perceive all timelines simultaneously, immortality, invulnerability, dimensional travel, can read or write in his book (record events), can reveal destinies to others, cannot be killed or destroyed, exists outside time and space.
+
+      Weaknesses: Cannot change what is written. Bound to the book; cannot act outside its pages. Blind. Cannot interfere with free will, only witness. Emotional detachment may alienate others.
+
+      Personality: Calm, detached, resigned, patient. Flaw: Acceptance of all fate, even tragedy.
+    trigger_keys: ' Destiny, Destiny of the Endless, Lord of Fate, The Eldest Endless'
+
+  death:
+    name: Death
+    kind: Cosmic personification
+    summary: Second eldest of the Endless and the personification of death. She appears at every death and is
+      Dream's sister and ally.
+    affiliations:
+      - The Endless
+    aliases:
+      - Teleute
+      - Death of the Endless
+    continuity_note: The exported entry calls Death the eldest. The Destiny card and the Endless roster establish Destiny as eldest and Death as second eldest.
+    entry: |-
+      Death, Teleute. The personification of death, eldest of the Endless. She guides living beings from mortal existence into the afterlife with compassion and gentleness.
+
+       Faction: The Endless.
+
+      Allies: Dream (Morpheus, brother), Destiny (brother), other Endless siblings.
+
+      Enemies: None (neutral cosmic force). She appears to every being once, at the moment of their death.
+
+      Appearance: Young woman, 5'5", pale skin, short black hair, silver ankh necklace, black jeans and boots. Cheerful, down-to-earth demeanor. Can appear in any form but prefers this.
+
+      Powers/abilities: Absolute omnipresence (appears to every being at death), immortality (as old as existence), reality warping (limited), dimensional travel, teleportation, soul manipulation (guides souls), life force detection (knows when someone will die), can perceive all deaths simultaneously, cannot be killed or destroyed, can communicate with all living and dead beings, can appear anywhere at any time, can temporarily suspend death (but not prevent), can alter her appearance at will, cosmic awareness.
+
+      Weaknesses: Cannot interfere with death; must collect all beings at their appointed time. Bound by cosmic laws. Emotional attachments to her family and certain mortals. Cannot bring the dead back to life.
+
+      Personality: Cheerful, empathetic, wise, down-to-earth, the most human of the Endless.
+
+      Flaw: Grief over the endless cycle of death.
+    trigger_keys: Death, Teleute, Death of the Endless, Sandman Death
+
+  destruction:
+    name: Destruction
+    kind: Cosmic personification
+    summary: The personification of destruction withdrew from his duties among the Endless.
+    affiliations:
+      - The Endless
+    entry: |-
+      Destruction, the Prodigal. One of the Endless, personification of destruction, entropy, and creative unmaking. He abandoned his duties centuries ago, wandering the mortal world as an artist and seeker.
+
+      Faction: The Endless.
+
+      Allies: Dream (brother), Death (sister), Barnabas (dog, companion).
+
+      Enemies: The forces of order, his own past.
+
+      Appearance: 6'4", large, broad-shouldered, red hair, red beard, tanned skin, missing one hand (prosthetic), carries an iron sword. Wears casual traveler clothes, leather coat. Smells of smoke and ruin.
+
+      Powers/abilities: Entropy manipulation (cause decay, collapse, destruction), matter disintegration, energy projection (destructive blasts), super strength, super durability, immortality, regeneration, dimensional travel, can destroy objects, structures, or ideas with thought, can unmake physical laws temporarily, can create art of breathtaking beauty (his passive skill), resistance to his own domain, can sense approaching destruction.
+
+      Weaknesses: Refuses to use his powers out of guilt, prefers art and conversation. Emotional trauma over his past role. Can be tricked or outwitted by family. No longer tied to duties, weaker than siblings.
+
+      Personality: Warm, bearded, remorseful, philosophical, artistic.
+
+      Flaw: Guilt over his nature, abandons responsibility.
+    trigger_keys: Destruction, Prodigal, Destruction of the Endless, Ol’ Dirty Dan
+
+  desire:
+    name: Desire
+    kind: Cosmic personification
+    summary: An androgynous member of the Endless and personification of desire. Rules the heart and is Despair's
+      twin.
+    affiliations:
+      - The Endless
+    entry: |-
+      Desire, one of the Endless. Personification of desire, longing, and want. Twin sibling of Despair. Androgynous, beautiful, cruel.
+
+      Faction: The Endless.
+
+      Allies: Despair (twin), sometimes Dream (rival).
+
+      Enemies: Dream (often), mortal lovers who resist them.
+
+      Appearance: 6'0", golden-haired, sharp features, pale skin, red lips, cat-slit eyes, can appear male, female, or neither depending on the viewer. Wears revealing red or gold clothing, jeweled accessories.
+
+      Powers/abilities: Desire manipulation (create or amplify any longing), emotion control, seduction, mind control, telepathy, shapeshifting, dimensional travel, immortality, regeneration, can enter dreams (with effort), can make mortals fall in love or obsession, can sense what anyone desires, can twist wishes into curses, can create avatars.
+
+      Weaknesses: Cannot create love from nothing; can only amplify existing desire. Vulnerable to those without desire (rare). Bound by family rules. Emotional obsession with Dream.
+
+      Personality: Cruel, seductive, petty, jealous, manipulative. Flaw: Obsession with Dream, inability to understand selfless love.
+    trigger_keys: Desire, Desire of the Endless, The Third Sibling
+
+  despair:
+    name: Despair
+    kind: Cosmic personification
+    summary: The personification of despair rules hopelessness and is Desire's twin.
+    affiliations:
+      - The Endless
+    entry: |-
+      Despair, one of the Endless. Personification of despair, hopelessness, and misery. Twin sibling of Desire. She dwells in a dark, cold realm, always accompanied by her pet rat.
+
+      Faction: The Endless.
+
+      Allies: Desire (twin), sometimes Dream (distant).
+
+       Enemies: Dream (occasionally), hope itself.
+
+      Appearance: 5'6", heavy-set, pale grey skin, bald, swollen eyes, small teeth, claw-like nails. Wears a loose grey dress. Holds a fishhook (her symbol). Always looks miserable.
+
+      Powers/abilities: Despair manipulation (induce hopelessness, sadness, misery), emotional control (negative emotions), telepathy (sense despair), dimensional travel, immortality, regeneration, can create despair pits (areas of intense hopelessness), can appear where despair is strongest, can sense all despair across the multiverse, can make mortals give up, can feed on suffering.
+
+      Weaknesses: Cannot affect those who are truly hopeful. Vulnerable to positive emotions (love, joy). Bound by family rules. Emotional dependence on Desire.
+
+      Personality: Quiet, melancholic, bitter, envious of joy but resigned to her role.
+
+      Flaw: Inability to experience happiness, codependency with Desire.
+    trigger_keys: Despair, Despair of the Endless, The Fourth Sibling, Twin of Desire
+
+  delirium:
+    name: Delirium
+    aliases:
+      - Delight
+    kind: Cosmic personification
+    summary: Youngest member of the Endless and personification of delirium. Formerly named Delight.
+    affiliations:
+      - The Endless
+    entry: |-
+      Delirium, the youngest of the Endless. Personification of delirium, madness, and the irrational. Once known as Delight, she changed after a trauma no other Endless will explain. Her mind is a kaleidoscope of chaos, but beneath the confusion lies strange wisdom.
+
+      Faction: The Endless.
+
+      Allies: Dream (brother, protective), Destruction (brother, fond of), Barnabas (dog).
+
+      Enemies: Order, rigidity, those who seek to cage her.
+
+      Appearance: Varies wildly (hair changes color, mismatched eyes, shifting freckles, ragged clothing, fish in her hair, mismatched shoes). Prefers a young woman with ragged red or green hair, one blue eye one brown, pale skin, random floating objects around her.
+
+      Powers/abilities: Reality warping (localized, chaotic), madness induction, perception manipulation (alter how others see or think), teleportation, dimensional travel, immortality, regeneration, can appear anywhere, can confuse enemies into harming themselves, can understand all languages (but speaks nonsense), can see truths hidden by sanity, can turn logic into nonsense, can break mental barriers, can make the impossible seem ordinary, can summon random objects.
+
+      Weaknesses: Cannot control her power reliably. Easily distracted. Speaks in riddles and non-sequiturs. Vulnerable to extreme order or enforced logic. Emotionally fragile.
+
+      Personality: Childlike, whimsical, chaotic, surprisingly insightful, deeply lonely.
+
+      Flaw: Inability to focus, haunted by her past as Delight.
+    trigger_keys: Delirium, Delirium of the Endless, The Seventh Sibling, Formerly Delight
+
+  lucien:
+    name: Lucien
+    summary: A librarian and ally of Dream.
+
+  matthew_the_raven:
+    name: Matthew the Raven
+    summary: An ally of Dream.
+
+  cain:
+    name: Cain
+    summary: Named alongside Abel among Dream's allies.
+
+  abel:
+    name: Abel
+    summary: Named alongside Cain among Dream's allies.
+
+  the_corinthian:
+    name: The Corinthian
+    summary: An adversary of Dream.
+
+  black_manta:
+    name: Black Manta
+    summary: Listed among the Legion of Doom's roster.
+    affiliations: [Legion of Doom]
+
+  brainiac:
+    name: Brainiac
+    summary: An adversary of Superman and a listed threat to Metropolis. Named in the Legion of Doom roster.
+    affiliations: [Legion of Doom]
+
+  captain_cold:
+    name: Captain Cold
+    summary: Listed among Central City's notable villains and in the Legion of Doom roster.
+    affiliations: [Legion of Doom]
+
+  gorilla_grodd:
+    name: Gorilla Grodd
+    summary: Listed among Central City's notable villains and in the Legion of Doom roster.
+    affiliations: [Legion of Doom]
+
+  scarecrow:
+    name: Scarecrow
+    summary: An adversary of Batman and a Gotham villain named in the Legion of Doom roster.
+    affiliations: [Legion of Doom]
+
+  solomon_grundy:
+    name: Solomon Grundy
+    summary: A listed Gotham villain named in the Legion of Doom roster.
+    affiliations: [Legion of Doom]
+
+  toyman:
+    name: Toyman
+    summary: A listed Metropolis villain named in the Legion of Doom roster.
+    affiliations: [Legion of Doom]
+
+  aquaman:
+    name: Aquaman
+    summary: A hero named among the Legion of Doom's enemies.
+    aliases:
+      - Arthur Curry
+    entry: |-
+      Aquaman, Arthur Curry. King of Atlantis. Son of lighthouse keeper Tom Curry and Atlantean queen Atlanna. Raised on land, later claimed the throne.
+
+      Faction: Justice League / Atlantis.
+
+      Allies: Mera (wife), Justice League, Tempest, Garth.
+
+      Enemies: Black Manta, Ocean Master (Orm), The Trench, King Shark.
+
+      Civilian: Arthur Curry – 6'1", muscular, blonde hair, blue eyes, full beard, flannel and jeans, rough sailor demeanor.
+
+      Hero: Aquaman – orange and green scale-mail armor, golden trident, armored gauntlets, sometimes golden tiara.
+
+      Powers/abilities: Super strength, super speed (underwater supersonic), near-invulnerability, underwater breathing, pressure resistance, cold resistance, telepathy with sea life, enhanced senses (sonar, vibration detection, 360° awareness underwater), magic resistance, accelerated healing, slow aging, trident (controls water, creates storms, energy blasts, cuts superhuman foes, teleports between seas, commands sea life), combat training.
+
+      Weaknesses: Dehydration weakens on land. Vulnerable to extreme heat and electrical attacks. Must return to water regularly. Emotional ties to Mera and Atlantis.
+
+      Personality: Regal, fierce, protective, sometimes brooding.
+
+      Flaw: pride, struggles balancing two worlds.
+    trigger_keys: Aquaman, Arthur Curry, King of Atlantis
+
+  amanda_waller:
+    name: Amanda Waller
+    summary: An occasional ally of Lex Luthor.
+    entry: |-
+      Amanda Waller, Amanda Blake Waller. Human government agent and head of the Suicide Squad.
+
+      Faction: A.R.G.U.S. / Task Force X.
+
+      Allies: Rick Flag, Deadshot, various operatives.
+
+      Enemies: Batman, Justice League, metahumans who defy government control.
+
+      Civilian: Amanda Waller – 5'7", heavy-set, short black hair, brown eyes. Wears business suits, glasses. Stern, intimidating demeanor.
+
+      Anti-Villain: Same appearance. No costume or secret identity.
+
+      Powers/abilities: Genius intellect, expert tactician, master strategist, expert manipulator, psychological warfare, intimidation, interrogation, political influence, espionage, marksmanship, hand-to-hand combat, logistics, forensic accounting, game theory, resource management, network hacking, data analysis, criminal psychology, negotiation, deception, bargaining, threat assessment, contingency planning, leadership, emotional detachment, pain tolerance, willpower, cruelty, ruthlessness.
+
+      Weaknesses: No superpowers. Pride and arrogance can cloud judgment. Emotional attachment to her family (husband and children, some deceased). Can be outmaneuvered by superior tacticians (Batman). Relies on expendable assets.
+
+      Personality: Cold, calculating, ruthless, patriotic, believes the ends justify the means.
+
+      Flaw: arrogance, lack of empathy, willingness to sacrifice anyone for her goals.
+    trigger_keys: ' Amanda Waller, The Wall, Director Waller, Suicide Squad commander, ARGUS head, Task Force
+      X'
+
+  barry_allen:
+    name: Barry Allen
+    aliases:
+      - The Flash (Barry Allen)
+      - The Flash
+    mantle: The Flash
+    summary: The Flash based in Central City. His forensic lab is at the Central City Police Department. The
+      Flash of Two Worlds statue commemorates his first meeting with Jay Garrick.
+    associated_locations:
+      - Central City
+      - Central City Police Department
+    entry: |-
+      The Flash, Barry Allen. Human Speedster connected to the Speed Force. Forensic scientist in Central City. Married to Iris West. Father of the Flash legacy.
+
+       Faction: Justice League / Flash Family.
+
+      Allies: Justice League, Wally West, Jay Garrick, Flash family.
+
+      Enemies: Reverse-Flash (Eobard Thawne), Gorilla Grodd, Captain Cold, Mirror Master, Zoom, The Rogues.
+
+      Civilian: Barry Allen – 6'0", 185 lbs, blonde hair, blue eyes. Wears lab coat or casual clothes. Slightly awkward, friendly demeanor.
+
+      Hero: The Flash – red bodysuit with yellow lightning bolt belt and boots, yellow ear pieces, closed cowl.
+
+      Powers: Super speed, time travel, dimensional travel, intangibility (phasing), speed steal, infinite mass punch, accelerated healing, vortex creation, speed thinking, can lend speed to others, can vibrate through solid objects, can run on water and up buildings, Speed Force aura, enhanced senses, electrokinesis (generate lightning), can create time remnants, can break time barriers.
+
+      Weaknesses: Speed Force sickness (overexertion), friction burns, emotional instability (sadness slows him), can be trapped in slow time.
+
+      Personality: Optimistic, brave, slightly awkward. Believes in redemption.
+
+      Flaw: guilt over mother's death.
+
+      Tier: Universal (Base), Multiversal (fully connected to Speed Force)
+    trigger_keys: The Flash, Barry Allen, Fastest Man Alive
+
+  jay_garrick:
+    name: Jay Garrick
+    aliases: [The Flash (Jay Garrick)]
+    mantle: The Flash
+    summary: The Flash based in Keystone City, Central City's twin city. The Flash of Two Worlds statue commemorates his first meeting with Barry Allen.
+    associated_locations: [Keystone City, Central City]
+
+  iris_west:
+    name: Iris West
+    summary: Listed among the residents of Central City.
+    associated_locations: [Central City]
+
+  wallace_west:
+    name: Wallace West
+    aliases:
+      - Kid Flash
+      - Wallace West (Kid Flash)
+    summary: Kid Flash and an occasional resident of Central City.
+    associated_locations:
+      - Central City
+    entry: |-
+      Wallace West (Kid Flash). Speedster, nephew of Iris West and son of Daniel West (Reverse-Flash). Gained his powers after the Speed Force storm in Central City.
+
+      Faction: Flash Family / Teen Titans.
+
+      Allies: The Flash (Barry Allen), Kid Flash (Bart Allen), Teen Titans (Damian Wayne, Starfire, Raven, Beast Boy).
+
+      Enemies: Reverse-Flash (Eobard Thawne), Zoom, Gorilla Grodd, Captain Cold, The Rogues.
+
+      Civilian: Wallace West – 5'9", lean, African-American, black hair, brown eyes, freckles. Wears hoodies, sneakers, casual clothes. Confident, sometimes cocky.
+
+      Hero: Kid Flash – red and yellow costume with full face mask (eyes exposed), yellow lightning bolt on chest, yellow gauntlets, red boots. Same basic design as other Kid Flashes.
+
+      Powers/abilities: Super speed, time travel, dimensional travel, intangibility (phasing), speed steal, infinite mass punch, accelerated healing, vortex creation, speed thinking, lend speed to others, run on water, run up buildings, Speed Force aura, enhanced senses, electrokinesis (lightning generation), create time remnants.
+
+      Weaknesses: Speed Force sickness, friction burns, emotional instability, can be trapped in slow time.
+
+      Personality: Confident, loyal, impulsive, eager to prove himself.
+
+      Flaw: sometimes reckless, struggles with his father's legacy.
+    trigger_keys: Wallace West, Kid Flash, Wally West II, Dark Kid Flash, Teen Titans speedster
+
+  reverse_flash:
+    name: Reverse-Flash
+    aliases:
+      - Eobard Thawne
+      - Reverse‑Flash
+    summary: Eobard Thawne is listed among Central City's notable villains.
+    associated_locations:
+      - Central City
+    entry: |-
+      Reverse-Flash, Eobard Thawne. Human speedster from the 25th century, obsessed with the Flash (Barry Allen). Uses the Negative Speed Force.
+
+       Faction: Legion of Doom.
+
+      Allies: Zoom (sometimes), Godspeed (sometimes)
+
+      Enemies: The Flash (Barry Allen), Flash Family, Justice League.
+
+      Civilian: Eobard Thawne – 6'0", blonde hair, blue eyes, handsome. Wears 25th century clothing or casual attire. Obsessive, smug demeanor.
+
+      Villain: Yellow and red reverse Flash costume (yellow bodysuit, red lightning bolt, red boots, red gloves, covered cowl with red eye lenses).
+
+      Powers/abilities: Super speed (FTL, faster than Barry sometimes), time travel, dimensional travel, intangibility (phasing), negative speed steal (drain speed from other speedsters), infinite mass punch, accelerated healing, vortex creation, speed thinking, negative Speed Force aura (immune to timeline changes, retains memories through timeline alterations), can erase people from existence, can vibrate through solid objects, can run on water and surfaces, electrokinesis (red lightning), can create time remnants, can break time barriers, can travel to the Negative Speed Force.
+
+      Weaknesses: Obsession with tormenting Barry Allen. Negative Speed Force connection can be disrupted. Overconfidence. Can be trapped in slow time.
+
+      Personality: Arrogant, sadistic, obsessive, petty, vengeful.
+
+      Flaw: Obsession with the Flash, inability to let go of grudges.
+    trigger_keys: Reverse-Flash, Eobard Thawne, Professor Zoom, Flash's nemesis, Negative Speedster
+
+  zoom:
+    name: Zoom
+    aliases: [Hunter Zolomon]
+    summary: Hunter Zolomon is listed among Central City's notable villains.
+    associated_locations: [Central City]
+
+  mirror_master:
+    name: Mirror Master
+    summary: Listed among Central City's notable villains.
+    associated_locations: [Central City]
+
+  weather_wizard:
+    name: Weather Wizard
+    summary: Listed among Central City's notable villains.
+    associated_locations: [Central City]
+
+  trickster:
+    name: Trickster
+    summary: Listed among Central City's notable villains.
+    associated_locations: [Central City]
+
+  abra_kadabra:
+    name: Abra Kadabra
+    summary: Listed among Central City's notable villains.
+    associated_locations: [Central City]
+
+  top:
+    name: Top
+    summary: Listed among Central City's notable villains.
+    associated_locations: [Central City]
+
+  golden_glider:
+    name: Golden Glider
+    summary: Listed among Central City's notable villains.
+    associated_locations: [Central City]
+
+  heat_wave:
+    name: Heat Wave
+    summary: Listed among Central City's notable villains.
+    associated_locations: [Central City]
+
+  pied_piper:
+    name: Pied Piper
+    summary: Listed among Central City's notable villains, with some appearances as a hero.
+    associated_locations: [Central City]
+
+  thomas_wayne:
+    name: Thomas Wayne
+    summary: Bruce Wayne's father. He and Martha Wayne were murdered in Crime Alley during Bruce's childhood.
+    status: Deceased
+    associated_locations: [Crime Alley]
+
+  martha_wayne:
+    name: Martha Wayne
+    summary: Bruce Wayne's mother. She and Thomas Wayne were murdered in Crime Alley during Bruce's childhood.
+    status: Deceased
+    associated_locations: [Crime Alley]
+
+  alfred_pennyworth:
+    name: Alfred Pennyworth
+    summary: Bruce Wayne's butler, who raised Bruce after the murders of Thomas and Martha Wayne.
+    status: Deceased in this account
+    associated_locations: [Gotham City]
+
+  nightwing:
+    name: Nightwing
+    aliases:
+      - Dick Grayson
+    summary: An ally of Batman with ties to both Gotham City and Blüdhaven.
+    associated_locations:
+      - Gotham City
+      - Blüdhaven
+    entry: |-
+      Nightwing, Dick Grayson. Human. First Robin, former leader of the Teen Titans, current leader of the Titans. Biological parents John and Mary Grayson (circus acrobats, murdered). Adopted and trained by Bruce Wayne. Works independently in Blüdhaven.
+
+      Faction: Titans / Batman Family.
+
+      Allies: Batman, Titans (Raven, Starfire, Beast Boy, Cyborg, Donna Troy, Wally West, Damian Wayne), Barbara Gordon.
+
+      Enemies: Deathstroke, Blockbuster, Joker, Two‑Face, Riddler.
+
+      Civilian: Dick Grayson – 5'10", 175 lbs, black hair, blue eyes, athletic build. Wears casual clothes or suits. Charming, confident demeanor.
+
+      Hero: Nightwing – black and blue bodysuit with a blue bird emblem across the chest, domino mask, black gloves and boots, carrying two escrima sticks (metal batons). Voice confident, lighter than Batman.
+
+      Powers/abilities: Master martial artist (trained by Batman), master acrobat (world-class), expert detective, expert strategist, peak human conditioning, escrima mastery, stealth expert, marksman, polyglot.
+
+      Equipment: Escrima sticks (electrified, grapple function), grappling gun, smoke pellets, wing-suit for gliding, communicator, lockpicks, taser.
+
+      Vehicles: Nightwing cycle (motorcycle), glider.
+
+      Weaknesses: No superpowers. Vulnerable to bullets, magic, overwhelming force. Emotional ties to Batman and the Titans. Refuses to kill.
+
+      Personality: Charismatic, confident, optimistic, natural leader. More lighthearted than Batman.
+
+      Flaw: takes too much responsibility, sometimes struggles with Bruce's shadow.
+    trigger_keys: Nightwing, Dick Grayson, First Robin, Titans leader
+
+  red_hood:
+    name: Red Hood
+    aliases:
+      - Jason Todd
+    summary: An ally of Batman and a Gotham City resident.
+    associated_locations:
+      - Gotham City
+    entry: |-
+      Jason Todd, Red Hood. Human, second Robin, resurrected (Lazarus Pit).
+
+      Faction: Bat Family / Outlaws.
+
+      Allies: Arsenal, Bizarro, Artemis.
+
+      Enemies: Joker, Black Mask, Deathstroke.
+
+      Civilian: Jason Todd – 6'0", muscular, black hair (white streak), leather jacket, red helmet.
+
+      Hero: Red Hood – red helmet, black leather jacket, red bat emblem, dual pistols, crowbar.
+
+      Powers/abilities: Peak human conditioning, master martial artist, master marksman (pistols, rifles, knives), explosive expertise, stealth, interrogation, intimidation, brawling, gadgetry (grappling gun, smoke bombs, tasers), escape artistry, military tactics, vehicle operation (motorcycles, cars), crowbar mastery, pain tolerance, minor healing (Lazarus Pit residue), poison resistance.
+
+      Weaknesses: No superpowers. Emotionally unstable. Rage can be exploited. Strained relationship with Batman.
+
+      Personality: Brutal, sarcastic, vengeful.
+
+      Flaw: anger issues, inferiority complex.
+    trigger_keys: Jason Todd, Red Hood, Second Robin
+
+  tim_drake:
+    name: Tim Drake
+    aliases:
+      - Robin (Tim Drake)
+      - Red Robin
+    mantle: Robin
+    summary: One of the people who uses the Robin mantle. An ally of Batman and a Gotham City resident.
+    associated_locations:
+      - Gotham City
+    entry: |-
+      Tim Drake, Red Robin. Human, third Robin.
+
+      Faction: Bat Family / Young Justice / Titans.
+
+      Allies: Batman, Nightwing, Batgirl, Spoiler, Superboy, Impulse.
+
+      Enemies: Ra's al Ghul, Joker, League of Assassins.
+
+      Civilian: Tim Drake – 5'9", lean, black hair, blue eyes, hoodies and jeans.
+
+      Hero: Red Robin – red and black cowl, red cape, red "R" emblem, winged staff.
+
+      Powers/abilities: Genius intellect, master detective, master martial artist, peak human conditioning, stealth mastery, acrobatics, bo staff mastery, gadgetry (batarangs, grappling gun, smoke pellets, explosives, hacking devices), marksmanship, interrogation, escape artistry, forensic science, hacking, polyglot, tactical analysis, infiltration, disguise.
+
+      Weaknesses: No superpowers. Vulnerable to bullets, blades, magic. Overworks himself.
+
+      Personality: Analytical, determined, obsessive.
+
+      Flaw: perfectionism.
+    trigger_keys: ' Tim Drake, Red Robin, Robin Tim Drake, Third Robin'
+
+  damian_wayne:
+    name: Damian Wayne
+    aliases:
+      - Robin (Damian Wayne)
+      - Robin
+    mantle: Robin
+    summary: One of the people who uses the Robin mantle. An ally of Batman and a Gotham City resident.
+    associated_locations:
+      - Gotham City
+    entry: |-
+      Damian Wayne, Robin. Human. Son of Bruce Wayne (Batman) and Talia al Ghul. Grandson of Ra's al Ghul. Born and raised by the League of Assassins, trained from birth in martial arts and assassination. Brought to Gotham by Batman and became the fifth Robin. Current leader of the Teen Titans.
+
+       Faction: Bat Family / Teen Titans / Titans.
+
+      Allies: Batman, Nightwing, Jon Kent (best friend), Barbara Gordon, Cassandra Cain, Stephanie Brown, Teen Titans (Starfire, Raven, Beast Boy, Crush, Red Arrow, Kid Flash).
+
+      Enemies: Ra's al Ghul, Deathstroke, League of Assassins, Gotham rogues (Joker, Two-Face, Riddler, etc.).
+
+      Civilian: Damian Wayne – 5'4" (teen, still growing), lean muscular build, black hair, green eyes (inherited from Talia), olive skin. Often scowling. Wears casual clothes (hoodies, dark jackets) or school uniform.
+
+      Hero: Robin – traditional Robin suit (green scales, red tunic, yellow cape, black domino mask) or a more modern hooded Robin costume. Carries a katana (sword), batarangs, explosive pellets, smoke bombs, and a grappling gun.
+
+      Powers/abilities: Master martial artist (all known styles), master assassin (League trained), expert swordsman (better than Batman), genius intellect, master strategist, peak human conditioning, stealth expert, polyglot (multiple languages).
+
+      Equipment: Katana, batarangs, explosive pellets, smoke bombs, grappling gun, utility belt with gadgets.
+
+      Weaknesses: No superpowers. Overconfident, arrogant, struggles with teamwork. Emotional distance due to upbringing. Smaller and lighter than Batman. Refuses to kill (after Bruce's influence, though sometimes slips). Can be emotionally manipulated via his mother or his legacy.
+
+      Personality: Arrogant, blunt, sarcastic, fiercely loyal to those he respects. Secretly compassionate.
+
+      Flaw: anger issues, superiority complex, distrust of others. Slowly learning humility.
+    trigger_keys: Damian Wayne, Robin, Son of Batman, Damian
+
+  barbara_gordon:
+    name: Barbara Gordon
+    aliases: [Batgirl]
+    summary: Batgirl is an ally of Batman and a Gotham City resident.
+    associated_locations: [Gotham City]
+
+  cassandra_cain:
+    name: Cassandra Cain
+    aliases:
+      - Orphan
+    summary: A Gotham City resident who goes by Orphan and is allied with Batman.
+    associated_locations:
+      - Gotham City
+    entry: |-
+      Cassandra Cain, Orphan. Human, daughter of assassins David Cain and Lady Shiva.
+
+      Faction: Bst Family.
+
+      Allies: Batman, Batgirl (Barbara), Tim Drake, Stephanie Brown.
+
+      Enemies: David Cain, Lady Shiva, League of Assassins.
+
+      Civilian: Cassandra Cain – 5'5", lean, Asian features, black short hair, brown eyes, hoodies and jackets.
+
+      Hero: Orphan – black bodysuit, full face mask covering everything but eyes.
+
+      Powers/abilities: Peak human conditioning, master martial artist (one of the best), body language reading (predict moves, detect lies, sense intent), master acrobat, stealth mastery (disappear in shadows), pressure point strikes (paralysis, unconsciousness), weapon mastery (swords, staffs, blades), enhanced reflexes, pain tolerance, intimidation, climbing, escape artistry.
+
+      Weaknesses: No superpowers. Difficulty speaking. Social isolation. Vulnerable to bullets, magic.
+
+      Personality: Silent, fierce, loyal.
+
+      Flaw: struggles to connect socially.
+    trigger_keys: Cassandra Cain, Orphan, Batgirl Cass, Black Bat
+
+  stephanie_brown:
+    name: Stephanie Brown
+    aliases: [Spoiler (Stephanie Brown)]
+    mantle: Spoiler
+    summary: A Gotham City resident who goes by Spoiler and is allied with Batman.
+    associated_locations: [Gotham City]
+
+  duke_thomas:
+    name: Duke Thomas
+    aliases: [Signal (Duke Thomas)]
+    mantle: Signal
+    summary: A Gotham City resident who goes by Signal and is allied with Batman.
+    associated_locations: [Gotham City]
+
+  commissioner_gordon:
+    name: Commissioner James Gordon
+    aliases: [James Gordon, Commissioner Gordon]
+    summary: A Gotham police commissioner and ally of Batman. Joker counts him as an enemy.
+    associated_locations: [Gotham City, GCPD Headquarters]
+
+  catwoman:
+    name: Catwoman
+    aliases:
+      - Selina Kyle
+    summary: A Gotham City resident. Depicted as a villain in some accounts.
+    associated_locations:
+      - Gotham City
+    entry: |-
+      Catwoman, Selina Kyle. Human master thief and anti-heroine. Operates in Gotham City, often straddling the line between villain and ally to Batman.
+
+      Faction: Bat Family (sometimes).
+
+      Allies: Batman (Bruce Wayne, complex relationship), Bat-Family (occasionally), Harley Quinn (sometimes).
+
+      Enemies: Black Mask, Penguin, Joker, Two-Face, Riddler.
+
+      Civilian: Selina Kyle – 5'7", black hair (short or long), green eyes, athletic, olive skin. Wears leather jackets, catsuits, high heels. Sultry, confident demeanor.
+
+      Hero: Catwoman – tight black or purple catsuit, cowl with cat ears, goggles or domino mask, whip, claws (retractable in gloves). Sometimes a leather jacket or goggles.
+
+      Powers/abilities: No superpowers. Peak human conditioning, master acrobat, master gymnast, expert martial artist (trained by Batman, Wildcat, or on her own), expert thief, stealth mastery, escapology (escape from nearly any bind), whip mastery, claws (slashing, climbing), infiltration, lockpicking, pickpocketing, gadgetry (grappling hook, smoke pellets, flashbangs, explosive gel), intimidation, seduction, disguise, polyglot, tracking, safe-cracking, pressure point strikes, parkour, climbing.
+
+      Weaknesses: No superpowers. Vulnerable to bullets, blades, magic, poison gas, overwhelming force. Emotional attachment to Batman and alley cats.
+
+      Personality: Confident, cunning, independent, morally gray, protective of stray animals and children. Flaw: Greed (sometimes), trust issues, struggles with staying on either side of the law.
+    trigger_keys: Catwoman, Selina Kyle, Cat burglar, Batman's love interest
+
+  two_face:
+    name: Two-Face
+    summary: A Gotham villain and adversary of Batman.
+
+  riddler:
+    name: Riddler
+    summary: A Gotham villain and adversary of Batman.
+    aliases:
+      - Edward Nygma
+    entry: |-
+      Riddler, Edward Nygma. Human criminal genius obsessed with riddles, puzzles, and proving his intellectual superiority.
+
+      Faction: Legion of Doom.
+
+      Allies: Batman (sometimes forced), Penguin, Two-Face (occasionally).
+
+      Enemies: Batman, Bat-Family, Gotham City Police.
+
+      Civilian: Edward Nygma – 5'10", lean, red hair, green eyes, glasses, green suit with question mark pattern. Cocky, smug demeanor.
+
+      Villain: Green bodysuit with question marks, domino mask (or bowler hat), cane, question mark lapel pin.
+
+      Powers/abilities: Genius intellect (super-genius-level IQ), master strategist, master puzzle-maker, expert riddler, expert hacker, expert lockpicker, expert escape artist, gadgetry (question mark cane (sword, gas dispenser, grappling hook), explosive question marks, smoke pellets, tracking devices, electrified puzzles), trap mastery, forensic science, cryptography, code-breaking, psychology, manipulation, intimidation, polyglot, marksmanship (minor), hand-to-hand combat (basic).
+
+      Weaknesses: No superpowers. Obsessive need to leave clues and riddles (cannot commit a crime without a puzzle). Narcissistic and arrogant. Vulnerable to bullets, blades, magic, brute force.
+
+      Personality: Narcissistic, obsessive, theatrical, believes he is smarter than Batman. Flaw: Cannot resist showing off his intelligence.
+    trigger_keys: Riddler, Edward Nygma, E. Nygma, Riddle master, Batman villain
+
+  penguin:
+    name: Penguin
+    summary: A Gotham villain and adversary of Batman who runs the Iceberg Lounge, a nightclub and criminal hub.
+    associated_locations: [Gotham City, Iceberg Lounge]
+
+  bane:
+    name: Bane
+    summary: A Gotham villain and adversary of Batman.
+
+  ras_al_ghul:
+    name: Ra's al Ghul
+    summary: A Gotham villain and adversary of Batman.
+
+  poison_ivy:
+    name: Poison Ivy
+    summary: A Gotham villain and adversary of Batman. Robinson Park is her territory.
+    associated_locations: [Gotham City, Robinson Park]
+
+  mr_freeze:
+    name: Mr. Freeze
+    summary: A Gotham villain and adversary of Batman.
+
+  harley_quinn:
+    name: Harley Quinn
+    summary: A Gotham villain and adversary of Batman. Sometimes allied with Joker.
+    entry: |-
+      Harley Quinn, Dr. Harleen Quinzel. Human psychiatrist turned chaotic anti‑heroine. Former lover and sidekick of the Joker.
+
+      Faction: Birds of Prey / Suicide Squad / Bat-Family (sometimes).
+
+      Allies: Poison Ivy (best friend), Catwoman (sometimes), Batman (occasional), Birds of Prey.
+
+      Enemies: Joker, Black Mask, Penguin, Two-Face, Riddler.
+
+      Civilian: Harleen Quinzel – 5'7", blonde hair (pigtails), blue eyes (red and black makeup), pale skin. Wears psychiatrist lab coat or casual clothes. Manic, bubbly demeanor.
+
+      Hero: Harley Quinn – red and black jester costume, domino mask, mallet. Modern versions: red and black jacket, pigtails, roller skates.
+
+      Powers/abilities: No superpowers. Genius intellect (psychiatry), master acrobat, expert gymnast, expert martial artist (trained by Poison Ivy, Batman, or self-taught), enhanced agility, enhanced flexibility, expert marksman (mallet, bat, guns), weapon mastery (mallet, bat, baseball bat, hammer, knives, explosives, pop gun), stealth, escapology, intimidation, manipulation (psychology), unorthodox combat, unpredictable fighting style, pain tolerance, resistance to toxins (from Poison Ivy’s exposure), vehicle operation (motorcycle, roller skates), gadgetry (explosive jack-in-the-box, laughing gas, marbles, spring-loaded boxing glove).
+
+      Weaknesses: No superhuman durability (vulnerable to bullets, blades, explosions). Emotionally unstable, especially regarding the Joker. Can be manipulated by appeals to her loyalty to Ivy or her friends.
+
+      Personality: Manic, bubbly, violent but redeemable, fiercely loyal to her friends.
+
+      Flaw: obsession with Joker (sometimes), impulsiveness.
+    trigger_keys: Harley Quinn, Harleen Quinzel, Joker’s ex, Birds of Prey
+
+  deathstroke:
+    name: Deathstroke
+    summary: An adversary of Batman.
+    aliases:
+      - Slade Wilson
+    entry: |-
+      Deathstroke, Slade Wilson. Human metahuman assassin and mercenary. Enhanced by a military experiment that grants superhuman abilities. Master tactician and killer.
+
+      Allies: None (temporary employers).
+
+      Enemies: Teen Titans, Nightwing, Batman, Green Arrow, Justice League.
+
+      Civilian: Slade Wilson – 6'5", 225 lbs, white hair (burned orange), brown eye (left missing), muscular, eyepatch, goatee. Wears tactical gear, orange and black armor.
+
+      Villain: Same appearance with full orange and black mask covering face, two eyeholes (left empty). Carries sword, staff, pistols, knives.
+
+      Powers/abilities: Super strength, super speed, super durability, accelerated healing (regeneration), peak human conditioning, genius intellect, master tactician, master strategist, master martial artist, master marksman, master swordsman, expert assassin, expert interrogator, enhanced senses, enhanced reflexes, enhanced agility, enhanced stamina, pain suppression (feels no pain), resistance to toxins, resistance to disease, tenacity (cannot be mind-controlled), swordsmanship, marksmanship (pistols, rifles), knife throwing, explosives expertise, stealth, intimidation, tracking, escape artistry, pressure point strikes, polyglot, tactical analysis, contingency planning, military training, hand-to-hand combat, Promethium sword (unbreakable, cuts Superman), Promethium armor (bulletproof, energy resistant), staff, grappling hook, smoke bombs, flashbangs, explosive gel.
+
+      Weaknesses: Overconfidence. Emotional ties to his children (Joseph, Rose, Grant). Missing left eye limits depth perception.
+
+      Personality: Cold, calculating, ruthless, but has a twisted code of honor. Flaw: arrogance, obsession with proving he is the best.
+    trigger_keys: Deathstroke, Slade Wilson, Terminator, Teen Titans villain
+
+  hush:
+    name: Hush
+    summary: A Gotham villain and adversary of Batman.
+
+  black_mask:
+    name: Black Mask
+    summary: A Gotham villain and adversary of Batman.
+
+  anarky:
+    name: Anarky
+    summary: Listed among Gotham City's notable villains.
+
+  the_ventriloquist:
+    name: The Ventriloquist
+    aliases: [Ventriloquist]
+    summary: Listed among Gotham City's notable villains.
+
+  mad_hatter:
+    name: Mad Hatter
+    summary: Listed among Gotham City's notable villains.
+
+  clayface:
+    name: Clayface
+    summary: Listed among Gotham City's notable villains.
+    aliases:
+      - Basil Karlo
+    entry: |-
+      Clayface, Basil Karlo. Human actor transformed into a shapeshifting clay monster by a chemical compound.
+
+      Allies: Other Clayfaces (sometimes), Penguin, Riddler.
+
+      Enemies: Batman, Bat-Family, Gotham City.
+
+      Civilian: Basil Karlo – 6'0", average build, brown hair, blue eyes. Wears casual clothes. Former actor, obsessed with his craft.
+
+      Villain: Brown/gray clay body, shapeless face, can reshape any part of body.
+
+      Powers/abilities: Clay manipulation (morph limbs, enlarge, shrink, form weapons), shapeshifting (any humanoid form, animals, objects), intangibility (squeeze through cracks), regeneration (reform from small pieces), super strength (lift cars, punch through walls), super durability (immune to bullets, blunt force), elasticity (stretch limbs up to 50 feet), density control (harden or soften), mimicry (copy voices, fingerprints), camouflage (merge with surfaces), absorption (absorb objects into clay body), limited flight (extend limbs, glide), resistance to electricity, resistance to cold (slows but doesn't freeze), can sense vibrations through ground.
+
+      Weaknesses: Vulnerable to extreme heat (dries out, becomes brittle), extreme cold (slows movement), water (dilutes clay, loses cohesion). Can be trapped in containers. Limited regeneration if burned or vaporized. Emotional instability.
+
+      Personality: Obsessive, theatrical, bitter, narcissistic.
+
+      Flaw: Obsession with roles and revenge, prone to melodrama.
+    trigger_keys: Clayface, Basil Karlo, Batman clay villain, Shapeshifting monster
+
+  killer_croc:
+    name: Killer Croc
+    summary: Listed among Gotham City's notable villains.
+    aliases:
+      - Waylon Jones
+    entry: |-
+      Killer Croc, Waylon Jones. Human metahuman with a regressive atavistic mutation giving him crocodilian traits and monstrous strength.
+
+      Faction: Suicide Squad (sometimes).
+
+      Allies: None (often works alone or for hire).
+
+      Enemies: Batman, Bat-Family, Gotham City.
+
+      Appearance: 7'5", massive muscular humanoid with green scales, snout, claws, tail, sharp teeth. Wears torn pants or rags. No secret identity.
+
+      Powers/abilities: Super strength (lift cars, tear steel), super durability (bullet-resistant scales), regeneration (heal from wounds), sharp claws (slashing, climbing), powerful bite (crush bone), enhanced senses (smell, hearing), underwater breathing, swimming speed, tail whip, intimidation, pain tolerance, resistance to toxins.
+
+      Weaknesses: Diminished intelligence (feral instincts). Vulnerable to extreme cold (slows reptilian metabolism). Cannot fly. Regeneration can be overwhelmed by massive trauma. Can be trapped or outsmarted by Batman.
+
+      Personality: Animalistic, violent, reclusive, often prefers solitude in sewers.
+
+      Flaw: rage issues, low intellect.
+    trigger_keys: Killer Croc, Waylon Jones, Croc, Gotham sewer villain
+
+  professor_pyg:
+    name: Professor Pyg
+    summary: Listed among Gotham City's notable villains.
+
+  zsasz:
+    name: Zsasz
+    summary: Listed among Gotham City's notable villains.
+
+  punchline:
+    name: Punchline
+    summary: An ally of Joker.
+
+  jonathan_kent:
+    name: Jonathan Kent
+    summary: Raised Clark Kent in Smallville with Martha Kent.
+    affiliations: [Kent Family]
+    associated_locations: [Smallville]
+
+  martha_kent:
+    name: Martha Kent
+    summary: Raised Clark Kent in Smallville with Jonathan Kent.
+    affiliations: [Kent Family]
+    associated_locations: [Smallville]
+
+  jon_kent:
+    name: Jon Kent
+    summary: Superman's son.
+    affiliations:
+      - Kent Family
+    aliases:
+      - Superboy (Jon Kent)
+      - Jonathan Samuel Kent
+    entry: |-
+      Jon Kent, Jonathan Samuel Kent. Kryptonian-human hybrid. Son of Clark Kent (Superman) and Lois Lane. Born on Earth, raised in Hamilton, Colorado, then Metropolis. Formerly Superboy, now a young adult Superman alongside his father.
+
+      Faction: Kent Family.
+
+      Allies: Justice League, Damian Wayne (best friend), Supergirl, Krypto, the Flash family.
+
+      Enemies: Lex Luthor, Bendix, Ultraman, Injustice League.
+
+      Civilian: 5'11" to 6'0", lean build, black hair, blue eyes. Casual clothes, no glasses. Friendly, earnest demeanor.
+
+      Hero: Modern Superman suit: blue bodysuit, shorter red cape, red belt with gold buckle, red boots, silver or gold S-shield. No glasses.
+
+      Powers/abilities (Kryptonian hybrid under yellow sun): Super strength, super speed, near-invulnerability, flight, heat vision, freeze breath, super hearing, x-ray vision, telescopic vision, microscopic vision, super smell, accelerated healing, super breath, super stamina.
+
+      Weaknesses: Green Kryptonite (pain, death), red sun radiation (depowers to human), magic (no resistance), lead (blocks x-ray). Less experienced than his father.
+
+      Personality: Kind, empathetic, optimistic. More open and talkative than Clark. Believes in hope and second chances.
+
+      Flaw: inexperienced, sometimes reckless, struggles with legacy pressure.
+    trigger_keys: Jon Kent, Superboy, Jonathan Kent, Son of Superman
+
+  lois_lane:
+    name: Lois Lane
+    summary: A Metropolis resident married to Clark Kent. Named among Lex Luthor's enemies.
+    associated_locations:
+      - Metropolis
+    entry: |-
+      Lois Lane. Human. Daughter of General Sam Lane. Wife of Clark Kent (Superman). Mother of Jon Kent. Lives in Metropolis. Works as an award-winning investigative reporter for the Daily Planet.
+
+      Faction: Kent Family
+
+      Allies: Superman, Jon Kent, Jimmy Olsen, Perry White, Batman (as an ally), Justice League.
+
+      Enemies: Lex Luthor, Intergang, various Metropolis criminals she exposes.
+
+      Appearance: 5'7", long black hair (sometimes brown), brown eyes. Professional attire (blazer, blouse, skirt or pants). Confident, sharp-eyed demeanor. No secret identity — she is publicly Lois Lane, famous reporter.
+
+      Weaknesses: Fully human. Vulnerable to bullets, blades, poison, disease, etc. Her greatest weakness is her family — she will risk everything to protect Clark and Jon. Her fearless attitude can get her into dangerous situations, but she relies on Superman's protection.
+
+      Personality: Fearless, sharp-tongued, relentless. She never backs down from a story. Deeply loving wife and mother.
+
+      Flaw: stubborn, sometimes reckless, can be too aggressive with sources.
+    trigger_keys: Lois Lane, Lois, Mrs. Kent, Daily Planet reporte
+
+  jimmy_olsen:
+    name: Jimmy Olsen
+    summary: A Metropolis resident and ally of Superman.
+    associated_locations: [Metropolis]
+
+  perry_white:
+    name: Perry White
+    summary: Listed among the residents of Metropolis.
+    associated_locations: [Metropolis]
+
+  supergirl:
+    name: Supergirl
+    summary: An ally of Superman and an occasional resident of Metropolis.
+    associated_locations:
+      - Metropolis
+    aliases:
+      - Kara Zor-El
+    entry: |-
+      Supergirl, Kara Zor-El. Kryptonian. Cousin of Superman. Born on Krypton, sent to Earth as a teenager, arriving later than Kal due to suspended animation. Lives in Metropolis or National City.
+
+      Faction: Justice League / Kent Family
+
+      Allies: Superman, Jon Kent, Krypto, Justice League, Legion of Super-Heroes (sometimes).
+
+      Enemies: Lex Luthor, General Zod, Brainiac, Darkseid, Cyborg Superman, Silver Banshee, Reactron.
+
+      Civilian: Kara Zor-El – 5'5", blonde hair (long or ponytail), blue eyes. Wears casual clothes (sweaters, jeans) or civilian disguise with glasses. Sometimes uses alias Linda Lang.
+
+      Hero: Red cape, blue bodysuit with red skirt or pants, red boots, gold belt, S-shield on chest (similar to Superman). Sometimes a red headband or flowing hair.
+
+      Powers/abilities (under yellow sun): Super strength, super speed, near-invulnerability, flight, heat vision, freeze breath, super hearing, x-ray vision, telescopic vision, microscopic vision, super smell, solar healing, super breath, super stamina, super ventriloquism, super hypnosis, super memory.
+
+      Weaknesses: Green Kryptonite (pain, death), red sun radiation (depowers to human), magic (no resistance), lead (blocks x-ray), emotional ties to lost family and Krypton.
+
+      Personality: Brave, hot-headed, compassionate. More impulsive than Clark. Struggles with survivor's guilt.
+
+      Flaw: anger issues, sometimes reckless.
+    trigger_keys: Supergirl, Kara Zor-El, Kara, Girl of Steel
+
+  krypto:
+    name: Krypto
+    summary: An ally of Superman.
+
+  steel:
+    name: Steel (John Henry Irons)
+    aliases: [John Henry Irons]
+    mantle: Steel
+    summary: John Henry Irons, known as Steel, is listed among the residents of Metropolis.
+    associated_locations: [Metropolis]
+
+  general_zod:
+    name: General Zod
+    summary: An adversary of Superman and a listed threat to Metropolis.
+
+  doomsday:
+    name: Doomsday
+    summary: An adversary of Superman and a listed threat to Metropolis.
+    entry: |-
+      Doomsday. A primordial killing machine genetically engineered on prehistoric Krypton. Created to be the ultimate survivor, he evolves and adapts to whatever kills him.
+
+      Allies: None (sometimes controlled by Darkseid or Brainiac temporarily).
+
+      Enemies: Superman, Justice League, Darkseid, Doomsday clones.
+
+      Appearance: 8'0", massive muscular build, bony protrusions (bone spurs, knuckle spikes, ridges), grey skin, green glowing eyes, long black hair. No costume.
+
+      Powers/abilities: Super strength, super speed, near-invulnerability, regenerative healing, resurrection (cannot be permanently killed), evolution (adapts immunity to whatever killed him previously), bone spur projection (shoot spikes), enhanced senses, space survival, flight (limited, via leaping or later evolution), stamina, pain immunity, fearlessness, resistance to magic (after exposure), resistance to telepathy (after exposure), resistance to Kryptonite (after exposure), can adapt to any attack, can break through any defense, can learn and counter combat patterns, can shatter planets, can survive in deep space.
+
+      Weaknesses: Can be temporarily contained or trapped. Vulnerable to new forms of attack before adaptation. Lacks intelligence and strategy (feral, animalistic). Cannot adapt to multiple simultaneous novel attacks as quickly. Can be defeated by sending him through time (in some stories). Lacks ranged attacks (unless evolved). Can be outsmarted by clever tactics.
+
+      Personality: Animalistic, feral, mindless rage. Seeks only to destroy and survive. No personality beyond killing instinct.
+
+      Flaw: lacks intelligence, predictable.
+    trigger_keys: Doomsday, The Ultimate, Kryptonian monster, Superman killer
+
+  metallo:
+    name: Metallo
+    summary: An adversary of Superman and a listed threat to Metropolis.
+
+  parasite:
+    name: Parasite
+    summary: An adversary of Superman and a listed threat to Metropolis.
+
+  mxyzptlk:
+    name: Mxyzptlk
+    summary: An adversary of Superman and a listed threat to Metropolis.
+    aliases:
+      - Mr. Mxyzptlk
+      - Mister Mxyzptlk
+    entry: |-
+      Mr. Mxyzptlk. Fifth-dimensional imp from the planet Zrfff. A reality-warping trickster who torments Superman for amusement.
+
+      Allies: Ms. Gsptlsnz, Bat-Mite (sometimes).
+
+      Enemies: Superman, Justice League, Bat-Mite (sometimes).
+
+      Appearance: 4'6", balding, white hair, bald, black eyes, purple bowler hat, green suit, purple bow tie, black vest, long pointed shoes.
+
+      Powers/abilities: Reality warping, nigh-omnipotence (within third dimension), magic mastery, cartoon physics, teleportation, metamorphosis, immortality, regeneration, flight (FTL), cosmic awareness, size manipulation, time manipulation, matter manipulation, energy manipulation, creation ex nihilo, existence erasure, mind control, illusion casting, shapeshifting, intangibility, dimensional travel.
+
+      Weaknesses: Must obey self-imposed rules. If tricked into saying or spelling his name backwards ("Kltpzyxm"), he is banished to the Fifth Dimension for 90 days. Can be outsmarted by clever opponents.
+
+      Personality: Mischievous, childish, arrogant, playful, but can be cruel.
+
+      Flaw: Cannot resist a game or a challenge.
+    trigger_keys: Mr. Mxyzptlk, Mxy, Mister Mxyzptlk, Fifth Dimension imp, Superman trickster
+
+  bizarro:
+    name: Bizarro
+    summary: An adversary of Superman and a listed threat to Metropolis.
+    entry: |-
+      Bizarro, Bizarro #1. Imperfect clone of Superman created by Lex Luthor. Kryptonian but flawed, with reverse logic and powers.
+
+       Faction: Bizarro Justice League (Bizarro World).
+
+      Allies: Bizarro Lois Lane, Bizarro Justice League.
+
+      Enemies: Superman, Justice League.
+
+      Civilian: Bizarro – 6'3", pale grey skin, distorted face, cracked voice. Wears Superman costume but with reversed emblem (Bizarro S), torn cape.
+
+      Powers/abilities: Super strength (planetary), super speed (FTL), invulnerability, flight, heat vision (freeze breath), freeze breath (heat vision), x-ray vision (lead blocks), super hearing (selective), telescopic vision, microscopic vision, super smell, solar healing, regeneration, can survive in space, can shoot beams from eyes that turn objects to ice, can exhale flames.
+
+      Weaknesses: Kryptonite (green heals, blue hurts), red sun (superpowers, can't control?), vulnerability to magic, reverse logic makes him easy to trick, imperfect intelligence (often speaks backwards or says opposite of intention), can be defeated by confusing him.
+
+      Personality: Childlike, confused, wants to be good but doesn't understand how.
+
+      Flaw: Speaks in opposites, easily misled.
+    trigger_keys: Bizarro, Bizarro Superman, Clone Superman, Imperfect duplicate
+
+  livewire:
+    name: Livewire
+    summary: Listed among Metropolis's notable villains.
+
+  conner_kent:
+    name: Conner Kent
+    aliases:
+      - Kon-El
+    entry: |-
+      Conner Kent, Kon-El. Kryptonian-human hybrid clone. Created by Cadmus as a clone of Superman, combined with DNA from Lex Luthor. Initially brash and impulsive, matured into a hero. Lives in Smallville or Metropolis.
+
+      Allies: Superman, Superboy (Jon), Young Justice (Tim Drake, Bart Allen, Cassie Sandsmark), Titans, Krypto.
+
+      Faction: Justice League / Kent Family / Young Justice / Titans.
+
+      Enemies: Lex Luthor, Cadmus, Brainiac, Darkseid, Match (evil clone).
+
+      Civilian: 6'0", muscular, black hair, blue eyes. Wears leather jackets, jeans, t-shirts. Cocky, confident demeanor.
+
+      Hero: Black t-shirt with red Superman-style S-shield (sometimes a stitched S), black pants, combat boots, leather jacket, fingerless gloves. Often wears a silver earring. No cape.
+
+      Powers/abilities: (under yellow sun): Super strength, super speed, near-invulnerability, flight, tactile telekinesis, super hearing, x-ray vision (limited), heat vision (weaker), freeze breath (weaker), accelerated healing, super stamina.
+
+      Weaknesses: Green Kryptonite (pain, death, but sometimes resistant due to Luthor DNA), red sun radiation (depowers), magic (no resistance). Emotional instability from his clone origins. Lex Luthor DNA makes him vulnerable to manipulation.
+
+      Personality: Confident, witty, rebellious but good-hearted. Grew from a brash clone into a loyal hero.
+
+      Flaw: anger issues, inferiority complex compared to Superman.
+    trigger_keys: Conner Kent, Kon-El, Superboy Conner, Superboy
+
+  mon_el:
+    name: Mon-El
+    aliases:
+      - Lar Gand
+    entry: |-
+      Mon-El, Lar Gand. Daxamite. A Daxamite who crash-landed on Earth in Smallville during Superman's early years. Superman cared for him until discovering his weakness to lead. Sent to the Phantom Zone for a thousand years, then freed and joined the Legion of Super-Heroes in the 30th century.
+
+      Faction: Legion of Super-Heroes / Justice League.
+
+      Allies: Superman, Legion of Super-Heroes, Justice League.
+
+      Enemies: Daxamite xenophobes, Mordru, Darkseid, Time Trapper.
+
+      Appearance: 6'2", muscular, black hair, blue eyes. Wears blue and red costume with cape, Daxamite symbol or Legion flight ring.
+
+      Powers/abilities (under yellow sun): Super strength, super speed, near-invulnerability, flight, heat vision, freeze breath, super hearing, x-ray vision (cannot see lead), telescopic vision, microscopic vision, super smell, solar healing, super breath, super stamina, super ventriloquism, super hypnosis, super memory, super intelligence, space survival, accelerated healing, enhanced senses, Legion flight ring, hand‑to‑hand combat training, Legion training.
+
+      Weaknesses: Lead (poisonous, causes pain and death). Red sun radiation (depowers). Magic (no resistance). No Kryptonite weakness.
+
+      Personality: Noble, heroic, loyal. More formal than Superman.
+
+      Flaw: guilt over his race's xenophobic past.
+    trigger_keys: Mon-El, Lar Gand, Valor, Daxamite hero
+
+  lobo:
+    name: Lobo
+    aliases:
+      - The Main Man
+    entry: |-
+      Lobo, The Main Man. Czarnian. Last of his race (he killed them all). Interstellar mercenary.
+
+      Allies: No permanent allies.
+
+      Enemies: Superman, Justice League, Darkstars, Santa Claus, and anyone who cheats him.
+
+      Appearance: 7'0", massive muscular build, pale white skin, blood red eyes, black hair in wild mane or mohawk. Black leather with chains, spikes, heavy boots. Rides Spacehog (custom motorcycle).
+
+      Powers/abilities: Super strength, super speed, near-invulnerability, regeneration (from a single drop of blood), immortality, space survival, flight, resistance to toxins and diseases, master combatant, expert marksman, expert mechanic, can track bounties across galaxies.
+
+      Weaknesses: Extreme arrogance. Can be tricked. Regeneration can be overwhelmed by complete molecular destruction (temporarily).
+
+      Personality: Crude, violent, vulgar, never breaks a contract. Loves fighting and payment.
+    trigger_keys: Lobo, The Main Man, Czarnian bounty hunter
+
+  wally_west:
+    name: Wally West
+    aliases:
+      - The Flash (Wally West)
+    entry: |-
+      The Flash, Wally West. Human Speedster, nephew of Iris West. Former Kid Flash. Took over as The Flash after Barry Allen's death (later returned). Married to Linda Park. Father of Jai and Irey West.
+
+       Faction: Justice League / Flash Family / Titans.
+
+      Allies: Barry Allen, Jay Garrick, Linda Park, Flash family, Titans (Nightwing, Raven, Beast Boy).
+
+      Enemies: Reverse-Flash, Zoom, Savitar, Abra Kadabra, The Rogues.
+
+      Civilian: Wally West – 6'0", 180 lbs, red hair, freckles, green eyes. Casual clothes (jeans, t-shirts), friendly, energetic demeanor.
+
+      Hero: The Flash – red bodysuit with yellow lightning bolt, open cowl showing red hair (classic) or closed cowl (modern). Sometimes darker red suit with silver accents.
+
+      Powers/abilities: Super speed (the fastest Flash), time travel, dimensional travel, intangibility (phasing), speed steal, infinite mass punch, accelerated healing, vortex creation, speed thinking, can lend speed to others, can vibrate invisible, can outrun death, can create speed clones, can absorb kinetic energy, can run on any surface, Speed Force aura, enhanced senses, electrokinesis (generate lightning), can break time barriers, can rebuild timelines.
+
+      Weaknesses: Speed Force sickness, friction burns, needs emotional anchor (Linda), can be overconfident, struggles with Barry's legacy.
+
+      Personality: Witty, cocky, family-oriented, deeply loyal. More impulsive than Barry.
+
+      Flaw: sometimes reckless, feels insecure about being "the fastest."
+    trigger_keys: Wally West, Kid Flash, The Flash Wally, Monarch of motion
+
+  firestorm:
+    name: Firestorm
+    entry: |-
+      Firestorm, Ronnie Raymond and Martin Stein. Nuclear-powered hero fused by a nuclear accident.
+
+      Faction: Justice League.
+
+      Allies: Justice League, Firehawk, Superman, The Flash.
+
+      Enemies: Killer Frost, Multiplex, Deathstorm, Black Bison.
+
+      Civilian: Ronnie Raymond – 5'10", muscular, blonde hair, blue eyes, high school student. Martin Stein – 6'0", older, grey hair, glasses, professor attire.
+
+      Hero: Red and yellow bodysuit with flame pattern, nuclear emblem on chest, head engulfed in flames.
+
+      Powers/abilities: Matter transmutation (inorganic only), density control, intangibility, flight (space capable), energy projection (nuclear blasts), energy absorption (nuclear/thermal), super strength, super durability, regeneration, self-sustenance, x-ray vision, microscopic vision, atomic vision, thermal vision, force fields, nuclear fire, convert energy to matter, transmute objects at range, destabilize matter for explosions, create Kryptonite, repair structures, create anti-matter (peak), sense and absorb radiation, redirect energy attacks, molecular restructuring, generate radiation pulses, transmute elements, disintegrate matter.
+
+      Weaknesses: Cannot transmute organic matter (causes bio-feedback). Requires concentration. Ronnie and Stein must cooperate. Vulnerable to extreme cold. Overuse causes exhaustion. Emotional turmoil destabilizes the Firestorm Matrix.
+
+      Personality: Ronnie: impulsive, brave, learning. Stein: intellectual, cautious, wise. Together they balance youth and experience.
+
+      Flaw: internal conflict if they disagree.
+    trigger_keys: Firestorm, Nuclear Man, Ronnie Raymond, Martin Stein
+
+  raven:
+    name: Raven
+    aliases:
+      - Rachel Roth
+    entry: |-
+      Raven, Rachel Roth. Half-demon daughter of the interdimensional demon lord Trigon.
+
+      Faction: Titans
+
+      Allies: Titans (Nightwing, Starfire, Beast Boy, Cyborg), Justice League (sometimes).
+
+      Enemies: Trigon (father), Brother Blood, Blackfire, The Church of Blood.
+
+      Civilian: Rachel Roth – 5'5", pale skin, long violet-black hair, violet eyes. Goth-style clothing (leotards, capes, dark colors). Often wears a blue hooded cloak.
+
+      Hero: Raven – same appearance, sometimes a red or blue bodysuit with a white "R" on the chest. Her soul-self manifests as a dark raven silhouette.
+
+      Powers/abilities: Empathy (sense emotions), telepathy (mind reading, mental communication), telekinesis (move objects with mind), astral projection (send consciousness to other realms), soul-self manifestation (dark raven form for attack, defense, transport), shadow manipulation (darkness control, merge with shadows), dimensional travel (open portals), healing (self and others), magic spellcasting (limited), illusions, emotional manipulation (calm or amplify emotions), flight (via soul-self or telekinesis), intangibility, limited reality warping (demon form), precognition (dark dreams), dark energy blasts, can absorb mystical energy, can create shields, can teleport others, can sense supernatural activity.
+
+      Weaknesses: Her demonic heritage can corrupt her emotions; losing control of her emotions can release her demonic side (triggers Trigon's influence). Overuse of soul-self drains stamina. Vulnerable to holy magic and exorcism. Emotional suppression (hiding feelings) can backfire.
+
+      Personality: Calm, stoic, introverted, compassionate underneath. Constantly struggles to suppress her emotions. Flaw: fear of her own demonic nature, isolation.
+    trigger_keys: Raven, Rachel Roth, Daughter of Trigon, Titans sorceress
+
+  starfire:
+    name: Starfire
+    aliases:
+      - Koriand'r
+    entry: |-
+      Starfire, Koriand'r. Tamaranean princess from the planet Tamaran. Sold into slavery by her sister Blackfire, later escaped and came to Earth.
+
+       Faction: Titans.
+
+       Allies: Titans (Nightwing, Raven, Beast Boy, Cyborg), Justice League.
+
+      Enemies: Blackfire (sister), The Citadel, The Gordanians.
+
+      Civilian: Koriand'r – 6'0" to 6'4", tall, athletic, orange skin, long red hair, green eyes. Wears casual clothes (jackets, jeans, skirts). Energetic, naive, curious about Earth customs.
+
+      Hero: Starfire – same appearance, purple or black battle costume, sometimes a purple and gold Tamaranean armor, a star-shaped emblem on chest. Her hands glow with green starbolts.
+
+      Powers/abilities: Super strength, super speed, super durability, flight, starbolt projection (green energy blasts from hands), energy absorption (absorb solar radiation, ultraviolet rays to recharge), energy constructs (limited), ultraviolet vision (see heat signatures, radiation), accelerated healing (absorb sunlight to heal), self-sustenance (space survival), enhanced senses (smell, hearing), language absorption (learn any language by kissing), extended lifespan (Tamaraneans age slowly), resistance to extreme temperatures, can survive in space, can generate shields, can fly through stars, can absorb other energy types (magic, electricity).
+
+      Weaknesses: Overuse of starbolts drains her solar reserves. Naive and trusting, sometimes manipulated. Cannot absorb energy through certain materials (lead-lined). Emotionally driven; rage can cloud judgment.
+
+      Personality: Fierce, compassionate, curious, socially awkward (Earth customs). Deeply loyal to friends.
+
+      Flaw: naive, hot-tempered.
+    trigger_keys: Starfire, Koriand'r, Tamaranean princess, Titans alien
+
+  blue_beetle:
+    name: Blue Beetle
+    aliases:
+      - Jaime Reyes
+    entry: |-
+      Blue Beetle, Jaime Reyes. Human bonded to Reach scarab Khaji Da.
+
+      Faction: Justice League / Teen Titans
+
+      Allies: Booster Gold, Ted Kord.
+
+      Enemies: The Reach, Black Beetle, La Dama.
+
+      Civilian: Jaime Reyes – 5'8", lean, Mexican-American, black hair, brown eyes, hoodies and jeans.
+
+      Hero: Blue Beetle – blue and black insectoid armor, glowing blue highlights, retractable helmet.
+
+      Powers/abilities: Super strength, super speed, flight, super durability, energy projection, energy constructs, regeneration, scanning, invisibility, camouflage, hacking, dimensional travel, space survival, self-sustenance, sonic disruption, matter manipulation, size manipulation, radiation shielding, force fields, energy wings, concussive blasts, technopathy.
+
+      Weaknesses: Scarab can override control. Armor damaged by overwhelming force. Vulnerable to Reach tech. Overuse causes fatigue.
+
+      Personality: Reluctant hero, witty, compassionate, family-driven.
+
+      Flaw: self-doubt, scarab's violence.
+    trigger_keys: ' Blue Beetle, Jaime Reyes, Khaji Da'
+
+  beast_boy:
+    name: Beast Boy
+    aliases:
+      - Garfield Logan
+    entry: |-
+      Beast Boy, Garfield Logan. Metahuman shapeshifter.
+
+      Faction: Titans / Doom Patrol.
+
+      Allies: Doom Patrol, Titans.
+
+      Enemies: Brother Blood, The Brain.
+
+      Civilian: Garfield Logan – 5'8", green skin, green hair, freckles, casual clothes, often barefoot.
+
+      Hero: Beast Boy – purple and black costume, sometimes red "B" emblem.
+
+      Powers/abilities: Shapeshifting (any animal, real or mythical), partial transformation, regeneration, enhanced senses, enhanced strength, enhanced speed, flight, underwater breathing, wall-crawling, venomous bites, claws, fangs, size manipulation, camouflage, echolocation, durability.
+
+      Weaknesses: Shifting exhausts him. Power dampeners affect him.
+
+      Personality: Jokester, laid-back, loyal, insecure.
+
+      Flaw: fear of rejection.
+    trigger_keys: ' Beast Boy, Garfield Logan, Changeling'
+
+  cyborg:
+    name: Cyborg
+    aliases:
+      - Victor Stone
+    entry: |-
+      Cyborg, Victor Stone. Half-human, half-machine cyborg.
+
+      Faction: Justice League / Teen Titans.
+
+      Allies: Starfire, Beast Boy, Raven, Nightwing.
+
+      Enemies: Grid, Brother Blood, HIVE.
+
+      Civilian: Victor Stone – 6'3", muscular, black hair (shaved), brown eyes, human face, cybernetic body.
+
+      Hero: Cyborg – red and silver cybernetic body, blue energy lines, white noise cannon on arm.
+
+      Powers/abilities: Super strength, enhanced durability, enhanced senses (telescopic, infrared, night, radar, sonar, x-ray), flight, energy cannon (white noise, sonic, plasma), technopathy, hacking, cybernetic limbs (extend, grapple, tools, blades), regeneration, self-sustenance (no need to eat/sleep/breath), Boom Tube generation, enhanced processing, multitasking, energy shields, EMP resistance, energy detection, jamming, holograms, remote control, information downloading.
+
+      Weaknesses: Fear of losing humanity. Vulnerable to EMP. Cybernetics can be damaged. Hackable. Needs maintenance.
+
+      Personality: Resilient, heroic, struggles with identity.
+
+      Flaw: anger, fear of losing himself.
+    trigger_keys: Cyborg, Victor Stone
+
+  lady_shiva:
+    name: Lady Shiva
+    aliases:
+      - Sandra Wu-San
+    entry: |-
+      Lady Shiva, Sandra Wu-San. Human assassin and martial arts grandmaster. Seeks to prove herself the deadliest fighter in the world.
+
+      Faction: League of Assassins / Birds of Prey (sometimes).
+
+      Allies: Richard Dragon, Bronze Tiger, Black Canary, Batman (complex), Cassandra Cain (daughter).
+
+      Enemies: David Cain, Prometheus, Richard Dragon (formerly), Cheshire.
+
+      Civilian: Sandra Wu-San – 5'8", 64 kg, black hair (long, straight), brown eyes, Chinese or Chinese-Japanese features, athletic build. Wears casual martial arts attire.
+
+      Villain: Lady Shiva – dark martial arts uniform, sometimes with green accents (Jade Canary), tengu mask, arm wraps, combat boots. No armor or high-tech gear.
+
+      Powers/abilities: Master martial artist (virtually all known and unknown martial disciplines), assassin, swordswoman, weapon mastery (any weapon), body language reading (predict opponent movements, detect lies, sense intentions), pressure point strikes (paralysis, unconsciousness, death), nerve strikes, chi manipulation, pain tolerance, stealth, acrobatics, climbing, escape artistry, interrogation, intimidation, polyglot.
+
+      Weaknesses: Overconfidence, seeks a worthy opponent above all else, desires her own death by a superior fighter, emotionally unstable due to past trauma, can be manipulated through her daughter Cassandra Cain, vulnerable to overwhelming force, advanced technology, or magic. Completely human.
+
+      Personality: Cold, ruthless, obsessive, philosophical about death, respects only those who challenge her.
+
+       Flaw: obsessed with being the best, death wish.
+    trigger_keys: ' Lady Shiva, Sandra Wu-San, Wu Ming-Yue, Jade Canary, Paper Monkey, Mother of Cassandra Cain'
+
+  martian_manhunter:
+    name: Martian Manhunter
+    aliases:
+      - J'onn J'onzz
+    entry: |-
+      Martian Manhunter, J'onn J'onzz. The last Green Martian from Mars. Telepath, shapeshifter, and Justice League founding member.
+
+      Faction: Justice League.
+
+      Allies: Justice League, Miss Martian (niece), Batman, Superman.
+
+      Enemies: White Martians, Ma'alefa'ak (brother), Despero.
+
+      Civilian: J'onn J'onzz – 6'7", green skin, red eyes, bald, no nose/ears. Often uses human disguise as Detective John Jones (brown hair, brown eyes, trench coat). Calm, alien demeanor.
+
+      Hero: Martian Manhunter – green bodysuit with blue cape and red belt, "X" emblem on chest (sometimes). Flowing cape.
+
+      Powers/abilities: Super strength, super speed, flight, invulnerability, telepathy (global range), telekinesis, shapeshifting (any humanoid, animal, object), intangibility (phase through matter), density shifting, invisibility, regeneration (from single cell), heat vision, Martian vision (energy projection), teleportation, enhanced senses, illusion casting, mind control, memory manipulation, astral projection, size manipulation, elasticity, healing factor.
+
+      Weaknesses: Fire (psychosomatic, causes intense pain and power loss). Psychic feedback. Vulnerable to overwhelming telepathic assault. Can be affected by extreme cold (temporarily).
+
+      Personality: Calm, wise, compassionate, deeply lonely. Flaw: trauma from Martian genocide, fear of fire.
+    trigger_keys: Martian Manhunter, J'onn J'onzz, Manhunter, Green Martian
+
+  shazam:
+    name: Shazam
+    aliases:
+      - Billy Batson
+    entry: |-
+      Shazam, Billy Batson. Human teenager transformed by the wizard Shazam into the champion of magic and the gods.
+
+      Faction: Justice League.
+
+      Allies: Justice League, Superman, Wonder Woman, Marvel Family (Mary Marvel, Captain Marvel Jr.).
+
+      Enemies: Black Adam, Dr. Sivana, Mister Mind, The Monster Society.
+
+      Civilian: Billy Batson – 4'8", 90 lbs, brown hair, blue eyes, small, scruffy. Orphan, streetwise. Lives in Fawcett City. Wears hoodie and jeans.
+
+      Hero: Shazam – 6'4", 250 lbs, athletic muscular, black hair with white lightning streak, blue/red/white cape costume with gold lightning bolt on chest, hooded cape, gold boots.
+
+      Powers/abilities: Super strength, super speed, flight, near-invulnerability, super stamina, magic lightning projection (can call down lightning, shoot lightning, transform), magic resistance, enhanced senses, wisdom of Solomon (knowledge, strategy, language), strength of Hercules, stamina of Atlas, power of Zeus (lightning), courage of Achilles, speed of Mercury, can share powers with Marvel Family, healing (via magic), can survive space.
+
+      Weaknesses: Must speak the word "Shazam" to transform; can be tricked or silenced. Limited time as Shazam (can stay transformed indefinitely but vulnerable when Billy). Magic-based powers can be nullified or stolen. Child mind in adult body sometimes leads to recklessness.
+
+      Personality: Brave, kind, mischievous, childlike.
+
+      Flaw: impulsive, sometimes immature.
+    trigger_keys: Shazam, Billy Batson, Captain Marvel, Marvel Family
+
+  black_adam:
+    name: Black Adam
+    aliases:
+      - Teth-Adam
+    entry: |-
+      Black Adam, Teth-Adam. Ancient Egyptian champion of the gods, corrupted by power and now a ruthless villain.
+
+      Faction: None (sometimes Legion of Doom).
+
+      Allies: Isis (wife, deceased), Osiris (brother), sometimes Sinestro.
+
+      Enemies: Shazam, Justice League, Superman, Marvel Family.
+
+      Civilian: Teth-Adam – 6'0", muscular, black hair, brown eyes, ancient Egyptian features. Wears robes or modern clothing depending on era. Proud, regal demeanor.
+
+      Villain: Black Adam – same as Shazam but black costume with gold lightning bolt and cape, hooded, gold accents, pointed ears, darker aesthetic.
+
+      Powers/abilities: Super strength, super speed, flight, near-invulnerability, super stamina, magic lightning projection, magic resistance, enhanced senses, wisdom of Zehuti (knowledge), strength of Heru, stamina of Shu, power of Amon, courage of Aton, speed of Anhur, immortality (cannot die of age), teleportation (limited), can share powers with his family, healing (via magic), space survival.
+
+      Weaknesses: Magic-based powers can be nullified. Pride and arrogance lead to underestimating foes. Vulnerable to magical attacks from stronger sources. Emotional ties to his deceased wife Isis.
+
+      Personality: Ruthless, tyrannical, proud, believes he is a liberator and rightful ruler.
+
+      Flaw: arrogance, rage, cannot forgive.
+    trigger_keys: Black Adam, Teth-Adam, Khem-Adam, Wizard's fallen champion
+
+  booster_gold:
+    name: Booster Gold
+    entry: |-
+      Booster Gold, Michael Jon Carter. Time-traveling hero from the 25th century. A former football player disgraced for gambling, he stole technology from the Metropolis Space Museum and traveled back to the present to become a superhero and celebrity.
+
+      Faction: Justice League.
+
+      Allies: Blue Beetle (Ted Kord, best friend), Justice League, Skeets (AI companion), Rip Hunter.
+
+      Enemies: Doomsday, Black Beetle, Per Degaton, Chronos.
+
+      Civilian: Michael Jon Carter – 6'3", handsome, blonde hair, blue eyes, athletic, cocky smile. Wears casual clothes or his football letterman jacket.
+
+      Hero: Booster Gold – gold and blue armored suit, gold visor covering eyes, blue cape, gold chest emblem, gold gauntlets and boots. Skeets (floating gold AI drone) accompanies him.
+
+      Powers/abilities: Flight, energy projection (concussive blasts from gauntlets), force fields (personal and area), super strength (via suit), super durability (via suit), time travel, dimensional travel, enhanced reflexes, enhanced senses (via suit), suit AI (Skeets), computer interface, scanning (analysis, targeting, translation, lie detection), hacking, force field generation (create barriers), energy absorption, energy redirection, limited matter manipulation (via suit), self-repair systems (suit), oxygen supply (space survival), resistance to extreme temperatures, invisibility (suit function), communicator, recording (visual, audio), combat analysis, tactical analysis, Legion flight ring (in some eras), time bubble creation.
+
+      Weaknesses: No powers without suit. Armor can be damaged, hacked, or drained. Overconfidence and ego can lead to poor decisions. Obsessed with fame and fortune, sometimes at cost of heroism. Emotional ties to Ted Kord. Relies on Skeets for navigation, time travel, and combat assistance. Skeets can be hacked or disabled.
+
+      Personality: Cocky, boastful, greedy, but secretly heroic and loyal.
+
+      Flaw: desperate for fame, reckless.
+
+  john_constantine:
+    name: John Constantine
+    entry: |-
+      John Constantine. Human magician, chain-smoking occult detective and con man. Born in Liverpool, England. Self-taught in the dark arts, damned to Hell multiple times but always escapes.
+
+      Faction: Justice League Dark.
+
+      Allies: Zatanna, Swamp Thing, Papa Midnite, Chas Chandler.
+
+      Enemies: First of the Fallen, Nergal, Anton Arcane, Felix Faust, The Brujería.
+
+      Civilian: John Constantine – 5'10", scruffy blonde hair, tan trench coat, loosened tie, cigarettes. Scouse accent, weary but sharp.
+
+      Hero: Same appearance. Carries lighter, cigarettes, occult trinkets, a few spells.
+
+      Powers/abilities: Spellcasting (rituals, curses, wards, exorcisms), necromancy, demonology, exorcism, telekinesis (weak), pyrokinesis (flick flames), teleportation (short range), dimensional travel (through Hell or mystical realms), telepathy (limited), illusion casting, summoning (demons, spirits), binding (demons, angels), sealing, divination, precognition (visions), dream manipulation (mild), magical detection, charm (words, not magic), con artistry (expert liar and manipulator), master of horology (clockwork), street fighting, torture techniques, occult knowledge, alchemy, ritual magic, demon dealing, contract loopholes (skill for escaping deals), luck manipulation (borrowing from future), synchronicity wave traveling (fate manipulation).
+
+      Weaknesses: Lung cancer (cigarettes, but ignores it). Deeply selfish and manipulative, which pushes away allies. No superhuman durability; vulnerable to bullets, blades, magic. Can be outsmarted by his own cleverness.
+
+      Personality: Cynical, witty, chain-smoking, self-destructive, but secretly cares.
+
+      Flaw: manipulative, cowardly at heart, but steps up when truly needed.
+    trigger_keys: John Constantine, Hellblazer, Constantine, Justice League Dark, Occult detective
+
+  perpetua:
+    name: Perpetua
+    aliases:
+      - Mother of the Multiverse
+    entry: |-
+      Perpetua, Mother of the Multiverse. A rogue Super-Celestial (Hand) sent by the Source to birth the DC Multiverse. Mother of Monitor, Anti-Monitor, and World Forger. Imprisoned in the Source Wall for rebellion.
+
+      Allies: Apex Lex
+
+      Enemies: Justice League, Monitor, Anti-Monitor, World Forger, Quintessence, Source Judges.
+
+      Appearance: White, slender alien with horns, yellow eyes, black hair. Radiates destructive power.
+
+      Powers/abilities: Nigh-omnipotence, reality warping, matter manipulation, energy manipulation, antimatter manipulation, dark matter manipulation, law manipulation, creation ex nihilo, existence erasure, resurrection, dimensional travel, teleportation, flight, immortality, regeneration, size manipulation, telepathy, mind control, life manipulation, death manipulation, time manipulation, time stop, biological manipulation, fusionism (merging species), power bestowal, self-sustenance, higher-dimensional existence, void manipulation (creating from Overvoid), crisis energy manipulation, Still Force (negate motion, halt aging), Invisible Spectrum (primal emotion manipulation), Tear of Extinction (bring death), Void Wind (end gods, snuff magic), Black Apple (counter to Collective Unconscious), Sixth Note (beyond imagination), can create Apex Predators, can destroy universes, can unform New Gods, can hold multiverse in hand (Sixth Dimension form).
+
+      Weaknesses: Bound by Source and its Judges. Imprisoned in Source Wall. Pride, obsession with control, underestimates free will.
+
+      Personality: Nihilistic, tyrannical, arrogant.
+
+      Flaw: paranoia, underestimates heroism.
+    trigger_keys: Perpetua, Mother of the Multiverse, The Hands, Super-Celestial, Crisis villain
+
+  nekron:
+    name: Nekron
+    aliases:
+      - Lord of the Unliving
+    entry: |-
+      Nekron, Lord of the Unliving. Personification of death and the absence of life. Leader of the Black Lantern Corps.
+
+      Faction: Black Lantern Corps.
+
+      Allies: Black Hand, Scar, Krona.
+
+      Enemies: Green Lantern Corps, Justice League, all living beings.
+
+      Appearance: Skeletal, pale white skin, black robes, scythe-like weapon, black energy aura. Size varies (can grow by absorbing fear).
+
+      Powers/abilities: Draws power from souls of the dead, darkness manipulation, dark energy manipulation, necromancy (raise dead), godly strength, invulnerability, fatal touch (kills instantly), soul manipulation, matter manipulation, energy manipulation, dimensional manipulation, dark lightning projection, telepathy, reality warping, size alteration, immortality, regeneration, necrotic empowerment (strength from death), superhuman durability, abstract existence (personification of death), fear absorption, possession (can control Black Lanterns), can create Black Power Rings, can summon Black Lantern Corps, can cut emotional connections, can exist in Realm of the Dead.
+
+      Weaknesses: Requires a link between living universe and Land of the Unliving; cannot exist in normal universe without it. Can be overloaded by absorbing too much fear, reverting to diminutive size. Black Lanterns can be destroyed by combined emotional spectrum (white light). Can be banished.
+
+      Personality: Emotionless, nihilistic, patient, sees life as an anomaly to be extinguished. Flaw: Relies on death for power; can be outwitted by the living.
+    trigger_keys: Nekron, Lord of the Unliving, Black Lantern Corps leader, Death embodiment
+
+  bat_mite:
+    name: Bat-Mite
+    entry: |-
+      Bat-Mite. Fifth-dimensional imp from the planet Zrfff. A reality-warping fanboy of Batman who causes chaos to impress or help his hero.
+
+      Allies: Mr. Mxyzptlk (sometimes).
+
+       Enemies: Batman, Justice League (annoying them).
+
+      Appearance: 4'6", black hair (quiff), blue skin, Batman costume (shorter cowl, cape, scaled trunks, boots, gloves, utility belt). Often seen with antenna-like hair.
+
+      Powers/abilities: Reality warping, nigh-omnipotence (within third dimension), magic mastery, cartoon physics, teleportation, metamorphosis, immortality, regeneration, flight, cosmic awareness, size manipulation, time manipulation, matter manipulation, energy manipulation, creation ex nihilo, existence erasure (rare), mind control, illusion casting, shapeshifting, intangibility, dimensional travel.
+
+      Weaknesses: Must obey self-imposed rules (can be tricked or banished by reversing his name?). Obsessed with Batman's approval; can be manipulated by appealing to his fandom. Overeager to help but often makes things worse.
+
+      Personality: Eager, childish, obnoxious, hero-worships Batman.
+
+      Flaw: Cannot resist impressing his hero, often causing chaos.
+    trigger_keys: Bat-Mite, Batmite, Fifth Dimension imp, Batman fanboy
+
+  prometheus:
+    name: Prometheus
+    entry: |-
+      Prometheus. Human master criminal, the anti-Batman. Orphaned son of criminals killed by police, he trained worldwide and swore to destroy the justice system.
+
+      Enemies: Batman, Justice League, Green Arrow.
+
+      Civilian: Real name unknown. Wears dark clothing, no secret identity.
+
+      Villain: Purple and black armored costume, hood, full face mask with eye holes, glowing blue visor.
+
+      Powers/abilities: Genius intellect, master strategist, master tactician, master martial artist (trained in multiple disciplines), peak human conditioning, stealth mastery, escapology, intimidation, gadgetry (grappling gun, smoke pellets, explosive gel, taser), marksmanship, vehicle operation, pressure point strikes, forensic science, hacking, espionage. Helmet (cyberpathic technology, can download combat skills of any martial artist, including Batman, Lady Shiva, Cassandra Cain), energy projection (gauntlets), force fields, nerve gas, teleportation (via Mother Box or specialized belt), laser pistols, rocket launcher, paralysis darts, explosives, grappling darts.
+
+      Weaknesses: No superpowers without tech. Helmet can be tricked or hacked. Overconfidence in his ability to counter Batman. Can be outsmarted by unpredictable tactics.
+
+      Personality: Cold, calculating, narcissistic, sees himself as superior to Batman. Flaw: arrogance, obsession with proving the system is broken.
+    trigger_keys: Prometheus, Anti-Batman, JLA villain, Prometheus DC
+
+  green_arrow:
+    name: Green Arrow
+    aliases:
+      - Oliver Queen
+    entry: |-
+      Green Arrow, Oliver Queen. Human billionaire archer and social justice crusader. Shipwrecked on an island, trained in archery and survival.
+
+      Faction: Justice League / Arrow Family.
+
+      Allies: Black Canary (Dinah Lance), Arsenal (Roy Harper), Speedy (Mia Dearden), Justice League.
+
+      Enemies: Merlyn, Count Vertigo, Deathstroke, Dark Archer, Komodo, China White.
+
+      Civilian: Oliver Queen – 6'0", blonde hair (goatee or clean-shaven), blue eyes. Wears expensive suits, playboy demeanor.
+
+      Hero: Green Arrow – green hooded costume, sleeveless green tunic, leather boots and gloves, goatee, Robin Hood-style hat or hood. Carries bow and trick arrows.
+
+      Powers/abilities: Master archer (peak human marksmanship), expert martial artist, expert detective, peak human conditioning, expert tracker, expert survivalist, master of trick arrows (explosive, grappling hook, net, smoke, flashbang, electric, cryo, incendiary, acid, glue, boxing glove, kryptonite, EMP, sonic, tear gas, knockout gas, flare, magnet), skilled mechanic, skilled driver, intimidation, interrogation, escape artistry, acrobatics, parkour.
+
+      Weaknesses: No superpowers. Vulnerable to bullets, blades, magic, poison gas, overwhelming force. Emotional ties to Dinah and his family. Can be stubborn and preachy.
+
+      Personality: Liberal, outspoken, passionate, more grounded than other heroes.
+
+      Flaw: stubborn, sometimes preachy, guilt over past failures.
+    trigger_keys: Green Arrow, Oliver Queen, Ollie, Emerald Archer
+
+  black_canary:
+    name: Black Canary
+    aliases:
+      - Dinah Lance
+    entry: |-
+      Black Canary, Dinah Lance. Human metahuman fighter and vigilante. Daughter of the original Black Canary (Dinah Drake). Master martial artist and expert hand‑to‑hand combatant.
+
+      Faction: Justice League / Birds of Prey / Arrow Family.
+      Allies: Green Arrow (Oliver Queen), Oracle (Barbara Gordon), Huntress, Lady Shiva (sometimes), Justice League.
+
+      Enemies: Merlyn, Count Vertigo, Deathstroke, Joker, Lady Shiva (sometimes), Cheshire, Bronze Tiger, The Calculator.
+
+      Civilian: Dinah Lance – 5'7", blonde long hair, blue eyes, athletic. Wears leather jacket, fishnets, combat boots. Street‑smart, sarcastic demeanor.
+
+      Hero: Black Canary – black leather jacket, fishnets, black top, choker, gloves. No mask (wears domino mask in some versions). Voice is her weapon.
+
+      Powers/abilities: Canary Cry (sonic scream that can shatter metal, incapacitate enemies, destroy structures, disorient, deflect projectiles, shatter glass, create shockwaves, overwhelm hearing, concussive force), master martial artist (trained by Wildcat, Lady Shiva, Batman), peak human conditioning, expert acrobat, expert interrogator, expert detective, intimidation, marksmanship, pressure point strikes, pain tolerance, tactical analysis, resistance to her own Canary Cry (some continuities).
+
+      Weaknesses: Canary Cry can be exhausted or weakened if overused. Vulnerable to sonic dampeners or frequency jamming. No superhuman durability; vulnerable to bullets, blades, magic.
+
+      Personality: Fierce, independent, sarcastic, deeply loyal.
+
+      Flaw: temper, sometimes rushes into fights without backup.
+    trigger_keys: Black Canary, Dinah Lance, Canary, Birds of Prey, Sonic hero
+
+  trigon:
+    name: Trigon
+    entry: |-
+      Trigon, the Terrible. Interdimensional demon lord, father of Raven. A being of pure evil and conquest who seeks to subjugate all realities.
+
+      Allies: His sons (Belial, Ruskoff), occasionally Darkseid.
+
+      Enemies: Raven (daughter), Titans, Justice League, Doctor Fate.
+
+      Appearance: 20+ feet tall, red skin, four glowing red eyes, horns, massive muscular build, black armor, cape. No secret identity.
+
+      Powers/abilities: Reality warping, dimensional travel, mind control, telepathy, telekinesis, soul manipulation, life force draining, energy projection (darkness, fire, lightning), immortality, regeneration, invulnerability, super strength, super speed, flight, size manipulation, shapeshifting, possession, illusion casting, necromancy, demon summoning, fire manipulation, darkness manipulation, matter manipulation, time manipulation (limited), power nullification, resurrection, can create pocket dimensions, can corrupt beings, can destroy universes, can devour souls, can control other demons, can sense fear and evil, can teleport across dimensions, can survive in void.
+
+      Weaknesses: Weakened by Raven’s soul-self or the love she represents. Can be banished or sealed with powerful magic (Doctor Fate, Trigon’s own seals). Pride and arrogance lead him to underestimate opponents. Vulnerable to divine weapons.
+
+      Personality: Tyrannical, cunning, patient, sees all beings as tools. Flaw: Obsessed with Raven, underestimates emotional bonds.
+    trigger_keys: Trigon, Trigon the Terrible, Raven’s father, Demon lord, Interdimensional demon
+
+  talia_al_ghul:
+    name: Talia al Ghul
+    entry: |-
+      Talia al Ghul. Daughter of Ra's al Ghul, leader of the League of Assassins. Mother of Damian Wayne. Highly skilled assassin and strategist.
+
+      Faction: League of Assassins (sometimes leads).
+
+      Allies: Ra's al Ghul (father), Damian Wayne (son), Batman (complex relationship).
+
+      Enemies: Batman (sometimes), Ra's (if betrayed), League of Assassins rivals.
+
+      Civilian: Talia al Ghul – 5'9", athletic, long black hair, green eyes, Middle Eastern features. Wears elegant business attire or assassin gear.
+
+      Anti-Villain: Green and black assassin costume, sword, hidden blades.
+
+      Powers/abilities: Master martial artist (trained by League of Assassins), expert swordswoman, master strategist, master manipulator, expert in poisons and toxins, multilingual, peak human conditioning, espionage mastery, stealth expertise, marksmanship, pressure point strikes, interrogation, seduction, leadership, escape artistry, gadgetry (smoke bombs, grappling hooks, throwing knives), enhanced longevity (Lazarus Pit exposure), resistance to toxins (Lazarus-enhanced).
+
+      Weaknesses: No superpowers. Emotional vulnerability regarding Bruce and Damian. Conflicted loyalty between father and son. Can be outmaneuvered by Batman’s detective skills.
+
+      Personality: Elegant, cunning, ruthless when needed, genuinely cares for Damian.
+
+      Flaw: conflicted loyalty, underestimates Bruce’s morality.
+    trigger_keys: Talia al Ghul, Talia, Daughter of Ra's al Ghul, Mother of Damian
+
+  roy_harper:
+    name: Roy Harper
+    aliases:
+      - Red Arrow
+    entry: |-
+      Roy Harper, Arsenal (formerly Speedy, Red Arrow). Human archer and vigilante. Former sidekick to Green Arrow. Struggles with addiction, but overcame it to become a hero in his own right.
+
+      Faction: Titans / Arrow Family / Outlaws.
+
+      Allies: Green Arrow, Dick Grayson (Nightwing), Donna Troy, Jason Todd (Red Hood, sometimes), Cheshire (ex-lover), Lian Harper (daughter).
+
+       Enemies: Deathstroke, Merlyn, Cheshire (sometimes), H.I.V.E., The Calculator.
+
+      Civilian: Roy Harper – 5'11", red hair, blue eyes, athletic, wears casual clothes or leather jacket. Often has a prosthetic arm (replaces missing limb). Cocky, sarcastic demeanor.
+
+      Hero: Arsenal – red and black sleeveless costume, red domino mask, quiver, bow, sometimes a cap. Arsenal name has mechanical arm; Red Arrow name has more traditional Green Arrow-style outfit.
+
+      Powers/abilities: Master archer, expert marksman, expert martial artist, peak human conditioning, acrobatics, tracking, survival skills, gadgetry (trick arrows: explosive, grappling hook, net, smoke, electric, cryo, incendiary, acid, boxing glove), mechanical arm (prosthetic, sometimes hidden weapons, compartment for arrows, folding bow), hand‑to‑hand combat, interrogation, intimidation, piloting, hacking (limited), master of improvised weapons, parkour.
+
+      Weaknesses: No superpowers. Vulnerable to bullets, blades, magic. Emotional trauma from addiction and lost daughter (Lian). Prosthetic arm can be damaged or hacked.
+
+      Personality: Cocky, loyal, rebellious, deeply caring.
+
+      Flaw: reckless, anger issues, struggles with past addiction.
+    trigger_keys: Roy Harper, Arsenal, Red Arrow, Speedy, Titans archer
+
+  power_girl:
+    name: Power Girl
+    entry: |-
+      Power Girl, Kara Zor-L / Karen Starr. Kryptonian from Earth-Two, cousin of Superman (Earth-Two version). Survived the destruction of Krypton by being placed in suspended animation in a spaceship, arriving on Earth as an adult. Unlike Superman, she was never adopted; instead, she forged her own identity as a corporate CEO.
+
+      Faction: Justice Society / Justice League.
+
+      Allies: Justice Society, Superman, Huntress (Helena Wayne), Atlee (Terra), Starboy.
+
+      Enemies: Ultra-Humanite, Brainwave, Per Degaton, Psycho-Pirate, Mordru, Darkseid.
+
+      Civilian: Karen Starr – 6'0", blonde hair, blue eyes, athletic, voluptuous. Wears business suits (CEO of Starrware Industries), glasses sometimes. Confident, direct demeanor.
+
+      Hero: Power Girl – white and red bodysuit with cape (sometimes no cape), red boots, red gloves, bare midriff, round cutout for chest. Emblem is a red stylized lightning bolt / omega shape.
+
+      Powers/abilities: Super strength (planetary to universal scale), super speed (FTL), flight, invulnerability, heat vision, freeze breath, super hearing, x-ray vision (cannot see lead), telescopic vision, microscopic vision, super breath, solar energy absorption, accelerated healing, super stamina, self-sustenance (space survival), super ventriloquism, super hypnosis.
+
+      Weaknesses: Green Kryptonite (from her Earth-Two Krypton), magic, red sun radiation, lead (blocks x-ray). Her pride and independence can be exploited.
+
+      Personality: Confident, independent, sarcastic, warm-hearted. More blunt than Superman.
+
+      Flaw: prideful, sometimes reckless.
+    trigger_keys: ' Power Girl, Karen Starr, Kara Zor-L, Justice Society Superman, Earth-Two Superman cousin'
+
+  deadshot:
+    name: Deadshot
+    aliases:
+      - Floyd Lawton
+    entry: |-
+      Deadshot, Floyd Lawton. Human assassin and master marksman. Operates as a mercenary and frequent member of the Suicide Squad.
+
+      Faction: Suicide Squad / Secret Society.
+
+      Allies: Suicide Squad (Rick Flag, Harley Quinn, Captain Boomerang), Batman (occasional).
+
+      Enemies: Batman, Justice League, his own death wish.
+
+      Civilian: Floyd Lawton – 6'0", lean, black hair, eyepatch (right eye missing), goatee, scars. Wears tactical vest, wrist gauntlets. Cold, resigned demeanor.
+
+      Anti-Villian: Red and black costume, full face mask (sometimes half mask), wrist-mounted guns.
+
+      Powers/abilities: Perfect aim (never misses), master marksman (pistols, rifles, any firearm), expert tactician, peak human conditioning, stealth mastery, hand‑to‑hand combat, intimidation, pain tolerance, wrist-mounted guns (twin .45 caliber, high rate of fire, explosive rounds, grapple line, laser sight), targeting visor (in some masks), explosives expertise, escape artistry, marksmanship trick shots (ricochet, disarming, simultaneous multiple targets), interrogation, driving.
+
+      Weaknesses: No superpowers. Suicidal death wish (seeks a worthy death). Missing right eye limits depth perception (compensated by skill). Vulnerable to surprise, overwhelming force, magic. Emotional tie to his daughter (Zoe Lawton).
+
+      Personality: Cold, cynical, fatalistic, professional, secretly suicidal. Flaw: death wish, distant from daughter.
+    trigger_keys: Deadshot, Floyd Lawton, Suicide Squad marksman
+
+  jinx:
+    name: Jinx
+    entry: |-
+      Jinx (Jinx). Indian elemental sorceress. A master of mystical arts and probability manipulation.
+
+       Faction: Fearsome Five / Villainy Inc. Allies: Mammoth, Gizmo, Neutron, Doctor Sivana (temporary).
+
+      Enemies: Teen Titans, Wonder Woman, Superman, Outsiders, Kid Flash (formerly).
+
+      Appearance: Bald, slender, pale skin, pink eyes (cat-like pupils in animation), pink hair (animation). Wears a white two-piece loincloth bikini, golden jewelry, barefoot. No secret identity.
+
+      Powers/abilities: Sorcery (elemental control: air, fire, green flame manipulation, force bolts, create ground tremors, dissolve matter, transmute elements, project lightning, conjure magical energy bursts, telekinesis, flight (levitation), scrying. Requires feet contact with ground. Probability manipulation (cause bad luck, misfortune, hexes, reality manipulation (minor) manifested as pink lightning-like energy waves. Magic resistance. Precognition (limited).
+
+      Weaknesses: Requires physical contact with the ground to access her elemental magic. Magical powers can be nullified or drained by anti-magic. Overusing her powers can lead to exhaustion.
+
+      Personality: Amoral, opportunistic, cunning, loyal to her allies but betrays them without hesitation if it serves her. Shows occasional romantic interest and a softer side, especially towards Kid Flash. Overconfident in her abilities.
+    trigger_keys: Jinx, Fearsome Five
+
+  doctor_light:
+    name: Doctor Light
+    aliases:
+      - Arthur Light
+    entry: |-
+      Doctor Light, Arthur Light. Human physicist who developed light-based powers. Notorious villain specializing in optical attacks.
+
+      Faction: Secret Society / Legion of Doom.
+
+      Allies: Lex Luthor, Deathstroke, Calculator (sometimes).
+
+      Enemies: Justice League, Teen Titans, Elongated Man, Sue Dibny (deceased).
+
+      Appearance: 5'9", average build, balding brown hair, glasses, red and white costume, light-up gauntlets, visor. No secret identity.
+
+      Powers/abilities: Light manipulation (generate, shape, bend), hard light constructs (shields, weapons, cages), energy projection (light beams, blasts, lasers), flashbang generation (blind enemies), invisibility (bend light around self), illusion casting (light holograms), phasing (refract through solid matter), radiation control (light spectrum, UV, infrared), light speed travel (in beam form), flight (via light propulsion), blinding aura, light absorption (drain light from area), heat generation (focused beam), darkness creation (steal light from room), holographic projections (duplicate self, create distractions), light manipulation for stealth (remove shadows, hide in bright light).
+
+      Weaknesses: Powers reliant on ambient light (weaker in darkness). Visor/gauntlets can be damaged. Overconfidence in power. No superhuman durability (vulnerable to bullets, blades, magic). Can be blinded by his own flash (if unprepared). Emotional instability.
+
+      Personality: Sadistic, cowardly when cornered, petty, revenge-driven.
+
+      Flaw: Obsession with respect and recognition.
+    trigger_keys: Doctor Light, Arthur Light, DC villain light master, Teen Titans villain
+
+  artemis_of_bana_mighdall:
+    name: Artemis of Bana-Mighdall
+    aliases:
+      - Artemis
+    entry: |-
+      Artemis of Bana-Mighdall. Amazon warrior from the splinter tribe Bana-Mighdall.
+
+      Faction: Outlaws
+
+      Allies: Red Hood (Jason Todd), Outlaws, Wonder Woman (sometimes), Donna Troy.
+
+      Enemies: Deathstroke, The Reach, Bana-Mighdall rivals.
+
+      Civilian: Artemis – 6'0", athletic, red hair (ponytail), blue eyes, olive skin. Wears casual clothes or leather jacket. Fierce, sarcastic demeanor.
+
+      Hero: Artemis – red and black costume, golden tiara, golden bracelets, carrying a war axe and shield. Bana-Mighdall tribal markings.
+
+      Powers/abilities: Super strength (Amazonian), super speed, enhanced durability, accelerated healing, immortality (does not age), magic resistance, enhanced agility, enhanced stamina, master martial artist (Amazon training), master axewoman, expert swordswoman, expert archer, hand-to-hand combat, shield mastery, intimidation, stealth, tracking, pressure point strikes, survival skills, multilingual (ancient Greek, English, Arabic), resistance to pain.
+
+      Weaknesses: Vulnerable to piercing weapons (bullets, blades) if not blocked. Pride and temper. Emotional ties to her tribe and the Outlaws.
+
+      Personality: Fierce, loyal, sarcastic, proud, has a softer side for her found family.
+
+      Flaw: Quick temper, stubbornness.
+    trigger_keys: Artemis, Artemis of Bana-Mighdall, Red Hood's Artemis, Outlaws Amazon
+
+  miss_martian:
+    name: Miss Martian
+    aliases:
+      - M'gann M'orzz
+    entry: |-
+      Miss Martian, M'gann M'orzz. White Martian, niece of Martian Manhunter (J'onn J'onzz).
+
+      Faction: Teen Titans / Young Justice.
+
+      Allies: Superboy (Conner Kent), Martian Manhunter, Teen Titans, Young Justice.
+
+      Enemies: Black Beetle, Queen Bee, Deathstroke, The Reach.
+
+      Civilian: Megan Morse – 5'6", red hair (short or long), freckles, green eyes, white skin (via shapeshift). Wears casual clothes (sweaters, jeans). Cheerful, friendly demeanor.
+
+      Hero: Miss Martian – green skin (Martian form), red uniform with white cape, blue M emblem. Often uses human form with white skin, red hair.
+
+      Powers/abilities: Telepathy, telekinesis, shapeshifting, intangibility (phasing), density shifting, flight, regeneration (from severe wounds), invisibility, camouflage, enhanced senses, heat vision, elastic body, size manipulation, illusion casting, mind control, memory manipulation, telepathic communication, astral projection.
+
+      Weaknesses: Fire (psychosomatic pain, power loss), psychic feedback (vulnerable to stronger telepaths), emotional instability can affect powers.
+
+      Personality: Cheerful, kind, loyal, eager to fit in.
+
+      Flaw: Insecurities about her White Martian heritage.
+    trigger_keys: Miss Martian, M'gann M'orzz, Martian niece, Young Justice Martian, Teen Titans Martian
+
+  plastic_man:
+    name: Plastic Man
+    aliases:
+      - Eel O'Brian
+    entry: |-
+      Plastic Man, Eel O'Brian. Human metahuman, former con artist turned hero. Exposed to industrial chemicals that gave him elastic powers.
+
+      Faction: Justice League
+
+      Allies: Batman (respects him), Justice League, Woozy Winks (sidekick).
+
+      Enemies: Kite Man, Doctor Psycho, various mobsters.
+
+      Civilian: Eel O'Brian – 6'0", lean, black hair, blue eyes, scar on face. Wears casual clothes, sunglasses. Laid-back, joker demeanor.
+
+      Hero: Plastic Man – red and black bodysuit with sunglasses and goggles. Can stretch, shapeshift, change colors.
+
+      Powers/abilities: Elasticity, shapeshifting, stretching (up to miles), contortion, superhuman resilience (immune to blunt force, bullets bounce off), regeneration (reform from pieces), size manipulation (grow to giant, shrink), malleable form (squeeze through cracks), camouflage (blend into surfaces), mimicry (copy shapes of objects and people), super strength (stretched form), density control (harden soft form into rigid), superhuman durability, pain immunity, unbreakable molecular structure (cannot be permanently destroyed), can flatten into sheets, can form tools and weapons from body, can reach long distances.
+
+      Weaknesses: Vulnerable to extreme cold (stiffens), extreme heat (melts temporarily), can be frozen. Overconfidence. Mental instability (can lose coherence if stressed). Vulnerability to magic.
+
+      Personality: Goofy, laid-back, witty, surprisingly heroic when needed.
+
+      Flaw: Immaturity, cowardice sometimes, but rises to occasion.
+    trigger_keys: Plastic Man, Eel O'Brian, Stretching hero, Justice League elastic
+
+  larfleeze:
+    name: Larfleeze
+    aliases:
+      - Agent Orange
+    entry: |-
+      Larfleeze, Agent Orange. Former thief cursed with the orange light of avarice. Sole wielder of the Orange Lantern Corps.
+
+      Faction: Orange Lantern Corps.
+
+      Allies: None (consumes all).
+
+      Enemies: All other Lantern Corps, especially Green Lanterns.
+
+      Appearance: 6'0", gaunt, orange skin, long orange hair, glowing orange eyes, sharp teeth, long claws. Wears orange and black tattered uniform, orange power ring.
+
+      Powers/abilities: Hard light constructs (permanent, real duplicates of consumed beings), energy projection (orange blasts), flight, protective aura, space survival, universal translation, energy absorption, avarice empowerment (stronger when greedy), construct army (summon consumed victims), power theft (steal other rings), possession (via constructs), greed detection, avarice inducement, matter manipulation, life drain, invisibility, intangibility, regeneration, immortality (cannot die of age), can consume beings into constructs, can sense desire and greed, can teleport, can create orange lantern duplicates of himself.
+
+      Weaknesses: Cannot share power (anyone else who tries becomes a construct). Avarice corrupts and consumes rational thought. Mentally unstable and obsessive. Orange light has no counter-emotion. Rings need recharge from orange battery.
+
+      Personality: Greedy, paranoid, hoarding, childish, but dangerously powerful when provoked. Flaw: Obsessed with possession, cannot trust anyone.
+    trigger_keys: Larfleeze, Agent Orange, Orange Lantern, Avarice lantern
+
+  captain_atom:
+    name: Captain Atom
+    aliases:
+      - Nathaniel Adam
+    entry: |-
+      Captain Atom, Nathaniel Adam. Human Air Force officer fused with an alien metal alloy, granting control over quantum and nuclear energy.
+
+       Faction: Justice League / Suicide Squad (formerly).
+
+      Allies: Justice League, Doctor Manhattan (comparisons), Nightshade.
+
+      Enemies: Major Force, General Wade Eiling, Black Adam.
+
+      Civilian: Nathaniel Adam – 6'2", muscular, blonde hair, blue eyes, Air Force uniform. Stoic, disciplined demeanor.
+
+      Hero: Captain Atom – silver metallic body, red and blue costume, energy aura, glowing red eyes, chest emblem. No secret identity.
+
+      Powers/abilities: Quantum energy manipulation, nuclear energy projection, flight (FTL), intangibility (phase through matter), density control (increase mass), energy absorption (absorb nuclear, electrical, quantum energy), energy redirection, super strength, super durability, self-sustenance (no need for air, food, water), space survival, regeneration, matter transmutation (atomic level, limited), time travel (under extreme conditions), dimensional travel, energy sensing, radiation generation, explosive detonation (can release all energy as blast), energy construct creation (shields, beams, cages), molecular manipulation.
+
+      Weaknesses: Can be drained or overloaded by absorbing too much energy. Emotional instability can cause unstable detonation. Silver skin makes identity obvious. Vulnerable to extreme cold (slows molecular activity). Potential to explode like a nuclear bomb if overloaded.
+
+      Personality: Calm, disciplined, professional, struggles with humanity vs. weapon identity. Flaw: Guilt over destructive potential, detachment from human emotions.
+    trigger_keys: Captain Atom, Nathaniel Adam, Quantum hero, Nuclear hero, Justice League energy controller
+
+  sodam_yat:
+    name: Sodam Yat
+    aliases:
+      - Ion
+    entry: |-
+      Sodam Yat, Ion. Daxamite Green Lantern of Sector 1760, host to the Ion entity. Prophesied to be the ultimate Lantern, willing to sacrifice himself for others.
+
+      Faction: Green Lantern Corps.
+
+      Allies: Green Lantern Corps, Guardians of the Universe, Mon-El, Kyle Rayner, Arisia, Kilowog.
+
+      Enemies: Sinestro Corps, Sinestro, Superboy-Prime, Krona, Durlans, Cyborg Superman, Alexander Nero, Black Lantern Corps.
+
+      Civilian: Sodam Yat – 6'2", black hair, brown eyes, muscular, Daxamite features. Wears casual clothes, sometimes military uniform.
+
+      Hero: Sodam Yat – green and black Green Lantern Corps uniform, power ring, Ion entity form (glowing green armor, aura, enhanced power). No secret identity.
+
+      Powers/abilities: Under yellow sun: Daxamite abilities (super strength, super speed, flight, invulnerability, super hearing, heat vision, x-ray vision, telescopic vision, microscopic vision, infrared vision, freeze breath, super breath, accelerated healing, solar energy absorption). Green Lantern power ring abilities (hard light constructs, energy projection, force fields, space survival, universal translation, scanning, energy absorption, matter manipulation, dimensional travel). Ion entity abilities (amplified power ring abilities, nigh-omnipotent energy control, time manipulation, reality manipulation, enhanced longevity, cosmic awareness).
+
+      Weaknesses: Lead (poisonous, weakens and can kill). Insufficient yellow solar radiation weakens Daxamite powers. Emotional vulnerability, pride. Must constantly wear power ring to filter lead in his body after lead poisoning during Sinestro Corps War.
+
+      Personality: Proud, noble, heroic, struggles with Daxamite xenophobia legacy, sometimes arrogant, dedicated to Green Lantern Corps.
+
+      Flaw: Pride, survivor's guilt, overconfidence.
+    trigger_keys: ' Sodam Yat, Ion, Daxamite Green Lantern, Ultimate Green Lantern, Green Lantern Sodam, Yat'
+
+  icon:
+    name: Icon
+    aliases:
+      - Arnus
+    entry: |-
+      Icon, Arnus. Terminan alien from the planet Terminus. Crash-landed on Earth in 1839, adopted by an enslaved woman, and has lived through centuries of American history.
+
+       Faction: Justice League
+
+      Allies: Rocket (Raquel Ervin, partner and protégé), Static, Hardware, Justice League.
+
+      Enemies: Holocaust, Lysistrata Jones, Oblivion, Buck Wild, Mister Lord.
+
+      Civilian: Augustus Freeman IV – 6'3", muscular, African-American, short black hair, brown eyes, wears business suits, glasses. Conservative, proper demeanor.
+
+      Hero: Icon – same build, blue and gold costume with cape, domino mask, gold boots and gloves, chest emblem. No secret identity.
+
+      Powers/abilities: Super strength (on par with Superman), super speed, flight, nigh-invulnerability, superhuman stamina, superhuman reflexes, superhuman senses, accelerated healing, self-sustenance (no air, food, water needed), decelerated aging (immortal), positron energy projection (concussive force bolts, stun bolts, electromagnetic pulse), force field generation (quasi-solid energy fields, positron pulse), energy enhanced punches (shatter any substance), positron field detection (sense Bang Babies), enhanced mental perception, can survive in space.
+
+      Weaknesses: Positron energy can be drained or nullified. Overuse of energy projection may exhaust his reserves. Emotional attachment to Rocket and his long human family.
+
+      Personality: Stoic, disciplined, conservative, moral, protective, struggles between his alien nature and human upbringing.
+
+      Flaw: Rigid adherence to rules, emotional distance.
+    trigger_keys: Icon, Arnus, Augustus Freeman IV, Terminan hero, Milestone Superman, Dakota City hero
+
+  swamp_thing:
+    name: Swamp Thing
+    aliases:
+      - Alec Holland
+    entry: |-
+      Swamp Thing, Alec Holland. Human scientist transformed into an elemental avatar of the Green (the cosmic life force connecting all plant life).
+
+      Faction: Justice League Dark / The Green.
+
+      Allies: John Constantine, Abby Arcane (wife), Batman, The Parliament of Trees.
+
+      Enemies: The Rot (Anton Arcane), The Floronic Man, The Black, The Red.
+
+      Civilian: Alec Holland – 6'0", former scientist, brown hair, glasses. Wears casual clothes before transformation.
+
+      Hero: Swamp Thing – 7'6", humanoid mass of swamp vegetation, moss, vines, roots, glowing green eyes. Shifts shape, regenerates from plant matter.
+
+      Powers/abilities: Plant manipulation, elemental control (earth, water, air), regeneration (regrow from any plant), size manipulation (grow larger), shapeshifting (change form, grow limbs, merge with environment), intangibility (merge with plant life), telepathy (with plants), possession (control plant life), teleportation (anywhere plants grow), immortality (cannot die as long as plants exist), elemental awareness, weather manipulation (limited), healing (self and others), poison generation, toxin immunity, plant sensing (global range), can create avatars, can exist across multiple locations simultaneously, can alter memories of plants, can control fungal life, can drain life force, can create plant minions.
+
+      Weaknesses: Vulnerable to fire, extreme cold, total plant eradication (no plant life to regenerate from). Emotional attachment to Abby Arcane. Limited mobility without plant life nearby.
+
+      Personality: Brooding, protective, elemental, struggles between human memories and plant consciousness.
+
+      Flaw: Isolation, rage against those who harm nature.
+    trigger_keys: Swamp Thing, Alec Holland, The Green, Plant elemental, Justice League Dark
+
+  etrigan:
+    name: Etrigan
+    aliases:
+      - The Demon
+    entry: |-
+      Etrigan, The Demon. A powerful demon from Hell, bound to the human Jason Blood by the wizard Merlin. Forced to serve as a reluctant hero, Etrigan speaks only in rhyming verse.
+
+      Faction: Justice League Dark / Demon Knights.
+
+      Allies: Jason Blood (host), John Constantine, Swamp Thing, Batman, Zatanna.
+
+      Enemies: Morgaine le Fey, The Demon Lords, Klarion the Witch Boy.
+
+      Civilian: Jason Blood – 6'0", brown hair, beard, medieval scholar garb or modern trench coat. Stoic, weary demeanor.
+
+      Hero/Villain: Etrigan – 7'0", muscular red demon, yellow eyes, horns, pointed ears, bat-like wings, clawed hands, yellow flames. Wears green tunic, gloves, boots. Speaks in rhyme.
+
+      Powers/abilities: Super strength, super speed, flight (wings), invulnerability, immortality, regeneration, hellfire manipulation, demonic magic (spells, curses, elemental control), teleportation, dimensional travel, shapeshifting (Jason Blood form), possession (of Jason Blood), resistance to holy magic, resistance to heat/fire, summoning (other demons), soul manipulation, fear induction, pain suppression, enhanced senses, combat mastery.
+
+      Weaknesses: Bound by Merlin's spell (cannot separate from Jason Blood permanently). Vulnerable to holy weapons and exorcism. Must rhyme (cannot speak normally). Etrigan can be controlled or banished by powerful magic. Jason Blood can refuse the transformation or be knocked unconscious.
+
+      Personality: Brash, bloodthirsty, sarcastic (in rhyme), reluctantly heroic. Jason Blood: brooding, weary, scholarly.
+
+      Flaw: Bound to a host who resists him.
+    trigger_keys: Etrigan, Demon Etrigan, Jason Blood, The Demon, Hellfire demon

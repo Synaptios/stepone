@@ -1,0 +1,617 @@
+items:
+  anti_life_equation:
+    name: Anti-Life Equation
+    aliases:
+      - Anti‑Life Equation
+    type: concept
+    description: Darkseid seeks the Equation to erase free will and impose absolute control.
+
+  lasso_of_truth:
+    name: Lasso of Truth
+    type: artifact
+    wielded_by: Wonder Woman
+    description: Signature lasso carried by Diana.
+
+  bracelets_of_submission:
+    name: Bracelets of Submission
+    type: armor
+    wielded_by: Wonder Woman
+    description: Diana's indestructible silver bracelets.
+
+  wonder_womans_tiara:
+    name: Wonder Woman's tiara
+    type: equipment
+    wielded_by: Wonder Woman
+    description: A golden tiara worn with Diana's battle attire.
+
+  god_killing_sword:
+    name: God-killing sword
+    aliases:
+      - Wonder Woman's sword
+    type: weapon
+    wielded_by: Wonder Woman
+    description: A divine blade carried by Diana. Ares is vulnerable to weapons of this kind.
+
+  wonder_womans_shield:
+    name: Wonder Woman's shield
+    type: armor
+    wielded_by: Wonder Woman
+    description: Diana carries this shield alongside her sword in combat.
+
+  wonder_womans_battle_attire:
+    name: Wonder Woman's battle attire
+    type: armor
+    wielded_by: Wonder Woman
+    description: A red bodice with a golden eagle breastplate, blue star-spangled skirt or battle pants, and red boots. Diana wears her bracelets and tiara with this outfit.
+
+  amazon_armor:
+    name: Amazon armor
+    aliases:
+      - Amazon battle gear
+    type: armor
+    linked_location: themyscira
+    description: Themysciran battle dress includes classical bronze or silver breastplates, leather skirts, greaves, and helmets. Amazons also wear modern battle gear.
+
+  purple_ray:
+    name: Purple Ray
+    aliases:
+      - Purple Ray healing technology
+    type: healing_technology
+    linked_location: themyscira
+    description: Amazon healing technology housed in the Purple Ray Healing Chamber.
+
+  ares_sword:
+    name: Ares's sword
+    aliases:
+      - Ares' sword
+    type: weapon
+    wielded_by: Ares
+    description: The massive sword carried by Ares in his Olympian war armor. He can also manifest other weapons through his divine power.
+
+  ares_armor:
+    name: Ares's armor
+    aliases:
+      - Ares' armor
+      - Ares's Corinthian helmet
+    type: armor
+    wielded_by: Ares
+    description: Ares's Greek battle attire includes bronze armor, a red cape, and a Corinthian helmet.
+
+  darkseids_armor:
+    name: Darkseid's armor
+    type: armor
+    wielded_by: Darkseid
+    description: Black armor with blue and red accents worn by the lord of Apokolips.
+
+  power_dampening_technology:
+    name: Power-dampening technology
+    aliases:
+      - Power-dampening tech
+      - Power‑dampening tech
+    type: technology
+    description: Technology that can interfere with superhuman abilities. Amazo is vulnerable to these systems and to electromagnetic pulses.
+
+  phantom_zone_projector:
+    name: Phantom Zone projector
+    type: technology
+    linked_location: phantom_zone
+    description: Specialized Kryptonian technology associated with access to the Phantom Zone and escape from it.
+
+  mother_box:
+    name: Mother Box
+    aliases:
+      - Mother Boxes
+    type: technology
+    description: Technology associated with the New Gods. Their dependence on Mother Boxes can be exploited.
+    documented_functions: Orion's card describes healing, tracking, dimensional travel, and computer interfacing.
+
+  boom_tube:
+    name: Boom Tube
+    aliases:
+      - Boom Tubes
+    type: transport_technology
+    description: Technology for travel between realms, associated with the New Gods and used by Darkseid.
+
+  radion:
+    name: Radion
+    type: material
+    description: A radioactive metal lethal to New Gods. Darkseid is vulnerable to it.
+
+  kryptonite:
+    name: Kryptonite
+    aliases:
+      - Green Kryptonite
+      - Red Kryptonite
+      - Gold Kryptonite
+      - Blue Kryptonite
+    type: material
+    description: A material carried in Batman's ring and used in Lex Luthor's warsuit weapons.
+    variants:
+      green: Causes Superman pain and can kill him. Lex Luthor can equip green Kryptonite weapons. Green Kryptonite heals Bizarro in his card.
+      red: Used in some of Lex Luthor's warsuit weapons.
+      gold: Used in some of Lex Luthor's warsuit weapons.
+      blue: Harms Bizarro in his card.
+
+  lead:
+    name: Lead
+    type: material
+    description: Blocks Superman's X-ray vision. Daxamites can suffer lethal lead poisoning, and Sodam Yat's ring continually filters lead from his body after his exposure.
+
+  green_lantern_ring:
+    name: Green Lantern ring
+    aliases:
+      - Green Lantern rings
+      - Green power ring
+      - Green Lantern power ring
+    type: equipment
+    linked_location: oa
+    description: The Central Power Battery on Oa fuels Green Lantern rings.
+    functions: Willpower drives hard-light constructs, flight, protective fields, scanning, and universal translation. The Corps card documents additional uses that depend on the wearer.
+    limits: Regular recharging is required. Fear can weaken constructs, and the Corps card records a historical yellow impurity.
+
+  central_power_battery:
+    name: Central Power Battery
+    type: power_source
+    linked_location: oa
+    description: The source of power for Green Lantern rings, housed on Oa.
+
+  book_of_oa:
+    name: Book of Oa
+    type: book
+    linked_location: oa
+    description: An ancient law book.
+
+  book_of_destiny:
+    name: Book of Destiny
+    type: book
+    linked_location: heaven
+    description: The book to which Destiny of the Endless is bound. His card says it records past, present, and future events throughout the multiverse. It is associated with the Great Archive.
+
+  helm_of_nightmares:
+    name: Helm of Nightmares
+    type: equipment
+    wielded_by: Dream
+    description: A mask worn by Morpheus.
+
+  dreams_ruby_pendant:
+    name: Dream's ruby pendant
+    aliases:
+      - Ruby pendant
+    type: equipment
+    wielded_by: Dream
+    description: A ruby pendant worn by Morpheus.
+
+  dreams_robe:
+    name: Dream's black robe
+    type: attire
+    wielded_by: Dream
+    description: A black robe worn by Morpheus, whose appearance can shift.
+
+  supermans_costume:
+    name: Superman's costume
+    aliases:
+      - Superman's suit
+      - S-shield
+    type: attire
+    wielded_by: Superman
+    description: A blue bodysuit, red cape, red boots, and yellow belt. Its red-and-yellow S-shield is a Kryptonian symbol for hope.
+
+  terminan_life_pod:
+    name: Terminan life pod
+    aliases:
+      - Terminan lifepod
+    type: technology
+    description: In the account of a Terminan infant's 1839 crash on Earth, a life pod genetically altered the infant to resemble a human and unlocked abilities comparable to those of a Kryptonian under a yellow sun. The infant retained the different vulnerabilities of a Terminan.
+
+  batsuit:
+    name: Batsuit
+    type: armor
+    wielded_by: Batman
+    description: Black and gray armor with a scalloped cape, a pointed cowl, and a bat emblem. Bulletproof, fire-resistant, insulated, pressure-resistant, and designed for stealth.
+
+  batmans_utility_gear:
+    name: Batman's utility gear
+    aliases:
+      - Utility belt
+    type: equipment
+    wielded_by: Batman
+    description: Batman wears a yellow utility belt. His equipment includes a grappling gun, smoke pellets, explosive gel, a taser, a rebreather, lockpicks, and tracking devices.
+
+  batarangs:
+    name: Batarangs
+    aliases:
+      - Batarang
+    type: weapon
+    wielded_by: Batman
+    description: Signature equipment carried by Batman.
+
+  batmans_grappling_gun:
+    name: Batman's grappling gun
+    aliases:
+      - Grappling gun
+    type: equipment
+    wielded_by: Batman
+    description: A grappling device from Batman's utility gear.
+
+  batmans_smoke_pellets:
+    name: Batman's smoke pellets
+    aliases:
+      - Smoke pellets
+    type: equipment
+    wielded_by: Batman
+    description: Utility gear for creating a smoke screen.
+
+  batmans_explosive_gel:
+    name: Batman's explosive gel
+    aliases:
+      - Explosive gel
+    type: equipment
+    wielded_by: Batman
+    description: A gel-based explosive listed among Batman's utility gear.
+
+  batmans_taser:
+    name: Batman's taser
+    aliases:
+      - Taser
+    type: equipment
+    wielded_by: Batman
+    description: An electrical incapacitation device from Batman's utility gear.
+
+  batmans_rebreather:
+    name: Batman's rebreather
+    aliases:
+      - Rebreather
+    type: equipment
+    wielded_by: Batman
+    description: Breathing equipment from Batman's utility gear.
+
+  batmans_lockpicks:
+    name: Batman's lockpicks
+    aliases:
+      - Lockpicks
+    type: equipment
+    wielded_by: Batman
+    description: A utility-belt set of lockpicks.
+
+  batmans_tracking_devices:
+    name: Batman's tracking devices
+    aliases:
+      - Tracking devices
+    type: technology
+    wielded_by: Batman
+    description: Tracking equipment carried as part of Batman's utility gear.
+
+  kryptonite_ring:
+    name: Kryptonite ring
+    type: equipment
+    wielded_by: Batman
+    description: Batman carries a ring containing Kryptonite.
+
+  batmobile:
+    name: Batmobile
+    type: vehicle
+    wielded_by: Batman
+    description: A vehicle in Batman's fleet.
+
+  batwing:
+    name: Batwing
+    type: vehicle
+    wielded_by: Batman
+    description: A vehicle in Batman's fleet.
+
+  batboat:
+    name: Batboat
+    type: vehicle
+    wielded_by: Batman
+    description: A vehicle in Batman's fleet.
+
+  batcycle:
+    name: Batcycle
+    type: vehicle
+    wielded_by: Batman
+    description: A vehicle in Batman's fleet.
+
+  black_hound:
+    name: The Black Hound
+    aliases:
+      - Black Hound
+    type: vehicle
+    linked_location: apokolips
+    description: A prison ship on Apokolips.
+
+  joker_venom:
+    name: Joker Venom
+    type: chemical
+    wielded_by: Joker
+    description: A chemical associated with Joker, who is immune to it.
+
+  smilex:
+    name: Smilex
+    type: chemical
+    wielded_by: Joker
+    description: A chemical associated with Joker's work as a chemist.
+
+  jokers_flower_lapel:
+    name: Joker's lapel flower
+    aliases:
+      - Joker's flower lapel
+    type: attire
+    wielded_by: Joker
+    description: A flower worn with Joker's purple suit.
+
+  jokers_chemical_gear:
+    name: Joker's chemical gear
+    type: equipment
+    wielded_by: Joker
+    description: Joker's chemistry repertoire includes acids and explosives as well as named compounds such as Joker Venom and Smilex.
+
+  luthors_warsuit:
+    name: Lex Luthor's warsuit
+    aliases:
+      - Luthor's power armor
+    type: armor
+    wielded_by: Lex Luthor
+    description: >-
+      Green and purple power armor that supplies super strength, durability,
+      flight, energy projection, and force fields. Its equipment can include a
+      jetpack, Kryptonite weapons, missiles, lasers, and grappling cables.
+      Its systems can support targeting, hacking, stealth, and life support for survival in space.
+    alternate_variant: Luthor's all-white Apokoliptian warsuit.
+
+  luthors_apokoliptian_warsuit:
+    name: Luthor's Apokoliptian warsuit
+    aliases:
+      - Apokoliptian suit
+      - Apokoliptian warsuit
+    type: armor
+    wielded_by: Lex Luthor
+    description: An advanced all-white warsuit Luthor sometimes uses. Its Apokoliptian technology can provide regeneration.
+
+  luthors_kryptonite_weapons:
+    name: Luthor's Kryptonite weapons
+    aliases:
+      - Kryptonite weapons
+    type: equipment
+    wielded_by: Lex Luthor
+    description: Warsuit armaments that can use green, red, or gold Kryptonite.
+
+  helm_of_fate:
+    name: Helm of Fate
+    aliases:
+      - Helmet of Fate
+      - Nabu's helmet
+      - Doctor Fate's helmet
+    type: artifact
+    wielded_by: Doctor Fate
+    description: The golden helmet that serves as Nabu's vessel. Its wearer can channel powerful magic as Doctor Fate. Nabu can take control of the host's body, and a strong-willed host can resist.
+
+  doctor_fates_amulet:
+    name: Doctor Fate's amulet
+    aliases:
+      - Fate's golden amulet
+    type: artifact
+    wielded_by: Doctor Fate
+    description: A golden amulet worn as part of Doctor Fate's regalia, alongside Nabu's helmet.
+
+  khaji_da:
+    name: Khaji Da
+    aliases:
+      - Reach scarab
+      - Blue Beetle's scarab
+    type: biotechnology
+    wielded_by: Blue Beetle
+    description: A Reach scarab bonded to Jaime Reyes. It provides retractable living armor with flight, adaptive tools, scanning, protection, and a wide range of energy effects.
+    limits: The scarab needs recharging and can override its host. Overwhelming force, magic, and interference from Reach technology can compromise its armor.
+
+  aquamans_trident:
+    name: Aquaman's trident
+    aliases:
+      - Arthur Curry's trident
+      - Aquaman's golden trident
+    type: artifact
+    wielded_by: Aquaman
+    description: Arthur Curry's golden trident. His card attributes water control, storms, energy projection, travel between seas, and command of sea life to it. The blade can cut superhuman foes.
+
+  astro_harness:
+    name: Astro-Harness
+    aliases:
+      - Astro Harness
+      - Orion's Astro-Harness
+    type: transport_technology
+    wielded_by: Orion
+    description: New God equipment associated with Orion's teleportation and mobility.
+
+  alpha_bulb:
+    name: Alpha Bulb
+    aliases:
+      - Highfather's staff
+      - Highfather's staff of power
+    type: artifact
+    wielded_by: Highfather
+    description: A source of light and life associated with Highfather's staff and the Source. Highfather's reliance on the Alpha Bulb is listed among his vulnerabilities.
+
+  booster_golds_armor:
+    name: Booster Gold's armor
+    aliases:
+      - Booster Gold's suit
+    type: armor
+    wielded_by: Booster Gold
+    description: Gold-and-blue future armor offering flight, enhanced strength and protection, energy gauntlets, force fields, scanning, and life support. Booster depends on the suit and Skeets for many of his abilities.
+
+  skeets:
+    name: Skeets
+    aliases:
+      - Booster Gold's drone
+    type: artificial_intelligence
+    associated_with: Booster Gold
+    description: A floating gold AI companion that helps Booster Gold with navigation, time travel, and combat. Skeets can be hacked or disabled.
+
+  legion_flight_ring:
+    name: Legion flight ring
+    aliases:
+      - Legionnaire flight ring
+    type: equipment
+    associated_with: Legion of Super-Heroes
+    description: A ring worn by Mon-El with his Legion uniform. Booster Gold also uses one in some eras.
+
+  nightwings_escrima_sticks:
+    name: Nightwing's escrima sticks
+    aliases:
+      - Nightwing's escrima batons
+      - Nightwing's batons
+    type: weapon
+    wielded_by: Nightwing
+    description: A pair of metal batons with electrical and grappling functions.
+
+  nightwing_cycle:
+    name: Nightwing cycle
+    aliases:
+      - Nightwing's motorcycle
+    type: vehicle
+    wielded_by: Nightwing
+    description: Nightwing's motorcycle. His card also lists a glider and a separate wing-suit.
+
+  yellow_lantern_ring:
+    name: Yellow Lantern ring
+    aliases:
+      - Yellow power ring
+      - Sinestro Corps ring
+    type: equipment
+    associated_with: Sinestro Corps
+    description: A ring that channels fear into yellow hard-light constructs, flight, and energy projection. Fear can strengthen its effects, and its wielder can detect and project terror.
+    limits: Courage, willpower, and blue light can counter its effects. The ring recharges from a yellow battery.
+
+  red_lantern_ring:
+    name: Red Lantern ring
+    aliases:
+      - Red power ring
+    type: equipment
+    associated_with: Red Lantern Corps
+    description: A ring powered by rage that grants flight, a protective aura, and red energy blasts. Its wielder depends on the ring once plasma replaces their blood.
+    limits: The ring can overwhelm reason, and standard hard-light constructs are uncommon. Blue light can neutralize its rage, and a red battery replenishes it.
+
+  blue_lantern_ring:
+    name: Blue Lantern ring
+    aliases:
+      - Blue power ring
+    type: equipment
+    associated_with: Blue Lantern Corps
+    description: A ring powered by hope that supports healing and protection. It can strengthen green rings and calm the rage powering a red ring.
+    limits: Offense and most constructs require a Green Lantern nearby. Without one, flight and shielding remain available. The ring recharges from a blue battery.
+
+  indigo_lantern_ring:
+    name: Indigo Lantern ring
+    aliases:
+      - Indigo power ring
+      - Indigo Tribe ring
+    type: equipment
+    associated_with: Indigo Tribe
+    description: A ring that channels compassion and can emulate other Lantern lights. Indigo wielders use it for teleportation, healing, and influencing emotions.
+    limits: The ring compels compassion in its wearer and depends on a power staff for full operation.
+
+  indigo_power_staff:
+    name: Indigo power staff
+    aliases:
+      - Indigo Tribe staff
+    type: equipment
+    associated_with: Indigo Tribe
+    description: A staff that channels the Tribe's indigo light and supports the full operation of its ring.
+
+  orange_lantern_ring:
+    name: Orange Lantern ring
+    aliases:
+      - Orange power ring
+      - Larfleeze's ring
+    type: equipment
+    wielded_by: Larfleeze
+    description: A ring that channels avarice and creates persistent constructs of consumed beings. Larfleeze can summon these constructs as an army and absorb other Lantern energies.
+    limits: Avarice corrupts the user, and the light resists being shared. The ring recharges from an orange battery.
+
+  black_lantern_ring:
+    name: Black Lantern ring
+    aliases:
+      - Black power ring
+    type: equipment
+    associated_with: Black Lantern Corps
+    description: A ring animated by the black light of death. It can reanimate the dead and channel dark constructs and life-draining effects.
+    limits: Its charge depends on harvested emotional energy. White light can counter its effects.
+
+  white_lantern_ring:
+    name: White Lantern ring
+    aliases:
+      - White power ring
+    type: equipment
+    associated_with: White Lantern Corps
+    description: A ring that channels the white light of life for healing, resurrection, protective constructs, and countering Black Lanterns.
+    limits: The power is unstable without mastery of the emotional spectrum. The ring recharges from the Life Entity.
+
+  lantern_recharge_batteries:
+    name: Lantern recharge batteries
+    aliases:
+      - Yellow battery
+      - Red battery
+      - Blue battery
+      - Orange battery
+    type: power_source
+    description: The Sinestro, Red, Blue, and Orange Corps cards describe batteries that recharge power rings of the corresponding color.
+
+  black_central_power_battery:
+    name: Black Central Power Battery
+    type: power_source
+    associated_with: Black Lantern Corps
+    description: A central battery named as part of the Black Lantern Corps' base in the Dead Zone.
+
+  prometheus_helmet:
+    name: Prometheus's helmet
+    aliases:
+      - Prometheus helmet
+    type: technology
+    wielded_by: Prometheus
+    description: A cyberpathic helmet that downloads martial artists' fighting skills. Prometheus's card names Batman, Lady Shiva, and Cassandra Cain as examples. The system can be tricked or hacked.
+
+  green_arrow_trick_arrows:
+    name: Green Arrow's trick arrows
+    aliases:
+      - Oliver Queen's trick arrows
+      - Boxing glove arrow
+    type: equipment
+    wielded_by: Green Arrow
+    description: Specialized arrows for different situations. The deck lists nets, grappling hooks, smoke, sonic effects, magnetic tips, and the boxing glove arrow, among other variants. Roy Harper also uses trick arrows.
+
+  cyborgs_white_noise_cannon:
+    name: Cyborg's white noise cannon
+    aliases:
+      - White noise cannon
+    type: equipment
+    wielded_by: Cyborg
+    description: An arm-mounted energy cannon integrated into Victor Stone's cybernetics, with white-noise, sonic, and plasma modes.
+
+  riddlers_cane:
+    name: Riddler's cane
+    aliases:
+      - Question mark cane
+    type: equipment
+    wielded_by: Riddler
+    description: A question-mark-shaped cane concealing several gadgets. Riddler's card lists a blade, a gas dispenser, and a grappling hook.
+
+  nekrons_scythe:
+    name: Nekron's scythe
+    type: equipment
+    wielded_by: Nekron
+    description: A scythe-like weapon carried by the leader of the Black Lantern Corps.
+
+  arsenals_prosthetic_arm:
+    name: Arsenal's prosthetic arm
+    aliases:
+      - Roy Harper's mechanical arm
+    type: technology
+    wielded_by: Roy Harper
+    description: A mechanical arm shown in some versions of Roy Harper as Arsenal. His card describes a prosthesis that may include weapon and arrow storage.
+
+  captain_atom_alloy:
+    name: Captain Atom's alloy
+    aliases:
+      - Captain Atom's alien metal
+    type: material
+    associated_with: Captain Atom
+    description: An alien alloy fused to Nathaniel Adam. The fusion gives him control over quantum and nuclear energy and leaves him with a silver metallic body.

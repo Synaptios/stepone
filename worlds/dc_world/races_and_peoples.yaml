@@ -1,0 +1,423 @@
+races_and_peoples:
+  amazon:
+    name: Amazon
+    aliases:
+      - Amazons
+      - Themysciran Amazons
+    homeland: Themyscira
+    description: An all-female warrior people created by Greek goddesses to bring peace to humanity. Amazons
+      are immortal or exceptionally long-lived.
+    leader: Queen Hippolyta
+    appearance: Typically athletic and muscular, with heights from 5 feet 8 inches to 6 feet 2 inches. Hair
+      may be black, brown, or blonde, and eyes brown, blue, or green. Traditional equipment includes bronze
+      or silver breastplates, leather skirts, greaves, and helmets. Modern battle gear also appears.
+    examples:
+      - Wonder Woman
+      - Queen Hippolyta
+      - Nubia
+      - Philippus
+    inherited_and_divine_traits:
+      - Super strength, super speed, enhanced durability, stamina, and reflexes
+      - Divine healing and goddess-blessed magic resistance
+      - Agelessness, with vulnerability to fatal injury
+      - Instinctive combat precognition
+    variable_traits:
+      - Some Amazons, including Diana, can fly.
+    training_and_culture:
+      - Martial arts, swordsmanship, shield fighting, archery, and pressure-point strikes
+      - Mastery of weapons such as the spear, axe, dagger, and lasso
+      - Tactics, leadership, and ancient Greek
+    limitations:
+      - Bullets, arrows, and blades can injure Amazons if they fail to block.
+      - Amazonian law forbids killing a fellow Amazon.
+      - Emotional ties to family and sisters can be exploited.
+      - In some continuities, leaving Themyscira can depower an Amazon.
+    entry: |-
+      Amazon. An all-female warrior race from the hidden island of Themyscira (Paradise Island). Created by the Greek goddesses to bring peace to humanity. Immortal or extremely long-lived. Led by Queen Hippolyta.
+
+      Appearance: Women only. Height 5'8" to 6'2", athletic, muscular. Hair black, brown, or blonde. Eyes brown, blue, or green. Classical Greek armor (bronze or silver breastplates, leather skirts, greaves, helmets) or modern battle gear. No secret identity.
+
+      Powers/abilities: Super strength, super speed, enhanced durability, flight (some, including Diana), divine healing, immortality (do not age, can be killed), combat precognition (instinct), magic resistance (goddess-blessed), enhanced stamina, enhanced reflexes, master martial artist, master swordswoman, master shield fighter, master archer, weapon mastery (spear, axe, dagger, lasso), pressure point strikes, tactics, leadership, ancient Greek language.
+
+      Weaknesses: Piercing weapons (bullets, arrows, blades) can harm them if not blocked. Bound by Amazonian law (cannot kill a fellow Amazon). Emotional ties to family and sisters. Can be depowered if removed from Themyscira (some continuities).
+    trigger_keys: ' Amazon, Amazons, Themyscira, Themysciran, Amazon race'
+
+  new_gods:
+    name: New Gods
+    aliases:
+      - New God
+    origins:
+      - place: New Genesis
+        ruler: Highfather
+      - place: Apokolips
+        ruler: Darkseid
+    description: Immortal, godlike beings. Their true forms exist in the Godsphere, while avatars interact with
+      mortal universes.
+    appearance: Typically humanoid and seven to eight feet tall. New Genesis imagery favors golden skin, flowing
+      robes, and regal bearing. Apokolips imagery favors gray skin, armor, dark clothing, and sharp features.
+    examples:
+      - Highfather
+      - Darkseid
+    common_traits:
+      - Immortality, super strength, and super durability
+      - Powerful true forms and the ability to act through avatars
+    reported_abilities:
+      physical: Flight, enhanced senses, regeneration, healing, temperature resistance, space survival, self-sustenance,
+        size manipulation, shapeshifting, phasing, intangibility, invisibility
+      energy_and_matter: Energy projection and absorption, force fields, matter manipulation, transmutation,
+        molecular and atomic manipulation, gravity manipulation, Omega Beams, Alpha Beams
+      mental_and_spiritual: Telepathy, mind control, telekinesis, astral projection, illusion casting, possession,
+        divine aura, magic resistance, soul and life-force manipulation, resurrection
+      elemental: Elemental control, creation of elemental beings, sound and light manipulation, darkness manipulation,
+        weather control, earthquake generation
+      cosmic: Teleportation, dimensional travel, time manipulation, reality manipulation, conceptual manipulation,
+        power bestowal
+      technological: Technopathy and use of Mother Boxes and Boom Tubes
+    limitations:
+      - Radion is a radioactive metal capable of killing New Gods.
+      - Some rely heavily on Mother Boxes.
+      - Emotional extremes can limit their power.
+      - Their true forms rarely manifest. An avatar can be destroyed while the god persists and can reform.
+    variation: The reported abilities span the reference for this people and can vary by individual.
+    entry: |-
+      New Gods. A race of immortal, godlike beings from twin planets: New Genesis (good) and Apokolips (evil). Ruled by Highfather (New Genesis) and Darkseid (Apokolips). Their true forms exist in the Godsphere; avatars interact with mortal universes.
+
+      Appearance: Humanoid, larger than humans (7-8 feet tall). New Genesis: golden skin, flowing robes, regal features. Apokolips: gray skin, armored, dark clothing, sharp features.
+
+      Powers/abilities: Super strength, super durability, immortality, flight, teleportation, Boom Tubes, Mother Box, omega beams, alpha beams, energy projection, energy absorption, force fields, telepathy, mind control, telekinesis, matter manipulation, reality manipulation, dimensional travel, time manipulation, regeneration, enhanced senses, divine aura, magic resistance, temperature resistance, space survival, self-sustenance, size manipulation, astral projection, elemental control, soul manipulation, life force manipulation, power bestowal, creation of elemental beings, resurrection, possession, illusion casting, invisibility, intangibility, phasing, shapeshifting, technopathy, healing, transmutation, gravity manipulation, sound manipulation, light manipulation, darkness manipulation, weather control, earthquake generation, molecular manipulation, atomic manipulation, conceptual manipulation.
+
+      Weaknesses: Radion (radioactive metal, kills New Gods). Over-reliance on Mother Boxes. Emotional extremes limit power. True form rarely manifests; avatars can be destroyed but the god reforms.
+    trigger_keys: New Gods, Apokolips, New Genesis, Godsphere
+
+  terminan:
+    name: Terminan
+    aliases:
+      - Terminans
+    homeworld: Terminus
+    description: An extraterrestrial people from Terminus. A recorded lifepod alteration produced a human appearance
+      and unlocked an exceptional power set in one individual.
+    appearance: The reference describes Terminans as humanoid, typically tall and muscular with dark hair and
+      eyes. It attributes their resemblance to humans to lifepod mimicry.
+    kryptonite: No inherent vulnerability is described.
+    recorded_individual:
+      event: A Terminan infant's lifepod crashed on Earth in 1839.
+      effect: The pod genetically altered the infant to resemble a human and unlocked his full potential, described
+        as comparable to a Kryptonian under a yellow sun and without the same vulnerabilities.
+      appearance: Indistinguishable from a baseline human after the alteration.
+      described_abilities:
+        physical: Strength described as comparable to or exceeding Superman's, super speed, nigh-invulnerability,
+          stamina, agility, reflexes, flawless coordination, powerful vocal cords, and increased muscle mass
+        survival: Space survival without air, food, or water, accelerated healing, regeneration, and aging slow
+          enough to be described as immortality
+        perception: Enhanced sight, hearing, smell, touch, taste, and near-instant mental processing
+        flight_and_fields: Graviton and magnetic flight, quasi-solid force fields, magnetism, and electrical
+          control
+        energy: Positron energy projection and detection, concussive force bolts, electrical or EMP stun bolts,
+          energy-enhanced punches described as able to shatter any substance, and energy absorption
+        speed_effects: Vibrating through matter with explosive results, stealing speed, and creating speed clones
+        positron_detection: Can detect the positron fields of Bang Babies.
+      personal_limitations: Emotional ties to humanity, a sense of duty, and a moral code can be exploited.
+        Fear of excessive force can lead him to hold back.
+    variation: The lifepod event and described power set are a specific example. Baseline abilities for Terminans
+      without the same unlock are unspecified.
+    entry: |-
+      Terminan. An extraterrestrial race from the planet Terminus. When a Terminan infant's life pod crashed on Earth in 1839, it genetically altered him to resemble a human. This process unlocked his full potential, granting abilities on par with a Kryptonian under a yellow sun, but without the same vulnerabilities.
+
+      Appearance: Humanoid, indistinguishable from baseline humans. Lifepod mimicry grants Terminans a human appearance. Typically tall, muscular, and with dark hair and eyes.
+
+      Powers/abilities: Super strength (near-limitless, equal to or surpassing Superman), super speed, flight (graviton and magnetic manipulation), nigh-invulnerability, self-sustenance (space survival, no air/food/water), accelerated healing, decelerated aging (immortality), superhuman stamina, superhuman agility, superhuman reflexes, enhanced senses (sight, hearing, smell, touch, taste), enhanced mental perception (process information instantly, genius intellect), flawless coordination, superhuman vocal cords, energy projection (positron energy manipulation), concussive force bolts, stun bolts (electrical/EMP), energy-enhanced punches (shatter any substance), quasi-solid force fields, positron field detection (sense Bang Babies), energy absorption, magnetism manipulation, electricity control, regeneration, can increase muscle mass, can vibrate through matter causing explosions, can steal speed from others, can create speed clones.
+
+      Weaknesses: No inherent weakness to Kryptonite. Emotional and psychological ties to humanity. Sense of duty and moral code can be exploited. May hold back out of fear of excessive force.
+    trigger_keys: Terminan, Terminus alien
+
+  kryptonian:
+    name: Kryptonian
+    aliases:
+      - Kryptonians
+    homeworld: Krypton
+    description: A people from Krypton. Superman's documented physiology grants extraordinary abilities under
+      a yellow sun and returns to human-level capability under red sun radiation.
+    representative: Superman
+    physiology_documented_for_superman:
+      yellow_sun: Super strength, speed, near-invulnerability, stamina, flight, heat vision, freeze breath,
+        solar healing, super breath, heightened hearing and smell, and x-ray, telescopic, and microscopic vision.
+      other_reported_abilities: Super intelligence, super memory, super ventriloquism, and super hypnosis are
+        also attributed to Superman in the supplied lore.
+      red_sun: Red sun radiation reduces Superman to human-level capability.
+      green_kryptonite: Causes pain and can be fatal.
+      magic: Spells can hurt him despite his physical durability.
+      lead: Blocks his x-ray vision.
+    entry: |-
+      Kryptonians. An extraterrestrial race from the planet Krypton, destroyed centuries ago. Under a yellow sun like Earth's, they gain godlike powers. Under a red sun, they become human-level. Most Kryptonians were cold and logical on Krypton, but those raised on Earth develop human emotions.
+
+      Appearance: Humanoid, indistinguishable from humans. Typically tall, athletic build. Hair and eye colors vary. Kryptonian physiology stores solar energy in their cells.
+
+      Powers (under yellow sun): Super strength, super speed, near-invulnerability, flight, heat vision, freeze breath, super hearing, x-ray vision (cannot see lead), telescopic vision, microscopic vision, super smell, solar healing, super breath, super stamina, super intelligence, super ventriloquism, super hypnosis, super memory.
+
+      Weaknesses: Green Kryptonite (radioactive fragments cause pain and death), red sun radiation (depowers to human), magic (no resistance, spells hurt like anyone), lead (blocks x-ray vision).
+    trigger_keys: Kryptonian, Kryptonians, Krypton race
+
+  human:
+    name: Human
+    aliases:
+      - Humans
+    description: A person from Earth's human population. Figures such as Batman and Lex Luthor show how training,
+      intellect, and equipment can shape a human character's abilities.
+    examples:
+      - Batman
+      - The Joker
+      - Lex Luthor
+    entry: |-
+      Human, Homo sapiens. The most common race on Earth. No innate superpowers. Achieve greatness through technology, training, magic, or metagene mutation.
+
+      Appearance: Highly varied. Height 4'5" to 6'5", skin tones from pale to dark, hair and eye colors diverse. Build ranges from slim to heavy.
+
+      Powers/abilities: Intelligence, adaptability, tool use, endurance running, problem-solving, creativity, social cooperation, learning, memory, language, fine motor skills, stamina, resilience, healing, reproduction, aging, sleep, dreaming, emotional range, intuition, willpower, determination.
+
+      Weaknesses: Fragile (bullets, blades, blunt force, disease, poison, radiation, extreme temperatures). No super strength or speed. Requires food, water, oxygen, sleep. Age limit ~100-120 years. Vulnerable to magic, psychic attacks, overwhelming force, environmental hazards.
+
+      Personality: Varies widely. Humans can be heroic, villainous, selfish, selfless, kind, cruel, brave, cowardly. No single defining trait.
+    trigger_keys: ' Human, Humans, Homo sapiens, baseline human'
+
+  atlantean:
+    name: Atlantean
+    aliases:
+      - Atlanteans
+    homeland: Atlantis
+    description: A people adapted to life beneath the waves in Atlantis. An Atlantean character can move and
+      breathe underwater.
+    entry: |-
+      Atlantean. Race descended from ancient humans adapted to underwater life. Ruled by Aquaman.
+
+      Capital: Atlantis.
+
+      Appearance: Humanoid, can breathe underwater. Gills on ribs or neck. Skin tones pale to deep blue. Webbed fingers and toes. Bioluminescence in some deep-sea tribes.
+
+      Powers/abilities (underwater): Super strength (lift ships), super speed (swim supersonic), pressure resistance (deep trenches), cold resistance, sonar/echolocation, telepathic communication with sea life (limited), enhanced senses, accelerated healing, amphibious breathing.
+
+      On land: strength drops (still superhuman), slower movement, can survive limited time out of water.
+
+      Weaknesses: Dehydration weakens and kills. Extreme heat or dryness. On land: slower, weaker, must return to water periodically. Magic can disrupt bond to the sea.
+    trigger_keys: Atlantean, Atlanteans, Atlantis race
+
+  android:
+    name: Android
+    aliases: [Androids]
+    description: A constructed being with a humanoid body. An android's abilities depend on its design and programming.
+    examples:
+      - Amazo was built by Professor Ivo with an adaptive design that copies metahuman powers.
+    variation: Amazo's power mimicry, resistance, and vulnerabilities describe his design. Define an original android's systems around its own creator and purpose.
+
+  robot:
+    name: Robot
+    aliases: [Robots]
+    description: A constructed being whose body and capabilities follow its design. The Manhunters are an example of rogue robots in the Oa lore.
+    variation: Establish the character's creator, original purpose, and installed systems.
+
+  metahuman:
+    name: Metahuman
+    aliases:
+      - Metahumans
+    description: A powered origin whose abilities vary from person to person. The character's class describes
+      how those abilities manifest.
+    related_lore: Amazo can copy and retain powers from different metahumans.
+    entry: |-
+      Metahuman, Homo sapiens meta. A human with an activated metagene, granting innate superpowers. The metagene typically activates during extreme stress, trauma, or exposure to radiation/chemicals. Powers vary wildly between individuals.
+
+      Appearance: Varies. May look completely human, or develop physical changes (unusual skin color, glowing eyes, extra limbs, animal features). Some have secret identities.
+
+      Powers/abilities: Variable; examples include super strength, super speed, super durability, flight, energy projection, elemental control (fire, ice, lightning), telepathy, telekinesis, intangibility, invisibility, shapeshifting, size manipulation, regeneration, enhanced senses, precognition, luck manipulation, gravity control, magnetic manipulation, sound manipulation, plant control, animal communication, duplication, phasing, force fields, illusion casting, memory manipulation, healing, power absorption, power nullification, technopathy.
+
+      Weaknesses: Powers may have limits or drawbacks (e.g., energy drain, pain, emotional trigger). Some cannot turn powers off. Power nullification devices or magic can suppress abilities. Metagene can be unstable.
+
+      Personality: Varies widely. Metahumans are still human in personality.
+    trigger_keys: Metahuman, Metahumans, Meta-human, Metagene, Homo sapiens meta
+
+  bang_baby:
+    name: Bang Baby
+    aliases: [Bang Babies]
+    description: A person whose distinctive positron field can be sensed by a Terminan with positron detection.
+    limitation: Define the character's abilities through their class and individual history.
+
+  angel:
+    name: Angel
+    aliases: [Angels, Angelic Being]
+    home: Heaven (Silver City)
+    description: A celestial being of the Silver City. Its angelic hosts guard the souls that reside there.
+    orders: [Cherubs, Seraphim, Thrones, Dominions, Virtues]
+
+  archangel:
+    name: Archangel
+    aliases: [Archangels]
+    home: Heaven (Silver City)
+    description: A celestial being of the order created by the Presence. Michael guards the Gates of Heaven. Gabriel, Raphael, and Uriel are also named members, and Lucifer formerly belonged to the order.
+    variation: An original archangel has their own duties and capabilities.
+
+  parademon:
+    name: Parademon
+    aliases: [Parademons]
+    origin: Fire Pits of Apokolips
+    description: A being created in the Fire Pits of Apokolips. Parademons make up Darkseid's vast army.
+    background: Define the character's history with Apokolips and relationship to Darkseid's forces.
+
+  greek_deity:
+    name: Greek Deity
+    aliases: [Greek God, Greek Goddess, Greek Gods, Greek Goddesses, Olympian Deity, Olympian]
+    description: A divine being from the Greek pantheon connected with Olympus and Themyscira. The Greek goddesses created the Amazons.
+    examples:
+      - Ares embodies war and can be weakened by peace or loss of worship.
+      - Deimos, Phobos, and Eris embody terror, fear, and discord, respectively.
+    variation: An original deity's powers and obligations follow their own domain.
+
+  demigod:
+    name: Demigod
+    aliases: [Demigods, Demigoddess, Demigoddesses]
+    description: A being with both divine and non-divine ancestry. Diana, the daughter of Hippolyta and Zeus, is an example of this origin.
+    variation: An original demigod's inherited gifts depend on their parentage. Diana's Amazon training and equipment are specific to her.
+
+  child_of_zeus:
+    name: Child of Zeus
+    description: An Olympian lineage descending from Zeus. The source names Diana as the daughter of Zeus and
+      Hippolyta and Ares as the son of Zeus and Hera.
+    examples:
+      - Wonder Woman
+      - Ares
+    variation: Family ties and divine gifts depend on the character's other parent, upbringing, and individual
+      domain.
+    entry: |-
+      Child of Zeus. A demigod offspring of Zeus, king of the Olympian gods. They inherit divine powers over sky, lightning, storms, and authority. Examples include Wonder Woman, Cassie Sandsmark (Wonder Girl), Hercules, and others.
+
+      Powers/abilities: Super strength, super speed, flight, super durability, divine healing, immortality (slow aging), lightning manipulation (call lightning, generate electrical blasts), storm generation (summon storms, wind, rain), weather manipulation, electrokinesis, divine empowerment (blessings of Zeus), enhanced senses, combat precognition (instinct), magic resistance, aura of majesty (fear/respect), intimidation, can call eagles, can command lesser beings.
+
+      Weaknesses: Vulnerable to god-killing weapons. Bound by divine laws and prophecy. May lose favor if defying Zeus. Emotional outbursts can cause uncontrolled lightning.
+    trigger_keys: Child of Zeus, Demigod, Zeus offspring, Olympian demigod
+
+  maltusian:
+    name: Maltusian
+    aliases: [Maltusians, Oan, Oans]
+    homeworld: Maltus
+    description: An immortal people associated with Oa. The Guardians of the Universe oversee the Green Lantern Corps from there.
+    variation: Define the character's relationship to the Guardians or the Corps independently of their ancestry.
+
+  cosmic_personification:
+    name: Cosmic Personification
+    aliases: [Cosmic Personifications]
+    description: A cosmic being that embodies a concept. Dream, whose domain includes dreams and stories, is an example of how a personification's abilities and obligations can follow its domain.
+    variation: Give an original personification its own concept and limits. The Endless remain the family of seven named in the lore.
+
+  cosmic_entity:
+    name: Cosmic Entity
+    aliases: [Cosmic Entities]
+    description: A being whose existence or influence has a cosmic scope. The lore places entities such as Parallax among the threats known on Oa and gives cosmic beings agendas of their own.
+    variation: Define the character's origin, influence, and limits individually.
+
+  sentient_planet:
+    name: Sentient Planet
+    aliases: [Sentient Planets, Living Planet, Living Planets]
+    description: A living world with its own awareness. Mogo is the setting's example of a living planet associated with the Green Lantern Corps.
+    variation: Establish how the character communicates and acts at the chosen starting location.
+
+  cherub:
+    name: Cherub
+    aliases: [Cherubs]
+    origin: Heaven (Silver City)
+    description: A member of the Cherubs, one of Heaven's named angelic orders.
+
+  seraph:
+    name: Seraph
+    aliases: [Seraphim]
+    origin: Heaven (Silver City)
+    description: A member of the Seraphim, one of Heaven's named angelic orders.
+
+  throne_angel:
+    name: Throne Angel
+    origin: Heaven (Silver City)
+    description: A member of the Thrones, one of Heaven's named angelic orders.
+
+  dominion_angel:
+    name: Dominion Angel
+    origin: Heaven (Silver City)
+    description: A member of the Dominions, one of Heaven's named angelic orders.
+
+  virtue_angel:
+    name: Virtue Angel
+    origin: Heaven (Silver City)
+    description: A member of the Virtues, one of Heaven's named angelic orders.
+
+  righteous_soul:
+    name: Righteous Soul
+    aliases: [Righteous Souls]
+    description: A departed soul admitted to the Silver City and guarded by its angelic hosts.
+    associated_realm: Heaven (Silver City)
+
+  daxamite:
+    name: Daxamite
+    aliases: [Daxamites]
+    entry: |-
+      Daxamites. An extraterrestrial race from the planet Daxam, cousins to Kryptonians. Under a yellow sun, they gain powers similar to Kryptonians, often slightly stronger. Daxam was isolationist and xenophobic.
+
+      Appearance: Humanoid, indistinguishable from humans. Typically tall with fair features. Hair colors vary (blonde, brown, black). Often blue or grey eyes. Physiology stores solar energy like Kryptonians.
+
+      Powers (under yellow sun): Super strength, super speed, near-invulnerability, flight, heat vision, freeze breath, super hearing, x-ray vision (cannot see lead), telescopic vision, microscopic vision, super smell, solar healing, super breath, super stamina, super ventriloquism, super hypnosis, super memory, super intelligence, space survival, accelerated healing, enhanced senses,
+
+      Weaknesses: Lead (poisonous, causes pain and death — unlike Kryptonians, who are only blocked by lead). Green Kryptonite has no effect. Red sun radiation (depowers to human). Magic (no resistance, spells hurt like anyone). Emotional instability.
+    trigger_keys: Daxamite, Daxamites
+
+  martian:
+    name: Martian
+    aliases: [Martians, Green Martian, Green Martians, White Martian, White Martians]
+    entry: |-
+      Martian. Race from the planet Mars. Near-extinct after a psychic plague. Two main types: Green Martians (peaceful, telepathic) and White Martians (warlike, xenophobic). Survivors include Martian Manhunter and Miss Martian.
+
+      Appearance: Green or white skin, red eyes (Green) or blue/black eyes (White), bald, tall (7+ feet), no nose or external ears. Can shapeshift to appear human.
+
+      Powers/abilities: Telepathy (planetary to interplanetary), telekinesis, shapeshifting (any form), intangibility (phase through matter), density shifting, flight, super strength, super durability, regeneration (from single cell), heat vision, invisibility, enhanced senses, elastic body.
+
+      Weaknesses: Fire (psychosomatic, extreme pain, loss of powers). Psychic feedback. Overwhelming telepathic assault. White Martians may have same fire weakness.
+    trigger_keys: Martian, Martians, Green Martian, White Martian, Mars race
+
+  czarnian:
+    name: Czarnian
+    aliases: [Czarnians]
+    entry: |-
+      Czarnian. An extraterrestrial race from the planet Czarnia, which was destroyed by its own kind. Near-extinct; only known survivor is Lobo (the Main Man). Czarnians were genetically engineered to be the ultimate warriors, possessing incredible strength, durability, and regenerative abilities.
+
+      Appearance: Humanoid, very large (6'5" to 7'+), muscular, pale white skin, red eyes, black hair often styled as a wild mane or mohawk. Prominent brow ridges. Wear leather, chains, spikes, biker gear. No secret identity.
+
+      Powers/abilities: Super strength, super speed, near-invulnerability, regeneration (from a single drop of blood), immortality (do not age), resistance to disease and poison, space survival, flight (via own power or spacecraft), enhanced senses, superhuman endurance, pain suppression, resistance to extreme temperatures, can clone themselves from blood samples, can survive complete molecular destruction (regenerate over time).
+
+      Weaknesses: Extreme arrogance. Regeneration can be overwhelmed by complete molecular destruction (temporarily). Clones are often unstable and may turn on the original.
+    trigger_keys: Czarnian, Czarnians, Lobo race, Czarnia
+
+  child_of_the_bat:
+    name: Child of the Bat
+    entry: |-
+      Child of the Bat. A vigilante trained directly or indirectly by Batman, operating in the streets of Gotham and beyond. They are highly skilled martial artists and detectives, often having served as Robin, Batgirl, or other Bat‑family identities. They are defined by their rigorous training, use of gadgets, and a strong moral code (usually a no‑kill rule). Examples include Nightwing, Robin (Tim Drake, Damian Wayne), Batgirl (Barbara Gordon, Cassandra Cain), and Red Robin.
+
+      Powers/abilities: Master martial artist, master acrobat, peak human conditioning, stealth mastery, detective skills, gadgetry (batarangs, grappling gun, smoke pellets, taser, lockpicks), pressure point strikes, escapology, intimidation, interrogation, forensic science, hacking, marksmanship, vehicle operation (motorcycles, cars, gliders), bo staff mastery, escrima mastery, sword mastery (some), tracking, camouflage, disguise, tactical analysis, leadership, willpower, pain tolerance.
+
+      Weaknesses: No superpowers. Vulnerable to bullets, blades, magic, poison gas, overwhelming force. Emotional ties to Batman and the Bat‑family. Refuses to kill (most).
+    trigger_keys: Child of the Bat, Bat‑family, Bat trainee, Robin, Batgirl
+
+  child_of_god:
+    name: Child of God
+    entry: |-
+      Child of God. A divine being directly created or born from the Presence (God), inheriting a fragment of His infinite power. Examples: Michael Demiurgos, Lucifer Morningstar, Elaine Belloc, Spectre (some versions).
+
+      Powers/abilities: Nigh-omnipotence, nigh-omnipresence, nigh-omniscience, reality warping, matter manipulation, energy manipulation, space manipulation, time manipulation, creation ex nihilo, existence erasure, resurrection, dimensional travel, teleportation, flight, immortality, regeneration, power nullification, power bestowal, power theft, mind reading, telepathy, clairvoyance, precognition, retrocognition, soul manipulation, life manipulation, death manipulation, cosmic awareness, fate manipulation, destiny manipulation, probability manipulation, divine aura, magic immunity, telekinesis, pyrokinesis, cryokinesis, hellfire generation (if fallen), light manipulation, darkness manipulation, shapeshifting, size manipulation, intangibility, invisibility, illusion casting, dream manipulation, memory alteration, fear induction, truth compulsion, contract enforcement (deals), can command angels, can bless, can curse, can create life, can destroy life, can perceive all timelines, can alter metaphysical laws, can hear prayers, can grant or strip powers, can open portals to Heaven/Hell, can create pocket dimensions, can seal other beings, can summon angelic hosts, can speak all languages, can will beings into existence, can will beings out of existence, can rewrite history, can create universes, can merge with the Presence.
+
+      Weaknesses: Bound by the Presence’s will and cosmic laws. Cannot act against divine purpose without falling from grace. Pride, rebellion, or loss of purpose can depower them.
+    trigger_keys: Child of God, Divine offspring, Scion of the Presence, Angelic heir
+
+  tamaranean:
+    name: Tamaranean
+    aliases: [Tamaraneans]
+    entry: |-
+      Tamaranean. An extraterrestrial race from the planet Tamaran. Humanoid beings with the ability to absorb solar radiation and convert it into superpowers. Emotionally expressive and physically powerful. Notable members include Starfire (Koriand'r), Blackfire (Komand'r), and Darkfire (Ryand'r). Faction: Tamaran (homeworld, sometimes conquered by the Citadel).
+
+      Appearance: Humanoid, orange skin (range from golden to deep orange), long red or auburn hair, green or blue eyes, athletic build. Wear Tamaranean battle armor (purple, gold, silver) or casual clothing. No secret identity.
+
+      Powers/abilities: Super strength (planetary), super speed (supersonic to FTL), flight (interstellar, via starbolts), starbolt projection (green energy blasts from hands), energy absorption (solar, ultraviolet, ambient light), energy constructs (shields, cages), ultraviolet vision, accelerated healing (via solar absorption), self-sustenance (space survival), language absorption (learn any language via physical contact), extended lifespan (centuries), enhanced senses, resistance to extreme temperatures, space survival, can absorb other energy types (magic, electricity), can generate heat from hands.
+
+      Weaknesses: Overuse of starbolts drains solar reserves. Tamaranean anatomy requires periodic exposure to sunlight. Emotionally driven; rage can cloud judgment. Vulnerable to extreme cold.
+    trigger_keys: Tamaranean, Tamaran race, Starfire race, Orange-skinned alien

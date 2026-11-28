@@ -1,0 +1,6 @@
+.credentials
+.venv/
+__pycache__/
+/.inner_self/
+/.usage/
+/.saves/

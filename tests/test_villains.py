@@ -1,0 +1,272 @@
+import asyncio
+import json
+import tempfile
+import unittest
+from collections import Counter
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from unittest.mock import patch
+from uuid import uuid4
+
+import httpx
+import yaml
+from starlette.applications import Starlette
+
+import server
+from hindsight import Hindsight
+from narrator_context import estimate_input
+
+
+SAVES = "/api/worlds/villains/saves"
+ROSTER = "/api/worlds/villains/roster"
+APEX_NAME = "Apex Institute for Villainous Arts"
+DOMINIC = "dominic_huntsman_hawthorne"
+TRAYDEN = "trayden_titan_boy_thompson"
+OFFICER = "officer_chuck_bailey"
+
+
+def character(**overrides):
+    return {
+        "name": "Ari Vale",
+        "alias": "Paperwing",
+        "role": "Freshman",
+        "description": "A curious student.",
+        "power": "Turns paper into birds.",
+        "costume": "A gray coat with a paper badge.",
+        "additional_details": "",
+        "school_id": "apex",
+        "school_level": "university",
+        "context_scope": "low",
+        **overrides,
+    }
+
+
+def exchange(action, reply):
+    return [{"role": "user", "content": action}, {"role": "assistant", "content": reply}]
+
+
+class VillainsTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.indexed = {}
+        self.recalls = []
+        self.recalled_cards = ()
+        self.narrations = []
+        self.timeout = False
+        hindsight_client = await self.enterAsyncContext(httpx.AsyncClient(
+            transport=httpx.MockTransport(self.hindsight),
+        ))
+        service = Hindsight(hindsight_client, "http://hindsight.test")
+        self.enterContext(patch.multiple(server, ROOT=self.root, Hindsight=lambda *_: service))
+        self.enterContext(patch.dict("os.environ", {
+            "OPENROUTER_API_KEY": "test-key",
+            "OPENROUTER_MODEL": "typesafe/jev-router",
+            "HINDSIGHT_API_URL": "http://hindsight.test",
+            "HINDSIGHT_NAMESPACE": "test-villains",
+        }))
+        self.app = Starlette(routes=server.app.routes, exception_handlers=server.app.exception_handlers)
+        await self.enterAsyncContext(server.lifespan(self.app))
+        self.app.state.openrouter = await self.enterAsyncContext(httpx.AsyncClient(
+            transport=httpx.MockTransport(self.openrouter),
+        ))
+        self.http = await self.enterAsyncContext(httpx.AsyncClient(
+            base_url="http://localhost:3000", transport=httpx.ASGITransport(app=self.app),
+        ))
+        await asyncio.wait_for(self.app.state.hindsight_jobs.join(), timeout=5)
+        self.world_bank = server.bank_id(self.app, "villains")
+
+    def hindsight(self, request):
+        bank = request.url.path.split("/")[4]
+        payload = json.loads(request.content)
+        if request.url.path.endswith("/recall"):
+            self.recalls.append((bank, payload))
+            if self.timeout:
+                raise httpx.ReadTimeout("Simulated recall timeout.", request=request)
+            # Include a foreign school's card even for low scope to exercise the local filter.
+            results = self.recalled_cards if bank == self.world_bank else ()
+            return httpx.Response(200, json={"results": [{"document_id": key} for key in results]})
+        documents = self.indexed.setdefault(bank, {})
+        documents.update({item["document_id"]: item for item in payload["items"]})
+        return httpx.Response(200, json={"success": True, "items_count": len(payload["items"])})
+
+    def openrouter(self, request):
+        payload = json.loads(request.content)
+        if request.url.path.endswith("/decisions"):
+            return httpx.Response(200, json={"answers": {
+                key: {"type": "choice", "choice": "absent"} for key in payload["questions"]
+            }})
+        prompt = payload["messages"][0]["content"]
+        if prompt.startswith("Inner Self NPC discovery"):
+            content = "[]"
+        else:
+            self.narrations.append(payload["messages"])
+            content = "The bell rings."
+        return httpx.Response(200, json={
+            "model": "test/model",
+            "choices": [{"message": {"content": content}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 1_100, "completion_tokens": 4, "cost": 0.01},
+        })
+
+    async def create(self, **overrides):
+        response = await self.http.post(SAVES, json={"character": character(**overrides)})
+        self.assertEqual(response.status_code, 201, response.text)
+        return response.json()
+
+    def card_id(self, record):
+        return next(
+            key for key, document in self.indexed[self.world_bank].items()
+            if document["content"].splitlines()[1].strip() == f"{record}:"
+        )
+
+    async def test_world_catalog_and_roster_include_every_school(self):
+        world = self.app.state.worlds["villains"]
+        self.assertEqual(dict(Counter(section for section, *_ in world.references)), {
+            "characters": 229, "schools": 6, "factions_and_groups": 5,
+            "media": 1, "locations": 17, "events": 37,
+        })
+        self.assertEqual(len(self.indexed[self.world_bank]), 295)
+        options = (await self.http.get("/api/character-options", params={"world_id": "villains"})).json()
+        self.assertEqual(options["creator"], "school")
+        self.assertEqual([school["id"] for school in options["schools"]], [
+            "apex", "paragon", "primal", "meridian", "auxiliary", "bastion",
+        ])
+        for scope, count in (("low", 1), ("high", 6)):
+            with self.subTest(scope=scope):
+                response = await self.http.get(ROSTER, params={"school_id": "apex", "context_scope": scope})
+                self.assertEqual(response.status_code, 200)
+                schools = response.json()["schools"]
+                self.assertEqual(len(schools), count)
+                self.assertEqual(schools[0]["name"], APEX_NAME)
+                self.assertEqual(
+                    [group["id"] for group in schools[0]["groups"]],
+                    ["freshman", "sophomore", "junior", "senior", "faculty"],
+                )
+                self.assertEqual(
+                    [len(group["members"]) for group in schools[0]["groups"]],
+                    [7, 7, 7, 6, 11],
+                )
+                names = [
+                    member["name"] for school in schools for group in school["groups"] for member in group["members"]
+                ]
+                self.assertIn('Dominic "Huntsman" Hawthorne', names)
+                self.assertEqual('Trayden "Titan Boy" Thompson' in names, scope == "high")
+                if scope == "high":
+                    self.assertEqual(len(names), 192)
+
+    async def test_same_school_saves_are_independent_and_revision_guards_turn_replacements(self):
+        now = datetime(2026, 1, 1, tzinfo=UTC)
+        times = [(now + timedelta(minutes=index)).isoformat() for index in range(6)]
+        with patch("world_saves._timestamp", side_effect=times):
+            first = await self.create(name="  Ari Vale  ")
+            second = await self.create(name="Remi Swift", school_level="high_school")
+            self.assertNotEqual(first["id"], second["id"])
+            self.assertEqual(first["character"]["name"], "Ari Vale")
+            self.assertEqual(first["school_name"], second["school_name"])
+            self.assertEqual((first["created_at"], first["updated_at"]), (times[0], times[0]))
+            summary = (await self.http.get(SAVES)).json()["saves"]
+            self.assertEqual([row["id"] for row in summary], [second["id"], first["id"]])
+            self.assertEqual(summary[0], {
+                "id": second["id"], "character_name": "Remi Swift", "school_name": APEX_NAME,
+                "school_level": "high_school", "turn_count": 0, "updated_at": times[1],
+            })
+
+            path = f"{SAVES}/{first['id']}"
+            opening = exchange("I enter the lobby.", "Students fill the lobby.")
+            speech = exchange("I greet the librarian.", "The librarian waves.")
+            initial = await self.http.put(path, json={
+                "revision": 1, "from_turn": 0, "messages": [*opening, *speech], "contexts": [{"first": True}, None],
+            })
+            self.assertEqual(initial.json(), {"revision": 2})
+            retry = exchange("I greet the librarian.", "The librarian smiles.")
+            replacement = {"revision": 2, "from_turn": 1, "messages": retry, "contexts": [{"retry": True}]}
+            self.assertEqual((await self.http.put(path, json=replacement)).json(), {"revision": 3})
+            self.assertEqual((await self.http.put(path, json=replacement)).status_code, 409)
+
+            edited = exchange("I greet the librarian.", "The librarian offers a tour.")
+            edit = await self.http.put(path, json={
+                "revision": 3, "from_turn": 1, "messages": edited, "contexts": [{"edited": True}],
+            })
+            self.assertEqual(edit.json(), {"revision": 4})
+            reopened = (await self.http.get(path)).json()
+            self.assertEqual(reopened["messages"], [*opening, *edited])
+            self.assertEqual(reopened["contexts"], [{"first": True}, {"edited": True}])
+            self.assertEqual((reopened["created_at"], reopened["updated_at"]), (times[0], times[4]))
+
+            erase = await self.http.put(path, json={
+                "revision": 4, "from_turn": 1, "messages": [], "contexts": [],
+            })
+            self.assertEqual(erase.json(), {"revision": 5})
+            after_erase = (await self.http.get(path)).json()
+            self.assertEqual(after_erase["messages"], opening)
+            self.assertEqual(after_erase["contexts"], [{"first": True}])
+            self.assertEqual((await self.http.get(f"{SAVES}/{second['id']}")).json(), second)
+            summary = (await self.http.get(SAVES)).json()["saves"]
+            self.assertEqual([row["turn_count"] for row in summary], [1, 0])
+            self.assertEqual([row["id"] for row in summary], [first["id"], second["id"]])
+
+    async def test_chat_uses_saved_level_and_scopes_hindsight_and_fallback(self):
+        low = await self.create(school_level="high_school")
+        high = await self.create(context_scope="high")
+        ids = {record: self.card_id(record) for record in (DOMINIC, TRAYDEN, OFFICER)}
+        self.recalled_cards = (ids[TRAYDEN], ids[DOMINIC], ids[OFFICER])
+        self.assertEqual(self.indexed[self.world_bank][ids[DOMINIC]]["tags"], ["lore", "school-apex"])
+        self.assertEqual(self.indexed[self.world_bank][ids[OFFICER]]["tags"], ["lore", "world-shared"])
+        body = {
+            "world_id": "villains",
+            "messages": [{"role": "user", "content": "I look for Dominic, Trayden, and Officer Chuck Bailey."}],
+            "character": character(name="Untrusted client name", context_scope="high", school_id="paragon"),
+        }
+        shared = yaml.safe_load((server.WORLDS_DIR / "master_prompt.yaml").read_text(encoding="utf-8"))
+        villains = yaml.safe_load((server.WORLDS_DIR / "villains" / "master_prompt.yaml").read_text(encoding="utf-8"))
+        layers = [
+            ("master_prompt", shared["master_prompt"]),
+            ("world_prompt", villains["world_prompt"]),
+            ("prose_layer", shared["prose_layer"]),
+        ]
+        tail = [{"role": "system", "content": content} for _, content in layers]
+        full_world = self.indexed[self.world_bank].copy()
+        for scope, save, timeout, cap in (
+            ("low", low, False, 4_000), ("low", low, False, 32_000),
+            ("high", high, False, 4_000), ("low", low, True, 4_000),
+        ):
+            with self.subTest(scope=scope, timeout=timeout, cap=cap):
+                self.timeout = timeout
+                response = await self.http.post("/api/chat", json={
+                    **body, "story_id": save["id"], "settings": {"context_tokens": cap},
+                })
+                self.assertEqual(response.status_code, 200, response.text)
+                context = response.json()["context"]
+                sections = context["sections"]
+                messages = self.narrations[-1]
+                self.assertEqual([(section["id"], section["content"]) for section in sections[-3:]], layers)
+                preamble = {"role": "system", "content": "\n\n".join(section["content"] for section in sections[:-3])}
+                adventure = [body["messages"][index] for index in context["adventure_indices"]]
+                self.assertEqual(messages, [preamble, *adventure, *tail])
+                self.assertNotIn("input_limit", context)
+                self.assertEqual(context["retrieval_limit"], cap)
+                self.assertEqual(context["estimated_input_tokens"], estimate_input(messages))
+                self.assertLessEqual(context["estimated_retrieval_tokens"], cap)
+                self.assertEqual(self.indexed[self.world_bank], full_world)
+                self.assertEqual(context["retrieval"], "fallback" if timeout else "ready")
+                self.assertIn(DOMINIC, messages[0]["content"])
+                self.assertIn(OFFICER, messages[0]["content"])
+                self.assertEqual(TRAYDEN in messages[0]["content"], scope == "high")
+                self.assertIn(APEX_NAME, messages[0]["content"])
+                self.assertNotIn("Untrusted client name", messages[0]["content"])
+                self.assertEqual("the selected school is a high school." in messages[0]["content"], scope == "low")
+                plot = next(section["content"] for section in context["sections"] if section["id"] == "plot")
+                self.assertIn("name: Ari Vale", plot)
+                self.assertIn("school_level: " + ("High school" if scope == "low" else "University"), plot)
+                query = [payload for bank, payload in self.recalls if bank == self.world_bank][-1]
+                self.assertEqual(query["max_tokens"], 12_000)
+                self.assertEqual(query.get("tags"), ["world-shared", "school-apex"] if scope == "low" else None)
+                self.assertEqual(query.get("tags_match"), "any_strict" if scope == "low" else None)
+                if timeout:
+                    self.assertCountEqual(
+                        [(event["scope"], event["status"]) for event in context["usage"]["hindsight"]["operations"]],
+                        [("world", "timeout"), ("adventure", "timeout")],
+                    )
+        self.assertEqual(
+            (await self.http.post("/api/chat", json={**body, "story_id": str(uuid4())})).status_code, 404,
+        )
+        self.assertEqual((await self.http.post("/api/chat", json=body)).status_code, 400)

@@ -1,0 +1,751 @@
+classes:
+  psychic:
+    name: Psychic
+    aliases:
+      - Psychics
+    description: Mental powers such as telepathy and telekinesis support communication and tactical analysis.
+    abilities:
+      telepathy: Read minds, communicate mentally, link a group, and sense emotions.
+      mind_control: Possession, memory alteration, and mental commands.
+      telekinesis: Move, lift, or crush objects, fly by moving oneself, and create shields.
+      astral_projection: Project an astral form.
+      psychic_shielding: Defend against mental intrusion.
+      memory_manipulation: View, alter, or erase memories.
+      mental_illusions: Create illusions in a mind.
+      mental_blasts: Stun or kill through psychic force.
+      psychic_healing: Heal through psychic abilities.
+      enhanced_senses: Sense minds and detect lies.
+      precognition: Sense danger ahead.
+      postcognition: View past events.
+      psychometry: Read an object's history.
+    weaknesses:
+      - Psychic feedback.
+      - Vulnerability to stronger psychic attacks.
+    entry: |-
+      Psychic. Powerful mental abilities including telepathy and telekinesis. Serves as communicator and tactical analyst.
+
+      Powers/abilities: Telepathy (mind reading, mental communication, group link, sense emotions), mind control (possession, memory alteration, mental commands), telekinesis (move objects, crush, lift, fly via self-telekinesis, create shields), astral projection, psychic shielding (mental defense), memory manipulation (view, alter, erase), mental illusions, mental blasts (stun or kill), psychic healing, enhanced senses (sense minds, detect lies), precognition (danger sense), postcognition (view past), psychometry (read object history).
+
+      Weaknesses: Psychic feedback; vulnerable to stronger psychic attacks.
+    trigger_keys: Psychic, Mentalist, Telepath, Psion
+
+  speedster:
+    name: Speedster
+    aliases:
+      - Speedsters
+    description: Extraordinary movement and reactions let a character act while others are still taking in the
+      scene.
+    abilities:
+      - Cross long distances quickly and react to fast-moving threats.
+      - Evade attacks, intercept danger, and move people out of harm's way.
+    variation: Specialized abilities such as phasing, speed theft, and speed clones depend on the character's
+      origin and training.
+    examples:
+      - Barry Allen
+      - Jay Garrick
+      - Wallace West
+      - Reverse-Flash
+      - Zoom
+    entry: |-
+      Speedster. A person connected to the Speed Force, a cosmic energy field that grants incredible velocity and related abilities. Speedsters can run faster than light, phase through matter, travel through time, and cross dimensions. Most speedsters are human metahumans, but the Speed Force can bond to anyone.
+
+      Powers/abilities: Super speed, time travel, dimensional travel, intangibility (phasing), speed steal, infinite mass punch, accelerated healing, vortex creation, speed thinking, can lend speed to others, can vibrate through solid objects, can run on any surface, Speed Force aura, enhanced senses, electrokinesis (generate lightning), can create time remnants, can break time barriers, can outrun death (peak users).
+
+      Weaknesses: Speed Force sickness (overexertion), friction burns, emotional instability (sadness slows them), can be trapped in slow time, needs emotional anchor (some).
+    trigger_keys: Speedster, Speed Force user, Speedster race, speed force
+
+  powerhouse:
+    name: Powerhouse
+    aliases:
+      - Powerhouses
+    description: Extreme strength and durability define this approach to combat, rescue, and physical obstacles.
+    abilities:
+      - Lift heavy loads, break obstacles, and protect others from major impacts.
+      - Endure punishment and deliver heavy strikes.
+    limitations:
+      - Strength and durability vary by origin. Magic, specific vulnerabilities, and superior opponents can
+        still overcome them.
+      - Using full force near civilians or fragile surroundings can cause collateral damage.
+    examples:
+      - Superman
+      - Wonder Woman
+      - Darkseid
+      - Ares
+    entry: |-
+      Powerhouse. A being of immense physical strength and durability. Some also possess flight, energy projection, or heat-based attacks.
+
+      Powers/abilities: Super strength, super durability, near-invulnerability, super stamina, enhanced leaping or flight, shockwave generation (clap or stomp), energy projection (beams, blasts, heat), heat generation or heat vision, resistance to extreme temperatures, disease, poison, electricity, radiation, can survive in space, can hold breath indefinitely, can lift massive objects (buildings, ships, mountains), enhanced speed and reflexes, regeneration (accelerated healing), super breath (create wind), vibration generation (earthquakes), energy absorption (replenish power from attacks), enhanced senses (danger sense, energy detection), intimidation, shock absorption (land from orbit), ground pound (create crater), thunderclap (deafening wave), bulletproof skin, explosion resistance, lava survival.
+
+      Weaknesses: Varies; often tied to specific vulnerability (magic, specific element, emotional state, power source dependency, energy draining).
+    trigger_keys: ' Powerhouse, Brick, Tank, Heavy Hitter'
+
+  detective:
+    name: Detective
+    description: An investigator who reconstructs events from evidence, testimony, and patterns of behavior.
+    abilities:
+      - Examine scenes, compare accounts, and follow physical or digital leads.
+      - Use surveillance and specialized knowledge to anticipate a suspect's next move.
+    limitations:
+      - Conclusions depend on the quality of the evidence. Missing information and planted clues can mislead an investigator.
+    examples: [Batman, Barry Allen]
+
+  martial_artist:
+    name: Martial Artist
+    aliases:
+      - Martial Artists
+    description: A close-quarters fighter trained to read an opponent's movements and exploit an opening through
+      technique.
+    abilities:
+      - Apply trained strikes, counters, evasions, and pressure-point attacks.
+      - Adapt footwork and style to different opponents and surroundings.
+    limitations:
+      - Technique provides leverage against stronger foes, especially with preparation, teamwork, or an exploitable
+        weakness.
+    examples:
+      - Batman
+      - Wonder Woman
+    entry: |-
+      Martial Artist. A peak human fighter with no superpowers, relying on years of training, discipline, and technique to defeat opponents.
+
+      Powers/abilities: Master martial artist (all known styles), peak human conditioning (strength, speed, agility, endurance, reflexes, balance), pressure point strikes (paralysis, unconsciousness, pain), nerve strikes, chi manipulation (internal energy, enhanced strikes), weapon mastery (swords, staffs, nunchaku, knives, sai, tonfa, rope darts, chains, throwing stars, etc.), acrobatics, stealth, escapology (escape from binds, locks, cages), enhanced senses (combat awareness), pain tolerance, adrenaline control, meditation, breath control, falling technique, joint locks, throws, grappling, submission holds, breaking techniques (boards, bricks, concrete), multiple opponent tactics, weapon disarm, environment utilization (use surroundings as weapons), improvised weaponry, intimidation, intimidation through stance, intimidation through focus.
+
+      Weaknesses: No superpowers; vulnerable to bullets, blades, magic, poison gas, overwhelming numbers, energy weapons, explosives, large area attacks.
+    trigger_keys: Martial Artist, Fighter, Martial Arts Master
+
+  weapon_specialist:
+    name: Weapon Specialist
+    aliases: [Weapons Master]
+    description: A fighter who specializes in wielding chosen weapons with the accuracy and judgment to use them in a chaotic scene.
+    abilities:
+      - Train with a signature weapon or a practical combination such as sword and shield.
+      - Use specialized techniques with bows, spears, blades, lassos, or other equipment suited to the character.
+      - Apply marksmanship and precision with ranged weapons as part of the chosen discipline.
+    limitations:
+      - Weapon techniques depend on the equipment available. Any supernatural effects belong to the specific item.
+    examples: [Wonder Woman, Themysciran warriors]
+
+  infiltrator:
+    name: Infiltrator
+    aliases: [Infiltrators]
+    description: A covert operative who reaches guarded places, gathers information, and escapes before opponents can respond.
+    abilities:
+      - Use stealth, surveillance, and tools to evade detection and bypass obstacles.
+      - Escape restraints or use distractions to create an opening for an ally.
+      - Use invisibility for concealment when the character has that power.
+    limitations:
+      - Discovery, an unfamiliar layout, or unusually alert guards can force the operative to change plans.
+    examples: [Batman]
+
+  tactician:
+    name: Tactician
+    aliases: [Strategist]
+    description: A planner who turns knowledge of an opponent, a location, and available resources into an advantage.
+    abilities:
+      - Coordinate allies, identify weaknesses, and develop contingency plans.
+      - Adapt when a plan breaks down and use timing or terrain to change a confrontation.
+    limitations:
+      - Plans rely on accurate intelligence and on allies being able to execute them under pressure.
+    examples: [Batman, Lex Luthor]
+
+  inventor:
+    name: Inventor
+    aliases:
+      - Gadgeteer
+      - Gadgeteer Genius
+    description: An engineer or scientist who builds practical devices for investigation, defense, travel, or
+      rescue.
+    abilities:
+      - Design, modify, and repair equipment such as trackers, protective gear, vehicles, or robotic systems.
+      - Tailor a device to a known threat or combine existing tools to solve a new problem.
+    limitations:
+      - New designs require suitable materials and development time. Field repairs depend on the tools available.
+    examples:
+      - Batman
+      - Lex Luthor
+      - Professor Ivo
+    entry: |-
+      Gadgeteer Genius. No powers, but incredible intelligence creates advanced technology and weapons. Often wears power armor.
+
+      Powers/abilities: Genius intellect, photographic memory, polymath (engineering, physics, chemistry, computer science, robotics, cybernetics, aerospace, genetics, forensics, cryptography), power armor (super strength, super durability, flight, energy shields), energy weapons (lasers, plasma, sonic cannons, missiles), projectile weapons (guns, rockets, grenades), melee weapons (power fists, electrified blades), stealth technology (camouflage, sound dampening, radar invisibility), hacking (breach any computer, override security), sensors (radar, infrared, x-ray, motion detection, life detection, targeting systems), life support (air filtration, oxygen, radiation shielding), self-repair systems, communication systems (long-range, encrypted, jammer), propulsion (rocket boots, anti-gravity, teleportation), utility gadgets (grappling hook, tractor beam, cutting torch, scanner, lockpicks, rebreather, flamethrower, cryo-thrower, drone deployment, first aid).
+
+      Weaknesses: No powers without suit; armor can be damaged, hacked, or run out of power.
+    trigger_keys: ' Gadgeteer, Tech Master, Inventor'
+
+  chemist:
+    name: Chemist
+    description: A specialist in chemical effects who interprets traces and develops compounds for a scene's needs.
+    abilities:
+      - Identify substances and investigate their effects.
+      - Develop compounds and countermeasures suited to the character's training and equipment.
+    limitations:
+      - Work depends on materials, preparation, and knowing which effects need to be countered.
+    examples: [Batman, Joker]
+
+  power_armor_pilot:
+    name: Power Armor Pilot
+    aliases: [Powered Armor Pilot]
+    description: An operator who uses a powered suit for capabilities beyond the wearer's own body.
+    abilities:
+      - Operate armor that can enhance strength or durability.
+      - Use systems such as flight, force fields, targeting, energy projection, or life support when the suit supports them.
+    limitations:
+      - Suit-based capabilities depend on the installed systems and stop working if the relevant equipment is disabled.
+    examples: [Lex Luthor]
+
+  vehicle_pilot:
+    name: Vehicle Pilot
+    description: A character trained to operate specialized vehicles during travel, rescue, or a pursuit.
+    abilities:
+      - Control the vehicles the character has trained on and adapt to changing conditions.
+      - Use onboard equipment within the capabilities of the specific vehicle.
+    limitations:
+      - Training, access, and the condition of the vehicle determine what the pilot can accomplish.
+    examples: [Batman]
+
+  power_ring_wielder:
+    name: Power Ring Wielder
+    aliases: [Ring Wielder]
+    description: A character whose abilities are channeled through a powered ring. Oa's Central Power Battery fuels Green Lantern rings.
+    abilities:
+      - Apply the chosen ring's power to the task and use its effects for defense, rescue, or combat.
+    limitations:
+      - Ring-based abilities depend on access to a functioning ring and its power source.
+      - Corps membership and the obligations that come with it depend on the character's affiliation.
+    examples: [Hal Jordan, John Stewart, Guy Gardner, Kyle Rayner]
+
+  spellcaster:
+    name: Spellcaster
+    aliases:
+      - Sorcerer
+      - Sorceress
+      - Magic User
+    description: A practitioner who shapes supernatural effects through spells or enchantments.
+    abilities:
+      - Cast spells suited to the character's tradition and use magic to create effects such as protective barriers.
+      - Affect physically durable opponents by targeting gaps in their magical defenses.
+    limitations:
+      - Scope and conditions depend on the spell, the caster, and any relevant magical defenses.
+    examples:
+      - Zatanna
+      - Doctor Fate
+      - Circe
+    entry: |-
+      Magic User. A practitioner of arcane arts who casts spells, creates enchantments, and manipulates supernatural forces.
+
+      Powers/abilities: Spellcasting (various effects), energy projection (magical blasts), force fields, teleportation, dimensional travel, illusions, mind control, telepathy, summoning (creatures, objects), elemental magic (fire, lightning, ice, earth, air), transformation (transmute matter, shapeshift), healing, necromancy (communicate with dead, raise undead), curses and hexes, enchantment (imbue objects with magic), scrying (see distant locations), divination (predict future), dream manipulation, memory alteration, sealing (create magical prisons), magical senses (detect magic, see invisible), levitation, flight, magical resistance, dispelling (cancel other spells), counterspelling.
+
+      Weaknesses: Magic drains stamina; spells may require verbal or somatic components; vulnerability to anti-magic; can be bound by magical contracts; overuse risks corruption or backlash.
+    trigger_keys: Magic User, Mage, Sorcerer, Wizard, Spellcaster
+
+  power_mimic:
+    name: Power Mimic
+    aliases: [Power Copier]
+    description: A character who reproduces abilities observed in others, as Amazo does through adaptive programming.
+    abilities:
+      - Copy powers after the required exposure.
+      - Retain, combine, or improve copies where the origin of the mimicry allows it.
+    limitations:
+      - Range and line of sight can determine whether a copy succeeds.
+      - The number and complexity of retained powers depend on the character's mimicry mechanism.
+    examples: [Amazo]
+
+  adaptive_defender:
+    name: Adaptive Defender
+    description: A character whose defenses can change in response to a threat, as Amazo's adaptive programming does.
+    abilities:
+      - Adapt to attacks the character has encountered if their origin supports the change.
+      - Develop resistance or immunity to an effect within the limits of that adaptation.
+    limitations:
+      - The exposure needed, scope of resistance, and duration depend on the character's established abilities.
+    examples: [Amazo]
+
+  technopath:
+    name: Technopath
+    description: A character who uses extraordinary abilities to interact directly with technology.
+    abilities:
+      - Sense, communicate with, or influence machines and electronic systems within the ability's scope.
+      - Affect a machine's behavior when the character has the necessary access, range, and control.
+    limitations:
+      - Compatibility and complexity constrain what the character can affect.
+    examples: [Amazo, Darkseid]
+
+  energy_manipulator:
+    name: Energy Manipulator
+    aliases:
+      - Energy Projector
+      - Energy Controller
+    description: A character who shapes a particular form of energy, such as positron energy.
+    abilities:
+      - Project beams or bursts of energy and channel power into strikes.
+      - Form barriers, detect energy, or absorb it if the character's powers include those effects.
+    limitations:
+      - The type of energy and which uses the character can sustain depend on their origin and training.
+    entry: |-
+      Energy Controller. Generates, absorbs, and manipulates a specific energy form (fire, lightning, gravity, etc.). Highly versatile in combat.
+
+      Powers/abilities: Energy projection (blasts, beams, bolts, waves), energy constructs (shields, walls, weapons), energy absorption (absorb attacks to replenish or amplify), flight (via energy propulsion), electromagnetic manipulation (electricity, magnetism, radio waves), elemental control (fire, lightning, cold, light, sound, gravity, kinetic energy, radiation, plasma), matter manipulation (some), force fields, energy aura, energy enhanced physical strikes, energy detection (sense sources), energy suppression (drain others), energy redirection (deflect blasts), energy conversion (change type), EMP (disable electronics), light manipulation (lasers, invisibility), sound manipulation (sonic screams), gravity manipulation (increase, decrease, reverse), kinetic energy control.
+
+      Weaknesses: Energy can be drained or nullified; overexertion depletes reserves.
+    trigger_keys: Energy Controller, Blaster, Elementalist
+
+  elementalist:
+    name: Elementalist
+    description: A character whose abilities govern specific natural elements or environmental forces.
+    abilities:
+      - Shape an element within the character's scope for defense, movement, or attack.
+      - Change local conditions through powers such as temperature or weather control when supported by the origin.
+      - Apply a specific force such as gravity, magnetism, electricity, sound, light, or darkness when supported by the character's power.
+    limitations:
+      - Control over one element or force grants a defined set of effects. The elements available depend on the character's powers.
+
+  matter_manipulator:
+    name: Matter Manipulator
+    description: A character who directly changes the composition or structure of physical material.
+    abilities:
+      - Reshape or transmute materials to alter obstacles, equipment, or surroundings.
+      - Work at a molecular or atomic scale where the ability supports that precision.
+    limitations:
+      - The materials, scale, and precision the character can affect depend on their established abilities.
+    examples: [Darkseid]
+
+  shapeshifter:
+    name: Shapeshifter
+    aliases:
+      - Shape-Shifter
+      - Shapechanger
+    description: A character with the ability to change their own form, as seen in Dream and some New Gods.
+    abilities:
+      - Change appearance or adopt a form suited to movement, concealment, or the environment.
+      - Change size, create an alternate form, or retain traits across forms when the origin supports it.
+    limitations:
+      - Available forms and inherited traits vary by character. Appearance changes alone grant no new learned
+        skills.
+    examples:
+      - Dream
+    entry: |-
+      Shapechanger. Alters form at will, mimicking others, turning into animals, or becoming liquid. Master of infiltration.
+
+      Powers/abilities: Shapeshifting (humanoid forms, animal forms (any species), alien forms, mythical creatures, elemental forms (fire, water, earth, air, light, shadow), plant forms, machine forms, object forms (weapons, tools, furniture), liquid forms, gas forms (mist, smoke), solid forms (metal, stone, diamond, ice), abstract forms (light, shadow, energy)), intangibility (as liquid or gas), invisibility (by mimicking background), regeneration (heal by reshaping), elasticity (stretch, compress, expand), size manipulation (grow to giant, shrink to microscopic), density shifting (lighter than air or denser than steel), flight (bird or gas forms), underwater breathing (aquatic forms), space survival (some forms), wall-crawling (insect forms), enhanced senses (animal forms), camouflage (match environment), partial shifting (change specific body parts), vocal mimicry (imitate any voice), identity theft (perfect copy).
+
+      Weaknesses: Fire (some); can be trapped in a form; emotional state affects shifting.
+    trigger_keys: Shapechanger, Shifter, Morph
+
+  teleporter:
+    name: Teleporter
+    description: A character who moves instantly from one place to another.
+    abilities:
+      - Escape confinement or reach a known destination when the method allows it.
+      - Transport other people if the ability supports passengers.
+    limitations:
+      - Range, access to a destination, and any device requirements depend on the method.
+      - Some routes depend on a domain. Ares can teleport through Olympus or a battlefield.
+    examples:
+      - Darkseid
+      - Dream
+      - Ares
+    entry: |-
+      Teleporter. A spatial manipulator who moves themselves, others, or objects across distances instantly. Can bypass barriers and escape danger.
+
+      Powers/abilities: Self-teleportation (short range to interstellar), teleport others, teleport objects, teleport with passenger (group teleport), teleportation combat (teleport to dodge, flank, or redirect attacks), teleport through barriers (walls, shields), teleport to recalled location (saved coordinates), teleport other beings' attacks away, teleportation senses (sense destination before arriving), portal creation, dimensional teleportation, time teleportation (rare), teleportation afterimage (confuse enemies), emergency teleport (automatic escape).
+
+      Weaknesses: Teleport sickness; can be tracked through teleport signature; spatial locks can prevent teleport; overuse causes exhaustion.
+    trigger_keys: ' Teleporter, Warper, Portal'
+
+  dimensional_traveler:
+    name: Dimensional Traveler
+    description: A character who crosses between realms or dimensions through innate abilities or a device such as a Boom Tube.
+    abilities:
+      - Open or navigate a passage to another dimension when the route and method allow it.
+      - Bring others through a passage if the character can keep it accessible.
+    limitations:
+      - A destination's access rules still apply. The Phantom Zone, for example, requires specialized technology to escape.
+    examples: [Darkseid, Dream]
+
+  phaser:
+    name: Phaser
+    description: A character who becomes intangible enough to pass through solid matter.
+    abilities:
+      - Move through a physical barrier or let some physical attacks pass through.
+      - Extend the effect to carried objects if the character's power allows it.
+    limitations:
+      - Duration, affected materials, and the ability to interact with the environment while phased depend on the power's origin.
+
+  time_manipulator:
+    name: Time Manipulator
+    description: A character whose power can alter time or interact with a timeline, as some New Gods can.
+    abilities:
+      - Alter the flow of time or travel between points in a timeline within the character's scope.
+      - Investigate and respond to changes in the sequence of events.
+    limitations:
+      - The length and reach of temporal changes depend on the character's established power.
+      - Altering the timeline can change the world beyond the immediate scene.
+    examples: [Darkseid]
+
+  reality_warper:
+    name: Reality Warper
+    description: A character who alters the rules of a scene or realm, with scope that can depend on where the
+      power is used.
+    abilities:
+      - Change established conditions or reshape a domain within the character's authority.
+      - Manipulate physical laws or concepts when that level of control has been established for the character.
+    limitations:
+      - Domain, origin, and established limits determine what can change. Dream's reach in the Dreaming and
+        Ares's influence on battlefields illustrate domain-bound abilities.
+    examples:
+      - Dream
+      - Darkseid
+      - Ares
+    entry: |-
+      Reality Warper. A being who can manipulate, alter, or rewrite the fundamental laws of reality itself: space, time, matter, energy, causality, probability, and existence. Reality warpers are often cosmic entities or high‑tier supernatural beings, capable of reshaping universes or even the multiverse.
+
+      Powers/abilities: Reality manipulation, matter manipulation, energy manipulation, space manipulation, time manipulation, causality manipulation, probability manipulation, logic manipulation, dimensional manipulation, conceptual manipulation, existence erasure, creation ex nihilo (create something from nothing), transmutation, teleportation, duplication, regeneration, immortality, invulnerability, omniscience (limited), omnipresence (local), power bestowal, power nullification, resurrection, time travel, dimensional travel, pocket dimension creation, illusion casting, mind control, memory alteration, dream manipulation, law manipulation (physics, gravity, light, sound), narrative manipulation (some), creation of life, destruction of universes, multiversal travel, toon force (if comedic), plot manipulation (meta).
+
+      Weaknesses: Overuse can cause exhaustion or loss of control. May be limited by their own imagination or willpower. Can be affected by reality‑anchoring powers or beings. Some require a focus or source of power (e.g., a reality stone, cosmic cube). Emotionally unstable reality warpers can cause unintended changes. May be vulnerable to anti‑reality weapons or other warpers.
+    trigger_keys: Reality Warper, Warper, Reality Manipulator, Cosmic Reality Weaver
+
+  avatar_projector:
+    name: Avatar Projector
+    description: A character who acts through a manifestation tied to their true form or domain.
+    abilities:
+      - Manifest an avatar in another place, realm, or dream as the character's powers allow.
+      - Act through the avatar within its scope and the rules of the realm.
+    limitations:
+      - The creation, endurance, and independence of an avatar depend on its origin. New Gods may reform after an avatar's destruction.
+    examples: [Darkseid, Dream]
+
+  heightened_senses:
+    name: Heightened Senses
+    description: A character who can perceive details beyond ordinary senses.
+    abilities:
+      - Detect distant, faint, or otherwise concealed cues with an established sense.
+      - Use specialized perception such as X-ray, telescopic, or microscopic vision when the character has it.
+    limitations:
+      - Each sense has its own range and obstructions. Lead blocks Superman's X-ray vision.
+    examples: [Superman]
+
+  war_avatar:
+    name: War Avatar
+    description: A character whose powers draw on battle or conflict. Ares is the Olympian embodiment of war.
+    abilities:
+      - Influence aggression, fear, or rage through a battle aura within the character's domain.
+      - Draw strength from conflict or suppress pain if the character's origin supports those effects.
+      - Sense a battle or glimpse its possible outcomes when the character has combat telepathy or precognition.
+    limitations:
+      - Ares weakens in peace or when worship wanes. Divine laws can bind him, and god-killing weapons can harm him.
+      - Each character has their own domain, limits, and relationship to conflict.
+    examples: [Ares]
+
+  weapon_conjurer:
+    name: Weapon Conjurer
+    description: A character who manifests weapons through an established supernatural power.
+    abilities:
+      - Summon a weapon within the range of forms the character can create.
+      - Replace or change a manifested weapon as the character's power allows.
+    limitations:
+      - Conjuration depends on the power's source and limits. A manifested weapon draws its properties from that power.
+    examples: [Ares]
+
+  dreamwalker:
+    name: Dreamwalker
+    aliases: [Dream Walker]
+    description: A character who enters and shapes dreams. Dream and the Dreaming illustrate the full breadth of this ability.
+    abilities:
+      - Enter sleeping minds and manipulate dream scenes or create nightmares.
+      - Influence sleep, create dream avatars, or revisit dream memories when the character's power supports it.
+    limitations:
+      - The character's influence can weaken outside the relevant domain or when bound by its rules.
+    examples: [Dream]
+
+  illusionist:
+    name: Illusionist
+    description: A character who manipulates perception through convincing false sights, sounds, experiences, or mental images.
+    abilities:
+      - Conceal a presence, redirect attention, or make a target experience a misleading scene.
+      - Shape an illusion through whatever mental, magical, or other source the character has established.
+    limitations:
+      - The senses and minds an illusion can affect depend on its source. Clues outside that scope can expose it.
+    examples: [Dream]
+
+  healer:
+    name: Healer
+    aliases: [Healers]
+    description: A character who treats injuries through extraordinary abilities such as divine or psychic healing.
+    abilities:
+      - Tend injuries or accelerate recovery within the character's capabilities.
+      - Use specialized forms such as divine healing or psychic healing when supported by the origin.
+    limitations:
+      - The kinds of injury that can be treated depend on the source and scope of the power.
+      - Resurrection, where established, follows separate conditions tied to the character and their domain.
+    examples: [Wonder Woman]
+
+  soul_manipulator:
+    name: Soul Manipulator
+    description: A character who perceives or affects souls or life force, powers attributed to some New Gods and cosmic beings.
+    abilities:
+      - Interact with souls or influence life force within the character's established abilities.
+      - Restore or drain life force if the relevant power and conditions support it.
+    limitations:
+      - The character's authority and the rules of the relevant realm govern the effects.
+    examples: [Darkseid, Ares]
+
+  power_bestower:
+    name: Power Bestower
+    description: A character who can grant powers to others within an established divine or cosmic role.
+    abilities:
+      - Confer an ability or empower another being within the limits of the source.
+    limitations:
+      - The strength, duration, and conditions of a grant follow the bestower's authority and the established rules of the story.
+    examples: [The Presence]
+
+  power_nullifier:
+    name: Power Nullifier
+    description: A character who interferes with extraordinary abilities, through their own power or equipment with an established dampening effect.
+    abilities:
+      - Suppress or disrupt abilities within the character's range and scope.
+      - Create a window for allies by interrupting an opponent's ability.
+    limitations:
+      - Which powers can be suppressed and for how long depend on the nature of the nullification.
+    examples: [Darkseid]
+
+
+  mystic_sorcerer:
+    name: Mystic Sorcerer
+    entry: |-
+      Mystic Sorcerer. Master of magic and the arcane, capable of casting spells, teleporting, and manipulating reality.
+
+      Powers/abilities: Spellcasting (any effect via backwards speech or formulas), energy manipulation (magical blasts, shields), teleportation, dimensional travel (to other realms), telepathy, mind control, illusions, summoning (demons, spirits, elementals), transformation (transmute matter), healing, necromancy (communicate with dead, raise dead), sealing (create prisons), force fields, flight, elemental magic (fire, water, earth, air), reality manipulation (limited, pocket dimensions), fate manipulation (luck), time manipulation (slow, stop, reverse), soul manipulation, scrying (see distant or past events), divination, astral projection, dream manipulation, memory manipulation.
+
+      Weaknesses: Magic drains stamina; vulnerable to anti-magic; spells may require verbal or somatic components.
+    trigger_keys: Mystic Sorcerer, Magician, Arcane Caster
+
+  caped_crusader:
+    name: Caped Crusader
+    entry: |-
+      Caped Crusader. A highly trained human using gadgets, martial arts, and detective skills. No superpowers.
+
+      Powers/abilities: Genius intellect, master detective, master martial artist (all styles), peak human conditioning (strength, speed, agility, endurance, reflexes, balance), stealth mastery, escapology, acrobatics, intimidation, interrogation, gadgetry (batarangs, grappling gun, smoke pellets, explosive gel, taser, rebreather, lockpicks, tracking devices, Kryptonite ring, etc.), marksmanship, vehicle operation (cars, planes, boats, cycles), forensic science, chemistry, engineering, hacking, cryptography, polyglot (multiple languages), pressure point strikes, nerve strikes, disguise, ventriloquism, lip reading, survival skills, tactical analysis, strategic planning, leadership, pain tolerance.
+
+      Weaknesses: No superpowers; vulnerable to magic, poison gas, energy weapons, explosives, overwhelming force.
+    trigger_keys: Caped Crusader, Detective, Urban Hero, Martial Artist
+
+  vigilante:
+    name: Vigilante
+    entry: |-
+      Vigilante. A self-appointed crime-fighter operating outside the law, using a mix of combat skills, gadgets, and intimidation. May have minor powers or none at all.
+
+      Powers/abilities: Hand-to-hand combat, martial arts, weapon mastery (batons, knives, chains, guns), stealth, intimidation, tracking, urban navigation, gadgetry (grappling hooks, smoke bombs, flashbangs, tasers, explosives), disguise, interrogation, vehicle operation (motorcycles, cars, boats), first aid, lockpicking, pickpocketing, pressure point strikes, pain tolerance, enhanced stamina.
+
+      Weaknesses: No superpowers (often); vulnerable to bullets, explosives, magic, overwhelming force; may be mentally unstable or obsessive.
+    trigger_keys: Vigilante, Street Hero, Night Hunter
+
+  marksman:
+    name: Marksman
+    entry: |-
+      Marksman. A ranged combat specialist with exceptional accuracy, using bows, guns, or thrown weapons. Deadly at a distance.
+
+      Powers/abilities: Master marksmanship (any ranged weapon), trick arrows/shots (explosive, grappling, smoke, flash, incendiary, cryo, sonic, net, acid, glue, EMP, homing), ricochet shots (bounce off surfaces), trick shots (shoot weapons from hands, disarm), called shots (hit specific weak points), split-second aiming, fast draw, multiple targets, extreme range, stealth sniping, limited ballistic calculation (predictive aiming), weapon maintenance, ammo crafting.
+
+      Weaknesses: Weak in close combat; vulnerable when disarmed; requires line of sight.
+    trigger_keys: Marksman, Archer, Sharpshooter
+
+  berserker:
+    name: Berserker
+    entry: |-
+      Berserker. A relentless fighter who gains strength and durability from rage or adrenaline. Can take immense punishment and keep going.
+
+      Powers/abilities: Rage empowerment (strength increases with anger), pain suppression, damage reduction, enhanced endurance, relentless assault, regeneration (slow), intimidation aura, fear immunity, bloodlust (ignore wounds), berserker charge, unarmed combat mastery, weapon breaking, destruction (smash objects), shockwave generation (stomp), grappling, throwing, environmental weaponry.
+
+      Weaknesses: Rage can be exploited (trickery, calming effects), reduced strategic thinking while berserk, vulnerable after rage ends.
+    trigger_keys: Berserker, Rager, Frenzy
+
+  assassin:
+    name: Assassin
+    entry: |-
+      Assassin. A lethal operative trained in stealth, infiltration, and quick, precise kills. Masters of surprise and single-target elimination.
+
+      Powers/abilities: Stealth mastery, silent movement, ambush tactics, pressure point strikes (lethal), weapon mastery (swords, daggers, garrote, throwing knives, darts, poison), marksmanship (sniper rifles, crossbows), disguise, infiltration, lockpicking, pickpocketing, poison resistance, acrobatics, climbing, enhanced senses (night vision, detection), quick draw, silent takedown, critical strike, escape artistry, tracking, interrogation (torture).
+
+      Weaknesses: No superpowers (often); vulnerable in open combat; can be overwhelmed by numbers or heavy armor.
+
+  enhanced_human:
+    name: Enhanced Human
+    entry: |-
+      Enhanced Human. A human who has been augmented beyond natural limits through technology, science experiments, serums, cybernetics, or extreme training. No metagene; powers are artificial or learned.
+
+      Powers/abilities: Enhanced strength, enhanced speed, enhanced durability, enhanced reflexes, enhanced senses, enhanced stamina, enhanced healing, cybernetic limbs, power armor, energy weapons, flight (via tech), hacking, targeting systems, stealth technology, invisibility (via tech), sonar, radar, thermal vision, x-ray vision (tech), pressure point strikes, master martial arts, master acrobatics, master marksmanship, gadgetry, vehicle operation, tactical analysis, pain tolerance, resistance to toxins (serums), limited regeneration (serums or cybernetics).
+
+      Weaknesses: Augmentations can be damaged, hacked, or drained. Relies on technology or serums; without them, returns to baseline human. Cybernetics may require maintenance. Serums may have side effects or limited duration.
+    trigger_keys: ' Enhanced Human, Augmented Human, Cybernetic, Power Armor, Super-Soldier'
+
+  gravity_manipulator:
+    name: Gravity Manipulator
+    entry: |-
+      Gravity Manipulator. A being who can control, alter, or negate gravitational fields. They can increase gravity to crush objects or immobilize enemies, decrease it to float or fly, create gravitational singularities (mini black holes), or manipulate gravitons to affect spacetime. Their power often extends to telekinesis‑like control over mass and inertia.
+
+      Powers/abilities: Gravity manipulation, gravitational field generation, gravity increase (crushing force), gravity decrease (weightlessness), flight (by reducing own gravity), gravitational pull (attract objects or enemies), gravitational push (repel), gravitational bubbles (protective shields), inertia manipulation, mass manipulation, gravity sensing, gravitational wave projection, black hole generation (limited), gravity binding (lock enemies in place), planetary gravity control, spatial distortion, time dilation (via gravity), gravity negation (nullify other gravity powers), gravity well creation.
+
+      Weaknesses: Power may require concentration or physical gestures. Overuse can cause exhaustion or personal gravity feedback (crushing self). Vulnerable to anti‑gravity technology or magnetic field disruption. May have range limits.
+    trigger_keys: ' Gravity Manipulator, Graviton, Gravity Controller, Gravity Master'
+
+  living_reactor:
+    name: Living Reactor
+    entry: |-
+      Living Reactor. A being whose body generates, contains, or channels immense nuclear or cosmic energy. They can release that energy as blasts, heat, radiation, or sustained power, essentially functioning as a walking power plant. Examples include Firestorm, Captain Atom, Atomic Skull, and Major Force.
+
+      Powers/abilities: Nuclear energy generation, energy projection (blasts, beams, waves), heat generation (melt steel, vaporize objects), radiation emission, flight (via energy thrust), super strength (energy‑enhanced), super durability (energy shields), energy absorption (absorb nuclear, thermal, electrical), matter transmutation (atomic restructuring), energy constructs (shields, cages, weapons), radiation manipulation, plasma generation, energy healing (self), self‑sustenance (no food/water/air required), space survival, explosive generation (controlled or uncontrolled), electromagnetic pulse (EMP), radiation sensing, energy conversion (convert one energy type to another), thermal vision, atomic vision, density control (some), phasing (some), time manipulation (Captain Atom, under specific conditions).
+
+      Weaknesses: Overuse can cause core meltdown or radiation poisoning. Vulnerable to energy dampeners, extreme magnetic fields, or cold (slows reactions). Emotional instability can cause uncontrolled detonation. Can be drained by other energy absorbers. Risk of civilian radiation exposure.
+    trigger_keys: ' Living Reactor, Nuclear hero, Energy generator, Fusion being, Nuclear Man'
+
+  lord_of_the_multiverse:
+    name: Lord of the Multiverse
+    entry: |-
+      Lord of the Multiverse. A being who rules, commands, or embodies dominion over multiple realities within the DC multiverse. Such entities often possess the power to create, destroy, reshape, or traverse entire universes at will. They are cosmic tyrants or supreme sovereigns who see all of existence as their domain. Examples include Darkseid (true form), The Spectre (unbound), The Presence, Perpetua, and The Overmonitor.
+
+      Powers/abilities: Multiversal reality manipulation, dimensional travel, creation of universes, destruction of universes, resurrection of realities, existence erasure across timelines, conceptual manipulation, law manipulation (physics, causality, logic), time manipulation across multiverse, space manipulation across multiverse, matter manipulation (multiversal scale), energy projection (cosmic), immortality, invulnerability, regeneration, omniscience (within multiverse), omnipresence (within own domain), power bestowal (create lesser lords), power nullification (across realities), resurrection of self across timelines, control over cosmic entities, army creation (from nothing), multiversal telepathy, memory alteration across timelines, reality anchoring (stabilize or destabilize worlds), multiversal portals, Source Wall manipulation.
+
+      Weaknesses: Can be trapped outside the multiverse (e.g., The Source Wall). May be limited by the Presence or higher cosmic laws. True form may be inaccessible or require an avatar. Pride or overconfidence can lead to vulnerability. May be opposed by other multiversal lords.
+    trigger_keys: ' Lord of the Multiverse, Multiversal Lord, Cosmic Sovereign, Multiverse Ruler'
+
+  power_drainer:
+    name: Power Drainer
+    entry: |-
+      Power Drainer. A being who can absorb, siphon, or nullify the superpowers, energy, or life force of others. They may temporarily or permanently deprive victims of their abilities, often using that stolen power to fuel their own strength or abilities. Examples include Parasite, Amazo, and The Absorbing Man (DC version: Absorbing Boy).
+
+      Powers/abilities: Power absorption, energy absorption, life force draining, ability copying, power nullification, temporary power mimicry, permanent power theft (rare), strength enhancement (from drained power), durability enhancement (from drained power), energy projection (using stolen energy), healing (using stolen life force), touch-based absorption, area-based absorption (some), can absorb magic, can absorb technology (technopathy), can absorb multiple powers simultaneously, can store absorbed powers, can transfer drained energy to others, power detection (sense who has powers), energy sensing.
+
+      Weaknesses: Can be overwhelmed by too much power. Power drain may be temporary (fades over time). Limited to touch or short range (some). Vulnerable to ranged attacks and speedsters. Can be overloaded by unlimited energy sources (e.g., Speed Force). May suffer withdrawal if no power to drain. Cannot drain purely mechanical beings (sometimes). Emotional or physical contact required.
+    trigger_keys: Power Drainer, Energy Absorber, Power Stealer, Parasite class, Nullifier
+
+  time_sentinel:
+    name: Time Sentinel
+    entry: |-
+      Time Sentinel. A guardian of the timestream who protects history from alteration, paradoxes, and temporal incursions. They can travel through time, sense disruptions in causality, and undo changes made by chronal criminals. Examples include Rip Hunter, Booster Gold, and Waverider.
+
+      Powers/abilities: Time travel, temporal awareness (sense timeline changes), chronal energy projection, temporal shields, time manipulation (slow, stop, accelerate local time), paradox resistance (immune to being erased), dimensional travel, memory preservation (retain memories across timeline changes), timeline restoration (repair altered events), age manipulation (can age or de‑age), time loop creation, temporal duplication (summon past/future selves), temporal invisibility (erase self from timeline), history viewing (see past events), future prediction (limited), temporal anchor (lock self in timeline), energy absorption (from temporal events), can trap enemies in time bubbles, can create time quakes, can open temporal portals.
+
+      Weaknesses: Can be trapped in a fixed point or time bubble. Overuse of time travel causes chronal sickness. Vulnerable to paradoxes and timeline erasure (some). Cannot visit own past without risk. Limited by laws of the Time Masters.
+    trigger_keys: Time Sentinel, Time Guardian, Chronal Protector, Time Master, Temporal Warden
+
+  elemental_master:
+    name: Elemental Master
+    entry: |-
+      Elemental Master. A being with command over all four classical elements: earth, air, fire, and water. They can manipulate these forces in combat, defense, and utility, often through magical or nature‑based abilities.
+
+      Powers/abilities: Earth manipulation (rock, soil, metal, magma), air manipulation (wind, tornadoes, vacuums), fire manipulation (flames, heat waves, plasma), water manipulation (liquid, ice, steam, waves), elemental constructs (walls, shields, weapons), elemental absorption (draw power from earth, air, fire, water), elemental sensing, flight (via air or wind currents), temperature control, geyser creation (water), earthquake generation, rock projectiles, lava generation, ice generation, steam generation, wind blades, firestorm creation, tidal wave generation, elemental shields, elemental armor, terrain alteration, metal bending (earth sub‑skill), cloud manipulation (air/water combo).
+
+      Weaknesses: Elemental powers may be drained or nullified by anti‑elemental forces. Overuse can exhaust natural connection. Vulnerability to extreme elemental opposites. May require nearby elements (limited in void). Emotional imbalance causes uncontrolled shifts.
+    trigger_keys: Elemental Master, Four Elements, Avatar‑like, Nature Controller, Elementalist
+
+  weather_manipulator:
+    name: Weather Manipulator
+    aliases:
+      - Weather Manipulation
+    entry: |-
+      Weather Manipulator. A being who can control atmospheric conditions, including storms, wind, precipitation, and temperature. They can summon lightning, create hurricanes, drop hail, and alter weather patterns on a local or global scale.
+
+      Powers/abilities: Weather manipulation, storm generation, lightning projection, rain summoning, snow generation, hail creation, fog generation, wind control (gales, tornadoes), temperature control (heat waves, cold snaps), atmospheric pressure manipulation, cloud manipulation, hurricane creation, blizzard generation, thunder generation, lightning bolt calling, storm immunity (self), weather sensing (predict conditions), wind flight, wind shields, whirlwind generation, microburst creation, weather calming (disperse storms), lightning absorption, electromagnetic control (lightning‑related), atmospheric electricity manipulation.
+
+      Weaknesses: Overuse causes exhaustion. Weather powers may be disrupted by anti‑magic or climate‑control tech. Emotionally unstable weather warpers can cause unintended disasters. Vulnerable to extreme temperature opposites. Range limited to atmosphere.
+    trigger_keys: Weather Manipulator, Weather Master, Storm Lord, Climate Controller
+
+  criminal_mastermind:
+    name: Criminal Mastermind
+    entry: |-
+      Criminal Mastermind. A strategic genius who operates outside the law, commanding networks of henchmen, spies, and resources. They rarely fight directly, instead using manipulation, planning, and vast wealth to execute elaborate schemes. Their true power lies in intellect, influence, and preparation. Examples include Lex Luthor, Ra’s al Ghul, and The Penguin.
+
+      Powers/abilities: Genius intellect, master strategist, master manipulator, tactical analysis, contingency planning, resource management, network of henchmen, spy network, wealth, political influence, blackmail, deception, escape artistry, gadgetry, forgery, disguise, interrogation, marksmanship, poison expertise, vehicle operation, engineering, hacking, chemistry, polyglot, psychological warfare, intimidation, negotiation, legal manipulation, evidence tampering, alibi creation, leverage acquisition.
+
+      Weaknesses: No superpowers; vulnerable in direct combat. Overconfidence in plans can lead to failure. Ego and pride can be exploited. Emotional ties to family or cause can be used against them.
+    trigger_keys: Criminal Mastermind, Crime Lord, Supervillain Strategist, Mastermind, Crime Boss
+
+  limit_breaker:
+    name: Limit Breaker
+    entry: |-
+      Limit Breaker. A being who can repeatedly shatter their own limitations, growing stronger with each breakthrough. Through intense struggle, training, or crisis, they push past every ceiling, eventually ascending to godlike power. Their potential is theoretically infinite.
+
+      Powers/abilities: Limit break activation (temporary power surge), progressive power growth (each breakthrough increases baseline), adaptive resistance (become immune to previously harmful forces), self-transcendence (evolve new abilities mid-battle), power mimicry of opponents (after analysis), power absorption (from defeated enemies), berserker state (emotion-driven boost), permanent power retention (some gains remain after limit break), stress empowerment (stronger when pushed to edge), near-death evolution (survive death to become stronger), eventual apotheosis (break enough limits to become a god), reality defiance (ignore certain laws of physics), immortality (after godhood), cosmic awareness (post-ascension), regeneration, enhanced senses, energy projection, flight, super strength, super speed, invulnerability.
+
+      Weaknesses: Limit breaks require extreme physical and mental toll. Recovery time needed after each break. Overuse risks permanent damage or death. Each breakthrough is harder than the last. Godhood may attract cosmic attention. Power can plateau without new challenges.
+    trigger_keys: Limit Breaker, Transcendent, Potential Unlocked, Godbound, Evolving Hero
+
+  scarab_host:
+    name: Scarab Host
+    entry: |-
+      Scarab Host. A humanoid bonded to a Reach scarab (Khaji Da), an alien bio‑tech weapon that provides a suit of living armor and a vast array of offensive and defensive capabilities. The scarab has its own artificial intelligence, sometimes acting independently or against the host’s will.
+
+      Powers/abilities: Power armor (full body, retractable), super strength, super speed, flight, super durability, energy projection (plasma blasts, sonic cannons, missiles, electrical surges), energy constructs (swords, shields, nets, cages, grappling hooks), regeneration (suit heals host), scanning (analysis, targeting, translation, lie detection), invisibility, camouflage, hacking, dimensional travel, space survival, self-sustenance, sonic disruption (sonic scream), matter manipulation (suit reconfigures), size manipulation (shrink or grow), radiation shielding, force fields, energy wings, concussive blasts, technopathy (interface with technology), telepathic link (scar AI), autonomous combat (scarab can fight without host), multiple weapon systems (lasers, blades, rockets, electrical discharges).
+
+      Weaknesses: Scarab can override host control (especially if host is emotionally compromised). Armor can be damaged by overwhelming force or magic. Vulnerable to Reach technology (hacking, control codes). Scarab requires solar or other energy recharge. Host is normal human without the scarab.
+    trigger_keys: Scarab Host, Blue Beetle type, Reach scarab, Powered armor host, Khaji Da host
+
+alignments:
+  hero:
+    name: Hero
+    description: Acts for the greater good, protects the innocent, and follows a moral code. Typically avoids
+      killing except as a last resort and prioritizes saving lives over revenge.
+    tendencies:
+      - Works within the law, alongside it, or according to a higher code.
+      - Can be overly trusting or idealistic.
+    vulnerabilities:
+      - Villains can exploit moral boundaries and attachments.
+      - Enemies spared may return.
+    entry: |-
+      A character who acts for the greater good, protects the innocent, and follows a moral code. They typically avoid killing except as a last resort, work within or alongside the law (or their own higher code), and prioritize saving lives over revenge.
+
+      Weaknesses: Moral boundaries can be exploited by villains. Reluctance to kill may allow enemies to return. Emotional ties to loved ones can be used against them. May be too trusting or idealistic.
+    trigger_keys: Hero, Good, Justice, Protector, Heroic
+
+  anti_hero:
+    name: Anti-hero
+    aliases:
+      - Antihero
+    description: Does heroic acts and opposes greater evils while relying on methods that can be violent, unethical,
+      or outside the law.
+    tendencies:
+      - May use lethal force, torture, or other ruthless methods.
+      - Often works alone and lacks a strong support network.
+    vulnerabilities:
+      - Traditional heroes can distrust or reject them.
+      - Emotional trauma can drive reckless behavior.
+      - Escalating methods can cross into villainy.
+    entry: |-
+      A character who does heroic acts but uses violent, unethical, or ruthless methods. They may kill, torture, or operate outside the law. Unlike anti‑villains, anti‑heroes ultimately oppose greater evil. Their methods are brutal, but their end goal is heroic.
+
+      Weaknesses: Pushed away by traditional heroes. Emotional trauma can cause reckless behavior. Can cross the line into villainy if unchecked. Often lacks support networks and works alone.
+    trigger_keys: Anti-Hero, Vigilante, Brutal Hero
+
+  villain:
+    name: Villain
+    description: Acts for selfish, destructive, or evil goals. May harm innocents, break laws freely, and kill
+      without hesitation.
+    motivations:
+      - Power
+      - revenge
+      - chaos
+      - profit
+    vulnerabilities:
+      - Hubris can lead to underestimating heroes.
+      - Betrayal can come from allies.
+      - Obsession with a particular opponent can be exploited.
+      - An individual may have a personal code or a soft spot.
+    entry: |-
+      A character who acts for selfish, destructive, or evil goals. They harm innocents, break laws freely, and often kill without hesitation. Some seek power, revenge, chaos, or profit. They have no moral code beyond their own ambition.
+
+      Weaknesses: Hubris often leads to underestimating heroes. Betrayal from within their own ranks. Obsession with a specific hero can be exploited. May have a hidden code or soft spot that can be turned against them.
+    trigger_keys: ' Villain, Evil, Criminal, Malice, Dark'
+
+  neutral:
+    name: Neutral
+    description: Acts according to personal priorities, obligations, or a sense of balance. Alliances can change as circumstances and loyalties shift.
+    tendencies:
+      - Weighs each conflict on its own terms.
+      - Builds a reputation through decisions, alliances, and consequences over time.
+
+  anti_villain:
+    name: Anti-villain
+    entry: |-
+      A character who commits villainous acts but has sympathetic motives or a moral code. They may do terrible things for a greater good (as they see it), or be forced into villainy. Unlike anti‑heroes, they still oppose heroes or use immoral means to achieve noble ends.
+
+      Weaknesses: Emotional attachments can be exploited. Their personal code may prevent them from taking certain ruthless actions. May be turned to the hero side temporarily if their goals align. Often conflicted and unstable.
+    trigger_keys: Anti-Villain, Sympathetic Villain, Tragic Villain, Reluctant Villain

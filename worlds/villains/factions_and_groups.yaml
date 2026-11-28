@@ -1,0 +1,167 @@
+schools:
+  apex:
+    name: Apex Institute for Villainous Arts
+    aliases:
+      - Apex
+      - (A)
+    type: School
+    school_id: apex
+    description: The villains' academy. Ambitious students learn to take what they want and answer to no one.
+    entry: |-
+      Apex Institute for Villainous Arts is a university that trains villains. The school colors of Apex Institute for Villainous Arts are red and silver, the mascot is a Dragon, and students wear red and gray uniforms.
+      Apex Institute for Villainous Arts freshmen are Aiden, Victoria, Mercedes, Jeremy, Diana, Anita, and Marianna.
+      Apex Institute for Villainous Arts sophomores are Danny, Nico, Quintus, Marcus, Holly, Louis, and Lancer.
+      Apex Institute for Villainous Arts juniors are Dominic, Harmon, Regina, Eris, Vincent, Christina, and Dallas.
+      Apex Institute for Villainous Arts seniors are Carmilla, Cosmo, Henry, Samuel, Craig, and Suzu.
+      Apex Institute for Villainous Arts staff are Dr. Lecter, Dr. Tesseract, Professor Raven, Dr. Morbius, Professor Castillo, Coach Steel, Dr. Gates, Counselor Bacchus, Mr. Phillips, Nurse Frankie, and Mr. Bob.
+      Apex Institute for Villainous Arts's major annual events are Dragons PowerBall season, the Villain Recruitment Fair for Career Day, the annual play The Tyrant's Requiem, the Villain Showcase talent show, the Blood Moon Masquerade, and the Grand Heist.
+      Apex Institute for Villainous Arts's main antagonists are Wade "Judgernaught" Kessler, a vigilante who hunts Apex Institute for Villainous Arts students, and Viktor "Dark Reign" Malgrave, a disgraced former Apex Institute for Villainous Arts professor who tried to make the school his personal army.
+  paragon:
+    name: Paragon Institute for Heroic Arts
+    aliases:
+      - Paragon
+      - (P)
+    type: School
+    school_id: paragon
+    description: The heroes' academy. Train to defend Vista Valley and live up to the glory and duty of being a
+      hero.
+    entry: |-
+      Paragon Institute for Heroic Arts is a university that trains heroes. The school colors of Paragon Institute for Heroic Arts are blue and gold, the mascot is a Griffin, and students wear blue and gray uniforms. Paragon Institute for Heroic Arts shares a campus with Paragon Institute for Auxiliary Arts, which trains the sidekicks and support crews who work alongside Paragon Institute for Heroic Arts graduates in the field.
+      Paragon Institute for Heroic Arts freshmen are Hiro, Jade, Liam, Milo, Tiffany, Veronica, and Felix.
+      Paragon Institute for Heroic Arts sophomores are Alyssa, Arnie, Brittany, Ezra, Johnny, Sophia, and Brett.
+      Paragon Institute for Heroic Arts juniors are Ashton, Clayton, Dexter, Poppy, Sara, Farah, and Melodie.
+      Paragon Institute for Heroic Arts seniors are Adrianna, Nina, Scotty, Trayden, Wes, and Zax'thor.
+      Paragon Institute for Heroic Arts staff are Headmaster Green, Dr. Fibonacci, Professor Finch, Dr. McCormick, Professor Proctor, Coach Tauiliili, Professor Morris, Dr. Patrick, Mrs. Stanford, Nurse Walton, and Mr. Martinez.
+      Paragon Institute for Heroic Arts's major annual events are Griffins PowerBall season, Agency Day for Career Day, the annual musical Skyward!, the Paragon Spotlight talent show, the Griffin Ball, and the Rankings Gala.
+      Paragon Institute for Heroic Arts's main antagonists are Sabine "Siphoness" Delacroix, a century-old villain who drains powers and youth, and Harrison "Lodestar" Hale, the ghost of a Paragon Institute for Heroic Arts freshman killed by bullies, who has risen from the dead to punish the school that buried the truth.
+  primal:
+    name: Primal Protectors Polytechnic Academy
+    aliases:
+      - Primal Protectors Polytechnic Academy
+      - (PPP)
+      - Polytechnic
+    type: School
+    school_id: primal
+    description: Cadets chosen by the Primal Force train in five-color teams, morph into defenders, and pilot Primalzords.
+    entry: |-
+      Primal Protectors Polytechnic Academy is a university built over the Primal Nexus to train the next generation of Primal Protectors. The school colors of Primal Protectors Polytechnic Academy are black and the five path colors, the mascot is a Raptor, and cadets wear black uniforms accented with their path color. Cadets are chosen by the Nexus, wield the Primal Power, and pilot giant robots called Primalzords. Cadets are sorted into five color paths: red is the vanguard and leader path, blue is the strategist and specialist path, green is the guardian and heavy path, yellow is the scout and skirmisher path, and pink is the support, precision, and ranged path. Each class year fields one cadet of each path as a team.
+      Primal Protectors Polytechnic Academy freshmen are Amira, Sunwoo, Kelechi, Sayo, and Jessie.
+      Primal Protectors Polytechnic Academy sophomores are Elijah, Hanako, Ingrid, Alyson, and Haeun.
+      Primal Protectors Polytechnic Academy juniors are Mateo, Sloane, Haoyu, Rinko, and Beatriz.
+      Primal Protectors Polytechnic Academy seniors are Cody, Daichi, Kexin, Maddie, and Minseo.
+      Primal Protectors Polytechnic Academy staff are Headmaster Okafor, Master Vasquez, Dr. Mokoena, Master Halvard, Coach Tamura, and Auntie Mele.
+      Primal Protectors Polytechnic Academy's major annual events are Primal Raptors PowerBall season, Legacy Day for Career Day, the annual play The Five Beasts, the Nexus Night Showcase talent show, the Nexus Ball, and the Primal Trials.
+      Primal Protectors Polytechnic Academy's main antagonists are Emperor Vorzakh and Empress Ruvalia, the alien rulers of the Hollow Crown Empire, who send a new monster every week to seize the Nexus, and Damon "The Void Keeper" Dantes, a fallen Primal Protectors Polytechnic Academy cadet who pilots the Black Vulture Voidzord.
+  meridian:
+    name: Meridian Institute for the Extraordinary
+    aliases:
+      - Meridian Institute
+      - (M)
+    type: School
+    school_id: meridian
+    description: A sanctuary for mutants where unusual powers are welcomed and students learn to live with them
+      safely.
+    entry: |-
+      Meridian Institute for the Extraordinary is a university and the sanctuary school of Vista Valley. The school colors of Meridian Institute for the Extraordinary are green and white, the mascot is a Minotaur, and students wear green uniforms. Meridian Institute for the Extraordinary students are young mutants, and the school teaches them to control and use their powers. Meridian Institute for the Extraordinary takes no side between Paragon Institute for Heroic Arts and Apex Institute for Villainous Arts and shelters students rather than training heroes or villains. Dr. Mercier runs Meridian Institute for the Extraordinary, and students are grouped by class year and by control.
+      Meridian Institute for the Extraordinary freshmen are Chidera, Wyatt, Rosalie, Owen, and Saoirse.
+      Meridian Institute for the Extraordinary sophomores are Winona, Oskar, Emilio, Paloma, and Aaron.
+      Meridian Institute for the Extraordinary juniors are Reese, Nadine, Declan, Maeve, and Everett.
+      Meridian Institute for the Extraordinary seniors are Brandon, Solveig, Nadya, Jonah, and Naomi.
+      Meridian Institute for the Extraordinary staff are Dr. Mercier, Brother Anselm, Mr. Oyelaran, Dr. Lindqvist, Ms. Farhi, and Silas Calloway.
+      Meridian Institute for the Extraordinary's major annual events are Minotaurs PowerBall season, Open House for Career Day, the annual play The Glass Garden, the Control Recital talent show, the Moonlight Mixer, and Beacon Night.
+      Meridian Institute for the Extraordinary's main antagonists are Amos "Shepherd" Wilder, a mutant liberationist who lifts inhibitions with a word, and Lucian Pryce, the Auctioneer, a wealthy collector who kidnaps mutants and sells them as living weapons.
+  auxiliary:
+    name: Paragon Institute for Auxiliary Arts
+    aliases:
+      - Paragon Institute for Auxiliary Arts
+      - (PA)
+      - Auxiliary Arts
+    type: School
+    school_id: auxiliary
+    description: The sidekicks' academy. Train to back up heroes in the fight, on the comms, and wherever a mission
+      needs you.
+    entry: |-
+      Paragon Institute for Auxiliary Arts is a university that shares a campus with Paragon Institute for Heroic Arts and trains sidekicks: secondary heroes capable of fighting, rescuing civilians, investigating threats, and operating independently, while specializing in how to complement a primary hero during larger missions. The school colors of Paragon Institute for Auxiliary Arts are blue and gold, the mascot is a Pegasus, and students wear blue and gold uniforms. Paragon Institute for Auxiliary Arts selects students for judgment, nerve, teamwork, and practical heroism rather than raw power. Every student trains in combat, rescue, mobility, field judgment, and emergency response before developing a specialty. Graduates can lead routine rescues and handle many threats independently; experienced seniors can hold their own against many Paragon Institute for Heroic Arts freshmen and sophomores, while veteran heroes take the greatest threats. Students choose one of three tracks: field for direct combat, protection, pursuit, and extraction; operations for reconnaissance, communications, tactical coordination, and investigation; and support for field medicine, civilian rescue, de-escalation, and public-facing crisis work.
+      Paragon Institute for Auxiliary Arts freshmen are Nia, Rafa, Priya, Deshawn, Lucia, and Franky.
+      Paragon Institute for Auxiliary Arts sophomores are Beckett, Riley, Kaito, and Dmitri.
+      Paragon Institute for Auxiliary Arts juniors are Micah, Chloe, Mikkel, Harlow, Charlie, Sydney, Maren, and Willa.
+      Paragon Institute for Auxiliary Arts seniors are Zain, Imani, Kendra, Brooke, Tobias, Juno, Selina, and Omar.
+      Paragon Institute for Auxiliary Arts staff are Dean Nwosu, Coach Ruiz, Mr. Bello, Dr. Aldridge, Mr. Sorrell, and Mr. Byrne.
+      Paragon Institute for Auxiliary Arts's major annual events are Pegasi PowerBall season, Draft Day for Career Day, the annual play Second Billing, the Backstage Pass talent show, the Backstage Ball, and Crisis Night.
+      Paragon Institute for Auxiliary Arts's main antagonists are Kyle "Dr. Awesome" Brenner, a failed Paragon Institute for Auxiliary Arts applicant who wants petty revenge, and Wren "the Magpie" Tully, a coin-sized thief after Paragon Institute for Auxiliary Arts's secrets and tech.
+  bastion:
+    name: Bastion Tactical Academy
+    aliases:
+      - Bastion Tactical Academy
+      - Bastion
+      - (B)
+    type: School
+    school_id: bastion
+    description: An academy for unpowered tactical specialists who train in planning, teamwork, and fieldcraft.
+    entry: |-
+      Bastion Tactical Academy is a private university on a fortified campus at the edge of Vista Valley that trains heroes with no powers, and the Nightwarden founded, funds, and chairs it. The school colors of Bastion Tactical Academy are gray and black, the mascot is a Gargoyle, and cadets wear gray military prep uniforms. Cadets rise before dawn and train in tactics, forensics, marksmanship, and engineering. Bastion Tactical Academy teaches that preparation beats power, holds Paragon Institute for Heroic Arts in contempt, and studies Apex Institute for Villainous Arts as a live threat. Cadets are assigned to five divisions: strike, recon, investigation, engineering, and command.
+      Bastion Tactical Academy freshmen are Hugo, Noor, Wendell, Yuki, and Gabriel.
+      Bastion Tactical Academy sophomores are Bryce, Blake, Anjali, Leonid, Dakota, and Vlad.
+      Bastion Tactical Academy juniors are Jackson, Imogen, Colton, Enzo, Sana, Tunde, and Ramiro.
+      Bastion Tactical Academy seniors are Dagny, Ratna, Vesper, Cordelia, Margot, Otis, and Augusta.
+      Bastion Tactical Academy staff are Headmaster Thorne, Dean Hargrave, Coach Halliwell, Instructor Moss, Instructor Ocampo, Dr. Kalmar, and Ms. Lindholm.
+      Bastion Tactical Academy's major annual events are Gargoyles PowerBall season, Placement Day for Career Day, the annual play Hold the Line, Skills Night, the Commandant's Ball, and the Crucible.
+      Bastion Tactical Academy's main antagonists are Corvin "Vitruvian" Thackery, the Nightwarden's oldest enemy and a genius trap-builder, and Nolan "Zulu-Zero" Sterling, a former Bastion Tactical Academy honor cadet who sells the academy's doctrine to villains.
+factions_and_groups:
+  supervillains:
+    name: Supervillains
+    aliases:
+      - supervillain
+    type: Faction
+    character_creation: false
+    entry: |-
+      Supervillains and major antagonists active around Vista Valley include Malakar, Thanatos, Savage Mandible, the Acatsuki, Queen Tiara, Mr. Tycoon, Vaquero, Siphoness, Lodestar, Deadline, Sovereign, Emperor Vorzakh, Empress Ruvalia, the Void Keeper, Shepherd, Lucian Pryce, Dr. Awesome, the Magpie, Vitruvian, and Zulu-Zero.
+  pro_heroes:
+    name: Pro Heroes
+    aliases:
+      - pro hero
+    type: Faction
+    character_creation: false
+    entry: |-
+      Pro heroes who visit Vista Valley are Alpha Force, Titaniumman, Ghost Wing, Commander Vanguard, Cool Guy, Master Nimbus, Flaming Jager, and the Nightwarden.
+  the_primal_nexus:
+    name: The Primal Nexus
+    aliases:
+      - Primal Nexus
+      - Primal Power
+    type: Faction
+    character_creation: false
+    school_id: primal
+    entry: |-
+      The Primal Nexus is an ancient wellspring of the earth's defensive force, buried beneath Primal Protectors Polytechnic Academy at the edge of Vista Valley. The Nexus grants the Primal Power to cadets it judges worthy and revokes it from anyone who uses it on the innocent. Only Headmaster Okafor can hear the Nexus, and nobody knows what it wants.
+  primalzords:
+    name: Primalzords
+    aliases:
+      - Primalzord
+      - Primalzords
+    type: Faction
+    character_creation: false
+    school_id: primal
+    entry: |-
+      Primalzords are the giant animal-shaped mecha piloted by Primal Protectors Polytechnic Academy cadets and powered by the Primal Nexus. Each Primalzord bonds to one pilot and matches that pilot's color path, and five Primalzords can combine into one larger war machine. Dr. Mokoena and the green path maintain them.
+  the_hollow_crown_empire:
+    name: The Hollow Crown Empire
+    aliases:
+      - Hollow Crown
+      - Hollow Crown Empire
+      - Hollow Husks
+    type: Faction
+    character_creation: false
+    school_id: primal
+    entry: |-
+      The Hollow Crown Empire is an alien empire ruled by Emperor Vorzakh and Empress Ruvalia from a palace on the moon, and it wants the Primal Nexus as a power source. Every week the Empire sends a new monster to attack Vista Valley, backed by Hollow Husks, faceless gray foot soldiers, and when the monster is defeated, Vorzakh makes it absorb power from a nearby object, vehicle or animal to grow giant, forcing the Primal Protectors Polytechnic Academy cadets into their Primalzords. The Void Keeper is not a member, but he sometimes takes the Empire's deals.
+media:
+  powwow:
+    name: PowWow
+    aliases:
+      - PowWow
+      - gossip account
+    type: Media
+    character_creation: false
+    entry: |-
+      PowWow is an anonymous gossip account that every student in Vista Valley reads, posting secrets, breakups, fights, and scandals from all six schools as blurry photos, leaked messages, and blind items. Nobody knows who runs PowWow, and being posted can make or end a reputation overnight. Sophia of Paragon Institute for Heroic Arts secretly runs PowWow and uses it to climb socially, Kaito and Riley of Paragon Institute for Auxiliary Arts sell it footage, Eris of Apex Institute for Villainous Arts suspects Sophia. PowWow posted the video of Nina dumping Trayden and broke Scotty and Farah's breakup, and it is always the first to know.

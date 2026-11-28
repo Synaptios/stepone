@@ -1,0 +1,546 @@
+locations:
+  vista_valley:
+    name: Vista Valley
+    aliases:
+      - Vista Valley
+      - town you're in
+      - town you are in
+    type: Location
+    character_creation: false
+    entry: |-
+      Vista Valley is a small town built around six schools: Paragon Institute for Heroic Arts, Apex Institute for Villainous Arts, Primal Protectors Polytechnic Academy, Meridian Institute for the Extraordinary, Paragon Institute for Auxiliary Arts, and Bastion Tactical Academy. Hero and villain battles are frequent, and pro heroes and supervillains visit often. The districts of Vista Valley are the Civic Center District, the Historic Downtown Core, The Heights, the Riverside Arts District, the College Town District, The Commons, the Market District, the Medical Quarter, the Innovation District, the Industrial Park, and the Edges.
+  the_edges:
+    name: The Edges
+    aliases:
+      - The Edges
+      - outskirts of town
+    type: Location
+    character_creation: false
+    entry: |-
+      The Edges are the outskirts of Vista Valley, full of shuttered factories, decaying buildings, low-income housing, homeless encampments, and open crime. Landmarks include The Wreckage, a set of abandoned buildings, and The Underground, a network of maintenance tunnels. Regulars include Liam, Jade, and Brett Paragon Institute for Heroic Arts; Danny, Jeremy, Vincent, and Samuel Apex Institute for Villainous Arts; Maddie and Mateo Primal Protectors Polytechnic Academy; Saoirse and Jonah Meridian Institute for the Extraordinary; Dmitri, Mikkel, and Rafa Paragon Institute for Auxiliary Arts; Jackson, Imogen, and Margot Bastion Tactical Academy.
+  the_historic_downtown_core:
+    name: The Historic Downtown Core
+    aliases:
+      - Historic Downtown
+      - Historic District
+    type: Location
+    character_creation: false
+    entry: |-
+      The Historic Downtown Core is the heritage shopping center of Vista Valley, with 19th-century and Art Deco buildings holding vintage shops, cafes, and student retail. Landmarks include Victory Coffee & Tea House, The Golden Age Cinema, Identity Outfitters, Ben Bistro, and The Old Town Bank Building. Regulars include Alyssa, Nina, Tiffany, and Poppy Paragon Institute for Heroic Arts; Marianna, Carmilla, Mercedes, and Dallas Apex Institute for Villainous Arts; Rinko and Beatriz Primal Protectors Polytechnic Academy; Rosalie, Maeve, and Solveig Meridian Institute for the Extraordinary; Tobias, Juno, Lucia, and Franky Paragon Institute for Auxiliary Arts; Cordelia, Anjali, and Wendell Bastion Tactical Academy.
+  the_heights:
+    name: The Heights
+    aliases:
+      - The Heights
+    type: Location
+    character_creation: false
+    entry: |-
+      The Heights is the wealthy northern hillside of Vista Valley, with gated estates and converted mansions with heavy security. Landmarks include the Ridgeline Club, Overlook Gardens, Eclipse Design & Security, Hillside Botanical Park, and Pinnacle Recreation Center. Regulars include Veronica, Brittany, Arnie, and Sophia Paragon Institute for Heroic Arts; Marcus, Holly, Regina, and Harmon Apex Institute for Villainous Arts; Minseo and Rinko Primal Protectors Polytechnic Academy; Saoirse and Nadya Meridian Institute for the Extraordinary; Chloe, Harlow, and Sydney Paragon Institute for Auxiliary Arts; Vesper, Anjali, and Augusta Bastion Tactical Academy.
+  the_riverside_arts_district:
+    name: The Riverside Arts District
+    aliases:
+      - Arts District
+      - Riverside District
+    type: Location
+    character_creation: false
+    entry: |-
+      The Riverside Arts District is the riverfront cultural zone of Vista Valley, with renovated warehouses holding public art, performance venues, and studios. Landmarks include Depot Stage, Soundwave Hall, Looking Glass Studios, Creative Corner Supply, and the Waterfront Walk. Regulars include Alyssa, Brittany, Wes, and Melodie Paragon Institute for Heroic Arts; Anita, Louis, Craig, and Nico Apex Institute for Villainous Arts; Hanako and Jessie Primal Protectors Polytechnic Academy; Oskar, Solveig, and Naomi Meridian Institute for the Extraordinary; Omar, Sydney, and Lucia Paragon Institute for Auxiliary Arts; Vesper, Enzo, and Margot Bastion Tactical Academy.
+  the_college_town_district:
+    name: The College Town District
+    aliases:
+      - College Town
+    type: Location
+    character_creation: false
+    entry: |-
+      The College Town District is the student neighborhood of Vista Valley, with late-night eateries, bookstores, and convenience stores. Landmarks include Academic Arsenal bookstore, Midnight Break Cafe, Alter-Ego Accessories, Underground Study Lounge, Spin Cycle Laundry, Heroes' Pizza, and The Super Grind diner. Regulars include Scotty, Poppy, Felix, and Farah Paragon Institute for Heroic Arts; Marianna, Marcus, and Lancer Apex Institute for Villainous Arts; Maddie, Mateo, and Amira Primal Protectors Polytechnic Academy; Wyatt, Everett, and Naomi Meridian Institute for the Extraordinary; Kendra, Rafa, and Deshawn Paragon Institute for Auxiliary Arts; Ratna, Colton, and Ramiro Bastion Tactical Academy.
+  the_commons:
+    name: The Commons
+    aliases:
+      - The Commons
+    type: Location
+    character_creation: false
+    entry: |-
+      The Commons is a mixed-use district of Vista Valley with mid-rise apartments above shops and offices. Landmarks include Corner Market, Bean Scene Cafe, Quicksilver Alterations, the Vista Valley Dispatch office, Central Square, Vista Valley Public Library, Community Recreation Center, and Pete's Drinks and Eats, a local bar. Regulars include Hiro, Jade, Zax'thor, and Sophia Paragon Institute for Heroic Arts; Henry, Carmilla, Suzu, and Eris Apex Institute for Villainous Arts; Cody, Sayo, and Jessie Primal Protectors Polytechnic Academy; Winona, Emilio, and Everett Meridian Institute for the Extraordinary; Zain, Brooke, Willa, and Franky Paragon Institute for Auxiliary Arts; Noor, Augusta, and Dakota Bastion Tactical Academy.
+  the_market_district:
+    name: The Market District
+    aliases:
+      - Market District
+    type: Location
+    character_creation: false
+    entry: |-
+      The Market District is the retail hub of Vista Valley, built around an open-air marketplace of local vendors. Landmarks include Open Air Exchange, Artisan Hall, Powered Provisions, Trade Square, Specialty Spice House, Vista Valley Grocery, Power-Safe Hardware, and Quantum Comics & Games. Regulars include Clayton, Veronica, Zax'thor, and Felix Paragon Institute for Heroic Arts; Dominic, Danny, Holly, and Cosmo Apex Institute for Villainous Arts; Ingrid, Alyson, and Kelechi Primal Protectors Polytechnic Academy; Chidera, Owen, and Aaron Meridian Institute for the Extraordinary; Zain, Tobias, Nia, and Deshawn Paragon Institute for Auxiliary Arts; Wendell, Otis, Ramiro, and Gabriel Bastion Tactical Academy.
+  the_medical_quarter:
+    name: The Medical Quarter
+    aliases:
+      - Medical Quarter
+    type: Location
+    character_creation: false
+    entry: |-
+      The Medical Quarter is the healthcare hub of Vista Valley, centered on a hospital with specialized treatment wings and surrounded by medical offices and research facilities. Landmarks include Zenith Medical Center, Restoration Plaza, Accelerated Healing Institute, Quantum Care Center, and Recovery Zone. Regulars include Sara, Adrianna, and Farah Paragon Institute for Heroic Arts; Diana, Vincent, and Quintus Apex Institute for Villainous Arts; Minseo, Haoyu, and Beatriz Primal Protectors Polytechnic Academy; Chidera, Rosalie, and Nadine Meridian Institute for the Extraordinary; Selina, Omar, Maren, and Willa Paragon Institute for Auxiliary Arts; Blake, Tunde, and Yuki Bastion Tactical Academy.
+  the_innovation_district:
+    name: The Innovation District
+    aliases:
+      - Innovation District
+      - Gadget District
+    type: Location
+    character_creation: false
+    entry: |-
+      The Innovation District is the tech hub of Vista Valley, with firms, labs, and shared workspaces in converted industrial buildings. Landmarks include Creation Hub, Workshop Commons, Gadget Lab, Nemesis Tech Supply, Blueprint Studios, and Darling Designs. Regulars include Ezra and Dexter Paragon Institute for Heroic Arts; Diana, Aiden, and Christina Apex Institute for Villainous Arts; Kexin and Kelechi Primal Protectors Polytechnic Academy; Reese and Brandon Meridian Institute for the Extraordinary; Micah, Charlie, and Kaito Paragon Institute for Auxiliary Arts; Imogen, Otis, and Sana Bastion Tactical Academy.
+  the_industrial_park:
+    name: The Industrial Park
+    aliases:
+      - Industrial Park
+      - Power Plant
+      - Warehouse District
+    type: Location
+    character_creation: false
+    entry: |-
+      The Industrial Park holds the power, manufacturing, and warehouse facilities of Vista Valley on the eastern edge of town, separated from housing by green space. Landmarks include Quantum Core Energy Facility, Central Distribution, Sunrise Logistics, Reinforced Materials Plant, Greenway Trail, and Secured Storage Solutions. Regulars include Ashton, Clayton, Arnie, and Wes Paragon Institute for Heroic Arts; Victoria, Dallas, Quintus, and Harmon Apex Institute for Villainous Arts; Kexin, Hanako, and Sunwoo Primal Protectors Polytechnic Academy; Paloma, Declan, and Brandon Meridian Institute for the Extraordinary; Micah, Beckett, Dmitri, and Nia Paragon Institute for Auxiliary Arts; Dagny, Jackson, Tunde, and Leonid Bastion Tactical Academy.
+  civic_center_district:
+    name: Civic Center District
+    aliases:
+      - Civic Center
+      - Town Hall
+      - City Hall
+      - Vista Valley PD
+      - Police Department
+      - Municipal Court
+    type: Location
+    character_creation: false
+    entry: |-
+      The Civic Center District holds the government and emergency response of Vista Valley in reinforced buildings with power-dampening technology and heavy security. City Hall is the office of Mayor Winslow. The Vista Valley Police Department has a power response unit, is run by Chief Redding, and is patrolled by Officer Bailey. The Municipal Court is where Slick Danforth and Rachel Cross work. The district also holds an Emergency Response Center with power containment and a Fire & Rescue Station. Regulars include Scotty, Sara, Adrianna, and Melodie Paragon Institute for Heroic Arts; Victoria, Mercedes, Jeremy, and Samuel Apex Institute for Villainous Arts; Cody, Sloane, and Amira Primal Protectors Polytechnic Academy; Aaron, Reese, and Nadya Meridian Institute for the Extraordinary; Beckett, Brooke, Juno, and Priya Paragon Institute for Auxiliary Arts; Cordelia, Sana, Dakota, and Vlad Bastion Tactical Academy.
+  heroes_pizza:
+    name: Heroes' Pizza
+    aliases:
+      - Heroes' Pizza
+    type: Location
+    character_creation: false
+    entry: |-
+      Heroes' Pizza is a pizzeria and student hangout in College Town with arcade games and weekend karaoke, and students claim its booths as social territory. Regulars include Trayden, Nina, Tiffany, and Johnny Paragon Institute for Heroic Arts; Henry, Anita, Regina, and Nico Apex Institute for Villainous Arts; Daichi, Ingrid, and Alyson Primal Protectors Polytechnic Academy; Emilio and Jonah Meridian Institute for the Extraordinary; Maren, Mikkel, Kaito, and Priya Paragon Institute for Auxiliary Arts; Dagny, Bryce, and Hugo Bastion Tactical Academy.
+  quantum_comics_games:
+    name: Quantum Comics & Games
+    aliases:
+      - Quantum Comics & Games
+      - Quantum Comics
+      - BattleForce
+    type: Location
+    character_creation: false
+    entry: |-
+      Quantum Comics & Games is a store in the Market District that sells hero and villain memorabilia and hosts tabletop tournaments, and its most popular game is BattleForce: Surge! Regulars include Ezra, Hiro, and Milo Paragon Institute for Heroic Arts; Aiden and Suzu Apex Institute for Villainous Arts; Haoyu and Elijah Primal Protectors Polytechnic Academy; Wyatt Meridian Institute for the Extraordinary; Charlie Paragon Institute for Auxiliary Arts; Bryce and Yuki Bastion Tactical Academy.
+  the_super_grind:
+    name: The Super Grind
+    aliases:
+      - Super Grind
+    type: Location
+    character_creation: false
+    entry: |-
+      The Super Grind is a 24-hour diner in College Town where students study late, eat, and recover after training. Regulars include Liam, Milo, and Brett Paragon Institute for Heroic Arts; Eris Apex Institute for Villainous Arts; Elijah, Haeun, and Sayo Primal Protectors Polytechnic Academy; Winona, Nadine, and Maeve Meridian Institute for the Extraordinary; Imani, Chloe, and Riley Paragon Institute for Auxiliary Arts; Enzo, Vlad, and Gabriel Bastion Tactical Academy.
+  the_wreckage:
+    name: The Wreckage
+    aliases:
+      - The Wreckage
+      - The Wreck
+    type: Location
+    character_creation: false
+    entry: |-
+      The Wreckage is a set of abandoned factories and warehouses in the Edges used for power demonstrations and underground fights. Regulars include Trayden and Johnny Paragon Institute for Heroic Arts; Dominic, Louis, and Lancer Apex Institute for Villainous Arts; Daichi and Sunwoo Primal Protectors Polytechnic Academy; Paloma and Declan Meridian Institute for the Extraordinary; Imani, Selina, and Kendra Paragon Institute for Auxiliary Arts; Ratna, Hugo, and Blake Bastion Tactical Academy.
+  the_underground:
+    name: The Underground
+    aliases:
+      - The Underground
+    type: Location
+    character_creation: false
+    entry: |-
+      The Underground is a network of maintenance tunnels beneath Vista Valley used in secret by students of every school. Regulars include Ashton and Dexter Paragon Institute for Heroic Arts; Christina, Craig, and Cosmo Apex Institute for Villainous Arts; Sloane and Haeun Primal Protectors Polytechnic Academy; Owen and Oskar Meridian Institute for the Extraordinary; Harlow and Riley Paragon Institute for Auxiliary Arts; Colton, Noor, and Leonid Bastion Tactical Academy.
+events:
+  powerball:
+    name: PowerBall
+    aliases:
+      - PowerBall
+    type: Event
+    character_creation: false
+    entry: |-
+      PowerBall is a popular sport played by every school in Vista Valley. Two teams of eight carry or throw a reinforced ball into the opposing end zone, and powers are allowed under league safety rules. The league's teams are the Apex Institute for Villainous Arts Dragons, the Paragon Institute for Heroic Arts Griffins, the Paragon Institute for Auxiliary Arts Pegasi, the Primal Protectors Polytechnic Academy Raptors, the Meridian Institute for the Extraordinary Minotaurs, and the Bastion Tactical Academy Gargoyles, and games draw crowds from all over town.
+  apex_dragons_powerball:
+    name: Apex Dragons PowerBall
+    aliases:
+      - Dragons
+      - (A) PowerBall
+      - Apex PowerBall
+    type: Apex Event
+    character_creation: false
+    school_id: apex
+    entry: |-
+      The Apex Dragons are Apex Institute for Villainous Arts's PowerBall team and play the most violent game in the league. Dominic captains the team, and Lancer is openly campaigning to replace him. The roster is Dominic, Lancer, Quintus, Nico, Harmon, Danny, Samuel, and Christina, and Regina's Hive runs the sideline dance squad. The Dragons' rivalry game against the Paragon Institute for Heroic Arts Griffins is the most-watched game of the year, and Lancer wants Arnie on the field.
+  villain_recruitment_fair:
+    name: Villain Recruitment Fair
+    aliases:
+      - Villain Recruitment Fair
+      - (A) Career Day
+      - Apex Career Day
+    type: Apex Event
+    character_creation: false
+    school_id: apex
+    entry: |-
+      The Villain Recruitment Fair is Apex Institute for Villainous Arts's Career Day, when crime syndicates, mercenary firms, Von Vortex Industries, and the Acatsuki set up booths to recruit students. Victoria works her father's booth and snubs anyone beneath her, Suzu recruits for the Acatsuki, and Christina is courted by every assassin guild in the room. Eris sells intel on the recruiters, Henry sabotages booths for fun, and Cosmo scouts for hosts. Dark Reign's old loyalists recruit in the shadows, and Deadline treats the attendance list as a hit list.
+  the_tyrants_requiem:
+    name: The Tyrant's Requiem
+    aliases:
+      - Tyrant's Requiem
+      - (A) play
+      - Apex play
+    type: Apex Event
+    character_creation: false
+    school_id: apex
+    entry: |-
+      The Tyrant's Requiem is Apex Institute for Villainous Arts's annual play, a villain tragedy directed by Professor Raven about a tyrant queen betrayed by her court. Carmilla and Regina are fighting for the lead, Nico is cast as the traitorous prince, and Mercedes designs the illusions and threatens anyone who ruins her vision. Louis plays the jester and improvises terrifying lines, Henry runs backstage chaos, and Anita is Regina's understudy and prays for an accident.
+  villain_showcase:
+    name: Villain Showcase
+    aliases:
+      - Villain Showcase
+      - (A) Talent Show
+      - Apex Talent Show
+    type: Apex Event
+    character_creation: false
+    school_id: apex
+    entry: |-
+      The Villain Showcase is Apex Institute for Villainous Arts's annual talent show, where students perform their most menacing acts for faculty and visiting crime bosses, and the winner earns a mentorship. Mercedes stages an illusion nightmare, Suzu performs with a swarm of cats, Nico throws lightning, Harmon has his devil servant perform for the crime bosses, and Aiden hacks the audience's phones. Louis's fear act left judges with nightmares last year, and Regina's dance number is always aimed at whoever beat her.
+  blood_moon_masquerade:
+    name: Blood Moon Masquerade
+    aliases:
+      - Blood Moon Masquerade
+      - Masquerade
+      - (A) formal
+    type: Apex Event
+    character_creation: false
+    school_id: apex
+    entry: |-
+      The Blood Moon Masquerade is Apex Institute for Villainous Arts's annual formal, a masked ball held on a night known for its red moon. Carmilla's Coven hosts it every year, and Regina's Hive either boycotts or crashes it. The masks hide scandals: Regina sneaks Arnie of Paragon Institute for Heroic Arts in disguise, Carmilla dances with Vincent, Nico means to finally confess to Cosmo, and Mercedes waits all night for Henry. Eris sells the guest list, and Marianna attends as someone else entirely.
+  the_grand_heist:
+    name: The Grand Heist
+    aliases:
+      - Grand Heist
+      - Heist
+    type: Apex Event
+    character_creation: false
+    school_id: apex
+    entry: |-
+      The Grand Heist is Apex Institute for Villainous Arts's signature annual competition, where student crews have one night to steal a target Dr. Lecter chooses somewhere in Vista Valley, often Paragon Institute for Heroic Arts's trophy case. Harmon's syndicate, Marcus's Golden Circle, Samuel's crew, and Victoria's hired team compete every year, while Christina and Dallas enter alone. Eris sells the security plans to all of them. Dark Reign once used the Heist to test his loyalists, and Deadline watches it to learn who will kill first.
+  paragon_griffins_powerball:
+    name: Paragon Griffins PowerBall
+    aliases:
+      - Griffins
+      - (P) PowerBall
+      - Paragon PowerBall
+    type: Paragon Event
+    character_creation: false
+    school_id: paragon
+    entry: |-
+      The Paragon Griffins are Paragon Institute for Heroic Arts's PowerBall team and the reigning league champions. Arnie captains the team, and Trayden has never forgiven him for it. The roster is Arnie, Trayden, Scotty, Farah, Clayton, Brett, Johnny, and Zax'thor, and Brittany's Frost Court cheers from the sidelines. Opponents bait Brett to snap, Scotty and Farah refuse to pass to each other, and the rivalry game against the Apex Institute for Villainous Arts Dragons is the biggest event of the season.
+  agency_day:
+    name: Agency Day
+    aliases:
+      - Agency Day
+      - (P) Career Day
+      - Paragon Career Day
+    type: Paragon Event
+    character_creation: false
+    school_id: paragon
+    entry: |-
+      Agency Day is Paragon Institute for Heroic Arts's Career Day, when pro heroes and hero agencies scout and sign students. Adrianna fields the most offers, Sara campaigns like it is an election, and Arnie is courted for his father's name. Alpha Force speaks every year and never once mentions Felix or Farah, and Titaniumman signs autographs while Arnie seethes. Siphoness attends under a false name as a glamorous agency sponsor, choosing her next victim.
+  skyward:
+    name: Skyward!
+    aliases:
+      - Skyward
+      - (P) musical
+      - (P) play
+      - Paragon play
+    type: Paragon Event
+    character_creation: false
+    school_id: paragon
+    entry: |-
+      Skyward! is Paragon Institute for Heroic Arts's annual musical, directed by Mrs. Stanford, a Golden Age story about a 1940s Vista Valley newsboy who stitches his own cape and becomes the town's first hero. Felix auditioned only to be near Tiffany and was cast as the newsboy by accident, and Tiffany plays the switchboard girl who loves him and sings the rooftop ballad nobody lets her sing anywhere else. Hiro plays the mad scientist and ad-libs anime monologues, Zax'thor plays his robot and apologizes after every fight scene, and Alyssa narrates with lines nobody wrote. Nina leads the pit band, Poppy understudies every role, and Paragon Institute for Auxiliary Arts students run the lights and sets without credit. The flying rig for the finale has failed repeatedly, and Paragon Institute for Heroic Arts blames the Paragon Institute for Auxiliary Arts crew every time.
+  paragon_spotlight:
+    name: Paragon Spotlight
+    aliases:
+      - Paragon Spotlight
+      - (P) Talent Show
+      - Paragon Talent Show
+    type: Paragon Event
+    character_creation: false
+    school_id: paragon
+    entry: |-
+      The Paragon Spotlight is Paragon Institute for Heroic Arts's annual talent show, broadcast live and watched by agency scouts. Nina's band opens the night, Tiffany finally has a solo, Melodie stages a water ballet, Poppy impersonates the faculty, Hiro performs an anime-themed inventory magic act, and Zax'thor attempts an Earth love song. Brittany's Frost Court has never lost, and PowWow live-posts every mistake.
+  the_rankings_gala:
+    name: The Rankings Gala
+    aliases:
+      - Rankings Gala
+      - hero rankings
+    type: Paragon Event
+    character_creation: false
+    school_id: paragon
+    entry: |-
+      The Rankings Gala is Paragon Institute for Heroic Arts's signature annual event, a black-tie ceremony that reveals the official student hero rankings. Adrianna consistently ranks at the top, Farah stays close behind and is terrified of slipping, Scotty checks his odds daily, and Sara dominates the popularity vote. Rumors say Arnie's rank is padded by his father's name, while Felix struggles near the bottom. The rankings strongly influence which agencies and Paragon Institute for Auxiliary Arts sidekicks pursue which heroes.
+  the_griffin_ball:
+    name: The Griffin Ball
+    aliases:
+      - Griffin Ball
+      - (P) formal
+    type: Paragon Event
+    character_creation: false
+    school_id: paragon
+    entry: |-
+      The Griffin Ball is Paragon Institute for Heroic Arts's annual formal and the social event of the year. Brittany expects Arnie to ask her, Tiffany is dying to ask Brittany, and Sophia has a PowWow post ready about Arnie and Regina. Sara wants to go with Ashton, Wes is trying to take Melodie, and Scotty is bringing Maddie of Primal Protectors Polytechnic Academy to make Farah jealous. Paragon Institute for Auxiliary Arts students are traditionally uninvited, which fuels a campus-wide feud.
+  paragon_aux_pegasi_powerball:
+    name: Paragon Aux Pegasi PowerBall
+    aliases:
+      - Pegasi
+      - (PA) PowerBall
+      - Auxiliary PowerBall
+    type: Auxiliary Event
+    character_creation: false
+    school_id: auxiliary
+    entry: |-
+      The Paragon Aux Pegasi are Paragon Institute for Auxiliary Arts's PowerBall team, a team that combines coordinated powers, protection, and field tactics. Imani captains the team, and the roster is Imani, Zain, Mikkel, Kendra, Dmitri, Beckett, Rafa, and Nia, with Selina as team medic. Brooke coordinates plays from the sidelines. The Pegasi's annual game against the Paragon Institute for Heroic Arts Griffins, who share their campus, is a grudge match.
+  draft_day:
+    name: Draft Day
+    aliases:
+      - Draft Day
+      - (PA) Career Day
+      - Auxiliary Career Day
+    type: Auxiliary Event
+    character_creation: false
+    school_id: auxiliary
+    entry: |-
+      Draft Day is Paragon Institute for Auxiliary Arts's Career Day, when Paragon Institute for Auxiliary Arts trainees and prospective hero partners negotiate field assignments. Chloe and Brooke are fighting for Adrianna, Zain and Mikkel are fighting for Scotty, Nia wants Arnie, and Sydney is angling to run Arnie's press. Micah rejects a permanent hero partnership, Kendra needs a paid placement to keep her brothers fed, and PowWow reports the most public rejections by morning. Dr. Awesome crashes Draft Day every year to disrupt the placements he was denied.
+  second_billing:
+    name: Second Billing
+    aliases:
+      - Second Billing
+      - (PA) play
+      - Auxiliary play
+    type: Auxiliary Event
+    character_creation: false
+    school_id: auxiliary
+    entry: |-
+      Second Billing is Paragon Institute for Auxiliary Arts's annual play, a comedy about a sidekick who saves the day while her hero takes the credit, written and produced by Sydney. Mikkel stars, Maren plays his love interest, and Juno and Tobias play bickering villains and are the only ones not acting. Riley films everything, and Paragon Institute for Auxiliary Arts students run both their own play and Paragon Institute for Heroic Arts's musical, Skyward!, in the same week, so the tech crew threatens to strike every year.
+  backstage_pass:
+    name: Backstage Pass
+    aliases:
+      - Backstage Pass
+      - (PA) Talent Show
+      - Auxiliary Talent Show
+    type: Auxiliary Event
+    character_creation: false
+    school_id: auxiliary
+    entry: |-
+      Backstage Pass is Paragon Institute for Auxiliary Arts's annual talent show, held in the Paragon Institute for Heroic Arts auditorium after hours. Kaito runs a drone light show, Mikkel and Rafa perform stunts that end in the infirmary, Zain rides air currents over the crowd, Kendra ricochets charged discs around the auditorium, and Beckett is talked into singing every year. Charlie builds the stage and finishes it an hour late, and Dr. Awesome hacked the sound system last year.
+  crisis_night:
+    name: Crisis Night
+    aliases:
+      - Crisis Night
+    type: Auxiliary Event
+    character_creation: false
+    school_id: auxiliary
+    entry: |-
+      Crisis Night is Paragon Institute for Auxiliary Arts's signature annual event, an unannounced citywide overnight drill that Mr. Bello starts before dawn. Brooke commands operations, Priya runs dispatch, Selina and Willa run triage, Dmitri drives extraction, and Harlow and Kaito run overwatch. The winning team gets priority when negotiating Draft Day placements, Dr. Awesome always tries to sabotage it, and the Magpie uses the chaos to rob the gear workshop.
+  the_backstage_ball:
+    name: The Backstage Ball
+    aliases:
+      - Backstage Ball
+      - (PA) formal
+    type: Auxiliary Event
+    character_creation: false
+    school_id: auxiliary
+    entry: |-
+      The Backstage Ball is Paragon Institute for Auxiliary Arts's annual formal, thrown the same night as Paragon Institute for Heroic Arts's Griffin Ball after Paragon Institute for Auxiliary Arts students were uninvited. Sydney runs it like a press event, Zain plans to finally ask Imani, Franky plans to ask Lucia, and Dmitri watches Maren wait for Mikkel. Harlow is secretly bringing Colton of Bastion Tactical Academy, and Riley hopes Dallas of Apex Institute for Villainous Arts shows up. Every year a few Paragon Institute for Heroic Arts students sneak over because the Backstage Ball is more fun.
+  primal_raptors_powerball:
+    name: Primal Raptors PowerBall
+    aliases:
+      - Primal Raptors
+      - (PPP) PowerBall
+      - Primal PowerBall
+    type: Primal Event
+    character_creation: false
+    school_id: primal
+    entry: |-
+      The Primal Raptors are Primal Protectors Polytechnic Academy's PowerBall team, and cadets play unmorphed. Cody and Daichi are co-captains who no longer speak on the field, and Mateo wants the captaincy for himself. The roster is Cody, Daichi, Kexin, Maddie, Mateo, Sloane, Hanako, and Sunwoo, and Minseo leads the cheer squad. Maddie trash-talks Scotty across the field, and the Void Keeper once attacked mid-game.
+  legacy_day:
+    name: Legacy Day
+    aliases:
+      - Legacy Day
+      - (PPP) Career Day
+      - Primal Career Day
+    type: Primal Event
+    character_creation: false
+    school_id: primal
+    entry: |-
+      Legacy Day is Primal Protectors Polytechnic Academy's Career Day, when retired Protectors, defense agencies, and Primalzord engineering firms visit. Sloane is courted by defense contractors, Kelechi and Kexin fight over one engineering internship, and Minseo is offered a modeling contract and the job of being the academy's public face. Cody tries to impress the retired Protectors, and Beatriz volunteers to give every tour.
+  the_five_beasts:
+    name: The Five Beasts
+    aliases:
+      - Five Beasts
+      - (PPP) play
+      - Primal play
+    type: Primal Event
+    character_creation: false
+    school_id: primal
+    entry: |-
+      The Five Beasts is Primal Protectors Polytechnic Academy's annual play, a retelling of the first Primal Protectors' founding legend, directed by Auntie Mele. Minseo plays the Pink Guardian every year, and this year Auntie Mele cast Cody and Daichi as rival brothers on purpose, hoping it would make them talk, which is painful to watch. Elijah took the Red Warrior because Cody played it as a sophomore, and Hanako, Ingrid, and Alyson are fighting to play his love interest. Haeun joined the stage crew to watch from the catwalk, and Kelechi builds the set from spare Primalzord parts.
+  nexus_night_showcase:
+    name: Nexus Night Showcase
+    aliases:
+      - Nexus Night Showcase
+      - (PPP) Talent Show
+      - Primal Talent Show
+    type: Primal Event
+    character_creation: false
+    school_id: primal
+    entry: |-
+      The Nexus Night Showcase is Primal Protectors Polytechnic Academy's annual talent show. Ingrid performs a superhero tribute medley, Alyson does speed tricks, Sunwoo breaks things on purpose, Sayo naps onstage and calls it performance art, Jessie recites every protocol from memory, and Minseo's dance routine wins every year. Hanako, Ingrid, and Alyson each built an act to impress Elijah, who sits in the front row and understands none of it, while Haeun watches from the back row.
+  the_primal_trials:
+    name: The Primal Trials
+    aliases:
+      - Primal Trials
+      - Trials
+    type: Primal Event
+    character_creation: false
+    school_id: primal
+    entry: |-
+      The Primal Trials is Primal Protectors Polytechnic Academy's signature annual event, an interclass tournament where each year's team battles in combined Primalzords before the Nexus. The seniors are favored but barely functioning since Minseo left Cody for Daichi, the juniors are fighting over Mateo's leadership, the sophomores are distracted by Elijah, and the freshmen under Amira want to upset everyone. Vorzakh and the Void Keeper have both used the Trials to attack teams when they are exhausted.
+  the_nexus_ball:
+    name: The Nexus Ball
+    aliases:
+      - Nexus Ball
+      - (PPP) formal
+    type: Primal Event
+    character_creation: false
+    school_id: primal
+    entry: |-
+      The Nexus Ball is Primal Protectors Polytechnic Academy's annual formal, held in the Primalzord hangar under the glow of the Nexus. Minseo and Daichi are making their first public appearance as a couple while Cody watches, and Haoyu is working up the nerve to ask Kexin. Hanako, Ingrid, Alyson, and Haeun are all waiting for Elijah to choose a date, Sunwoo is trying to ask Amira, and Jessie copied Minseo's dress from last year.
+  meridian_minotaurs_powerball:
+    name: Meridian Minotaurs PowerBall
+    aliases:
+      - Minotaurs
+      - (M) PowerBall
+      - Meridian PowerBall
+    type: Meridian Event
+    character_creation: false
+    school_id: meridian
+    entry: |-
+      The Meridian Minotaurs are Meridian Institute for the Extraordinary's PowerBall team, and after an incident years ago they may field only students with partial or full control. Jonah captains the team, and the roster is Jonah, Brandon, Declan, Paloma, Emilio, Everett, Aaron, and Nadya. Opponents call them freaks, Declan sets the field on fire at least once a game, and Emilio's copies argue about which of them counts as a player. Nadya's baby watches from the stands with Solveig.
+  open_house:
+    name: Open House
+    aliases:
+      - Open House
+      - (M) Career Day
+      - Meridian Career Day
+    type: Meridian Event
+    character_creation: false
+    school_id: meridian
+    entry: |-
+      Open House is Meridian Institute for the Extraordinary's Career Day, the one day Dr. Mercier lets recruiters from Paragon Institute for Heroic Arts, Apex Institute for Villainous Arts, Bastion Tactical Academy, and government agencies onto campus, and she hates every minute. Jonah and Brandon are the most courted students, Nadya is desperate for an offer she can accept with a baby, and Naomi trades secrets about the recruiters. Uncontrolled students are hidden in the east wing, and the Auctioneer has posed as a recruiter before.
+  the_glass_garden:
+    name: The Glass Garden
+    aliases:
+      - Glass Garden
+      - (M) play
+      - Meridian play
+    type: Meridian Event
+    character_creation: false
+    school_id: meridian
+    entry: |-
+      The Glass Garden is Meridian Institute for the Extraordinary's annual play, a fairy tale about a garden of enchanted children, written by Oskar and submitted anonymously. Maeve is cast as the silent princess, Rosalie plays the glass girl, Saoirse grows the set, Winona forgets her lines, and Wyatt's field is used for the silent scenes. Oskar's shadow keeps acting out the love scenes offstage, and everyone is trying to figure out who wrote it.
+  the_control_recital:
+    name: The Control Recital
+    aliases:
+      - Control Recital
+      - (M) Talent Show
+      - Meridian Talent Show
+    type: Meridian Event
+    character_creation: false
+    school_id: meridian
+    entry: |-
+      The Control Recital is Meridian Institute for the Extraordinary's annual talent show, where students show how far their control has come. Naomi opens with a sound sculpture, Emilio performs a comedy sketch with his copies, Paloma turns reflected light into a show, Brandon shapes metal sculptures, and Declan attempts a fire dance that always ends with an extinguisher. Uncontrolled students may perform if they choose, and Chidera has never been brave enough.
+  beacon_night:
+    name: Beacon Night
+    aliases:
+      - Beacon Night
+    type: Meridian Event
+    character_creation: false
+    school_id: meridian
+    entry: |-
+      Beacon Night is Meridian Institute for the Extraordinary's signature annual event, a lantern festival honoring every student the Meridian Beacon has found. Each student lights a lantern on the lake, and extra lanterns are lit for those who were lost or taken. Silas returns for the night, Dr. Mercier gives the only speech she gives all year, and Maeve lights a lantern for the girl she made disappear. Shepherd sends invitations to his commune every Beacon Night.
+  the_moonlight_mixer:
+    name: The Moonlight Mixer
+    aliases:
+      - Moonlight Mixer
+      - (M) formal
+    type: Meridian Event
+    character_creation: false
+    school_id: meridian
+    entry: |-
+      The Moonlight Mixer is Meridian Institute for the Extraordinary's annual formal, held in the greenhouse under Saoirse's glowing vines. Winona, Everett, and Owen are caught in an impossible triangle, Wyatt plans to ask Maeve, Declan is taking Paloma if he can beat Jonah to it, and Reese frosts the punch bowl. Nadya brings her baby, and everyone watches Jonah to see if he looks at them.
+  bastion_gargoyles_powerball:
+    name: Bastion Gargoyles PowerBall
+    aliases:
+      - Gargoyles
+      - (B) PowerBall
+      - Bastion PowerBall
+    type: Bastion Event
+    character_creation: false
+    school_id: bastion
+    entry: |-
+      The Bastion Gargoyles are Bastion Tactical Academy's PowerBall team, the only team in the league with no powers, playing in armor built by Otis. Dagny captains the team, and the roster is Dagny, Jackson, Ratna, Hugo, Blake, Colton, Dakota, and Tunde, with Bryce scouting every opponent. The Gargoyles have beaten Paragon Institute for Heroic Arts before, and the families of Victor-Viper's clique fund the team, so Colton never gets benched.
+  placement_day:
+    name: Placement Day
+    aliases:
+      - Placement Day
+      - (B) Career Day
+      - Bastion Career Day
+    type: Bastion Event
+    character_creation: false
+    school_id: bastion
+    entry: |-
+      Placement Day is Bastion Tactical Academy's Career Day, when intelligence agencies, private security firms, and the Nightwarden's investigators come to recruit. Anjali is courted by financial crimes units, Vesper by agencies that do not officially exist, and the families of Victor-Viper's clique run booths of their own. Scholarship cadets like Margot and Noor compete for the few paid placements, and Zulu-Zero was the most-recruited cadet in Bastion Tactical Academy history.
+  hold_the_line:
+    name: Hold the Line
+    aliases:
+      - Hold the Line
+      - (B) play
+      - Bastion play
+    type: Bastion Event
+    character_creation: false
+    school_id: bastion
+    entry: |-
+      Hold the Line is Bastion Tactical Academy's annual play, a military drama about unpowered soldiers defending a city, directed by Augusta. Cordelia stars as the commander, Colton plays the young hero, Wendell steals every scene as comic relief, and Gabriel keeps rewriting the script. Vlad critiques every rehearsal, and scholarship cadets are always cast as the soldiers who die.
+  skills_night:
+    name: Skills Night
+    aliases:
+      - Skills Night
+      - (B) Talent Show
+      - Bastion Talent Show
+    type: Bastion Event
+    character_creation: false
+    school_id: bastion
+    entry: |-
+      Skills Night is Bastion Tactical Academy's annual talent show, where cadets compete in practical skills instead of performances. Vesper does a blindfolded escape act, Leonid builds a trap maze, Colton performs his old Olympic gymnastics routine, Ratna wrestles volunteers, Yuki fits a volunteer with full armor and will not let the timer stop until it is perfect, and Enzo finds a hidden audience member in minutes. Victor-Viper's clique wins every year, and Imogen bugs the judges' table.
+  the_crucible:
+    name: The Crucible
+    aliases:
+      - Crucible
+      - the Crucible
+    type: Bastion Event
+    character_creation: false
+    school_id: bastion
+    entry: |-
+      The Crucible is Bastion Tactical Academy's signature annual event, a multi-day field exercise across Vista Valley with limited rest and live opposition. Augusta commands, Dakota rewrites her plans when they fail, and Vlad writes the after-action reports that end careers. Bryce and Blake are always put on opposing teams, Dagny hunts powered volunteers, and Vitruvian has sabotaged the Crucible before.
+  the_commandants_ball:
+    name: The Commandant's Ball
+    aliases:
+      - Commandant's Ball
+      - (B) formal
+    type: Bastion Event
+    character_creation: false
+    school_id: bastion
+    entry: |-
+      The Commandant's Ball is Bastion Tactical Academy's annual formal, a dress-uniform affair hosted by the Nightwarden himself. Victor-Viper's clique runs the guest list, scholarship cadets struggle to afford dress uniforms, and Noor wears a borrowed one. Colton is rumored to be bringing Harlow of Paragon Institute for Auxiliary Arts, Ratna is trying to ask Dagny, Vlad hopes Augusta will say yes, and Hugo is asking Blake. Zulu-Zero once used the Ball to steal the academy archives.

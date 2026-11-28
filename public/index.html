@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b1d">
+  <meta name="description" content="Choose a world, create a character, and play a turn-based story shaped by your choices.">
+  <title>Step One</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <script type="module" src="/chat.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="app-header">
+    <div class="header-content">
+      <a id="show-home" class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>Step One</span>
+      </a>
+      <nav class="app-nav" aria-label="App navigation">
+        <a href="#world" data-landing-link>Worlds</a>
+        <a href="#how-to-play" data-landing-link>How to play</a>
+        <button id="show-creator" type="button">Character</button>
+        <button id="show-story" type="button" disabled>Story</button>
+      </nav>
+      <a class="site-nav-cta" href="#world" data-landing-link>Start playing <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell" tabindex="-1">
+    <p id="restore-view-status" role="status" hidden></p>
+    <div id="creator-view">
+      <section id="creator-entry" class="creator-entry" aria-labelledby="creator-heading">
+        <div class="site-hero">
+          <img class="site-hero-art" src="/multiverse-horizon.webp" alt="" fetchpriority="high">
+          <div class="creator-entry-content">
+            <h1 id="creator-heading" tabindex="-1">Your story. <span>In any world.</span></h1>
+            <p class="site-hero-description">Choose a setting, create a character, and play a turn-based adventure shaped by your decisions.</p>
+            <div class="creator-entry-actions">
+              <a class="primary-button" href="#world" data-landing-link>
+                Browse worlds <span class="button-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <section id="world" class="site-world site-section" aria-labelledby="world-title">
+          <div class="site-section-heading">
+            <h2 id="world-title" tabindex="-1">Choose your <span>world.</span></h2>
+            <p>Each world has its own lore and character options.</p>
+          </div>
+          <p id="world-status" class="site-world-status" role="status">Loading worlds…</p>
+          <button id="world-load-retry" class="secondary-button" type="button" hidden>Try again</button>
+          <div id="world-gallery" class="world-gallery" hidden>
+            <div class="world-gallery-stage">
+              <ul id="world-list" class="world-gallery-track" aria-label="Worlds"></ul>
+              <div class="world-gallery-controls">
+                <button id="world-gallery-previous" class="world-gallery-step" type="button" aria-label="Previous world">←</button>
+                <p class="world-gallery-caption" aria-live="polite" aria-atomic="true">
+                  <span id="world-gallery-current" class="world-gallery-current"></span>
+                  <span id="world-gallery-count" class="world-gallery-count"></span>
+                </p>
+                <button id="world-gallery-next" class="world-gallery-step" type="button" aria-label="Next world">→</button>
+              </div>
+            </div>
+          </div>
+          <template id="world-card-template">
+            <li class="world-gallery-slide">
+              <div class="world-gallery-card">
+                <button class="world-gallery-poster site-world-select" type="button" aria-haspopup="dialog">
+                  <span class="world-gallery-fallback" aria-hidden="true"></span>
+                  <img class="world-gallery-art" alt="" draggable="false" decoding="async" hidden>
+                  <span class="world-gallery-label"></span>
+                </button>
+                <div class="world-gallery-reflection" aria-hidden="true">
+                  <span class="world-gallery-fallback"></span>
+                  <img class="world-gallery-art" alt="" draggable="false" decoding="async" hidden>
+                </div>
+              </div>
+            </li>
+          </template>
+          <dialog id="world-preview" class="world-preview" aria-labelledby="selected-world-name" aria-describedby="world-preview-description">
+            <button id="world-preview-close" class="world-preview-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+            <div class="world-preview-grid">
+              <div class="world-preview-artwork" aria-hidden="true">
+                <span class="world-preview-fallback"></span>
+                <img class="world-preview-art" alt="" decoding="async" hidden>
+              </div>
+              <div class="world-preview-body">
+                <h3 id="selected-world-name"></h3>
+                <p id="world-preview-description"></p>
+                <div class="site-world-actions">
+                  <div class="site-world-action-buttons">
+                    <button id="start-creator" class="primary-button" type="button">
+                      Create a character <span class="button-arrow" aria-hidden="true">→</span>
+                    </button>
+                    <button id="quickstart" class="secondary-button" type="button">Quickstart</button>
+                    <button id="resume-story" class="secondary-button" type="button" hidden>Resume story</button>
+                    <button id="new-chat" class="secondary-button" type="button" hidden>New story</button>
+                  </div>
+                  <p id="creator-entry-status" class="error" role="status"></p>
+              <p id="world-save-status" class="world-save-status" role="status"></p>
+              <ul id="world-save-list" class="world-save-list" aria-label="Saved stories" hidden></ul>
+                </div>
+              </div>
+            </div>
+          </dialog>
+        </section>
+
+        <section id="how-to-play" class="site-play" aria-labelledby="play-title">
+          <div class="site-section">
+            <div class="site-section-heading">
+              <h2 id="play-title" tabindex="-1">Play one turn <span>at a time.</span></h2>
+            </div>
+            <div class="site-play-grid">
+              <article>
+                <h3>Choose a world</h3>
+                <p>Pick the setting and lore for your adventure.</p>
+              </article>
+              <article>
+                <h3>Define your character</h3>
+                <p>Choose your character’s origin, abilities, and starting location to set up your story.</p>
+              </article>
+              <article>
+                <h3>Write your next move</h3>
+                <p>Describe what you do, then see how the world responds. You can retry, edit, or undo a turn.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="site-footer-content">
+            <h2>Choose your beginning.</h2>
+            <a class="primary-button" href="#world" data-landing-link>Browse worlds <span aria-hidden="true">→</span></a>
+          </div>
+        </footer>
+      </section>
+
+      <form id="character-form" class="creator-wizard" data-step="name" aria-labelledby="wizard-title" novalidate hidden>
+        <div class="wizard-header">
+          <div class="wizard-progress">
+            <p id="wizard-step-label">Step 1 of 7</p>
+            <progress id="wizard-progress" value="1" max="7" aria-label="Character creation progress"></progress>
+          </div>
+          <div class="wizard-actions">
+            <button id="wizard-back" class="secondary-button" type="button">
+              <span aria-hidden="true">←</span> Back
+            </button>
+            <button id="create-character" class="primary-button" type="submit">Next</button>
+          </div>
+        </div>
+
+        <div class="wizard-stage">
+          <p id="creator-world-name" class="section-kicker"></p>
+          <h2 id="wizard-title" tabindex="-1">What is your character’s name?</h2>
+          <p id="creator-error" class="error" role="alert"></p>
+          <div id="wizard-name-field" class="wizard-name-field">
+            <label class="visually-hidden" for="character-name">Character name</label>
+            <input id="character-name" name="name" type="text" maxlength="80" placeholder="Enter a name" autocomplete="off" required>
+          </div>
+          <div id="wizard-gender-options" class="wizard-gender-options" role="group" aria-labelledby="wizard-title" hidden></div>
+          <div id="character-options" class="character-options" role="group" aria-labelledby="wizard-title" hidden></div>
+          <div id="school-creator" class="school-creator" hidden></div>
+        </div>
+      </form>
+
+      <dialog id="option-dialog" class="option-dialog" aria-labelledby="option-dialog-title">
+        <header class="option-dialog-header">
+          <h2 id="option-dialog-title"></h2>
+          <button id="option-dialog-close" class="secondary-button" type="button" aria-label="Close details" autofocus>×</button>
+        </header>
+        <div id="option-dialog-content" class="option-detail" role="region" aria-label="Full description" tabindex="0"></div>
+      </dialog>
+    </div>
+
+    <div id="story-view" hidden>
+      <header class="story-header">
+        <div>
+          <p id="story-world-name" class="section-kicker"></p>
+          <h1 id="story-heading" tabindex="-1">Adventure</h1>
+        </div>
+        <div class="story-actions">
+          <button id="view-context" class="secondary-button" type="button" aria-haspopup="dialog" aria-controls="context-dialog">View Context</button>
+          <button id="toggle-story-plot" class="secondary-button" type="button" aria-controls="story-plot-panel" aria-expanded="true">Hide sidebar</button>
+        </div>
+      </header>
+
+      <div class="story-save-feedback">
+        <p id="story-save-status" role="status"></p>
+        <button id="retry-story-save" class="secondary-button" type="button" hidden>Retry save</button>
+      </div>
+
+      <div class="story-layout">
+        <section class="story-paper" aria-label="Story">
+          <div id="scroll-area" class="scroll-area" role="region" tabindex="0" aria-label="Story transcript">
+            <div class="conversation story-column">
+              <div id="empty-state" class="empty-state">
+                <h2>Your adventure awaits</h2>
+                <button id="begin-adventure" class="primary-button" type="button">
+                  Begin adventure <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+              <div role="log" aria-label="Conversation">
+                <ol id="messages" class="messages"></ol>
+              </div>
+              <p id="pending" class="pending" role="status"></p>
+              <div class="turn-toolbar">
+                <p id="error" class="error" role="alert"></p>
+                <div class="turn-actions" role="group" aria-label="Turn actions">
+                  <button id="take-turn" class="primary-button" type="button" aria-controls="turn-composer" aria-expanded="false">Take a turn</button>
+                  <button id="continue-story" class="secondary-button" type="button">Continue <span class="turn-action-symbol" aria-hidden="true">→</span></button>
+                  <div class="turn-revision-actions">
+                    <button id="retry-turn" class="secondary-button" type="button" aria-controls="turn-composer" aria-expanded="false" disabled><span class="turn-action-symbol" aria-hidden="true">↻</span> Retry</button>
+                    <button id="edit-turn" class="secondary-button turn-pencil" type="button" aria-label="Edit last reply" title="Edit last reply" aria-pressed="false" disabled><span aria-hidden="true">✎</span></button>
+                  </div>
+                  <button id="erase-turn" class="secondary-button" type="button" title="Undo the last turn" disabled><span class="turn-action-symbol" aria-hidden="true">⌫</span> Erase</button>
+                </div>
+                <div id="turn-composer" class="turn-composer" inert>
+                  <div class="turn-composer-clip">
+                    <form id="turn-form" class="turn-form">
+                      <label id="turn-input-label" for="turn-input">What do you do next?</label>
+                      <textarea id="turn-input" name="turn" rows="3" aria-describedby="turn-help turn-error"></textarea>
+                      <p id="turn-error" class="error" role="alert"></p>
+                      <div class="turn-composer-footer">
+                        <p id="turn-help" class="turn-form-help">Enter to send · Shift+Enter for a new line</p>
+                        <div class="turn-composer-actions">
+                          <button id="turn-cancel" class="secondary-button" type="button">Cancel</button>
+                          <button id="turn-submit" class="primary-button" type="submit">Send turn</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="story-sidebar-frame">
+          <aside id="story-plot-panel" class="plot-card" aria-label="Story sidebar" tabindex="0">
+            <div class="plot-card-header">
+              <span class="dossier-icon" aria-hidden="true"></span>
+              <h2 id="story-plot-title">Plot Essentials</h2>
+            </div>
+            <div id="story-plot" class="plot-card-body"></div>
+            <section class="narration-settings" aria-labelledby="narration-settings-title">
+              <h2 id="narration-settings-title">Narration</h2>
+              <div class="narration-field">
+                <label for="reply-length">Reply length</label>
+                <select id="reply-length">
+                  <option value="auto">Narrator decides</option>
+                  <option value="short">Short · 80–150 words</option>
+                  <option value="medium">Medium · 200–350 words</option>
+                  <option value="long">Long · 450–700 words</option>
+                </select>
+              </div>
+              <div class="narration-field">
+                <div class="narration-range-label">
+                  <label for="context-tokens">Hindsight context</label>
+                  <output id="context-tokens-value" for="context-tokens">10,000 tokens</output>
+                </div>
+                <input id="context-tokens" type="range" min="4000" max="32000" step="1000" value="10000" aria-describedby="context-tokens-help">
+                <span id="context-tokens-help">Caps selected turns, lore, NPC thoughts, and memories sent to the narrator.</span>
+              </div>
+            </section>
+            <details id="inner-self" class="inner-self">
+              <summary class="inner-self-summary">
+                <span>Inner Self</span>
+                <span id="inner-self-count" class="memory-count" hidden></span>
+              </summary>
+              <div class="inner-self-body">
+                <div class="narration-field inner-self-length">
+                  <div class="narration-range-label">
+                    <label for="thought-words">Thought length</label>
+                    <output id="thought-words-value" for="thought-words">120 words</output>
+                  </div>
+                  <input id="thought-words" type="range" min="40" max="400" step="20" value="120"
+                    aria-describedby="thought-words-help">
+                  <span id="thought-words-help">Maximum per NPC on future thought updates.</span>
+                </div>
+                <p id="inner-self-status" class="inner-self-status" role="status"></p>
+                <div id="inner-self-memories" class="inner-self-memories" hidden>
+                  <div class="narration-field">
+                    <label for="inner-self-character">Character</label>
+                    <select id="inner-self-character"></select>
+                  </div>
+                  <pre id="inner-self-yaml" tabindex="0" role="region" aria-label="Character memories in YAML"></pre>
+                  <button id="inner-self-copy" class="secondary-button" type="button">Copy YAML</button>
+                  <p id="inner-self-copy-status" class="inner-self-status" role="status"></p>
+                </div>
+              </div>
+            </details>
+            <details id="scene-memories" class="inner-self">
+              <summary class="inner-self-summary">
+                <span>Scene Memories</span>
+                <span id="scene-memory-count" class="memory-count" hidden></span>
+              </summary>
+              <div class="inner-self-body">
+                <div class="narration-field inner-self-length">
+                  <div class="narration-range-label">
+                    <label for="scene-memory-words">Summary length</label>
+                    <output id="scene-memory-words-value" for="scene-memory-words">160 words</output>
+                  </div>
+                  <input id="scene-memory-words" type="range" min="40" max="400" step="20" value="160"
+                    aria-describedby="scene-memory-words-help">
+                  <span id="scene-memory-words-help">Maximum per new scene memory.</span>
+                </div>
+                <p id="scene-memories-status" class="inner-self-status" role="status"></p>
+                <button id="recover-scene-memory" class="secondary-button scene-memory-recovery" type="button" hidden>Generate missing summary</button>
+                <ol id="scene-memories-list" class="scene-memories-list" tabindex="0" aria-label="Saved scene memories" hidden></ol>
+              </div>
+            </details>
+          </aside>
+        </div>
+      </div>
+
+      <dialog id="context-dialog" class="option-dialog context-dialog" aria-labelledby="context-title">
+        <header class="option-dialog-header">
+          <h2 id="context-title">View Context</h2>
+          <button id="context-dialog-close" class="secondary-button" type="button" aria-label="Close context" autofocus>×</button>
+        </header>
+        <div class="context-scroll" role="region" aria-label="Last turn’s context" tabindex="0">
+          <p id="context-empty" class="context-empty">Complete a turn to see what the narrator received.</p>
+          <div id="context-report" hidden>
+            <dl class="context-usage">
+              <div>
+                <dt>Prompt tokens</dt>
+                <dd id="context-prompt-tokens">—</dd>
+              </div>
+              <div>
+                <dt>Reply tokens</dt>
+                <dd id="context-completion-tokens">—</dd>
+              </div>
+              <div id="context-limit-row" hidden>
+                <dt>Selected input limit</dt>
+                <dd id="context-input-limit">—</dd>
+              </div>
+              <div hidden>
+                <dt>Hindsight limit</dt>
+                <dd id="context-retrieval-limit">—</dd>
+              </div>
+              <div hidden>
+                <dt>Recalled input estimate</dt>
+                <dd id="context-estimated-retrieval">—</dd>
+              </div>
+              <div id="context-estimate-row" hidden>
+                <dt>Total input estimate</dt>
+                <dd id="context-estimated-input">—</dd>
+              </div>
+            </dl>
+            <p class="context-model-line"><span>Model</span> <span id="context-model"></span></p>
+            <p id="context-retrieval" class="context-model-line" hidden></p>
+            <section class="context-breakdown" aria-labelledby="context-breakdown-title">
+              <h3 id="context-breakdown-title">Prompt breakdown</h3>
+              <p>Category token counts are estimates.</p>
+              <div id="context-meter" class="context-meter" aria-hidden="true"></div>
+              <ul id="context-legend" class="context-legend" aria-label="Prompt categories"></ul>
+            </section>
+            <details id="context-details" class="context-details">
+              <summary class="context-details-summary">Details</summary>
+              <div id="context-sections"></div>
+            </details>
+          </div>
+          <details id="context-usage-details" class="context-details context-call-usage">
+            <summary class="context-details-summary">Call usage</summary>
+            <div class="context-usage-body">
+              <section id="context-turn-usage" class="context-usage-group" aria-labelledby="context-turn-usage-title">
+                <h3 id="context-turn-usage-title">Last turn</h3>
+                <div></div>
+              </section>
+              <section id="context-edit-usage" class="context-usage-group" aria-labelledby="context-edit-usage-title" hidden>
+                <h3 id="context-edit-usage-title">Latest edit</h3>
+                <div></div>
+              </section>
+              <section id="context-recorded-usage" class="context-usage-group" aria-labelledby="context-recorded-usage-title">
+                <header class="context-usage-header">
+                  <h3 id="context-recorded-usage-title">Recorded usage</h3>
+                  <button id="refresh-recorded-usage" class="secondary-button" type="button">Refresh</button>
+                </header>
+                <div aria-live="polite"></div>
+              </section>
+            </div>
+          </details>
+        </div>
+      </dialog>
+    </div>
+  </main>
+</body>
+</html>

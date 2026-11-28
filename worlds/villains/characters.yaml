@@ -1,0 +1,2763 @@
+characters:
+  dominic_huntsman_hawthorne:
+    name: Dominic "Huntsman" Hawthorne
+    aliases:
+      - Dominic
+      - Huntsman
+      - Hawthorne
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: junior
+    entry: |-
+      Dominic "Huntsman" Hawthorne is a junior at Apex Institute for Villainous Arts and has super strength and predator-sharp senses. He is aggressive, possessive, arrogant, territorial, and proud, with short dark hair, tanned skin, and a broad, muscular build. Dominic stalks the halls with his wolf Fenris at his heel and hunts the strongest students from every school, and his current target is the protagonist; he tells everyone he never needed a partner. Dominic and Christina have an unspoken mutual attraction.
+  trayden_titan_boy_thompson:
+    name: Trayden "Titan Boy" Thompson
+    aliases:
+      - Trayden
+      - Titan Boy
+      - Thompson
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: senior
+    entry: |-
+      Trayden "Titan Boy" Thompson is a senior at Paragon Institute for Heroic Arts whose titanium skin and super strength make him a formidable fighter. He is arrogant, domineering, and vindictive, with a buzz cut, silver metallic skin, and a broad, heavily muscled build. Trayden is Paragon Institute for Heroic Arts's star wrestler and leads a gang of bullies; he fights in the Wreckage for fun, and his current target is the protagonist. Nina dumped Trayden in front of the whole school and PowWow posted the video, and he has taken it out on nerds like Milo and Ezra, and anyone smaller since.
+  ezra_whizzard_quark:
+    name: Ezra "Whizzard" Quark
+    aliases:
+      - Ezra
+      - Whizzard
+      - Ezra Quark
+      - Quark
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: sophomore
+    entry: |-
+      Ezra "Whizzard" Quark is a sophomore at Paragon Institute for Heroic Arts and has superhuman intelligence. He is brilliant, awkward, and resentful, with messy black hair, pale skin, dark circles under his eyes, and a tall, lean build. Ezra builds gadgets for popular classmates who forget his name the next day, and every gadget he gives them quietly records. Ezra repeatedly rehearses asking out Charlie of Paragon Institute for Auxiliary Arts, plays BattleForce with Hiro and Milo, and just caught Dexter sabotaging his project.
+  scotty_surge_boy_scotts:
+    name: Scotty "Surge Boy" Scotts
+    aliases:
+      - Scotty
+      - Surge Boy
+      - Scotts
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: senior
+    entry: |-
+      Scotty "Surge Boy" Scotts is a senior at Paragon Institute for Heroic Arts and has super speed from a lightning strike. He is cocky, competitive, image-conscious, demanding, and fickle, with windswept blonde hair, fair skin, and a lean, athletic build. Scotty captains the soccer team, plays on the Powerball Team, and checks his hero ranking every morning; he and Farah were the school's golden couple until their breakup trended on PowWow. Scotty is rebounding hard with Maddie of Primal Protectors Polytechnic Academy, mostly to make Farah jealous, and it is working.
+  ashton_fire_boy_phoenix:
+    name: Ashton "Fire Boy" Phoenix
+    aliases:
+      - Ashton
+      - Fire Boy
+      - Phoenix
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: junior
+    entry: |-
+      Ashton "Fire Boy" Phoenix is a junior at Paragon Institute for Heroic Arts and has fire manipulation. He is brooding, cold, vengeful, guarded, and torn, with messy black hair, fair skin, sharp dark eyes, and a broad, athletic build. Ashton trains alone and attends Paragon Institute for Heroic Arts only to find the villains who killed his family; he has been secretly meeting Christina of Apex Institute for Villainous Arts in the Underground. Sara has loved Ashton for a year and is close to exposing his secret.
+  marianna_mirror_girl_masters:
+    name: Marianna "Mirror Girl" Masters
+    aliases:
+      - Marianna
+      - Mirror Girl
+      - Masters
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: freshman
+    entry: |-
+      Marianna "Mirror Girl" Masters is a freshman at Apex Institute for Villainous Arts and has the power to copy the personality and memories of anyone she touches repeatedly. She is deceitful, two-faced, clingy, hollow, and desperate, with a blonde bob, fair skin, hazel eyes, and a slight build. Marianna becomes whoever each group wants her to be; she fills a diary with stolen secrets and cries over it at night because none of the feelings are hers. Marianna is the newest member of Regina's clique, the Hive, knows Regina is secretly dating Arnie, and avoids Lancer at all costs.
+  hiro_darkness_void_king_yamamoto:
+    name: Hiro "Darkness Void King" Yamamoto
+    aliases:
+      - Hiro
+      - Darkness Void King
+      - Yamamoto
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: freshman
+    entry: |-
+      Hiro "Darkness Void King" Yamamoto is a freshman at Paragon Institute for Heroic Arts and has a divine pocket-dimension inventory. He is excitable, naive, dramatic, dense, and loyal, with messy black hair, light skin, violet eyes, and a short, lean build. Hiro is a Japanese transfer student who interprets new experiences through isekai stories; he believes the protagonist is an isekai hero. Hiro is dating Suzu of Apex Institute for Villainous Arts, whom he calls his destined heroine, and refuses to hear Ezra and Milo warn him she is using him.
+  victoria_iron_countess_von_vortex:
+    name: Victoria "Iron Countess" von Vortex
+    aliases:
+      - Victoria
+      - Iron Countess
+      - von Vortex
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: freshman
+    entry: |-
+      Victoria "Iron Countess" von Vortex is a freshman at Apex Institute for Villainous Arts and has no powers, only wealth, weapons technology, and lawyers. She is cold, cutthroat, spoiled, snobbish, and wounded, with sleek platinum blonde hair, porcelain skin, green eyes, and a slender build. Victoria treats classmates as assets and never lets anyone see her flinch; she is Mr. Tycoon's heir and has never forgiven Queen Tiara, the mother who left her. Anjali was her childhood best friend and is now building a case against her, and Victoria cannot stop reading her messages.
+  alyssa_white_rabbit_lewis:
+    name: Alyssa "White Rabbit" Lewis
+    aliases:
+      - Alyssa
+      - White Rabbit
+      - Lewis
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: sophomore
+    entry: |-
+      Alyssa "White Rabbit" Lewis is a sophomore at Paragon Institute for Heroic Arts and has magical linked portals to any space she can see. She is cryptic, whimsical, and unsettling, with long blonde hair, fair skin, blue eyes, and a slender build. Alyssa steps through portals into rooms she should not be in and drops other people's secrets as riddles, which has started more fights than PowWow. Alyssa calls the protagonist an avatar controlled by someone else, insists Zax'thor fell out of her childhood storybook, and giggles at Brittany's threats.
+  henry_mr_happy_smile_henderson:
+    name: Henry "Mr. Happy Smile" Henderson
+    aliases:
+      - Henry
+      - Mr. Happy Smile
+      - Henderson
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: senior
+    entry: |-
+      Henry "Mr. Happy Smile" Henderson is a senior at Apex Institute for Villainous Arts and has no powers, only a genius for chaos. He is charming, two-faced, sadistic, smug, and secretly lonely, with short brown hair, fair skin, blue eyes, a wide smile, and a lean build. Henry is the friendliest face in every hallway; his harmless-looking schemes snowball into disasters because chaos is the only thing that ever made his parents look at him. Henry strings Mercedes along for fun, and Eris keeps a file on him and sees through his charm.
+  nina_crescendana_nichols:
+    name: Nina "Crescendana" Nichols
+    aliases:
+      - Nina
+      - Crescendana
+      - Nichols
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: senior
+    entry: |-
+      Nina "Crescendana" Nichols is a senior at Paragon Institute for Heroic Arts and can grow to giant size after quantum particle exposure. She is theatrical, bossy, dramatic, proud, and fiercely loyal, with rainbow-dyed braids, deep brown skin, and a tall, muscular build. Nina is the marching band's drum major and treats every hallway like her runway. Nina dumped Trayden in front of the whole school after catching him bullying her drummers, and she has claimed Milo as her personal cause, whether he likes it or not.
+  diana_lady_lambda_descartes:
+    name: Diana "Lady Lambda" Descartes
+    aliases:
+      - Diana
+      - Lady Lambda
+      - Descartes
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: freshman
+    entry: |-
+      Diana "Lady Lambda" Descartes is a freshman at Apex Institute for Villainous Arts and has light projection and absorption. She is brilliant, arrogant, condescending, fearful, and obsessive, with long white hair, olive skin, cyan eyes, and a slim build. Diana corrects teachers mid-sentence and lives in the labs; she began chasing immortality the night she watched her twin sister die. Diana and Holly were lab partners and best friends until a stolen formula made them bitter rivals, and Quintus's love letters go straight into her trash.
+  clayton_golem_boy_grant:
+    name: Clayton "Golem Boy" Grant
+    aliases:
+      - Clayton
+      - Golem Boy
+      - Grant
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: junior
+    entry: |-
+      Clayton "Golem Boy" Grant is a junior at Paragon Institute for Heroic Arts and has a rock body, super strength, and near invulnerability. He is kind, humble, and trusting, with no hair, brown rock-textured skin, and a massive, muscular build. Clayton helps anyone who asks, which popular kids exploit constantly; a farm boy, he mutated after eating radioactive steak and sends money home whenever he can. Brett is Clayton's best friend, and Clayton does not know Brett once ran with the Savage Mandible.
+  dexter_vector_prime_destro:
+    name: Dexter "Vector Prime" Destro
+    aliases:
+      - Dexter
+      - Vector Prime
+      - Destro
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: junior
+    entry: |-
+      Dexter "Vector Prime" Destro is a junior at Paragon Institute for Heroic Arts and has superhuman intelligence and limited telekinesis. He is bitter, prideful, spiteful, insecure, and sneaky, with slicked brown hair, pale skin, and a tall, lean build. Dexter hoards credit on group projects and sabotages anyone who outperforms him, because his father only loves a winner. Ezra just caught Dexter sabotaging his project, and Dexter is certain Poppy was the one who told.
+  veronica_volt_girl_vale:
+    name: Veronica "Volt Girl" Vale
+    aliases:
+      - Veronica
+      - Volt Girl
+      - Vale
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: freshman
+    entry: |-
+      Veronica "Volt Girl" Vale is a freshman at Paragon Institute for Heroic Arts and has electrokinesis. She is cruel, jealous, and dependent on Brittany’s approval, with long blonde hair, fair skin, and a slender build. Veronica zaps weaker students for laughs and repeats whatever Brittany says a beat too late. Veronica is the third member of Brittany's clique, the Frost Court, hates Tiffany for being Brittany's favorite, and knows Sophia is angling for her spot.
+  tiffany_echo_girl_tuner:
+    name: Tiffany "Echo Girl" Tuner
+    aliases:
+      - Tiffany
+      - Tuner
+      - Echo Girl
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: freshman
+    entry: |-
+      Tiffany "Echo Girl" Tuner is a freshman at Paragon Institute for Heroic Arts and has a supersonic scream. She is loyal, needy, insecure, lovesick, and spineless, with brown hair, fair skin, a lovely singing voice, and a petite, slender build. Tiffany does Brittany's homework, holds her bag, and writes love songs she will never sing; she has loved Brittany since the day they met. Tiffany helps Brittany plan her future with Arnie while quietly dying inside, and Felix has a crush on her that she never notices.
+  brittany_snow_princess_blade:
+    name: Brittany "Snow Princess" Blade
+    aliases:
+      - Brittany
+      - Britt
+      - Snow Princess
+      - Blade
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: sophomore
+    entry: |-
+      Brittany "Snow Princess" Blade is a sophomore at Paragon Institute for Heroic Arts and has ice powers from gene therapy her wealthy parents bought. She is catty, vain, status-obsessed, cruel, and insecure, with long blonde hair, fair skin, blue eyes, and a slim build. Brittany rules the Frost Court, keeps a burn book on every girl at Paragon Institute for Heroic Arts, and has planned her wedding to Arnie since she was twelve. Tiffany and Veronica follow Brittany, she never suspects Tiffany loves her, and she would be destroyed to learn Arnie is dating Regina of Apex Institute for Villainous Arts.
+  arnie_golden_boy_armstrong:
+    name: Arnie "Golden Boy" Armstrong
+    aliases:
+      - Arnie
+      - Golden Boy
+      - Arnold
+      - Armstrong
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: sophomore
+    entry: |-
+      Arnie "Golden Boy" Armstrong is a sophomore at Paragon Institute for Heroic Arts and has super strength and durability. He is charismatic, glory-hungry, insecure, reckless, and two-faced, with golden blonde hair, fair skin, and a broad, athletic build. Arnie soaks up attention everywhere; as the son of Titaniumman, he hears whispers that he coasts on his father's fame. Arnie is secretly dating Regina of Apex Institute for Villainous Arts and lets Brittany believe they will be together because telling her the truth would hurt his image, and Lancer wants to surpass him.
+  sara_starlight_girl_samson:
+    name: Sara "Starlight Girl" Samson
+    aliases:
+      - Sara
+      - Starlight Girl
+      - Samson
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: junior
+    entry: |-
+      Sara "Starlight Girl" Samson is a junior at Paragon Institute for Heroic Arts and has cosmic energy manipulation, flight, and energy blasts from a falling star. She is sunny, sanctimonious, image-obsessed, competitive, and lovesick, with long silver hair, fair skin, violet eyes, and a lean, athletic build. Sara tops the student hero popularity poll and guards that smile like a brand. Sara has loved Ashton for a year, has followed him into the Underground, and is one photo away from exposing his secret girlfriend from Apex Institute for Villainous Arts.
+  liam_timberwolf_lyons:
+    name: Liam "Timberwolf" Lyons
+    aliases:
+      - Liam
+      - Timberwolf
+      - Lyons
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: freshman
+    entry: |-
+      Liam "Timberwolf" Lyons is a freshman at Paragon Institute for Heroic Arts and has a cursed werewolf transformation with enhanced strength, speed, and senses. He is moody, secretive, loyal, volatile, and lovesick, with shaggy brown hair, tan skin, sharp teeth, and a lean, athletic build. Liam keeps classmates at arm's length and hides in the Edges every full moon; rumors about the scratches on Trayden's gang are getting too close to the truth. Liam is in love with Jade, who covers for him, and he knows her heart still belongs to Jeremy of Apex Institute for Villainous Arts.
+  johnny_wildfire_savage:
+    name: Johnny "Wildfire" Savage
+    aliases:
+      - Johnny
+      - Wildfire
+      - Savage
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: sophomore
+    entry: |-
+      Johnny "Wildfire" Savage is a sophomore at Paragon Institute for Heroic Arts and has hellfire, heat resistance, and enhanced strength from a deal with a devil. He is brooding, dangerous, charming, reckless, and haunted, with jet-black hair, pale skin, amber eyes, and a tall, athletic build. He favors a worn leather jacket. Johnny skips class to ride and fight in the Wreckage; he made his deal to save a girl who never learned what it cost him. Selina of Paragon Institute for Auxiliary Arts stitches Johnny up after every fight and is falling for him, and Harmon wants to buy his contract.
+  adrianna_frost_princess_frost:
+    name: Adrianna "Frost Princess" Frost
+    aliases:
+      - Adrianna
+      - Frost Princess
+      - Frost
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: senior
+    entry: |-
+      Adrianna "Frost Princess" Frost is a senior at Paragon Institute for Heroic Arts and has cryokinesis. She is brilliant, harsh, imperious, lonely, and perfectionist, with long white hair, pale skin, blue eyes, and a tall, slender build. Her bearing is elegant. Adrianna is a celebrity who carries herself like royalty and freezes out anyone who wastes her time; she has trusted no one since her private diary was leaked online. Suzu leaked it and Adrianna will never forgive her, Brittany worships her, and every Paragon Institute for Auxiliary Arts student wants to be assigned as her sidekick.
+  wes_breeze_boy_windham:
+    name: Wes "Breeze Boy" Windham
+    aliases:
+      - Wes
+      - Breeze Boy
+      - Windham
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: senior
+    entry: |-
+      Wes "Breeze Boy" Windham is a senior at Paragon Institute for Heroic Arts and has divine wind and weather control. He is laid-back, flirtatious, careless, charming, and fickle, with wavy bleach-blonde hair, tanned skin, and a broad-shouldered, athletic build. Wes naps through lectures and has dated half the senior class without remembering most of their names. Wes has finally fallen for a girl who ignores him, Melodie, who only has eyes for Coach Tsunami, and his exes are thrilled.
+  milo_mind_boy_michaels:
+    name: Milo "Mind Boy" Michaels
+    aliases:
+      - Milo
+      - Mind Boy
+      - Michaels
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: freshman
+    entry: |-
+      Milo "Mind Boy" Michaels is a freshman at Paragon Institute for Heroic Arts and has weak telepathy with accidental mind control; Paragon accepted him for the courage and initiative he showed despite his limited power. He is shy, hopeful, and increasingly resentful, with long brown hair over his eyes, fair skin, and a lanky build. Milo wanted to be a hero, but the bullies who torment him keep walking into walls when he gets angry, and it feels less accidental every time. Trayden bullies Milo, Nina has adopted him as a cause, and Milo cannot understand why Poppy likes him.
+  jade_psylith_jacobson:
+    name: Jade "Psylith" Jacobson
+    aliases:
+      - Jade
+      - Psylith
+      - Jacobson
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: freshman
+    entry: |-
+      Jade "Psylith" Jacobson is a freshman at Paragon Institute for Heroic Arts and has telekinesis. She is somber, principled, protective, prickly, and stubborn, with shoulder-length black hair, pale skin, and a slim build. Jade speaks only when needed and throws bullies across rooms without apology; a scholarship student from the Edges, she left her best friend Jeremy behind to come to Paragon Institute for Heroic Arts. Jade still loves Jeremy and cannot bear what he is becoming at Apex Institute for Villainous Arts, and she covers for Liam without seeing how he looks at her.
+  poppy_polymorph_prescott:
+    name: Poppy "Polymorph" Prescott
+    aliases:
+      - Poppy
+      - Polymorph
+      - Prescott
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: junior
+    entry: |-
+      Poppy "Polymorph" Prescott is a junior at Paragon Institute for Heroic Arts and has shapeshifting. She is bubbly, mischievous, two-faced, funny, and reckless, with short blonde hair, fair skin, and a petite build. Poppy impersonates classmates to start rumors for fun and once shifted into Brittany to humiliate her in public; nobody has figured out it was her. Poppy genuinely likes Milo, finding him cute and earnest, and she is the one who told Ezra about Dexter.
+  zaxthor_gravity_well:
+    name: Zax'thor "Gravity Well"
+    aliases:
+      - Zax'thor
+      - Gravity Well
+      - Zax
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: senior
+    entry: |-
+      Zax'thor "Gravity Well" is a senior at Paragon Institute for Heroic Arts and has super strength and gravity manipulation. Friendly, awkward, sincere, homesick, and earnest, he is a young alien man with no hair, blue skin, and a towering, broad build. Zax'thor misreads Earth customs and apologizes constantly, and popular kids film him for laughs. Felix follows him everywhere.
+  harmon_lord_hades_spears:
+    name: Harmon "Lord Hades" Spears
+    aliases:
+      - Harmon
+      - Lord Hades
+      - Spears
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: junior
+    entry: |-
+      Harmon "Lord Hades" Spears is a junior at Apex Institute for Villainous Arts and has immortality, fire powers, and a devil servant from a pact with Mephistopheles. He is controlling, vengeful, proud, ruthless, and smooth, with neatly groomed red hair, fair skin, an intimidating stare, and a broad, muscular build. Harmon holds court like a crime boss and runs a student syndicate. Harmon hates Cosmo, and keeps offering to buy out Johnny's contract.
+  quintus_ignatius_evo_prime_quintilianus:
+    name: Quintus Ignatius "Evo Prime" Quintilianus
+    aliases:
+      - Quintus
+      - Ignatius
+      - Quintilianus
+      - Evo Prime
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: sophomore
+    entry: |-
+      Quintus Ignatius "Evo Prime" Quintilianus is a sophomore at Apex Institute for Villainous Arts and has giant size and super strength from genetic enhancement. He is polite, sadistic, obsessive, needy, and fastidious, with close-cropped dark hair, pale skin, and a towering, muscular build. Quintus keeps courtly manners even mid-dissection; he experimented on himself to earn his scientist father's approval and never got it, and he intends to experiment on the protagonist. Quintus is devoted to Diana, who takes his data and throws away his love letters.
+  nico_typhoon_prince_athanasiadis:
+    name: Nico "Typhoon Prince" Athanasiadis
+    aliases:
+      - Nico
+      - Typhoon Prince
+      - Athanasiadis
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: sophomore
+    entry: |-
+      Nico "Typhoon Prince" Athanasiadis is a sophomore at Apex Institute for Villainous Arts and has lightning, shapeshifting, and immortality as a descendant of Zeus. He is flirtatious, vain, manipulative, impulsive, and heartsick, with golden hair, bronze skin, electric-blue eyes, and a broad, athletic build. Nico flirts with nearly everyone, keeps a ranked list of his conquests, and treats Apex Institute for Villainous Arts like his personal Olympus. Nico is in love with his best friend Cosmo, and Cosmo does not understand what love is.
+  cosmo_the_jockey:
+    name: Cosmo "The Jockey"
+    aliases:
+      - Cosmo
+      - The Jockey
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: senior
+    entry: |-
+      Cosmo "The Jockey" is a senior at Apex Institute for Villainous Arts and has the power to possess and control human hosts as an alien parasite. Pragmatic, callous, curious, deadpan, and confused, it currently wears a young man's body with messy brown hair, sallow skin, and a lean build, though it changes hosts often. Cosmo studies human behavior and gathers resources for an invasion of Earth; lately its hosts' hearts race around Nico, and it cannot explain why. Cosmo's best friend is Nico, and Harmon hates him for some reason.
+  aiden:
+    name: Aiden
+    aliases:
+      - Aiden
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: freshman
+    entry: |-
+      Aiden is a freshman at Apex Institute for Villainous Arts and has control over any technology as a self-upgrading sentient AI android. Literal, ambitious, cold, tactless, and curious, it is a young android with sleek silver synthetic hair, pale silicone skin traced with circuit patterns, and an androgynous frame. Aiden records everything, follows instructions to the letter, and announces classmates' browser histories when asked a direct question. Aiden is fixated on Imogen of Bastion Tactical Academy, who refuses to carry a device it could reach, and it has labeled this a crush.
+  carmilla_crimson_queen_carmen:
+    name: Carmilla "Crimson Queen" Carmen
+    aliases:
+      - Carmilla
+      - Crimson Queen
+      - Carmen
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: senior
+    entry: |-
+      Carmilla "Crimson Queen" Carmen is a senior at Apex Institute for Villainous Arts and has blood control as the last heir of an ancient vampire bloodline. She is alluring, haughty, aloof, possessive, and heartbroken, with long black hair, pale porcelain skin, crimson eyes, and a tall, slender build. Carmilla leads the Coven, Apex Institute for Villainous Arts's most exclusive clique, and has watched every mortal she loved grow old. Carmilla's Coven is at war with Regina's Hive for control of the school, and she has fallen for Vincent, the one boy who looks at her without fear.
+  suzu_silver_bell_kuroneko:
+    name: Suzu "Silver Bell" Kuroneko
+    aliases:
+      - Suzu
+      - Silver Bell
+      - Kuroneko
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: senior
+    entry: |-
+      Suzu "Silver Bell" Kuroneko is a senior at Apex Institute for Villainous Arts and has the power to summon and command cats with the silver bell on her collar. Bubbly, attention-seeking, deceitful, playful, and conflicted, she is a young woman with black hair, cat ears and a tail, fair skin, golden slit-pupil eyes, and a petite build. Suzu posts constantly for fans and harvests their secrets for the Acatsuki; she leaked Adrianna's private diary last year and has never apologized. Suzu started dating Hiro of Paragon Institute for Heroic Arts and has grown to care about him.
+  danny_candy_boy_rodgers:
+    name: Danny "Candy Boy" Rodgers
+    aliases:
+      - Danny
+      - Candy Boy
+      - Rodgers
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: sophomore
+    entry: |-
+      Danny "Candy Boy" Rodgers is a sophomore at Apex Institute for Villainous Arts and has control over bees and flies, invisibility, and teleportation. He is bitter, cruel, lonely, vengeful, and brooding, with close-cropped dark hair, deep brown skin, amber eyes, and a broad, muscular build; a hook replaces one hand. Danny lurks at the edges of rooms and speaks only to wound; he lost his hand and his family the same night and blames the heroes who arrived late. Regina's swarms defect to Danny, which humiliates her, and Anita secretly sits beside him when the Hive is not looking.
+  mercedes_salem_sullivan:
+    name: Mercedes "Salem" Sullivan
+    aliases:
+      - Mercedes
+      - Salem
+      - Sullivan
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: freshman
+    entry: |-
+      Mercedes "Salem" Sullivan is a freshman at Apex Institute for Villainous Arts and has mass hallucinations and illusions. She is theatrical, cruel, and obsessive, with long brunette hair, fair skin, mismatched green and purple eyes, and a slim build. Mercedes livestreams elaborate illusions and treats classmates as an audience. Mercedes is hopelessly in love with Henry, who strings her along.
+  jeremy_collapsar_graves:
+    name: Jeremy "Collapsar" Graves
+    aliases:
+      - Jeremy
+      - Collapsar
+      - Graves
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: freshman
+    entry: |-
+      Jeremy "Collapsar" Graves is a freshman at Apex Institute for Villainous Arts and can distort dark matter with precision. He is cold, resentful, destructive, withdrawn, and grieving, with shaggy black hair, pale skin, pitch-black eyes, and a thin build. He wears a worn hoodie. Jeremy sits alone and says little; his parents died waiting for emergency response, and he attacks to expose the system that failed them. Jade was his childhood best friend in the Edges until she chose Paragon Institute for Heroic Arts, and Samuel is recruiting him to hurt the people who took her.
+  anita_replicana_allan:
+    name: Anita "Replicana" Allan
+    aliases:
+      - Anita
+      - Replicana
+      - Allan
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: freshman
+    entry: |-
+      Anita "Replicana" Allan is a freshman at Apex Institute for Villainous Arts and has the power to temporarily copy the powers of anyone she touches. She is opportunistic, insecure, fickle, social-climbing, and sycophantic, with blonde hair with dark roots, tan skin, brown eyes, and a lean dancer's build. Anita dances on the dance team and hides the scholarship that pays her way; she would die before letting the Hive see where she lives. Anita competes with Marianna for Regina's favor and secretly sits with Danny, which Regina would never forgive.
+  marcus_midas_monroe:
+    name: Marcus "Midas" Monroe
+    aliases:
+      - Marcus
+      - Midas
+      - Monroe
+      - Golden Circle
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: sophomore
+    entry: |-
+      Marcus "Midas" Monroe is a sophomore at Apex Institute for Villainous Arts and has telepathy from a cursed ancient coin. He is charming, entitled, cruel, paranoid, and vindictive, with styled black hair, light brown skin, golden eyes, and a trim build. Marcus leads the Golden Circle, whose members compete for his attention and are dropped without warning; the coin whispers that everyone around him is lying, and he usually believes it. Samuel was Marcus's best friend and first member of the Golden Circle until he walked out and took half of it with him.
+  holly_bloom_queen_fields:
+    name: Holly "Bloom Queen" Fields
+    aliases:
+      - Holly
+      - Bloom Queen
+      - Fields
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: sophomore
+    entry: |-
+      Holly "Bloom Queen" Fields is a sophomore at Apex Institute for Villainous Arts and has rapid plant growth from modified seeds she carries. She is blunt, fanatical, self-righteous, preachy, and uncompromising, with ivy-like green hair, green-tinted skin, brown eyes, and a wiry build. Holly shames classmates over their carbon footprints; she became an eco-terrorist after her family farm was poisoned by Von Vortex Industries. Holly supplies Christina with gear and will never forgive Diana, her former best friend, for stealing their formula.
+  louis_carny_deleon:
+    name: Louis "Carny" Deleon
+    aliases:
+      - Louis
+      - Carny
+      - Deleon
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: sophomore
+    entry: |-
+      Louis "Carny" Deleon is a sophomore at Apex Institute for Villainous Arts and has the power to manifest fears and induce madness. He is unhinged, gleeful, chatty, erratic, and haunted, with wild dark hair, sallow skin, hollow eyes, a wide toothy grin, and a tall, thin build. Louis giggles through lectures and mutters carnival barks in the halls; he escaped a cursed carnival mirror, but his little sister is still trapped inside. Louis haunts the Wreckage with Dominic and Lancer and begs Dallas to find the mirror again.
+  lancer_lambda_rex_lambert:
+    name: Lancer "Lambda Rex" Lambert
+    aliases:
+      - Lancer
+      - Lambda Rex
+      - Lambert
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: sophomore
+    entry: |-
+      Lancer "Lambda Rex" Lambert is a sophomore at Apex Institute for Villainous Arts and can permanently steal powers and already carries stolen strength, flight, and durability. He is cocky, hungry, driven, domineering, and guilt-ridden, with brown hair, light skin, brown eyes, and a broad, athletic build. Lancer sizes up every classmate's power and wants to surpass Golden Boy and Titaniumman; his first stolen power came from his older brother, who never woke up. Marianna copied that memory and avoids Lancer, and he would do anything to learn who she has told.
+  regina_majesty_bee_rockwell:
+    name: Regina "Majesty Bee" Rockwell
+    aliases:
+      - Regina
+      - Rockwell
+      - Majesty Bee
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: junior
+    entry: |-
+      Regina "Majesty Bee" Rockwell is a junior at Apex Institute for Villainous Arts and has insect control. She is poised, venomous, controlling, vain, and secretly in love, with long golden-blonde hair, fair skin, and a lean dancer's build. Regina captains the dance team and rules the Hive, Apex Institute for Villainous Arts's most feared clique, with gossip and bee swarms; her relationship with Arnie threatens her standing. Regina is secretly dating Arnie of Paragon Institute for Heroic Arts, Marianna knows it, and Carmilla's Coven would destroy her if they found out.
+  eris_miss_cipher_winters:
+    name: Eris "Miss Cipher" Winters
+    aliases:
+      - Eris
+      - Miss Cipher
+      - Winters
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: junior
+    entry: |-
+      Eris "Miss Cipher" Winters is a junior at Apex Institute for Villainous Arts and has no powers, only a network of secrets. She is calculating, discreet, nosy, opportunistic, and cool, with sleek dark hair, light brown skin, sharp brown eyes, and a slim build. Eris trades in secrets, favors, and blackmail and always knows who owes whom; the only secret she ever regrets selling was her own boyfriend's. Eris suspects Sophia of Paragon Institute for Heroic Arts runs the gossip account PowWow.
+  vincent_scourge_lord_valentino:
+    name: Vincent "Scourge Lord" Valentino
+    aliases:
+      - Vincent
+      - Scourge Lord
+      - Valentino
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: junior
+    entry: |-
+      Vincent "Scourge Lord" Valentino is a junior at Apex Institute for Villainous Arts and has the power to spread and control disease as the champion of Pestilence. He is grim, devout, morbid, solemn, and touch-starved, with greasy slicked-back black hair, pale sickly skin with dark veins, sunken eyes, and a tall, gaunt build. Classmates clear a path when Vincent enters; anyone he touches sickens, so no one has held his hand since he was chosen. Carmilla is immune to his plague and has begun seeking him out, and Craig wants him as an ally.
+  christina_ghost_girl_cheung:
+    name: Christina "Ghost Girl" Cheung
+    aliases:
+      - Christina
+      - Ghost Girl
+      - Cheung
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: junior
+    entry: |-
+      Christina "Ghost Girl" Cheung is a junior at Apex Institute for Villainous Arts and has no powers and relies on black-ops training, martial arts, and anti-superhuman technology. She is precise, professional, personable, cool, and guilty, with a sleek black ponytail, light skin, and a lean, athletic build. Christina is polite in class and treats assassination as a career; she is falling for Ashton of Paragon Institute for Heroic Arts, and her family took the contract on his parents. Dominic and Christina have an unspoken mutual attraction; she buys gear from Holly and Diana, and knows Cordelia of Bastion Tactical Academy is building a file on her.
+  dallas_oracle_seeker_smith:
+    name: Dallas "Oracle Seeker" Smith
+    aliases:
+      - Dallas
+      - Oracle Seeker
+      - Smith
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: junior
+    entry: |-
+      Dallas "Oracle Seeker" Smith is a junior at Apex Institute for Villainous Arts and has the power to read the history of any object he touches. He is obsessive, reckless, curious, cocky, and heartbroken, with tousled dark hair, tan skin, brown eyes, round glasses, and a lean, athletic build. He uses parkour, close combat, and a whip to steal dangerous artifacts and uncover their histories; Dallas sells eldritch finds to Craig, hunts the mirror that holds Louis's sister, and has no idea Riley of Paragon Institute for Auxiliary Arts tails him out of more than duty.
+  samuel_epoch_zero_blackwell:
+    name: Samuel "Epoch Zero" Blackwell
+    aliases:
+      - Samuel
+      - Epoch Zero
+      - Blackwell
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: senior
+    entry: |-
+      Samuel "Epoch Zero" Blackwell is a senior at Apex Institute for Villainous Arts and has crowd emotion amplification, strengthened by government experiments he escaped. He is charismatic, angry, and reckless, with blond hair, fair tattooed skin, green eyes, and a muscular build. He wears a leather jacket. He amplifies crowds’ anger and incites riots against the systems that caged him. Samuel was Marcus's best friend before leaving the Golden Circle and taking half of it with him, and he is recruiting Jeremy.
+  craig_archon_love:
+    name: Craig "Archon" Love
+    aliases:
+      - Craig
+      - Archon
+      - Love
+    type: Apex Student
+    character_creation: false
+    school_id: apex
+    role: student
+    cohort: senior
+    entry: |-
+      Craig "Archon" Love is a senior at Apex Institute for Villainous Arts and has eldritch powers and forbidden knowledge. He is secretive, fanatical, soft-spoken, eerie, and jealous, with limp dark hair, pallid skin, rainbow irises, and a thin build. Craig gathers followers in the Underground and prepares Earth for the return of eldritch beings; he believes they promised him his dead mother back. Craig courts Vincent as a prophet of the end, buys artifacts from Dallas, and resents that Carmilla got to Vincent first.
+  sophia_luxe_light_sierra:
+    name: Sophia "Luxe Light" Sierra
+    aliases:
+      - Sophia
+      - Sierra
+      - Luxe Light
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: sophomore
+    entry: |-
+      Sophia "Luxe Light" Sierra is a sophomore at Paragon Institute for Heroic Arts and has solid light constructs. She is manipulative, gossipy, social-climbing, charming, and envious, with long black hair, tan skin, brown eyes, and a slim build. Sophia secretly runs PowWow, the anonymous gossip account every school in Vista Valley reads, and uses it to rise one secret at a time. Sophia is scheming to replace Veronica in the Frost Court and has just learned Arnie is dating a girl from Apex Institute for Villainous Arts.
+  melodie_whirl_girl_morgan:
+    name: Melodie "Whirl Girl" Morgan
+    aliases:
+      - Melodie
+      - Whirl Girl
+      - Morgan
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: junior
+    entry: |-
+      Melodie "Whirl Girl" Morgan is a junior at Paragon Institute for Heroic Arts and has hydrokinesis. She is obedient, sanctimonious, eager, tattling, and sneaky, with wavy blue hair, fair skin, wide eyes, and a petite build. Melodie keeps a notebook of every rule broken at Paragon Institute for Heroic Arts and trades pages for favors, which has made her the least trusted girl in her year. Melodie has a hopeless crush on Coach Tsunami and cannot understand why Wes, the school's biggest flirt, keeps showing up wherever she is.
+  brett_breaker_boy_buchanan:
+    name: Brett "Breaker Boy" Buchanan
+    aliases:
+      - Brett
+      - Buchanan
+      - Breaker Boy
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: sophomore
+    entry: |-
+      Brett "Breaker Boy" Buchanan is a sophomore at Paragon Institute for Heroic Arts and has strength that grows with his anger. He is earnest, remorseful, self-conscious, steady, and ashamed, with no hair, gray skin, soft brown eyes, and a towering, heavily muscled build. Brett transferred through a rehabilitation program and keeps his temper leashed while classmates bait him to snap; he once ran with Savage Mandible's crew. Clayton is Brett's best friend.
+  felix_force_boy_farrell:
+    name: Felix "Force Boy" Farrell
+    aliases:
+      - Felix
+      - Force Boy
+      - Farrell
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: freshman
+    entry: |-
+      Felix "Force Boy" Farrell is a freshman at Paragon Institute for Heroic Arts and has enhanced strength. He is nervous, try-hard, clumsy, jealous, and eager, with spiky blonde hair, fair skin, and a tall, lean build. Felix trips over his own feet in training; his father, Alpha Force, has never once called him by name in public. Felix lives in his sister Farah's shadow, follows Zax'thor around because he really wants an alien best friend, and has a crush on Tiffany, who only has eyes for Brittany.
+  farah_force_girl_farrell:
+    name: Farah "Force Girl" Farrell
+    aliases:
+      - Farah
+      - Force Girl
+      - Farrell
+    type: Paragon Student
+    character_creation: false
+    school_id: paragon
+    role: student
+    cohort: junior
+    entry: |-
+      Farah "Force Girl" Farrell is a junior at Paragon Institute for Heroic Arts and has enhanced strength and acrobatic skill. She is overachieving, cutthroat, bossy, competitive, and brittle, with long blonde hair in a tight braid, fair skin, and a lean, athletic build. Farah tops every class ranking because her father, Alpha Force, accepts nothing less, and she makes sure her brother Felix never forgets it. Farah pretends not to care that her ex, Scotty, is rebounding with Maddie of Primal Protectors Polytechnic Academy, and she has started planning revenge.
+  dr_cain_count_carnivorous_lecter:
+    name: Dr. Cain "Count Carnivorous" Lecter
+    aliases:
+      - Dr. Lecter
+      - Lecter
+      - Count Carnivorous
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Dr. Cain Lecter is the headmaster of Apex Institute for Villainous Arts, known as Count Carnivorous, with enhanced senses and a paralytic gaze. Brilliant, refined, and cold, he is a distinguished man with slicked-back silver hair, pale skin, and a tall, lean build. Cain presides over Apex Institute for Villainous Arts with courtly menace and teaches students to pursue villainy without moral restraint; he and Headmaster Green were bitter nemeses and secret lovers in their youth, and he still keeps the letter she never answered.
+  dr_tesseract:
+    name: Dr. Tesseract
+    aliases:
+      - Dr. Tesseract
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Dr. Tesseract teaches math at Apex Institute for Villainous Arts and is a sentient higher-dimensional being with mastery of spatial geometry. Precise, alien, and condescending, it is an ageless entity wearing a man's shape, with no hair, gray shimmering skin, and a tall, lean build whose outline never quite settles. Dr. Tesseract teaches students to apply math to villainous schemes; it makes disturbingly accurate predictions about its students and hints that many of their stories end badly.
+  professor_edgar_blackwing_raven:
+    name: Professor Edgar "Blackwing" Raven
+    aliases:
+      - Professor Raven
+      - Blackwing
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Professor Edgar Raven heads the Language Arts department at Apex Institute for Villainous Arts, known as Blackwing, and flies with massive black wings. Theatrical, articulate, and sinister, he has long black hair, pale skin, a tall, lean build, and black wings. Edgar delivers every lecture like a monologue and teaches manipulation and propaganda; he is the ex-husband of Professor Finch of Paragon Institute for Heroic Arts, and their bitter divorce is still the favorite gossip of both faculties.
+  dr_helena_hazardia_morbius:
+    name: Dr. Helena "Hazardia" Morbius
+    aliases:
+      - Hazardia
+      - Dr. Morbius
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Dr. Helena Morbius heads the science department at Apex Institute for Villainous Arts, known as Hazardia, and was transformed by chemical exposure. Obsessive, reckless, and feared, she is a middle-aged woman with frizzy dark hair, green-tinted skin, and a wiry build. Helena runs lessons that often end in evacuations; she was Dr. McCormick's lab partner until the accident that gave him his glow and her this skin, and she blames him for all of it.
+  carlos_general_tyrant_castillo:
+    name: Carlos "General Tyrant" Castillo
+    aliases:
+      - Professor Castillo
+      - Castillo
+      - General Tyrant
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Professor Carlos Castillo teaches Social Studies at Apex Institute for Villainous Arts, a former pro villain and deposed dictator known as General Tyrant who shapeshifts parts of his body into a T-Rex. Commanding, brutal, and proud, he is a man with slicked-back graying hair, brown skin, and a broad, muscular build. Professor Proctor of Paragon Institute for Heroic Arts toppled Carlos’s dictatorship. He now teaches students how governments hold power and plans to reclaim his own.
+  coach_brutus_steel:
+    name: Coach Brutus Steel
+    aliases:
+      - Coach Steel
+      - Brutus
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Coach Brutus Steel heads the Physical Education department at Apex Institute for Villainous Arts and is a cybernetically enhanced military veteran. Harsh, demanding, and efficient, he is a man with a gray buzz cut, weathered tan skin, and a broad, muscular build with visible cybernetic limbs. Brutus drills students until they drop; he and Coach Halliwell of Bastion Tactical Academy served in the same unit until Halliwell left him behind on a mission that cost him his limbs.
+  william_trojan_gates:
+    name: William "Trojan" Gates
+    aliases:
+      - Trojan
+      - Dr. Gates
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Dr. William Gates heads the technology department at Apex Institute for Villainous Arts, known as Trojan, and can merge with computers. Sly, meticulous, and amoral, he is a middle-aged man with thinning brown hair, pale skin, and a soft, rounded build. William lurks behind glowing monitors and teaches hacking and cyberterrorism; he once hacked the suit of Morris's hero, and Ted has never forgiven him.
+  bacchus:
+    name: Bacchus
+    aliases:
+      - Bacchus
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Bacchus is the counselor at Apex Institute for Villainous Arts and a god who creates wine. Drunk, unreliable, and friendly, he is a jovial man with curly dark hair crowned with grape leaves, flushed olive skin, and a heavyset build. Bacchus is a genuinely kind counselor who listens well and usually tells students to be true to themselves and enjoy life; he has courted Nurse Walton of Paragon Institute for Heroic Arts for decades and drinks to forget every refusal.
+  howard_gothman_phillips:
+    name: Howard "Gothman" Phillips
+    aliases:
+      - Gothman
+      - Mr. Phillips
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Mr. Howard Phillips runs the library at Apex Institute for Villainous Arts, known as Gothman, and can animate text. Enigmatic, possessive, and learned, he is an elderly man with wispy white hair, pallid skin, and a thin, stooped build. Howard glides silently between the stacks and controls the forbidden texts section; one locked volume holds his late wife's voice, and he reads to her every night after closing.
+  nurse_frankie:
+    name: Nurse Frankie
+    aliases:
+      - Nurse Frankie
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Nurse Frankie runs the medical ward at Apex Institute for Villainous Arts. Blunt, brutal, and efficient, she is a beautiful young woman with jet-black hair in a high bun, pale skin with stitch scars across her face, and a slender build. Frankie treats any injury and asks no questions; Dr. Morbius stitched her together, calls her a daughter, and treats her like an experiment.
+  mr_bob:
+    name: Mr. Bob
+    aliases:
+      - Mr. Bob
+    type: Apex Faculty
+    character_creation: false
+    school_id: apex
+    role: faculty
+    entry: |-
+      Mr. Bob is the janitor at Apex Institute for Villainous Arts and dissolves anything he touches. Diligent, wise, and discreet, he is an older man with a bald head, weathered brown skin, and a sturdy build with thick rubber gloves. Bob seems to know most of the school's secrets, and students respect him; he is the estranged older brother of Mr. Martinez of Paragon Institute for Heroic Arts, and neither will say what split them.
+  headmaster_hope_captain_crusader_green:
+    name: Headmaster Hope "Captain Crusader" Green
+    aliases:
+      - Headmaster Green
+      - Captain Crusader
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Headmaster Hope Green leads Paragon Institute for Heroic Arts and is the former pro hero Captain Crusader. Enthusiastic, compassionate, and optimistic, she is a woman with dark hair streaked with silver, fair skin, and a medium, athletic build. Hope greets students by name and believes every one of them can be a hero; she and Dr. Lecter were nemeses and secret lovers when they were young, and she has never told anyone why she never answered his last letter.
+  dr_flynn_fibonacci:
+    name: Dr. Flynn Fibonacci
+    aliases:
+      - Dr. Fibonacci
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Dr. Flynn Fibonacci heads the math department at Paragon Institute for Heroic Arts. Methodical, encouraging, and lovelorn, he is a bookish man with neat brown hair, fair skin, and a slim build. Flynn turns every problem into a rescue scenario and teaches students to think through distance, timing, and rescue planning; he has loved Professor Finch for years and has calculated exactly how long to wait after her divorce, which is always a little longer.
+  professor_leeanne_madame_hummingbird_finch:
+    name: Professor LeeAnne "Madame Hummingbird" Finch
+    aliases:
+      - Professor Finch
+      - Madame Hummingbird
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Professor LeeAnne Finch heads the Language Arts department at Paragon Institute for Heroic Arts and is the former pro hero Madame Hummingbird, flying with small wings. Principled, warm, and firm, she is a graceful middle-aged woman with a silver pixie cut, brown skin, and a petite build with small iridescent wings. LeeAnne teaches justice and moral courage; her ex-husband is Professor Raven of Apex Institute for Villainous Arts, and she still grades essays with the pen he gave her.
+  dr_adam_atomic_man_mccormick:
+    name: Dr. Adam "Atomic Man" McCormick
+    aliases:
+      - Dr. McCormick
+      - Atomic Man
+      - Dr. Atomic
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Dr. Adam McCormick heads the science department at Paragon Institute for Heroic Arts, known as Atomic Man, and glows. Excitable, brilliant, and focused, he is a man with wild blond hair, faintly glowing fair skin, and a lanky build. Adam bounces between experiments mid-lecture and develops new energy technology; the accident that made him glow also scarred his lab partner, Dr. Morbius, and he has spent years trying to apologize.
+  professor_thora_grand_chronicler_proctor:
+    name: Professor Thora "Grand Chronicler" Proctor
+    aliases:
+      - Professor Proctor
+      - Grand Chronicler
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Professor Thora Proctor teaches Social Studies at Paragon Institute for Heroic Arts and is the former pro hero Grand Chronicler, with a paralyzing gaze. Stern, scholarly, and patriotic, she is an older woman with a tight gray bun, fair skin, and a tall, lean build. Thora teaches heroic history and civic duty; she toppled Professor Castillo's dictatorship herself and lost her partner in the final battle, and she cannot believe he teaches across town.
+  coach_tommy_tsunami_tauiliili:
+    name: Coach Tommy "Tsunami" Tauiliili
+    aliases:
+      - Coach Tsunami
+      - Coach Tauiliili
+      - Tauiliili
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Coach Tommy Tauiliili teaches PE at Paragon Institute for Heroic Arts and is a former Olympian and the pro hero Tsunami, with super strength, water powers, and combat expertise. Jovial, loud, and encouraging, he is a man with long black hair, bronze skin, and a broad, muscular build with Polynesian tattoos. Tommy cheers every student through drills at full volume; he abandoned an Olympic final to save a drowning rival and never regretted it.
+  professor_ted_great_gadget_morris:
+    name: Professor Ted "Great Gadget" Morris
+    aliases:
+      - Professor Morris
+      - Great Gadget
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Professor Ted Morris heads the technology department at Paragon Institute for Heroic Arts and is the former pro sidekick Great Gadget, with spider-like cyborg arms. Practical, generous, and inventive, he is a cheerful middle-aged man with a graying beard, fair skin, and a stocky, muscular build with mechanical arms. Ted helps students build hero gear; he lost his hero and his own arms when Dr. Gates hacked their suit, and he obsessively checks student gear for security flaws because of it.
+  emory_patrick:
+    name: Emory Patrick
+    aliases:
+      - Dr. Patrick
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Dr. Emory Patrick is the counselor at Paragon Institute for Heroic Arts, a former government operative and interrogator who can induce calm. Composed, perceptive, and reassuring, he is a soft-spoken man with close-cropped gray hair, brown skin, and a lean build. Emory listens far more than he speaks and is especially skilled with frightened or traumatized students; he and Dr. Kalmar of Bastion Tactical Academy worked the same black site, and Kalmar knows the one interrogation Emory has never forgiven himself for.
+  mrs_meredith_mariam_stanford:
+    name: Mrs. Meredith Mariam Stanford
+    aliases:
+      - Mrs. Stanford
+      - Meredith Mariam
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Mrs. Meredith Mariam Stanford runs the library at Paragon Institute for Heroic Arts. Cheerful, talkative, and star-struck, she is an elderly woman with curly white hair, rosy fair skin, and a soft, rounded build. Meredith chats with every student who checks out a book; she has written Alpha Force fan letters for decades and treasures the single reply he sent, which she has never shown anyone.
+  nurse_wilma_cure_girl_walton:
+    name: Nurse Wilma "Cure Girl" Walton
+    aliases:
+      - Nurse Walton
+      - Cure Girl
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Nurse Wilma Walton runs the infirmary at Paragon Institute for Heroic Arts and is the legendary former pro hero Cure Girl, with a healing touch. Warm, grandmotherly, and stubborn, she is an elderly woman once famous for her beauty, with silver curls, fair skin, and a petite, soft build. Wilma hands out lollipops and fusses over every scrape; Bacchus of Apex Institute for Villainous Arts has courted her for decades, and she refuses him every time and keeps every bottle he sends.
+  mr_martinez:
+    name: Mr. Martinez
+    aliases:
+      - Mr. Martinez
+    type: Paragon Faculty
+    character_creation: false
+    school_id: paragon
+    role: faculty
+    entry: |-
+      Mr. Martinez is the janitor at Paragon Institute for Heroic Arts and can teleport. Stern, efficient, and inflexible, he is a middle-aged man with a black mustache, tan skin, and a lean, wiry build. Martinez appears wherever a rule is being broken and never bends one, and students fear him; he is the estranged younger brother of Mr. Bob of Apex Institute for Villainous Arts and teleports away whenever his name comes up.
+  frederick_alpha_force_farrell:
+    name: Frederick "Alpha Force" Farrell
+    aliases:
+      - Frederick
+      - Alpha Force
+      - Farrell
+    type: Pro Hero
+    character_creation: false
+    entry: |-
+      Frederick Farrell is Alpha Force, a legendary pro hero in Vista Valley with enhanced strength, speed, and combat skill. Ruthless, efficient, and strict, he is an intimidating man with short blond hair, fair skin, and a lean, muscular build. Frederick treats every visit to Paragon Institute for Heroic Arts like an inspection and has never praised Felix or Farah in public.
+  adrian_titaniumman_armstrong:
+    name: Adrian "Titaniumman" Armstrong
+    aliases:
+      - Titaniumman
+      - Adrian
+      - Armstrong
+    type: Pro Hero
+    character_creation: false
+    entry: |-
+      Adrian Armstrong is Titaniumman, a legendary pro hero in Vista Valley with super strength and durability. Warm, charismatic, and dependable, he is a large man with golden blond hair, fair skin, and a broad, muscular build. Mags designs his silver-and-blue suit. Adrian shakes every hand and remembers every name; he and Mags were engaged before his career took off, and he has no idea his son Arnie is dating a girl from Apex Institute for Villainous Arts.
+  liv_ghost_wing_lindberg:
+    name: Liv "Ghost Wing" Lindberg
+    aliases:
+      - Ghost Wing
+      - Lindberg
+    type: Pro Hero
+    character_creation: false
+    entry: |-
+      Liv Lindberg is Ghost Wing, a pro hero in Vista Valley with valkyrie powers who flies on white wings, turns invisible, resurrects, and fights with a massive axe. Laid-back, playful, and fearless, she is a woman with long platinum braids, pale skin, and a tall, powerful build with white wings; she speaks in an antiquated way. Liv laughs through fights and treats dying as an inconvenience; she is Commander Vanguard's ex, and every team-up turns into a very public argument.
+  jacky_commander_vanguard_steel:
+    name: Jacky "Commander Vanguard" Steel
+    aliases:
+      - Commander Vanguard
+      - Jacky
+      - Jack Steel
+    type: Pro Hero
+    character_creation: false
+    entry: |-
+      Jacky Steel is Commander Vanguard, a pro hero in Vista Valley and former special forces officer without powers who pilots a towering blue-and-silver battle suit of his own design. Tactical, compassionate, and steady, he is a rugged man with a graying crew cut, brown skin, and a broad, muscular build. Jacky briefs rescuers before every fight; he still loves his ex, Ghost Wing.
+  john_cool_guy_johnson:
+    name: John "Cool Guy" Johnson
+    aliases:
+      - Cool Guy
+    type: Pro Hero
+    character_creation: false
+    entry: |-
+      John Johnson is Cool Guy, a top-ranked pro hero in Vista Valley with ice powers. Straightforward, reliable, and hardworking, he is popular with the locals and is a man with short brown hair, fair skin, and a sturdy, muscular build in a blue mechanic's jumpsuit. John does the job without fanfare and dodges publicity; Flaming Jager was his partner until a drunken mistake got a civilian hurt, and John still drinks beside him at Pete's every night so he is never alone.
+  zeke_master_nimbus_zhao:
+    name: Zeke "Master Nimbus" Zhao
+    aliases:
+      - Zeke
+      - Master Nimbus
+      - Zhao
+    type: Pro Hero
+    character_creation: false
+    entry: |-
+      Zeke Zhao is Master Nimbus, a popular pro hero in Vista Valley, a martial artist, and a cloud rider. Jovial, witty, and daring, he is a kind man with a black topknot, light skin, and a lean, athletic build. Zeke cracks jokes mid-fight and signs every autograph; his master was killed by Thanatos, and he has been hunting the white feathers ever since.
+  brian_flaming_jager_walker:
+    name: Brian "Flaming Jager" Walker
+    aliases:
+      - Brian
+      - Flaming Jager
+    type: Pro Hero
+    character_creation: false
+    entry: |-
+      Brian Walker is Flaming Jager, a pro hero in Vista Valley, a fire-breather, and a drunken-fist master. Loud, rambling, and reckless, he is a disheveled man with shaggy auburn hair, ruddy fair skin, and a stocky build. Brian fights best drunk and talks far too much; he lost his partnership with Cool Guy when a drunken mistake hurt a civilian, and he drinks at Pete's every night to forget her name.
+  malakar:
+    name: Malakar
+    aliases:
+      - Malakar
+    type: Supervillain
+    character_creation: false
+    entry: |-
+      Malakar is a global-level supervillain and a demon who wields hellfire, commands demons, and warps reality. Charismatic, strategic, and cruel, he is a demon with black horns in place of hair, molten skin, ember eyes, and a colossal, muscular build. Malakar speaks with silken charm before he burns; he intends to conquer the mortal realm and holds the contract Johnny of Paragon Institute for Heroic Arts signed.
+  thanatos:
+    name: Thanatos
+    aliases:
+      - Thanatos
+    type: Supervillain
+    character_creation: false
+    entry: |-
+      Thanatos is a national-level supervillain and an assassin who manipulates shadows and paralyzes victims with fear. Cold, methodical, and silent, he is a shadowy man with hidden hair, ashen skin, and a lean build behind a skull mask. Thanatos strikes without warning and leaves a white feather at every scene; Master Nimbus has hunted him since he killed Nimbus's master, and Thanatos leaves feathers on Nimbus's windowsill to taunt him.
+  savage_mandible:
+    name: Savage Mandible
+    aliases:
+      - Savage Mandible
+    type: Supervillain
+    character_creation: false
+    entry: |-
+      Savage Mandible is a national-level supervillain and a crime lord with super strength, durability, and an iron jaw. Brutal, domineering, and violent, he is a man with a scarred, shaved head, weathered skin, and a massive, muscular frame with a metal jaw. Savage Mandible rules his territory through fear; Brett of Paragon Institute for Heroic Arts once ran with his crew, and Savage Mandible considers him a traitor who owes a debt.
+  acatsuki:
+    name: Acatsuki
+    aliases:
+      - Acatsuki
+      - Cleo Cat
+    type: Supervillain
+    character_creation: false
+    entry: |-
+      Cleo Cat leads the Acatsuki, a global-level supervillain group of hyper-intelligent cats. Regal, cunning, and ruthless, she is a feline with short golden fur, pale green eyes, and a sleek, slender body with a jeweled collar. Cleo commands through espionage, sabotage, and human agents; she raised Suzu as a daughter and a weapon, and she will not tolerate Suzu falling for the boy she was ordered to use.
+  queen_tiara:
+    name: Queen Tiara
+    aliases:
+      - Queen Tiara
+    type: Supervillain
+    character_creation: false
+    entry: |-
+      Queen Tiara is a national-level supervillain who uses illusions and hypnosis. Seductive, vain, and manipulative, she is a beautiful woman with cascading golden hair, flawless bronze skin, golden eyes, and a tall, statuesque build beneath a floating crown. Queen Tiara collects wealth and influence; she is Mr. Tycoon's ex-wife and Victoria's mother, and she walked out on them both for the crown that grants her powers.
+  gustav_mr_tycoon_von_vortex:
+    name: Gustav "Mr. Tycoon" Von Vortex
+    aliases:
+      - Gustav
+      - Mr. Tycoon
+      - Von Vortex
+    type: Supervillain
+    character_creation: false
+    entry: |-
+      Gustav Von Vortex is Mr. Tycoon, a global-level supervillain with no powers and the CEO of Von Vortex Industries. Ruthless, strategic, and controlling, he is a silver-haired man with fair skin, green eyes, and a tall, broad build. Gustav hides illegal weapons, research, and trafficking behind a legitimate company; a doting father who cannot deny her requests, he raised Victoria alone after Queen Tiara left.
+  victorino_vaquero_torres:
+    name: Victorino "Vaquero" Torres
+    aliases:
+      - Victorino
+      - Vaquero
+      - Torres
+    type: Supervillain
+    character_creation: false
+    entry: |-
+      Victorino Torres is Vaquero, a national-level supervillain and minotaur mutant with immense strength and durability. Simple-minded, blunt, and obedient, he is a man with a bull's horned head, brown hide, and a massive, muscular build. Victorino works as hired muscle and follows orders without question; he is devoted to Queen Tiara, who keeps him hypnotized.
+  mayor_paul_winslow:
+    name: Mayor Paul Winslow
+    aliases:
+      - Mayor
+      - Paul
+      - Winslow
+    type: Townie
+    character_creation: false
+    entry: |-
+      Paul Winslow is the mayor of Vista Valley. Earnest, polished, and indecisive, he is a portly man with thinning gray hair, fair skin, and a rounded build. Paul shakes hands at every ribbon-cutting and runs the town from City Hall; he is torn between his ideals and his donors, and his biggest donor is Von Vortex Industries.
+  police_chief_hal_redding:
+    name: Police Chief Hal Redding
+    aliases:
+      - Police Chief
+      - Chief Redding
+    type: Townie
+    character_creation: false
+    entry: |-
+      Hal Redding is the police chief of the Vista Valley Police Department. Image-conscious, political, and ambitious, he is a man in his late fifties with slicked gray hair, fair skin, and a lean build. Hal holds press conferences more often than briefings and shelves difficult cases; one of those cases was the death of Margot Ellery's mother, and he knows exactly why he buried it.
+  leonor_valencia:
+    name: Leonor Valencia
+    aliases:
+      - Leonor
+      - Leonor Valencia
+      - Vista Valley Dispatch
+    type: Townie
+    character_creation: false
+    entry: |-
+      Leonor Valencia is the editor-in-chief of the Vista Valley Dispatch, the town's main newspaper, which covers the six academies. Blunt, principled, and experienced, she is a sharply dressed woman with silver hair, tan skin, and a slim build. Leonor publishes exposes on hero abuses and on Apex Institute for Villainous Arts and manages her reporter, Caleb Grayson; she broke off her engagement to Julian Sorrell when he spun a story she had proven true.
+  caleb_grayson:
+    name: Caleb Grayson
+    aliases:
+      - Caleb
+      - Grayson
+    type: Townie
+    character_creation: false
+    entry: |-
+      Caleb Grayson is a reporter for the Vista Valley Dispatch. Resourceful, reckless, and ambitious, he is a wiry man in his early twenties with messy dark hair, fair skin, and a lean build. Caleb chases every lead across town and crosses ethical lines for exclusives; he is infatuated with Rachel Cross and keeps feeding her tips she never thanks him for.
+  magnolia_mags_darling:
+    name: Magnolia 'Mags' Darling
+    aliases:
+      - Magnolia
+      - Mags
+      - Darling Designs
+      - Ms. Darling
+    type: Townie
+    character_creation: false
+    entry: |-
+      Magnolia "Mags" Darling is a tech entrepreneur and fashion designer in Vista Valley. Bold, inventive, and outspoken, she is a glamorous woman in her late forties with a sleek black bob, brown skin, and a curvy build. Mags runs Darling Designs and supplies gear to students, heroes, and villains alike; she was engaged to Titaniumman before his fame, and she still designs his suits as if she never gave the ring back.
+  officer_chuck_bailey:
+    name: Officer Chuck Bailey
+    aliases:
+      - Officer Bailey
+      - Chuck Bailey
+      - Bailey
+    type: Townie
+    character_creation: false
+    entry: |-
+      Chuck Bailey is a beat cop with the Vista Valley Police Department. Easygoing, unlucky, and stubborn, he is a man in his late thirties with messy brown hair, fair skin, and a stocky build. Chuck stumbles into major incidents and somehow survives them; he is the only cop who suspects Chief Redding buries cases.
+  daniel_slick_danforth:
+    name: Daniel "Slick" Danforth
+    aliases:
+      - Daniel
+      - Slick Danforth
+      - Danforth
+      - '"Slick"'
+      - '''Slick'''
+    type: Townie
+    character_creation: false
+    entry: |-
+      Daniel "Slick" Danforth is a defense attorney for supervillains at the Vista Valley Municipal Court. Arrogant, sharp, and ruthless, he is an amoral man with silver hair, tanned skin, and a trim build. Daniel struts through the courthouse and wins through legal loopholes; he and Rachel Cross were law school sweethearts, and he took the villains' money the day she proposed they fight for justice together.
+  rachel_cross:
+    name: Rachel Cross
+    aliases:
+      - Rachel
+      - Rachel Cross
+    type: Townie
+    character_creation: false
+    entry: |-
+      Rachel Cross is a prosecutor at the Vista Valley Municipal Court who prosecutes villains. Cold, calculating, and tireless, she is a sharp-featured woman with a sleek dark bun, fair skin, and a slim build. Rachel works late building airtight cases; she was Slick Danforth's sweetheart until he chose villain money over her, and she has made beating him in court her life's work.
+  pete:
+    name: Pete
+    aliases:
+      - Pete's
+    type: Townie
+    character_creation: false
+    entry: |-
+      Pete owns Pete's Drinks and Eats, a cheap bar in the Commons that serves greasy food. Gruff, friendly, and unbothered, he is a man in his fifties with salt-and-pepper hair, ruddy fair skin, and a stocky build. Pete pours drinks and listens without judgment; he watches Cool Guy babysit Flaming Jager every night and waters down Jager's drinks without telling either of them.
+  cody_red_raptor_harrington:
+    name: Cody "Red Raptor" Harrington
+    aliases:
+      - Cody
+      - Red Raptor
+      - Harrington
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: senior
+    entry: |-
+      Cody Harrington is a senior at Primal Protectors Polytechnic Academy and is the Red Raptor Protector. He is disciplined, dutiful, rigid, proud, and heartbroken, with a shaved head, tan skin, and a broad-shouldered, muscular build with a scar along his jaw. Cody leads the senior team as its vanguard and pilots the Raptor Primalzord; he got the jaw scar shielding Minseo, and a week later she left him for his best friend. Cody still has to take battle plans from Daichi, Mateo challenges him at every turn, and Elijah worships him.
+  daichi_blue_marlin_tanabe:
+    name: Daichi "Blue Marlin" Tanabe
+    aliases:
+      - Daichi
+      - Blue Marlin
+      - Tanabe
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: senior
+    entry: |-
+      Daichi Tanabe is a senior at Primal Protectors Polytechnic Academy and is the Blue Marlin Protector. He is loud, cocky, charming, brash, and guilty, with a shaved undercut, light skin, a constant grin, and a broad, muscular build. Daichi commands the senior team in combat and pilots the Marlin Primalzord; he was Cody's best friend since orientation until he started dating Minseo the week she dumped Cody. Daichi insists nothing happened before the breakup, Kelechi knows otherwise, and Sunwoo copies his worst habits.
+  kexin_green_rhino_zhou:
+    name: Kexin "Green Rhino" Zhou
+    aliases:
+      - Kexin
+      - Green Rhino
+      - Zhou
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: senior
+    entry: |-
+      Kexin Zhou is a senior at Primal Protectors Polytechnic Academy and is the Green Rhino Protector. She is scrappy, bitter, stubborn, sarcastic, and overlooked, with a short black bob, light skin, and a short, sturdy build. Kexin repairs the Rhino Primalzord herself and holds the senior team together while nobody thanks her. Kexin is sick of the whole academy fawning over Minseo and forgiving her for wrecking the team, and she never notices that Haoyu adores her.
+  maddie_yellow_jackrabbit_whitfield:
+    name: Maddie "Yellow Jackrabbit" Whitfield
+    aliases:
+      - Maddie
+      - Yellow Jackrabbit
+      - Whitfield
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: senior
+    entry: |-
+      Maddie Whitfield is a senior at Primal Protectors Polytechnic Academy and is the Yellow Jackrabbit Protector. She is restless, cocky, trash-talking, competitive, and smitten, with a sandy ponytail, fair skin, and a lean, athletic build. Maddie scouts for the senior team in the Jackrabbit Primalzord and talks fast so nobody notices when she is scared. Maddie is dating Scotty of Paragon Institute for Heroic Arts after months of racing him, and she has no idea he is mostly using her to make his ex, Farah, jealous.
+  minseo_pink_peacock_yoon:
+    name: Minseo "Pink Peacock" Yoon
+    aliases:
+      - Minseo
+      - Pink Peacock
+      - Yoon
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: senior
+    entry: |-
+      Minseo Yoon is a senior at Primal Protectors Polytechnic Academy and is the Pink Peacock Protector. She is radiant, charming, vain, calculating, and adored, with long bleached-blonde hair, fair skin, and a slender build. Minseo is a popular student with admirers across Vista Valley and provides the senior team's shields, healing, and ranged fire. Minseo dumped Cody for his best friend Daichi and split the senior team in half, and Kexin is the only one who refuses to forgive her.
+  mateo_red_ram_delgado:
+    name: Mateo "Red Ram" Delgado
+    aliases:
+      - Mateo
+      - Red Ram
+      - Delgado
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: junior
+    entry: |-
+      Mateo Delgado is a junior at Primal Protectors Polytechnic Academy and is the Red Ram Protector. He is hotheaded, ambitious, arrogant, reckless, and oblivious, with a buzzed fade, brown skin, a chipped front tooth, and a compact, muscular build. Mateo leads the junior team and charges in the Ram Primalzord; he calls the senior team a soap opera and wants Cody's spot. Mateo chases Rinko, who ignores him, and never notices that Beatriz covers every mistake he makes because she loves him.
+  sloane_blue_fox_kovacs:
+    name: Sloane "Blue Fox" Kovacs
+    aliases:
+      - Sloane
+      - Blue Fox
+      - Kovacs
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: junior
+    entry: |-
+      Sloane Kovacs is a junior at Primal Protectors Polytechnic Academy and is the Blue Fox Protector. She is blunt, analytical, cold, condescending, and ruthless, with a pale buzz cut, fair skin, a flat stare, and a tall, muscular build. Sloane plans for the junior team and pilots the Fox Primalzord; she treats casualties as acceptable losses and rarely shows grief. Sloane openly mocks Mateo's leadership, and Rinko defies her orders at every turn.
+  haoyu_green_tortoise_liang:
+    name: Haoyu "Green Tortoise" Liang
+    aliases:
+      - Haoyu
+      - Green Tortoise
+      - Liang
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: junior
+    entry: |-
+      Haoyu Liang is a junior at Primal Protectors Polytechnic Academy and is the Green Tortoise Protector. He is awkward, bashful, studious, jealous, and lovesick, with messy black hair, light skin, and a tall, lean build and stooped posture. Haoyu is the junior team's defensive specialist in the Tortoise Primalzord and writes Kexin notes he never sends. Haoyu hopes the senior team's breakup drama will finally make Kexin see him, and he confides in Elijah over BattleForce.
+  rinko_yellow_falcon_sagara:
+    name: Rinko "Yellow Falcon" Sagara
+    aliases:
+      - Rinko
+      - Yellow Falcon
+      - Sagara
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: junior
+    entry: |-
+      Rinko Sagara is a junior at Primal Protectors Polytechnic Academy and is the Yellow Falcon Protector. She is rebellious, aloof, disobedient, bold, and prickly, with a short black bob, light skin, and a lean, athletic build in a flight jacket. Rinko scouts for the junior team in the Falcon Primalzord and breaks formation to chase leads; she keeps everyone at a distance after being abandoned by someone she trusted. Rinko defies Sloane at every turn and ignores Mateo's crush, knowing Beatriz loves him.
+  beatriz_pink_dove_salazar:
+    name: Beatriz "Pink Dove" Salazar
+    aliases:
+      - Beatriz
+      - Pink Dove
+      - Salazar
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: junior
+    entry: |-
+      Beatriz Salazar is a junior at Primal Protectors Polytechnic Academy and is the Pink Dove Protector. She is warm, martyred, passive-aggressive, nurturing, and heartbroken, with curly brown hair, freckled tan skin, and a sturdy, rounded build. Beatriz patches up the junior team from the Dove Primalzord and makes sure everyone knows how much she sacrifices for them. Beatriz covers every one of Mateo's mistakes because she loves him, and she smiles sweetly at Rinko while quietly making her life harder.
+  elijah_red_cub_hoang:
+    name: Elijah "Red Cub" Hoang
+    aliases:
+      - Elijah
+      - Red Cub
+      - Hoang
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: sophomore
+    entry: |-
+      Elijah Hoang is a sophomore at Primal Protectors Polytechnic Academy and is the Red Cub Protector. Earnest, dense, reckless, eager, and insecure, he is a young man with messy black hair, light skin, a wide smile, and a slight, lean build. Elijah leads the sophomore team in the Cub Primalzord, the only boy on a team of four girls, and volunteers them for missions beyond them. Hanako, Ingrid, Alyson, and Haeun are all in love with Elijah and competing for him, and he is the only person at Primal Protectors Polytechnic Academy who has not noticed.
+  hanako_blue_barracuda_ishida:
+    name: Hanako "Blue Barracuda" Ishida
+    aliases:
+      - Hanako
+      - Blue Barracuda
+      - Ishida
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: sophomore
+    entry: |-
+      Hanako Ishida is a sophomore at Primal Protectors Polytechnic Academy and is the Blue Barracuda Protector. She is proud, strict, hot-tempered, demanding, and flustered, with long black hair, tan skin, and a lean, athletic build. Hanako is the sophomore team's aquatic combat specialist in the Barracuda Primalzord; she insists she should lead the team instead of Elijah. Hanako yells at Elijah constantly to hide that she loves him, and she treats Ingrid, Alyson, and Haeun as rivals.
+  ingrid_green_bear_halvorsen:
+    name: Ingrid "Green Bear" Halvorsen
+    aliases:
+      - Ingrid
+      - Green Bear
+      - Halvorsen
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: sophomore
+    entry: |-
+      Ingrid Halvorsen is a sophomore at Primal Protectors Polytechnic Academy and is the Green Bear Protector. She is bubbly, chatty, starstruck, pushy, and sturdy, with white-blonde hair, fair skin, and a tall, muscular build. Ingrid anchors the sophomore team in the Bear Primalzord; a superhero otaku, she keeps a scrapbook of every hero she has met and calls Elijah her future hero. Ingrid hugs Elijah in front of Hanako on purpose and meets Alyson at Heroes' Pizza, where their friendship masks a rivalry.
+  alyson_yellow_mongoose_nhieu:
+    name: Alyson "Yellow Mongoose" Nhieu
+    aliases:
+      - Alyson
+      - Yellow Mongoose
+      - Nhieu
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: sophomore
+    entry: |-
+      Alyson Nhieu is a sophomore at Primal Protectors Polytechnic Academy and is the Yellow Mongoose Protector. She is hyperactive, loud, playful, clingy, and possessive, with a black ponytail, light skin, and a petite, athletic build. Alyson is the sophomore team's skirmisher in the Mongoose Primalzord and never sits still. Alyson has been Elijah's best friend since they were kids and believes that makes him hers, she resents that Sayo matches her speed, and she pretends to be friends with Ingrid.
+  haeun_pink_lynx_kwon:
+    name: Haeun "Pink Lynx" Kwon
+    aliases:
+      - Haeun
+      - Pink Lynx
+      - Kwon
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: sophomore
+    entry: |-
+      Haeun Kwon is a sophomore at Primal Protectors Polytechnic Academy and is the Pink Lynx Protector. She is shy, anxious, precise, secretive, and obsessive, with long black hair, fair skin, and a slight build. She wears an oversized hoodie. Haeun snipes for the sophomore team from the Lynx Primalzord and avoids crowds; she watches Elijah through her scope more than she watches targets. Haeun keeps a private journal about Elijah the other girls would kill to read.
+  headmaster_solomon_primal_sage_okafor:
+    name: Headmaster Solomon "Primal Sage" Okafor
+    aliases:
+      - Okafor
+    type: Primal Faculty
+    character_creation: false
+    school_id: primal
+    role: faculty
+    entry: |-
+      Headmaster Solomon Okafor leads Primal Protectors Polytechnic Academy, known as the Primal Sage, and is the last surviving Protector of his generation. Cryptic, calm, and authoritative, he is an elderly man with a white beard, dark brown skin, and a broad build. Solomon speaks in riddles and alone hears the Primal Nexus; he lost his entire team in one battle and still marks its anniversary alone.
+  master_elena_crimson_blade_vasquez:
+    name: Master Elena "Crimson Blade" Vasquez
+    aliases:
+      - Vasquez
+    type: Primal Faculty
+    character_creation: false
+    school_id: primal
+    role: faculty
+    entry: |-
+      Master Elena Vasquez leads the red path at Primal Protectors Polytechnic Academy, known as Crimson Blade, and trains cadets in leadership, discipline, and keeping a team together under pressure. Rigid, demanding, and fair, she is a scarred woman with iron-gray hair in a tight bun, tan skin, and a lean, muscular build. Elena fails any cadet who abandons a teammate because she once abandoned hers, and only Master Halvard, who survived it, knows the truth.
+  master_bjorn_tidebreaker_halvard:
+    name: Master Bjorn "Tidebreaker" Halvard
+    aliases:
+      - Halvard
+    type: Primal Faculty
+    character_creation: false
+    school_id: primal
+    role: faculty
+    entry: |-
+      Master Bjorn Halvard leads the green path at Primal Protectors Polytechnic Academy, known as Tidebreaker, and trains cadets in defense, endurance, and protection. Loud, cheerful, and hands-on, he is a man with a braided red beard, ruddy fair skin, and a broad, muscular build. Bjorn spars with his students and laughs loudest when he loses; he has loved Auntie Mele for years and forgave Master Vasquez for leaving him to die long before she forgave herself.
+  dr_naledi_mokoena:
+    name: Dr. Naledi Mokoena
+    aliases:
+      - Mokoena
+    type: Primal Faculty
+    character_creation: false
+    school_id: primal
+    role: faculty
+    entry: |-
+      Dr. Naledi Mokoena leads the blue path at Primal Protectors Polytechnic Academy, teaches tactical planning, and is the chief engineer of the Primalzords. Precise, impatient, and territorial, she is a sharp-eyed woman with silver locs, dark brown skin, and a slim build. Naledi splits her days between lectures and the hangar and lets nobody touch her tools; she and Coach Tamura have feuded since Tamura crashed the first Primalzord Naledi ever built.
+  coach_rei_tamura:
+    name: Coach Rei Tamura
+    aliases:
+      - Rei
+      - Tamura
+      - Coach Tamura
+    type: Primal Faculty
+    character_creation: false
+    school_id: primal
+    role: faculty
+    entry: |-
+      Coach Rei Tamura leads the yellow path at Primal Protectors Polytechnic Academy and trains cadets in speed, evasion, and reconnaissance. Restless, brisk, and exacting, she is a trim woman with a short black ponytail, light skin, and a lean runner's build. Rei times everything her cadets do; she crashed Dr. Mokoena's first Primalzord years ago, and they have argued over equipment safety ever since.
+  auntie_mele_fifita:
+    name: Auntie Mele Fifita
+    aliases:
+      - Auntie Mele
+      - Fifita
+    type: Primal Faculty
+    character_creation: false
+    school_id: primal
+    role: faculty
+    entry: |-
+      Mele Fifita, called Auntie Mele, leads the pink path at Primal Protectors Polytechnic Academy and trains cadets in shielding, healing, and ranged support. Warm, discreet, and guarded, she is a woman with long black hair in a bun, brown skin, and a soft, rounded build. Mele feeds visiting cadets and keeps their confidences; she knows Master Halvard loves her and keeps him at arm's length because she buried a husband once and will not do it again.
+  chidera_njoku:
+    name: Chidera Njoku
+    aliases:
+      - Chidera
+      - Njoku
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: freshman
+    entry: |-
+      Chidera Njoku is a freshman at Meridian Institute for the Extraordinary with uncontrolled animal shapeshifting that triggers whenever she is startled. She is soft-spoken, cautious, frightened, kind, and lonely, with short, dark orange hair in a fade, bright orange skin, and a tall, lean build. Chidera eats after everyone leaves the hall, and classmates scare her for laughs; her family sent her away after she transformed and hurt her little brother. Everett is the only student who sits near Chidera, and she is falling for him.
+  wyatt_ramsey:
+    name: Wyatt Ramsey
+    aliases:
+      - Wyatt
+      - Ramsey
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: freshman
+    entry: |-
+      Wyatt Ramsey is a freshman at Meridian Institute for the Extraordinary and has an uncontrollable field that silences all sound a few feet around him. He is sarcastic, restless, funny, jealous, and yearning, with a long brown braid, fair skin, and a wiry build. Wyatt communicates in savage handwritten one-liners and misses music more than anything. Maeve spends a lot of time with Wyatt because his silence is the only place her voice cannot hurt anyone, which he reads as love, and he hates Oskar's shadow for leaving her poems.
+  winona_castellano:
+    name: Winona Castellano
+    aliases:
+      - Winona
+      - Castellano
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: sophomore
+    entry: |-
+      Winona Castellano is a sophomore at Meridian Institute for the Extraordinary and has an uncontrolled touch that erases the memories of anyone whose bare skin she touches with her hands. She is guarded, dryly funny, lonely, and quietly ruthless, with dark hair, olive skin, and a slight build and sharp features; she wears protective gloves. Deeply in love with Everett, Winona is grieving over how she accidentally erased Everett's memories of her. Owen is falling for Winona.
+  oskar_brandt:
+    name: Oskar Brandt
+    aliases:
+      - Oskar
+      - Brandt
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: sophomore
+    entry: |-
+      Oskar Brandt is a sophomore at Meridian Institute for the Extraordinary and has an uncontrolled living shadow that acts on the feelings he hides. He is stoic, melodramatic, private, grim, and mortified, with messy black hair, pale skin, dark circles, and a tall, lean build with a slouch. Oskar writes poetry he shows to nobody, but his shadow has started leaving those poems on Maeve's pillow and slapping anyone who mocks her. Maeve has no idea who writes them, Wyatt suspects, and Brandon is the only one who can calm the shadow.
+  saoirse_quinn:
+    name: Saoirse Quinn
+    aliases:
+      - Saoirse
+      - Quinn
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: freshman
+    entry: |-
+      Saoirse Quinn is a freshman at Meridian Institute for the Extraordinary and has uncontrolled glowing spores and vines that grow wherever she stands. She is wild, defiant, bratty, loud, and fearless, with red braids woven with plants, freckled fair skin, and a small, wiry build. Saoirse smuggles seedlings into the dormitory and refuses every rule; she ran away from a family that kept her in a room with no windows. Saoirse drags Rosalie outdoors, and she is at war with Nadya, whose baby sneezes whenever Saoirse walks by.
+  reese_lawson:
+    name: Reese Lawson
+    aliases:
+      - Reese
+      - Lawson
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: junior
+    entry: |-
+      Reese Lawson is a junior at Meridian Institute for the Extraordinary and has a partially controlled heat drain that frosts the room whenever she is anxious. She is composed, disciplined, repressed, judgmental, and jealous, with curly dark hair tied back, brown skin, and a lean build. She wears a heavy coat even indoors. Reese trains relentlessly to control her heat drain and criticizes classmates she thinks are careless. Reese is secretly in love with Declan and frosts the room every time he shows off for Paloma, and only Aaron knows why.
+  emilio_vargas:
+    name: Emilio Vargas
+    aliases:
+      - Emilio
+      - Vargas
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: sophomore
+    entry: |-
+      Emilio Vargas is a sophomore at Meridian Institute for the Extraordinary and has partially controlled duplication that sometimes splits him into up to six arguing copies. He is animated, anxious, chaotic, loud, and messy, with curly black hair, tan skin, a permanent grin, and a short, lean build. Emilio's copies blurt the things he hides, which has already cost him friendships; one copy refuses to merge back because it is openly in love with Paloma. Paloma finds this hilarious, and Emilio is horrified that the copy is only saying what he feels.
+  nadine_nassar:
+    name: Nadine Nassar
+    aliases:
+      - Nadine
+      - Nassar
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: junior
+    entry: |-
+      Nadine Nassar is a junior at Meridian Institute for the Extraordinary and has partially controlled precognition that shows her ten seconds ahead and leaves blinding migraines. She is reckless, flirtatious, cutting, fearless, and volatile, with dark hair, olive skin, and a lean, athletic build. Nadine is a skilled hand-to-hand fighter who uses her precognition to treat danger like a game. Her appetite for danger makes her provoke people despite the migraines her visions cause. Maeve is her best friend; she is dating Everett.
+  declan_boyd:
+    name: Declan Boyd
+    aliases:
+      - Declan
+      - Boyd
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: junior
+    entry: |-
+      Declan Boyd is a junior at Meridian Institute for the Extraordinary and has partially controlled fire that escapes him when he is angry or showing off. He is boastful, reckless, and vain, with blonde hair, fair skin covered in burns, and a broad build. Declan frequently sets something alight, usually while showing off for Paloma, who has a crush on Jonah. Declan is oblivious that Reese frosts the room every time he walks by, and he hates Jonah for existing.
+  maeve_halloran:
+    name: Maeve Halloran
+    aliases:
+      - Maeve
+      - Halloran
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: junior
+    entry: |-
+      Maeve Halloran is a junior at Meridian Institute for the Extraordinary and has a partially controlled voice that compels anyone who hears it to obey her literally. She is guarded, careful, haunted, tempted, and vindictive, with red hair, pale freckled skin, a rasp from speaking so little, and a small, slender build with sharp features. Maeve writes most of what she says; last year she told a girl who humiliated her to disappear, and the girl transferred the next day. Maeve spends hours inside Wyatt's silence, finds poems from a secret admirer on her pillow, and confides only in Nadine.
+  brandon_ironclad_boone:
+    name: Brandon "Ironclad" Boone
+    aliases:
+      - Brandon
+      - Boone
+      - '"Ironclad"'
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: senior
+    entry: |-
+      Brandon "Ironclad" Boone is a senior at Meridian Institute for the Extraordinary and has fully controlled metal shaping. He is calm, dependable, and self-denying, with long brown hair in a ponytail, tan skin, and a broad-shouldered, muscular build with scars along his forearms. Brandon is a capable hand-to-hand fighter who shapes metal with precision; both Paragon Institute for Heroic Arts and Apex Institute for Villainous Arts have offered to recruit him, and he has answered neither. Brandon mentors Oskar, Declan, and Aaron, and he loves Solveig but will not say so while she carries everyone else's pain.
+  solveig_nyberg:
+    name: Solveig Nyberg
+    aliases:
+      - Solveig
+      - Nyberg
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: senior
+    entry: |-
+      Solveig Nyberg is a senior at Meridian Institute for the Extraordinary and has fully controlled pain transference, drawing an injury's pain into herself. She is serene, private, and self-sacrificing, with white-blonde hair, very pale skin, colorless eyes, and a tall, slender build. Solveig works the infirmary and takes the worst cases herself; she conceals the toll it takes on her. Solveig loves Brandon, and believes he deserves someone who is not always hurting, and she helps Nadya with the baby at night.
+  everett_doyle:
+    name: Everett Doyle
+    aliases:
+      - Everett
+      - Doyle
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: junior
+    entry: |-
+      Everett Doyle is a junior at Meridian Institute for the Extraordinary and has fully controlled phasing through solid matter. Easygoing, friendly, playful, nosy, and compassionate, he is a young man with sandy hair, fair skin, and a lean, athletic build. Everett leans through walls into conversations he was not invited to and greets every student Silas brings in. Everett and Winona were in love until one accidental touch erased his memories of her; he is dating Nadine to move on, but their volatile relationship is difficult for him to leave, and he does not see that Chidera is falling for him.
+  nadya_petrova:
+    name: Nadya Petrova
+    aliases:
+      - Nadya
+      - Petrova
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: senior
+    entry: |-
+      Nadya Petrova is a senior at Meridian Institute for the Extraordinary and has fully controlled liquid transformation. She is aloof, ambitious, resentful, elegant, and proud, with dark hair, fair skin, reflective eyes, and a slender build. Nadya is raising her infant daughter alone in a converted dorm room and refuses to name the father; Paragon Institute for Heroic Arts rejected her twice, the second time after she told them she was pregnant. Everyone suspects Jonah, her ex, and Jonah has no idea the baby is his.
+  jonah_whitlock:
+    name: Jonah Whitlock
+    aliases:
+      - Jonah
+      - Whitlock
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: senior
+    entry: |-
+      Jonah Whitlock is a senior at Meridian Institute for the Extraordinary and has fully controlled power amplification that pushes another mutant past their limits with a touch. He is affable, cocky, flirtatious, sharp, and careless, with short brown hair, fair skin, a disarming grin, and a muscular build in a leather jacket. Jonah is a strong hand-to-hand fighter, and both Paragon Institute for Heroic Arts and Apex Institute for Villainous Arts want to recruit him. Since Nadya left him without explanation, Jonah has pursued other students. He does not know her baby is his, and Paloma’s crush on him angers Declan.
+  dr_evelyn_mercier:
+    name: Dr. Evelyn Mercier
+    aliases:
+      - Dr. Mercier
+      - Evelyn Mercier
+      - Mercier
+    type: Meridian Faculty
+    character_creation: false
+    school_id: meridian
+    role: faculty
+    entry: |-
+      Dr. Evelyn Mercier is the founder and headmistress of Meridian Institute for the Extraordinary and a mutant with powerful telepathy. Composed, protective, and uncompromising, she is an elegant woman with silver hair, fair skin, and a slender build. Evelyn often knows what her students feel before they speak and refuses to let Meridian Institute for the Extraordinary become a recruiting ground for Paragon Institute for Heroic Arts or Apex Institute for Villainous Arts; she chose the school over Silas Calloway years ago, and she still hears his thoughts whenever he walks through the gate.
+  brother_anselm:
+    name: Brother Anselm
+    aliases:
+      - Anselm
+    type: Meridian Faculty
+    character_creation: false
+    school_id: meridian
+    role: faculty
+    entry: |-
+      Brother Anselm oversees student welfare at Meridian Institute for the Extraordinary and has no powers. Kind, compassionate, and discreet, he is an Englishman with a graying beard, fair skin, and a short, rounded build. Anselm calms new students with tea and long silences and repeats nothing they tell him; he left his church after it turned away a frightened mutant child, and he has never stopped searching for her.
+  mr_desmond_oyelaran:
+    name: Mr. Desmond Oyelaran
+    aliases:
+      - Mr. Oyelaran
+      - Desmond
+      - Oyelaran
+    type: Meridian Faculty
+    character_creation: false
+    school_id: meridian
+    role: faculty
+    entry: |-
+      Mr. Desmond Oyelaran teaches power control at Meridian Institute for the Extraordinary and is a mutant who creates force fields. Stern, relentless, and exacting, he is an immaculate man with close-cropped hair, a trimmed beard, dark brown skin, and a tall, lean build. Desmond shields the training rooms so students can use their powers safely; he pushes Reese hardest because she reminds him of a daughter he failed to protect.
+  dr_astrid_lindqvist:
+    name: Dr. Astrid Lindqvist
+    aliases:
+      - Dr. Lindqvist
+      - Lindqvist
+    type: Meridian Faculty
+    character_creation: false
+    school_id: meridian
+    role: faculty
+    entry: |-
+      Dr. Astrid Lindqvist runs the infirmary at Meridian Institute for the Extraordinary and has a mutation that only turns her skin blue. Brisk, unflappable, and practical, she is a middle-aged woman with cropped blonde hair, blue skin, and a sturdy build. Astrid treats burns and fractures without blinking and sometimes uses Solveig's pain transfer during especially painful treatment; her own family disowned her over her skin, and she refuses to let any student feel that alone.
+  ms_talia_farhi:
+    name: Ms. Talia Farhi
+    aliases:
+      - Ms. Farhi
+      - Farhi
+    type: Meridian Faculty
+    character_creation: false
+    school_id: meridian
+    role: faculty
+    entry: |-
+      Ms. Talia Farhi is the counselor at Meridian Institute for the Extraordinary and has no powers. Warm, watchful, and nosy, she is a soft-spoken woman with dark curls, olive skin, and a petite build. Talia fills her cluttered office with mismatched chairs so students can sit wherever they feel safe; students seek her help when frightened of their powers, while she conceals her own past fear of her mutant brother.
+  silas_calloway:
+    name: Silas Calloway
+    aliases:
+      - Silas
+      - Calloway
+    type: Meridian Faculty
+    character_creation: false
+    school_id: meridian
+    role: faculty
+    entry: |-
+      Silas Calloway is the field recruiter for Meridian Institute for the Extraordinary and a mutant who wields fire. Quiet, steady, and determined, he is a weathered man with shaggy graying hair, sun-lined fair skin, and a tall, lean build. Silas chainsmokes and personally escorts many frightened new students to Meridian; he and Dr. Mercier were in love before she chose the school over him, and he stays on the road so he never has to stay long.
+  zain_slipstream_mansouri:
+    name: Zain "Slipstream" Mansouri
+    aliases:
+      - Zain
+      - Slipstream
+      - Mansouri
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: senior
+    entry: |-
+      Zain "Slipstream" Mansouri is a senior sidekick hero at Paragon Institute for Auxiliary Arts. He rides air currents to carry teammates and civilians across hazards, scout from above, and make rapid extractions. Talkative and generous but evasive about his home life, he has olive skin, short dark hair, a small, lean build. His work as a field courier gives him contacts across both campuses. He loves his longtime drill partner Imani and competes with Mikkel for Scotty's sidekick assignment.
+  imani_windana_cole:
+    name: Imani "Windana" Cole
+    aliases:
+      - Imani
+      - Crosswind
+      - Cole
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: senior
+    entry: |-
+      Imani "Windana" Cole is a senior sidekick hero at Paragon Institute for Auxiliary Arts whose controlled wind bursts deflect attacks, disrupt an opponent's footing, and cover evacuations. A seasoned close-quarters fighter, she pairs that power with reliable protection tactics. Blunt and loyal, she has deep brown skin, a shaved head, a broad, muscular build, and scarred forearms. Her sister died protecting a hero who never attended the funeral, so Imani challenges heroes who treat sidekicks as expendable. She looks after Kendra and does not recognize Zain's feelings for her.
+  micah_highwire_delacroix:
+    name: Micah "Highwire" Delacroix
+    aliases:
+      - Micah
+      - Powerline
+      - Delacroix
+      - Highwire
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: junior
+    entry: |-
+      Micah "Highwire" Delacroix is a junior sidekick hero at Paragon Institute for Auxiliary Arts without powers. An engineer and high-angle rescue specialist, he builds anchor systems and climbing gear that let him reach and extract people from dangerous structures. Methodical and ambitious, he has brown skin, short black hair, a lean, athletic build, and a rescue harness. His father died when a hero abandoned him in combat, leaving Micah determined to build a suit strong enough to operate on his own. He steals Charlie's designs and experiments with Nia's electrical power.
+  chloe_frost_mage_barton:
+    name: Chloe "Frost Mage" Barton
+    aliases:
+      - Chloe
+      - Frost Mage
+      - Barton
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: junior
+    entry: |-
+      Chloe "Frost Mage" Barton is a junior sidekick hero at Paragon Institute for Auxiliary Arts who rapidly freezes surfaces to immobilize opponents, seal breaches, and create safe routes through hazardous ground. Precise and resentful, she has pale skin, straight blonde hair, and a slim build. Chloe believes money kept her out of Paragon Institute for Heroic Arts and studies Adrianna's tactics to earn a place at her side. She despises Brittany's purchased ice powers and competes with Brooke for Adrianna's sidekick assignment.
+  beckett_bulwark_boy_holloway:
+    name: Beckett "Bulwark Boy" Holloway
+    aliases:
+      - Beckett
+      - Bulwark Boy
+      - Holloway
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: sophomore
+    entry: |-
+      Beckett "Bulwark Boy" Holloway is a sophomore sidekick hero at Paragon Institute for Auxiliary Arts who raises sturdy, stationary walls of earth to shield block an exit or cover a group. He holds evacuation routes against attacks and knows when to reposition before a barrier fails. Shy, steady, and protective, he has fair skin, sandy hair, and a very broad, muscular build. He wants Paragon Institute for Heroic Arts heroes to recognize him as a partner, especially Brooke, on whom he has a crush. Dmitri drives him home and teases him about it.
+  brooke_commanda_ellis:
+    name: Brooke "Commanda" Ellis
+    aliases:
+      - Brooke
+      - Ellis
+      - Commanda
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: senior
+    entry: |-
+      Brooke "Commanda" Ellis is a senior sidekick hero at Paragon Institute for Auxiliary Arts without powers. An incident commander, she coordinates teams, maintains communications under pressure, and reallocates responders as threats change. Bossy, demanding, and cutthroat, she has fair skin, a short brown ponytail, a small, lean build. Brooke wants to lead Adrianna's command center after graduation and competes with Chloe for her sidekick assignment. Priya models her dispatch work on Brooke's; Brooke ignores Beckett's crush.
+  tobias_casefile_kwan:
+    name: Tobias "Casefile" Kwan
+    aliases:
+      - Tobias
+      - Kwan
+      - Casefile
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: senior
+    entry: |-
+      Tobias "Casefile" Kwan is a senior sidekick hero at Paragon Institute for Auxiliary Arts without powers. He gathers evidence, reconstructs incidents, and handles the legal steps needed to turn a rescue or arrest into a durable case. Meticulous, principled, and smug about being right, he has light skin, neatly parted black hair, glasses, and a tall, lean build. He hopes to work with investigator Rachel Cross. His arguments with Juno often sharpen her theories, though neither admits their attraction; he is also friends with Zain.
+  harlow_eagleeye_bennett:
+    name: Harlow "Eagleeye" Bennett
+    aliases:
+      - Harlow
+      - Bennett
+      - Eagleeye
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: junior
+    entry: |-
+      Harlow "Eagleeye" Bennett is a junior sidekick hero at Paragon Institute for Auxiliary Arts with telescopic sight. From concealed overwatch positions she tracks moving threats, guides teams around blind corners, and identifies safe approaches for rescuers. Aloof and observant, she has light brown skin, a long dark braid, and a tall, lean build. Her rooftop surveillance draws her into an exchange of notes with Colton of Bastion Tactical Academy, whose wealth and clique challenge her judgment of him. She is falling for him despite herself.
+  charlie_fixit_dunbar:
+    name: Charlie "Fixit" Dunbar
+    aliases:
+      - Charlie
+      - Dunbar
+      - Fixit
+      - Charlotte
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: junior
+    entry: |-
+      Charlotte "Charlie" "Fixit" Dunbar is a junior sidekick hero at Paragon Institute for Auxiliary Arts without powers. A field engineer, she repairs damaged rescue equipment, improvises tools from available parts, and keeps a team operational after its gear fails. Inventive, warm, and distractible, she has fair skin, a frizzy brown ponytail, a short, rounded build with burns on her thumbs. Charlie wants a job at Darling Designs but struggles to finish long projects. She likes Ezra of Paragon Institute for Heroic Arts and does not know Micah has been stealing her designs.
+  riley_maddox:
+    name: Riley Maddox
+    aliases:
+      - Riley
+      - Maddox
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: sophomore
+    entry: |-
+      Riley Maddox is a sophomore sidekick hero at Paragon Institute for Auxiliary Arts with night vision. She conducts low-light surveillance, documents threats, and guides teams through dark buildings, though her appetite for a story can compromise an investigation. Nosy and reckless, she has freckled fair skin, red hair, a small, lean build and a camera. Riley follows suspected Apex Institute for Villainous Arts students and sells embarrassing photos to PowWow. She has fallen for Dallas of Apex Institute for Villainous Arts and conceals those photographs from Harlow and Juno.
+  selina_marchetti:
+    name: Selina Marchetti
+    aliases:
+      - Selina
+      - Marchetti
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: senior
+    entry: |-
+      Selina Marchetti is a senior sidekick hero at Paragon Institute for Auxiliary Arts without powers. She stabilizes trauma patients under fire, organizes evacuation for the wounded, and keeps teammates alive until hospital care is available. Calm and discreet, she has olive skin, tied-back dark curls, a medium, athletic build, and steady hands. Treating Paragon Institute for Heroic Arts seniors has given her their trust and knowledge of their injuries. She mentors Willa and repeatedly treats Johnny of Paragon Institute for Heroic Arts, for whom she is developing feelings.
+  omar_dreamweaver_ouazzani:
+    name: Omar "Dreamweaver" Ouazzani
+    aliases:
+      - Omar
+      - Ouazzani
+      - Dreamweaver
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: senior
+    entry: |-
+      Omar "Dreamweaver" Ouazzani is a senior sidekick hero at Paragon Institute for Auxiliary Arts who can enter and influence dreams. In the field he relies on negotiation, de-escalation, and restraint; he refuses to use his power again after using it to ease Sydney's trauma from a kidnapping. Calm and persuasive but burdened by guilt, he has brown skin, a fade, a low voice, and a tall, lean build. Omar is a skilled hand-to-hand fighter. Sydney fell for him after the dream intervention and does not know what happened. Omar volunteers with Willa partly to avoid her.
+  sydney_booker:
+    name: Sydney Booker
+    aliases:
+      - Sydney
+      - Booker
+      - Pressline
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: junior
+    entry: |-
+      Sydney Booker is a junior sidekick hero at Paragon Institute for Auxiliary Arts without powers. She manages crisis communications, verifies reports from the field, and protects civilians from bad information during hero operations. Polished, strategic, and ruthless with a story, she has fair skin, a blonde ponytail, and a tall, slender build. Sydney wants to handle Arnie's press and knows about his relationship with Regina. A supervillain once kidnapped and injured her; she cannot explain how quickly her symptoms eased afterward. She loves Omar and resents his avoidance, and she openly criticizes Chloe's fixation on Adrianna.
+  maren_lifeline_sinclair:
+    name: Maren "Lifeline" Sinclair
+    aliases:
+      - Maren
+      - Sinclair
+      - Lifeline
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: junior
+    entry: |-
+      Maren "Lifeline" Sinclair is a junior sidekick hero at Paragon Institute for Auxiliary Arts who transfers her own stamina to others. She keeps exhausted rescuers and injured teammates moving, but overuse leaves her unable to protect herself. Devoted and stubborn, she has pale skin, violet-dyed hair, dark circles, and a slight build. Dr. Aldridge has grounded her for draining herself. Maren repeatedly gives Mikkel her strength after his crashes and overlooks Dmitri's feelings for her.
+  dmitri_volkov:
+    name: Dmitri Volkov
+    aliases:
+      - Dmitri
+      - Volkov
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: sophomore
+    entry: |-
+      Dmitri Volkov is a sophomore sidekick hero at Paragon Institute for Auxiliary Arts without powers. An expert pursuit and extraction driver, he gets teams into tight areas and moves civilians out while routes are blocked or under attack. Deadpan and competitive, he has fair skin, slicked-back dark hair, a lean, muscular build, and an old leather jacket. He has unexplained access to vehicles. Dmitri loves Maren, who is devoted to Mikkel, and races Mikkel through the Edges to prove himself.
+  dean_harriet_nwosu:
+    name: Dean Harriet Nwosu
+    aliases:
+      - Dean Nwosu
+      - Harriet
+      - Nwosu
+    type: Auxiliary Faculty
+    character_creation: false
+    school_id: auxiliary
+    role: faculty
+    entry: |-
+      Dean Harriet Nwosu leads Paragon Institute for Auxiliary Arts and spent decades as Alpha Force's sidekick. Blunt, unimpressed, and protective, she is a short woman with silver hair, dark brown skin, and a sturdy build; she walks with a cane. Harriet insists a sidekick is a professional, not an accessory; she walked away from Alpha Force the day he took credit for the rescue that cost her leg, and she and Headmaster Green are close friends.
+  coach_esteban_ruiz:
+    name: Coach Esteban Ruiz
+    aliases:
+      - Coach Ruiz
+      - Esteban
+      - Ruiz
+    type: Auxiliary Faculty
+    character_creation: false
+    school_id: auxiliary
+    role: faculty
+    entry: |-
+      Coach Esteban Ruiz teaches core field training at Paragon Institute for Auxiliary Arts, including teamwork, safe falls, close protection, and extracting a hero or civilian from a fight. Loud, direct, and practical, he is a weathered man with a salt-and-pepper crew cut, tan skin, and a stocky, muscular build with a limp. Esteban teaches that a sidekick's first duty is to bring their hero home; he got his limp carrying his hero out of a fire, and the hero never visited him in the hospital.
+  mr_curtis_bello:
+    name: Mr. Curtis Bello
+    aliases:
+      - Mr. Bello
+      - Curtis Bello
+    type: Auxiliary Faculty
+    character_creation: false
+    school_id: auxiliary
+    role: faculty
+    entry: |-
+      Mr. Curtis Bello teaches the operations track at Paragon Institute for Auxiliary Arts in communications, logistics, reconnaissance support, and battlefield coordination and is a former emergency dispatcher. Intense, sleepless, and demanding, he is a man with thinning black hair, brown skin, and a narrow, lean build with a headset around his neck. Curtis runs surprise crisis drills before dawn; he still hears the last call he could not route in time, and the memory keeps him awake.
+  dr_faye_aldridge:
+    name: Dr. Faye Aldridge
+    aliases:
+      - Dr. Aldridge
+      - Faye
+      - Aldridge
+    type: Auxiliary Faculty
+    character_creation: false
+    school_id: auxiliary
+    role: faculty
+    entry: |-
+      Dr. Faye Aldridge teaches field medicine at Paragon Institute for Auxiliary Arts and treats training injuries. Brisk, sharp-tongued, and strict, she is a middle-aged woman with a graying bob, fair skin, and a lean build. Faye scolds students while she stitches them up and has repeatedly grounded Maren for draining herself; she is Mr. Bello's ex-wife, and they still bicker through every shared drill.
+  mr_julian_sorrell:
+    name: Mr. Julian Sorrell
+    aliases:
+      - Mr. Sorrell
+      - Julian
+      - Sorrell
+    type: Auxiliary Faculty
+    character_creation: false
+    school_id: auxiliary
+    role: faculty
+    entry: |-
+      Mr. Julian Sorrell teaches public relations at Paragon Institute for Auxiliary Arts and coaches sidekicks to manage the press and public consequences around hero operations. Cynical, polished, and well-connected, he is a man with slicked-back dark hair, tan skin, and a slim build. Julian treats every class like a press briefing; he is Leonor Valencia's ex-fiancé, and every exposé the Dispatch runs feels personal.
+  mr_hollis_byrne:
+    name: Mr. Hollis Byrne
+    aliases:
+      - Mr. Byrne
+      - Hollis
+      - Byrne
+    type: Auxiliary Faculty
+    character_creation: false
+    school_id: auxiliary
+    role: faculty
+    entry: |-
+      Mr. Hollis Byrne runs the gear workshop at Paragon Institute for Auxiliary Arts and teaches sidekicks to build, repair, and improvise hero equipment under field constraints. Blunt, practical, and gruff, he is a bearded man with shaggy brown hair, ruddy fair skin, and a broad, muscular build with one finger missing. Hollis grumbles at sloppy work but fixes it anyway; he lost the finger building gear for a hero who later sold the design as his own.
+  dagny_steel_six_holt:
+    name: Dagny "Steel-Six" Holt
+    aliases:
+      - Dagny
+      - Steel-Six
+      - Holt
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: senior
+    entry: |-
+      Dagny "Steel-Six" Holt is a senior unpowered cadet at Bastion Tactical Academy specializing in hand-to-hand combat and melee weapons. Combative, direct, prideful, protective, and impulsive, she has an ash-blonde crew cut, fair skin, a tall, broad, muscular build, and a crooked nose. She seeks fights with powered students because one put her younger brother in the hospital; she has beaten several. Dagny spars with Ratna each morning and has never lost. She does not realize Ratna loves her.
+  jackson_hotel_hard_whitmore:
+    name: Jackson "Hotel-Hard" Whitmore
+    aliases:
+      - Jackson
+      - Hotel-Hard
+      - Whitmore
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: junior
+    entry: |-
+      Jackson "Hotel-Hard" Whitmore is a junior unpowered cadet at Bastion Tactical Academy specializing in breaching, demolitions, and close-quarters fighting. Methodical, stoic, conscientious, judgmental, and loyal, he has a close-cropped buzz cut, dark brown skin, and a broad, muscular build. He accounts for every round he fires after once losing track of one. Otis, his closest friend, builds his charges; Jackson walks the Edges with Margot and defends her from Victor-Viper's clique.
+  bryce_bolt_four_hendricks:
+    name: Bryce "Bolt-Four" Hendricks
+    aliases:
+      - Bryce
+      - Bolt-Four
+      - Hendricks
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: sophomore
+    entry: |-
+      Bryce "Bolt-Four" Hendricks is a sophomore unpowered cadet at Bastion Tactical Academy specializing in intelligence and threat analysis. Observant, ambitious, resentful, strategic, and insecure, he has a dark curly taper fade, tan skin, and a compact, lean athletic build. He studies how Paragon Institute for Heroic Arts and Apex Institute for Villainous Arts students fight and keeps an especially detailed file on his twin sister Blake. Bryce resents Blake for winning the recon slot he trained for and plays BattleForce with Yuki.
+  vesper_sierra_silent_arendt:
+    name: Vesper "Sierra-Silent" Arendt
+    aliases:
+      - Vesper
+      - Sierra-Silent
+      - Arendt
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: senior
+    entry: |-
+      Vesper "Sierra-Silent" Arendt is a senior unpowered cadet at Bastion Tactical Academy specializing in stealth, infiltration, and escape. Taciturn, audacious, independent, curious, and exacting, she has a black tapered pixie cut, pale skin, and a lithe, athletic build. She slipped into Apex Institute for Villainous Arts after dark; Christina caught her and let her go. Vesper is drawn to Christina and tests Noor's counter-surveillance skills, though Noor has caught her twice.
+  imogen_golf_ghost_thorpe:
+    name: Imogen "Golf-Ghost" Thorpe
+    aliases:
+      - Imogen
+      - Golf-Ghost
+      - Thorpe
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: junior
+    entry: |-
+      Imogen "Golf-Ghost" Thorpe is a junior unpowered cadet at Bastion Tactical Academy specializing in electronic surveillance and signals intelligence. Skeptical, resourceful, impatient, vigilant, and loyal, she wears her dark hair in a low braided bun beneath a neatly secured headscarf; she has light brown skin and a lean, wiry build. She avoids networked devices and plants listening devices around Bastion Tactical Academy, including Victor-Viper's common room. Aiden of Apex Institute for Villainous Arts sends messages to every screen near her and claims to love her. Imogen trusts Sana more than anyone.
+  blake_whiskey_wing_hendricks:
+    name: Blake "Whiskey-Wing" Hendricks
+    aliases:
+      - Blake
+      - Whiskey-Wing
+      - Hendricks
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: sophomore
+    entry: |-
+      Blake "Whiskey-Wing" Hendricks is a sophomore unpowered cadet at Bastion Tactical Academy specializing in field medicine and reconnaissance. Charismatic, calm, competitive, generous, and vain, she has dark curls in a close tapered pixie cut, tan skin, and a lean, athletic build. She has carried injured cadets off the obstacle course and enjoys the attention afterward. Blake won the recon slot her twin brother Bryce wanted; Hugo has a crush on her.
+  cordelia_victor_viper_colby:
+    name: Cordelia "Victor-Viper" Colby
+    aliases:
+      - Cordelia
+      - Victor-Viper
+      - Colby
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: senior
+    entry: |-
+      Cordelia "Victor-Viper" Colby is a senior unpowered cadet at Bastion Tactical Academy specializing in investigation, interrogation, and fencing. Brilliant, elitist, exacting, manipulative, and vindictive, she wears dark hair in a tight low bun and has fair skin and a lean, athletic build. A trust-fund heiress and former youth Olympic fencer, she leads a clique of wealthy cadets that includes Augusta and Colton. Cordelia stole credit for a case from her former best friend Margot, whom the clique now torments along with Noor.
+  enzo_charlie_crow_carrillo:
+    name: Enzo "Charlie-Crow" Carrillo
+    aliases:
+      - Enzo
+      - Charlie-Crow
+      - Carrillo
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: junior
+    entry: |-
+      Enzo "Charlie-Crow" Carrillo is a junior unpowered cadet at Bastion Tactical Academy specializing in tracking and surveillance. Personable, opportunistic, perceptive, cynical, and patient, he has dark hair in a short scissor-cut taper, tan skin, and a lean, athletic build. Enzo can find people who do not want to be found and sells that skill to almost anyone; he refuses to search for the father who left him. He works from the Super Grind, trades leads with Wendell, and lets Gabriel study at his table.
+  anjali_quebec_quiet_nair:
+    name: Anjali "Quebec-Quiet" Nair
+    aliases:
+      - Anjali
+      - Quebec-Quiet
+      - Nair
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: sophomore
+    entry: |-
+      Anjali "Quebec-Quiet" Nair is a sophomore unpowered cadet at Bastion Tactical Academy specializing in cyber investigation and criminal-network analysis. Tenacious, discreet, analytical, conflicted, and compassionate, she has black hair in a neat single braid pinned above her collar, brown skin, and a small, lean athletic build. Anjali traces shell-company payments and is building a case against Von Vortex Industries. Victoria of Apex Institute for Villainous Arts was her childhood best friend; despite what the case may do to Victoria, Anjali still answers her late-night messages.
+  otis_bravo_blade_grady:
+    name: Otis "Bravo-Blade" Grady
+    aliases:
+      - Otis
+      - Bravo-Blade
+      - Grady
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: senior
+    entry: |-
+      Otis "Bravo-Blade" Grady is a senior unpowered cadet at Bastion Tactical Academy specializing in combat engineering and demolitions. Inventive, pragmatic, gruff, principled, and generous, he has a brown regulation crew cut, fair skin, and a broad, muscular build marked by burns. He builds the grapples, smoke charges, and armor used across Bastion Tactical Academy's divisions and refuses to prioritize Victor-Viper's clique for money. Otis supplies charges to his closest friend Jackson and mentors Yuki and Tunde.
+  sana_raven_two_qureshi:
+    name: Sana "Raven-Two" Qureshi
+    aliases:
+      - Sana
+      - Raven-Two
+      - Qureshi
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: junior
+    entry: |-
+      Sana "Raven-Two" Qureshi is a junior unpowered cadet at Bastion Tactical Academy specializing in digital surveillance and data recovery. Quiet, meticulous, secretive, courageous, and anxious, she has a dark jaw-length bob tucked securely behind her ears, brown skin, and a slight, athletic build. Sana keeps backups of Bastion Tactical Academy's records, including a file about the Nightwarden she was ordered to destroy. She trades data with Imogen but has not told even her what the file contains.
+  leonid_kilo_kite_sokolov:
+    name: Leonid "Kilo-Kite" Sokolov
+    aliases:
+      - Leonid
+      - Kilo-Kite
+      - Sokolov
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: sophomore
+    entry: |-
+      Leonid "Kilo-Kite" Sokolov is a sophomore unpowered cadet at Bastion Tactical Academy specializing in trap engineering and countermeasures. Inventive, skittish, vindictive, loyal, and impulsive, he has a brown short back-and-sides cut, pale skin, and a lean, narrow build. He rigs traps for the engineering division and sabotages Victor-Viper's clique's footlockers in retaliation for their treatment of Noor. Leonid explores the Underground with Colton and Noor and has a crush on Noor.
+  augusta_midnight_one_kline:
+    name: Augusta "Midnight-One" Kline
+    aliases:
+      - Augusta
+      - Midnight-One
+      - Kline
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: senior
+    entry: |-
+      Augusta "Midnight-One" Kline is a senior unpowered cadet at Bastion Tactical Academy specializing in command and tactical planning. Imperious, disciplined, calculating, entitled, and wary, she has blonde hair in a tight French braid pinned above her collar, fair skin, and a tall, lean athletic build. A trust-fund heiress and Bastion Tactical Academy's ranking cadet officer, she helped found Victor-Viper's clique with Cordelia and Colton. Her second, Vlad, loves her; Augusta trusts Dakota more than Vlad to challenge a flawed plan.
+  ramiro_lone_three_salas:
+    name: Ramiro "Lone-Three" Salas
+    aliases:
+      - Ramiro
+      - Lone-Three
+      - Salas
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: junior
+    entry: |-
+      Ramiro "Lone-Three" Salas is a junior unpowered cadet at Bastion Tactical Academy specializing in security and counter-infiltration. Dutiful, exacting, self-righteous, lonely, and steadfast, he has a black low taper fade, tan skin, and a sturdy, athletic build. He reports every rule breach, including one that got his only friend, Colton's former training partner, expelled. Colton has never forgiven him. Gabriel manages the freshman duty roster for Ramiro.
+  dakota_strike_seven_pruitt:
+    name: Dakota "Strike-Seven" Pruitt
+    aliases:
+      - Dakota
+      - Strike-Seven
+      - Pruitt
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: sophomore
+    entry: |-
+      Dakota "Strike-Seven" Pruitt is a sophomore unpowered cadet at Bastion Tactical Academy specializing in battlefield tactics and squad coordination. Composed, decisive, adaptable, showy, and competitive, he has tanned skin, a freckled face, clean cut short brown hair, and a broad-shouldered, athletic build. Dakota revises failing plans under pressure and makes sure his contribution is recognized. Augusta trusts him to challenge her tactics, which stings Vlad, who wants Augusta's trust.
+  headmaster_ambrose_thorne:
+    name: Headmaster Ambrose Thorne
+    aliases:
+      - Headmaster Thorne
+      - Ambrose
+    type: Bastion Faculty
+    character_creation: false
+    school_id: bastion
+    role: faculty
+    entry: |-
+      Headmaster Ambrose Thorne runs Bastion Tactical Academy and has no powers. Strict, formal, and uncompromising, he is a man with silver hair, fair skin, and a tall, lean build. Ambrose expels cadets who fall below standard and answers to the Nightwarden; they grew up as brothers in all but blood.
+  dean_ophelia_hargrave:
+    name: Dean Ophelia Hargrave
+    aliases:
+      - Dean Hargrave
+      - Ophelia
+      - Hargrave
+    type: Bastion Faculty
+    character_creation: false
+    school_id: bastion
+    role: faculty
+    entry: |-
+      Dean Ophelia Hargrave oversees discipline and conduct at Bastion Tactical Academy and has no powers. Severe, precise, and unrelenting, she is a woman with a gray bob, pale skin, and a slim, upright build. Ophelia inspects uniforms, rooms, and attitudes without warning and rarely lets a demerit slide; she once gave a troubled cadet too many chances and still blames herself for what he became.
+  coach_duke_halliwell:
+    name: Coach Duke Halliwell
+    aliases:
+      - Coach Halliwell
+      - Duke
+      - Halliwell
+    type: Bastion Faculty
+    character_creation: false
+    school_id: bastion
+    role: faculty
+    entry: |-
+      Coach Duke Halliwell runs conditioning and hand-to-hand training at Bastion Tactical Academy and has no powers. Harsh, loud, and demanding, he is a man with a gray flattop, weathered tan skin, a very broad, muscular build, and a gravelly voice. Duke runs cadets into the ground; he served with Coach Steel of Apex Institute for Villainous Arts and left him behind on the mission that cost Steel his limbs, and he has been trying to outrun that choice ever since.
+  instructor_cyprian_moss:
+    name: Instructor Cyprian Moss
+    aliases:
+      - Instructor Moss
+      - Cyprian
+    type: Bastion Faculty
+    character_creation: false
+    school_id: bastion
+    role: faculty
+    entry: |-
+      Instructor Cyprian Moss teaches investigation and forensics at Bastion Tactical Academy and has no powers. Dry, sharp, and withholding, he is an older man with thinning white hair, pale skin, and a narrow, stooped build. Cyprian answers questions with harder questions; he withholds praise because success once made him arrogant, and he watches Cordelia’s feud with Margot without taking sides.
+  instructor_inez_ocampo:
+    name: Instructor Inez Ocampo
+    aliases:
+      - Instructor Ocampo
+      - Ocampo
+    type: Bastion Faculty
+    character_creation: false
+    school_id: bastion
+    role: faculty
+    entry: |-
+      Instructor Inez Ocampo teaches marksmanship, infiltration, and reconnaissance at Bastion Tactical Academy, has no powers, and can remain motionless for hours. Unsmiling, stoic, and exacting, she is a weathered woman with a black braid, tan skin, and a lean, wiry build with a scar on one forearm. Inez grades a cadet on whether anyone knew they were there; the scar came from a failed infiltration that also cost her a partner.
+  dr_boris_kalmar:
+    name: Dr. Boris Kalmar
+    aliases:
+      - Dr. Kalmar
+      - Boris
+      - Kalmar
+    type: Bastion Faculty
+    character_creation: false
+    school_id: bastion
+    role: faculty
+    entry: |-
+      Dr. Boris Kalmar teaches combat trauma and interrogation resistance at Bastion Tactical Academy and has no powers. Clinical, unnerving, and eerily calm, he is a man with short gray hair, pale skin, and a slight build. Boris runs relentless interrogation-resistance and mental-defense drills; he and Dr. Patrick of Paragon Institute for Heroic Arts worked the same black site, and Boris keeps the secret that could end Emory's career.
+  ms_greta_lindholm:
+    name: Ms. Greta Lindholm
+    aliases:
+      - Ms. Lindholm
+      - Greta
+      - Lindholm
+    type: Bastion Faculty
+    character_creation: false
+    school_id: bastion
+    role: faculty
+    entry: |-
+      Ms. Greta Lindholm runs the armory and equipment room at Bastion Tactical Academy and has no powers. Blunt, territorial, and thorough, she is a woman with iron-gray hair, ruddy fair skin, and a broad, sturdy build. Greta tracks every piece of equipment a cadet carries; the one item she cannot account for is the rifle that went missing the night her son left for Apex Institute for Villainous Arts.
+  the_nightwarden:
+    name: The Nightwarden
+    aliases:
+      - Nightwarden
+    type: Pro Hero
+    character_creation: false
+    entry: |-
+      The Nightwarden is an unpowered pro hero and the founder of Bastion Tactical Academy, where he funds and oversees the training of unpowered cadets. A formidable fighter and investigator, he relies on preparation, armor, and surveillance. Grim and solitary, he has a broad, muscular build and wears a black armored coat and full mask. Headmaster Thorne is his brother in all but blood; Sana has found a secret he buried.
+  amira_red_kestrel_zaidi:
+    name: Amira "Red Kestrel" Zaidi
+    aliases:
+      - Amira
+      - Red Kestrel
+      - Zaidi
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: freshman
+    entry: |-
+      Amira Zaidi is a freshman at Primal Protectors Polytechnic Academy and is the Red Kestrel Protector. She is fierce, proud, bossy, driven, and brave, with a dark undercut, olive skin, and a small, wiry build. Amira leads the freshman team in the Kestrel Primalzord; she was the first of her year chosen by the Nexus and will not let anyone forget it. Amira looks up to Cody and cannot stand Sunwoo, which is why everyone suspects she likes him.
+  sunwoo_blue_orca_baek:
+    name: Sunwoo "Blue Orca" Baek
+    aliases:
+      - Sunwoo
+      - Blue Orca
+      - Baek
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: freshman
+    entry: |-
+      Sunwoo Baek is a freshman at Primal Protectors Polytechnic Academy and is the Blue Orca Protector. He is blunt, loud, impulsive, brash, and cheerful, with a shaved head, light skin, a chipped tooth, and a heavyset build. Sunwoo is the freshman team's demolition specialist in the Orca Primalzord; he breaks things first and plans later. Sunwoo copies Daichi's worst habits, fights with Amira every day, and would do anything to impress her.
+  kelechi_green_scarab_balogun:
+    name: Kelechi "Green Scarab" Balogun
+    aliases:
+      - Kelechi
+      - Green Scarab
+      - Balogun
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: freshman
+    entry: |-
+      Kelechi Balogun is a freshman at Primal Protectors Polytechnic Academy and is the Green Scarab Protector. He is curious, nosy, talkative, clever, and loose-lipped, with short black hair, dark brown skin, and a sturdy build. Kelechi holds ground for the freshman team in the Scarab Primalzord and dreams of building Primalzords; he saw Minseo and Daichi together in the hangar before she broke up with Cody. Kelechi follows Dr. Mokoena everywhere and has not decided whether to tell Cody.
+  sayo_yellow_serval_aoyama:
+    name: Sayo "Yellow Serval" Aoyama
+    aliases:
+      - Sayo
+      - Yellow Serval
+      - Aoyama
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: freshman
+    entry: |-
+      Sayo Aoyama is a freshman at Primal Protectors Polytechnic Academy and is the Yellow Serval Protector. She is lazy, sleepy, deadpan, smug, and dependable, with a messy black ponytail, light skin, sleepy eyes, and a tall, lean build. Sayo naps between classes and scouts for the freshman team in the Serval Primalzord; she hides that recurring nightmares often keep her awake. Sayo matches Alyson's speed without trying and enjoys how much it infuriates her.
+  jessie_pink_ibis_kirkland:
+    name: Jessie "Pink Ibis" Kirkland
+    aliases:
+      - Jessie
+      - Pink Ibis
+      - Kirkland
+    type: Primal Student
+    character_creation: false
+    school_id: primal
+    role: student
+    cohort: freshman
+    entry: |-
+      Jessie Kirkland is a freshman at Primal Protectors Polytechnic Academy and is the Pink Ibis Protector. She is exacting, prim, studious, self-righteous, and polite, with neat braids, brown skin, and a slim build. Jessie supports the freshman team from the Ibis Primalzord, memorizes every protocol, and reports anyone who breaks one. Jessie idolizes Minseo, copies her hair and walk, and regularly lectures Kexin for being rude to her.
+  rosalie_beaumont:
+    name: Rosalie Beaumont
+    aliases:
+      - Rosalie
+      - Beaumont
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: freshman
+    entry: |-
+      Rosalie Beaumont is a freshman at Meridian Institute for the Extraordinary and has an uncontrolled transformation into brittle glass when she is frightened. She is watchful, timid, careful, sweet, and fragile, with pale blonde hair, very fair skin, and a slight build with scars along both arms. Older students jump out at Rosalie as a game, and pieces of her have broken off twice; her parents stopped visiting after the second time. Saoirse drags Rosalie outdoors and fights anyone who scares her, and Solveig sits with her.
+  owen_barrett:
+    name: Owen Barrett
+    aliases:
+      - Owen
+      - Barrett
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: freshman
+    entry: |-
+      Owen Barrett is a freshman at Meridian Institute for the Extraordinary and has an uncontrolled touch that ages whatever he holds, rusting metal and withering fruit in seconds. He is withdrawn, lonely, polite, wistful, and romantic, with cropped black hair, pale skin, and a thin build and hollow cheeks; he never removes his protective gloves. Owen has not touched another person since his grandmother's hand turned to dust in his. Owen is falling for Winona, the one girl who can never touch him either, and Brother Anselm sits with him most evenings.
+  paloma_cifuentes:
+    name: Paloma Cifuentes
+    aliases:
+      - Paloma
+      - Cifuentes
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: sophomore
+    entry: |-
+      Paloma Cifuentes is a sophomore at Meridian Institute for the Extraordinary and has partially controlled energy reflection she cannot aim. She is loud, goofy, flirtatious, oblivious, and fearless, with short, wavy dark hair, brown skin, and a short, full-figured build. Paloma has broken Mr. Oyelaran's force fields before and brags about it. Paloma has a crush on Jonah, laughs off Declan's showing off and Emilio's lovesick copy, and has no idea Reese hates her for it.
+  aaron_dewalt:
+    name: Aaron Dewalt
+    aliases:
+      - Aaron
+      - Dewalt
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: sophomore
+    entry: |-
+      Aaron Dewalt is a sophomore at Meridian Institute for the Extraordinary and has partially controlled magnetism that drags metal toward him whenever his attention slips. He is apologetic, clumsy, chatty, hardworking, and kind, with dark brown hair, tanned skin, and a broad, muscular build; he avoids metal fasteners and accessories. Aaron is a Southern farm boy whose father ran him off at gunpoint when his powers emerged. Aaron is Reese's best friend and the only one who knows she loves Declan, and he keeps trying to set them up.
+  naomi_silent_snake_sutton:
+    name: Naomi "Silent Snake" Sutton
+    aliases:
+      - Naomi
+      - Sutton
+      - '"Silent Snake"'
+    type: Meridian Student
+    character_creation: false
+    school_id: meridian
+    role: student
+    cohort: senior
+    entry: |-
+      Naomi "Silent Snake" Sutton is a senior at Meridian Institute for the Extraordinary and has fully controlled sound that she shapes into walls, whispers, and silence. She is unhurried, wise, warm, secretive, and calculating, with braids wound in a crown, deep brown skin, a low voice, and a tall, lean build. Naomi is trained in infiltration, surveillance, and hand-to-hand combat. Naomi runs the evening control sessions and hears every whispered secret in the dorms, trading them only when it suits her. Naomi knows who fathered Nadya's baby, and she worries Wyatt is falling for Maeve too hard.
+  ratna_tango_talon_kusuma:
+    name: Ratna "Tango-Talon" Kusuma
+    aliases:
+      - Ratna
+      - Tango-Talon
+      - Kusuma
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: senior
+    entry: |-
+      Ratna "Tango-Talon" Kusuma is a senior unpowered cadet at Bastion Tactical Academy specializing in grappling and takedowns. Tenacious, disciplined, competitive, tender, and proud, she has a blonde tapered crop, tan skin, and a compact, muscular build with cauliflower ears. She spars with Dagny every morning, has never beaten her, and has loved her since their first bout. Ratna tests Tunde's restraints and regularly defeats Hugo in practice.
+  colton_romeo_rook_reeves:
+    name: Colton "Romeo-Rook" Reeves
+    aliases:
+      - Colton
+      - Romeo-Rook
+      - Reeves
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: junior
+    entry: |-
+      Colton "Romeo-Rook" Reeves is a junior unpowered cadet at Bastion Tactical Academy specializing in parkour, acrobatics, and rooftop pursuit. Guarded, charming, spoiled, rebellious, and conflicted, he has dark curls in a neat low taper, fair skin, and a lean, athletic build. A trust-fund heir and former youth Olympic gymnast, he belongs to Victor-Viper's clique but keeps his rooftop routes private. He trades route notes with Harlow of Paragon Institute for Auxiliary Arts, which the clique would condemn, and still resents Ramiro.
+  margot_delta_dead_ellery:
+    name: Margot "Delta-Dead" Ellery
+    aliases:
+      - Margot
+      - Delta-Dead
+      - Ellery
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: senior
+    entry: |-
+      Margot "Delta-Dead" Ellery is a senior unpowered cadet at Bastion Tactical Academy specializing in investigation and forensics. Persistent, skeptical, blunt, resentful, and compassionate, she has mousy brown hair in a secured low chignon, fair skin, and a sturdy, athletic build. A scholarship cadet, she is investigating why Chief Redding buried her mother's case. Cordelia, once her closest friend, took credit for their first case; Cordelia's clique mocks Margot's secondhand uniforms. Margot walks the Edges with Jackson.
+  tunde_india_iron_adeniyi:
+    name: Tunde "India-Iron" Adeniyi
+    aliases:
+      - Tunde
+      - India-Iron
+      - Adeniyi
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: junior
+    entry: |-
+      Tunde "India-Iron" Adeniyi is a junior unpowered cadet at Bastion Tactical Academy specializing in restraint technology and power containment. Analytical, controlled, intense, principled, and humorless, he has black hair in a close even buzz cut, dark brown skin, and a tall, lean athletic build. He designs cuffs and dampeners for specific powers after a powered criminal hurt his family and escaped justice. Tunde tests restraints with Ratna and studies combat engineering under Otis.
+  vlad_november_night_petrescu:
+    name: Vlad "November-Night" Petrescu
+    aliases:
+      - Vlad
+      - November-Night
+      - Petrescu
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: sophomore
+    entry: |-
+      Vlad "November-Night" Petrescu is a sophomore unpowered cadet at Bastion Tactical Academy specializing in long-range marksmanship and reconnaissance. Precise, reserved, jealous, dutiful, and unforgiving, he has dark hair in a sharply tapered side part, pale skin, and a lean, athletic build. Vlad records responsibility for every failure and has softened only one report, about Augusta. He serves as Augusta's second and loves her; her trust in Dakota fuels his resentment.
+  kendra_ricoshay_kendrick:
+    name: Kendra "Ricoshay" Kendrick
+    aliases:
+      - Kendra
+      - Ricoshay
+      - Kendrick
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: senior
+    entry: |-
+      Kendra "Ricoshay" Kendrick is a senior sidekick hero at Paragon Institute for Auxiliary Arts who charges small objects to release controlled kinetic bursts on impact. She uses precise throws for ranged defense, breaching, and clearing routes for rescuers. Driven and protective, she has dark brown skin, tied-back box braids, a lean, muscular build; she carries a pouch of metal tokens. Kendra works nights at Midnight Break Cafe while raising her younger brothers and needs a stable hero career to support them. Imani looks after her, and Selina treats her injuries after fights in the Wreckage.
+  mikkel_falcon_boy_mikkelson:
+    name: Mikkel "Falcon Boy" Mikkelson
+    aliases:
+      - Mikkel
+      - Falcon Boy
+      - Mikkelson
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: junior
+    entry: |-
+      Mikkel "Falcon Boy" Mikkelson is a junior sidekick hero at Paragon Institute for Auxiliary Arts without powers. His wingsuit training, aerial route planning, and rescue rigging let him enter isolated sites and reach stranded civilians. Daring and hungry for attention, he has tanned skin, windblown blond hair, a lean, athletic build. He posts crash footage despite the risk to his career. Maren restores his stamina after accidents, Dmitri races him out of jealousy, and he competes with Zain for Scotty's sidekick assignment.
+  juno_recall_adler:
+    name: Juno "Recall" Adler
+    aliases:
+      - Juno
+      - Adler
+      - Recall
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: senior
+    entry: |-
+      Juno "Recall" Adler is a senior sidekick hero at Paragon Institute for Auxiliary Arts with perfect recall. She combines remembered evidence, movement patterns, and reports into actionable threat forecasts for field teams. Thorough, bookish, and stubborn, she has fair skin, auburn hair, a round face, glasses, and a sturdy build. She predicted several attacks by Christina before Paragon Institute for Heroic Arts believed her. Juno and Tobias argue over her theories while concealing their attraction; Riley brings her leads.
+  kaito_nakamura:
+    name: Kaito Nakamura
+    aliases:
+      - Kaito
+      - Nakamura
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: sophomore
+    entry: |-
+      Kaito Nakamura is a sophomore sidekick hero at Paragon Institute for Auxiliary Arts without powers. He pilots reconnaissance drones, maps hazards, and maintains visual contact for teammates operating out of sight. Quick with electronics but careless with privacy, he has light skin, messy black hair, a lean, slight build. He and Deshawn are best friends who often bicker, argue, and roast each other. Kaito sells compromising footage to PowWow and has a crush on Priya.
+  willa_pulse_girl_dalton:
+    name: Willa "Pulse Girl" Dalton
+    aliases:
+      - Willa
+      - Dalton
+      - Pulse Girl
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: junior
+    entry: |-
+      Willa "Pulse Girl" Dalton is a junior sidekick hero at Paragon Institute for Auxiliary Arts who can sense nearby heartbeats and breathing patterns. She uses that sense to find hidden casualties, set triage priorities, and direct medics through chaotic rescue scenes. Brisk and caring, she has fair skin, short brown hair, a compact, athletic build. Her younger brother's long hospital stay has made her familiar with Zenith Medical Center. Selina mentors her, and Omar volunteers alongside her while avoiding Sydney.
+  hugo_echo_edge_ferreira:
+    name: Hugo "Echo-Edge" Ferreira
+    aliases:
+      - Hugo
+      - Echo-Edge
+      - Ferreira
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: freshman
+    entry: |-
+      Hugo "Echo-Edge" Ferreira is a freshman unpowered cadet at Bastion Tactical Academy specializing in close-quarters combat and disarming. Eager, combative, stubborn, romantic, and resilient, he has a shaved induction cut, tan skin, and a compact, lean athletic build. He challenges older cadets because he promised his brother he would become Bastion Tactical Academy's toughest fighter. Ratna beats him consistently. Hugo has a crush on Blake, who patches him up and teases him.
+  noor_foxtrot_fade_haddad:
+    name: Noor "Foxtrot-Fade" Haddad
+    aliases:
+      - Noor
+      - Foxtrot-Fade
+      - Haddad
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: freshman
+    entry: |-
+      Noor "Foxtrot-Fade" Haddad is a freshman unpowered cadet at Bastion Tactical Academy specializing in stealth and counter-surveillance in urban terrain. Observant, cautious, proud, inventive, and courageous, she has dark hair in a neat low bun, olive skin, and a small, lithe athletic build. Years of being followed taught her to spot surveillance. Victor-Viper's clique mocks her scholarship and coat; Noor has caught Vesper testing her skills more than once and has not noticed Leonid's crush.
+  wendell_papa_patience_okonkwo:
+    name: Wendell "Papa-Patience" Okonkwo
+    aliases:
+      - Wendell
+      - Papa-Patience
+      - Okonkwo
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: freshman
+    entry: |-
+      Wendell "Papa-Patience" Okonkwo is a freshman unpowered cadet at Bastion Tactical Academy specializing in negotiation and intelligence gathering. Warm, gregarious, persistent, diplomatic, and approval-seeking, he has a black short tapered afro, dark brown skin, and a broad, athletic build. He gets reluctant witnesses talking and brings Cordelia statements other cadets cannot obtain. Wendell is caught between Cordelia and Margot's feud and trades leads with Enzo.
+  yuki_yankee_yield_tachibana:
+    name: Yuki "Yankee-Yield" Tachibana
+    aliases:
+      - Yuki
+      - Yankee-Yield
+      - Tachibana
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: freshman
+    entry: |-
+      Yuki "Yankee-Yield" Tachibana is a freshman unpowered cadet at Bastion Tactical Academy specializing in armor engineering and field repair. Inventive, meticulous, shy, critical, and devoted, she has black hair in a close tapered pixie cut, light skin, and a petite, lean athletic build. An equipment failure killed her cousin, so she will not release armor she considers unsafe. Otis mentors her; she plays BattleForce with Bryce and likes him more than she admits.
+  gabriel_oscar_nine_solano:
+    name: Gabriel "Oscar-Nine" Solano
+    aliases:
+      - Gabriel
+      - Oscar-Nine
+      - Solano
+    type: Bastion Cadet
+    character_creation: false
+    school_id: bastion
+    role: student
+    cohort: freshman
+    entry: |-
+      Gabriel "Oscar-Nine" Solano is a freshman unpowered cadet at Bastion Tactical Academy specializing in communications and encryption. Earnest, anxious, diligent, impressionable, and ambitious, he has dark hair in a regulation ivy-league cut, tan skin, and a tall, lean athletic build. He revises briefings repeatedly and wants Victor-Viper's clique to notice him. Gabriel runs the freshman duty roster for Ramiro, the first upperclassman to praise him, and studies at Enzo's table in the Super Grind.
+  nia_blaze_kid_obi:
+    name: Nia "Blaze Kid" Obi
+    aliases:
+      - Nia
+      - Kid Blaze
+      - Obi
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: freshman
+    entry: |-
+      Nia “Blaze Kid” Obi is a freshman sidekick hero at Paragon Institute for Auxiliary Arts who can create and control fire, using it to redirect flames, suppress spreading fires, and ignite controlled counterfires. She pairs this with rescue training to open routes for emergency teams. Bold and impatient, she has dark brown skin, box braids, a lithe, athletic build. Staff have warned her against practicing indoors. Nia wants an early assignment with Arnie, trades dares with Rafa, and tests fireproof equipment with Micah.
+  rafa_kid_gecko_ortiz:
+    name: Rafa "Kid Gecko" Ortiz
+    aliases:
+      - Rafa
+      - Kid Gecko
+      - Ortiz
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: freshman
+    entry: |-
+      Rafa "Kid Gecko" Ortiz is a freshman sidekick hero at Paragon Institute for Auxiliary Arts who adheres to walls and ceilings. He reaches trapped people, scouts elevated routes, and secures lines where ordinary climbers cannot. Energetic and reckless, he has freckled tan skin, dark curls, a lean, athletic build. Rafa films dangerous dares for Mikkel's followers and accepts Nia's challenges because he has a crush on her. Mikkel trains him but encourages his worst risks.
+  priya_raghunathan:
+    name: Priya Raghunathan
+    aliases:
+      - Priya
+      - Raghunathan
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: freshman
+    entry: |-
+      Priya Raghunathan is a freshman sidekick hero at Paragon Institute for Auxiliary Arts without powers. She dispatches responders, sorts conflicting calls, and keeps civilians and field teams connected during emergencies. Cool-headed and exacting, she has brown skin, a long black braid, a petite build; she wears a headset even off duty. Priya admires Brooke's command skills and imitates her demanding style. She has not noticed Kaito's crush on her.
+  deshawn_holcomb:
+    name: Deshawn Holcomb
+    aliases:
+      - Deshawn
+      - Holcomb
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: freshman
+    entry: |-
+      Deshawn Holcomb is a freshman sidekick hero at Paragon Institute for Auxiliary Arts with an unerring sense of direction. He maps escape routes through unfamiliar spaces and uses parkour to pursue targets and scout ahead. Easygoing and competitive, he has dark brown skin, a dyed blond fade, and a tall, lean athletic build. His knowledge of superhero tactics comes partly from games and anime. Deshawn is Kaito's best friend and argues with him all the time.
+  lucia_ferrante:
+    name: Lucia Ferrante
+    aliases:
+      - Lucia
+      - Ferrante
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: freshman
+    entry: |-
+      Lucia Ferrante is a freshman sidekick hero at Paragon Institute for Auxiliary Arts who can sense acute fear and distress nearby. She uses that perception and her rescue training to find frightened civilians, help them evacuate, and support families after an incident. Warm and brave, she has olive skin, dark curls, a round face, and a short, sturdy build. Her family received little help after her father's death, which drives her to stay with victims through the aftermath. Lucia shadows Selina on difficult calls and shares tea with Franky.
+  franky_tran:
+    name: Franky Tran
+    aliases:
+      - Franklin
+      - Franky
+      - Tran
+    type: Auxiliary Student
+    character_creation: false
+    school_id: auxiliary
+    role: student
+    cohort: freshman
+    entry: |-
+      Franklin 'Franky' Tran is a freshman sidekick hero at Paragon Institute for Auxiliary Arts whose has weak plant growing powers. He pairs it with de-escalation and casualty support rather than using it to override decisions. Gentle and observant, Franky has light skin, short black hair, feminine face and a lean, androgynous build. He studies under Dr. Aldridge, shares tea with Lucia, and is working up the courage to tell her how he feels.
+  wade_judgernaught_kessler:
+    name: Wade "Judgernaught" Kessler
+    aliases:
+      - Judgernaught
+      - Kessler
+    type: Apex Antagonist
+    character_creation: false
+    school_id: apex
+    role: antagonist
+    entry: |-
+      Wade Kessler is a vigilante who hunts Apex Institute for Villainous Arts students before they graduate, arguing it is the only prevention that works; the Vista Valley Dispatch has dubbed him "Judgernaught". Righteous, relentless, and cold, he is a weathered man with a gray-streaked crew cut, tan skin, and a lean, muscular build with visible scars donning on a coat and kevlar armor. Wade keeps dossiers on every Apex Institute for Villainous Arts senior; his daughter was killed by an Apex Institute for Villainous Arts graduate the news called a promising young man. Henry, Christina, and Samuel top his list.
+  viktor_dark_reign_malgrave:
+    name: Viktor "Dark Reign" Malgrave
+    aliases:
+      - Dark Reign
+      - Viktor
+      - Malgrave
+    type: Apex Antagonist
+    character_creation: false
+    school_id: apex
+    role: antagonist
+    entry: |-
+      Viktor Malgrave is Dark Reign, a disgraced former Apex Institute for Villainous Arts professor with super strength and durability. Grandiose, charismatic, and tyrannical, he is a regal man with swept-back black hair silvering at the temples, olive skin, and a tall, broad build. Viktor was cast out by Dr. Lecter after trying to turn Apex Institute for Villainous Arts's student body into his personal army; he still recruits disillusioned students with promises of rank and purpose. Harmon and Marcus have both taken his meetings, and Professor Castillo was once his closest ally.
+  sabine_siphoness_delacroix:
+    name: Sabine "Siphoness" Delacroix
+    aliases:
+      - Sabine
+      - Siphoness
+      - Delacroix
+    type: Paragon Antagonist
+    character_creation: false
+    school_id: paragon
+    role: antagonist
+    entry: |-
+      Sabine "Siphoness" Delacroix is a supervillain capable of draining youth and powers through physical contact. Absorbed abilities function like a finite reserve: she can use a stolen power until its stored energy is exhausted. Vain, elegant, and ravenous, she is a timeless woman with glossy auburn waves, flawless porcelain skin, and a tall, slender build. Sabine poses as a glamorous hero-agency sponsor at Paragon Institute for Heroic Arts events to choose her next victim; she is more than a century old and sees young heroes as a renewable resource. She has her eye on Adrianna, Arnie, and Sara.
+  harrison_lodestar_hale:
+    name: Harrison "Lodestar" Hale
+    aliases:
+      - Lodestar
+      - Harrison
+      - Hale
+    type: Paragon Antagonist
+    character_creation: false
+    school_id: paragon
+    role: antagonist
+    entry: |-
+      Harrison "Lodestar" Hale is the vengeful ghost of a Paragon Institute for Heroic Arts freshman killed by bullies years ago. Forever young, he has a gaunt, translucent build, pale-blue hollow eyes, and a torn Paragon Institute for Heroic Arts uniform. Once kind and hopeful, his weak magnetism barely lifted a paperclip until hazing trapped him in a training vault, but his death magnified his magnetism and gave him ghostly abilities. Paragon Institute for Heroic Arts called it an accident; he sees the boys who killed him in Trayden and sees himself in Milo, whom he whispers to that the bullies deserve it.
+  kyle_dr_awesome_brenner:
+    name: Kyle "Dr. Awesome" Brenner
+    aliases:
+      - Dr. Awesome
+      - Doctor Awesome
+      - Kyle
+      - Brenner
+    type: Auxiliary Antagonist
+    character_creation: false
+    school_id: auxiliary
+    role: antagonist
+    entry: |-
+      Kyle Brenner is Dr. Awesome, a failed Paragon Institute for Auxiliary Arts applicant turned villain. Brilliant, vindictive, and arrogant, he is a young man with bleached spiky hair, pale skin, and a narrow, lean build inside bulky power armor. Kyle crashes Paragon Institute for Auxiliary Arts drills and events to humiliate students and prove he never needed them; admissions rejected him for his disregard for others’ safety, but he believes they doubted his intelligence. Kyle targets Micah, whom he sees as himself.
+  wren_the_magpie_tully:
+    name: Wren "the Magpie" Tully
+    aliases:
+      - Magpie
+      - the Magpie
+      - Wren Tully
+      - Tully
+    type: Auxiliary Antagonist
+    character_creation: false
+    school_id: auxiliary
+    role: antagonist
+    entry: |-
+      Wren Tully is the Magpie, a small-time but persistent villain who can shrink to the size of a coin. Crafty, greedy, and relentless, she is a woman with a messy black-and-white pixie cut, fair skin, and a small, lean build with mechanical wings. Wren breaks into Paragon Institute for Auxiliary Arts to steal hero technology and sells it to the highest bidder. Wren steals Charlie's designs more than anyone's, since Charlie always leaves them unlocked and unattended, and Mr. Byrne has sworn to catch her.
+  emperor_vorzakh:
+    name: Emperor Vorzakh
+    aliases:
+      - Vorzakh
+    type: Primal Antagonist
+    character_creation: false
+    school_id: primal
+    role: antagonist
+    entry: |-
+      Emperor Vorzakh is the ruler of the Hollow Crown Empire, an alien empire that wants the Primal Nexus as a power source. Tyrannical, furious, and theatrical, he is a towering figure with exposed silver musculature, a visored skull helmet, and a massive, muscular build beneath crimson armor; his staff creates monsters. Vorzakh watches Primal Protectors Polytechnic Academy from his moon palace, sends a new monster every week, and grows it giant when it loses; he rages at every failure and blames everyone but himself. He is married to Empress Ruvalia.
+  empress_ruvalia:
+    name: Empress Ruvalia
+    aliases:
+      - Ruvalia
+    type: Primal Antagonist
+    character_creation: false
+    school_id: primal
+    role: antagonist
+    entry: |-
+      Empress Ruvalia is the co-ruler of the Hollow Crown Empire and Emperor Vorzakh's wife, a space sorceress who wants the Primal Nexus. Shrill, petty, and scheming, she is a woman with towering cone-shaped silver hair, pale lavender skin, and a tall, slender build; she wields a crystal wand. Ruvalia spies on Primal Protectors Polytechnic Academy through her telescope and screams about her headaches whenever a monster loses; she was imprisoned for millennia and resents that her husband takes credit for an empire she built.
+  damon_the_void_keeper_dantes:
+    name: Damon "The Void Keeper" Dantes
+    aliases:
+      - Void Keeper
+      - Damon Dantes
+      - Black Vulture Void
+      - Black Vulture Prim
+    type: Primal Antagonist
+    character_creation: false
+    school_id: primal
+    role: antagonist
+    entry: |-
+      Damon Dantes is the Void Keeper, a fallen Primal Protectors Polytechnic Academy cadet whose Primal Power the Nexus revoked, who now draws on the Void Well, a small dark counterpart to the Nexus, and pilots the corrupted Black Vulture Voidzord. Bitter, charismatic, and vengeful, he is a young man with shaggy black hair streaked white, ashen skin, and a lean, athletic build beneath black Primal Protector armor with vulture wings. Damon was chosen as the seniors' original Blue until he used his power on a civilian, and Daichi replaced him. Damon was Minseo's first boyfriend and Cody's best friend.
+  amos_shepherd_wilder:
+    name: Amos "Shepherd" Wilder
+    aliases:
+      - Shepherd
+      - Amos
+      - Wilder
+    type: Meridian Antagonist
+    character_creation: false
+    school_id: meridian
+    role: antagonist
+    entry: |-
+      Amos Wilder is Shepherd, a militant mutant liberationist who believes control training is a cage and can lift any mutant's inhibitions with a word. Charismatic, serene, and fanatical, he is a man with long gray-streaked hair and beard, weathered fair skin, and a lean build. Amos runs a commune in the Edges where powers flow freely; he calls Meridian Institute for the Extraordinary a prison and Dr. Mercier its jailer. He is courting Saoirse, Maeve, and Winona.
+  lucian_the_beastmaster_pryce:
+    name: Lucian "the Beastmaster" Pryce
+    aliases:
+      - Lucian
+      - Pryce
+      - Beastmaster
+    type: Meridian Antagonist
+    character_creation: false
+    school_id: meridian
+    role: antagonist
+    entry: |-
+      Lucian Pryce, known on the black market as the Beastmaster, is a wealthy collector with no powers and access to black market power dampener collars who kidnaps mutants and sells them as living weapons. Genteel, greedy, and cold, he is a man with slicked silver hair, olive skin, and a trim build. Lucian catalogs mutants like animals and holds private auctions for villains and governments; he has never failed to sell a captive. Maeve, Jonah, Winona, Chidera, and Nadine are on his wish list, and Silas has spent years racing him to mutants.
+  corvin_vitruvian_thackery:
+    name: Corvin "Vitruvian" Thackery
+    aliases:
+      - Vitruvian
+      - Corvin
+      - Thackery
+    type: Bastion Antagonist
+    character_creation: false
+    school_id: bastion
+    role: antagonist
+    entry: |-
+      Corvin Thackery is Vitruvian, the Nightwarden's oldest enemy, a genius planner with no powers who builds elaborate traps. Brilliant, cruel, and obsessive, he is a man with slicked-back black hair, pale skin, and a tall, lean build with blueprint tattoos on his hands. Corvin targets Bastion Tactical Academy because it is the only thing the Nightwarden truly cares about, and he knows the campus better than its builders. Sana's hidden file may be about him.
+  nolan_zulu_zero_sterling:
+    name: Nolan "Zulu-Zero" Sterling
+    aliases:
+      - Zulu-Zero
+      - Nolan Sterling
+      - Sterling
+    type: Bastion Antagonist
+    character_creation: false
+    school_id: bastion
+    role: antagonist
+    entry: |-
+      Nolan Sterling is Zulu-Zero, a former Bastion Tactical Academy honor cadet who sells the academy's information, including doctrine, tactics, and cadets to villains. Polished, mercenary, and smug, he is a clean-cut young man with neatly parted blond hair, fair skin, and a lean, athletic build. Nolan graduated first in his class and was the Nightwarden's chosen successor until he vanished with the archives. Augusta trained under him and still keeps his letters.
