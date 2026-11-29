@@ -127,7 +127,7 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         bank = request.url.path.split("/")[4]
         if request.url.path.endswith("/recall"):
             self.recalls.append((bank, payload))
-            if self.timeout:
+            if self.timeout is True or self.timeout == bank:
                 raise httpx.ReadTimeout("Simulated recall timeout.", request=request)
             if self.recall_barrier:
                 if len(self.recalls) == 2:
@@ -252,7 +252,7 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         )
         self.ranks[world_bank].append({
             "document_id": self.indexed_id(world_bank, "unrelated desert"),
-            "scores": {"keyword": 0.4, "semantic": 0.6},
+            "scores": {"keyword": 0.2, "semantic": 0.57},
         })
         self.recall_barrier = asyncio.Event()
         result = await self.chat([action("I look for the alley.")], character={
@@ -412,7 +412,7 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual("Medium card detail." in system, cap == 32_000)
                 self.assertCountEqual(
                     [(bank_id, payload["max_tokens"]) for bank_id, payload in self.recalls[-2:]],
-                    [(bank, 12_000), (adventure_bank, 12_000)],
+                    [(bank, cap), (adventure_bank, cap)],
                 )
                 self.assertEqual(self.indexed[bank], full_world)
                 self.assert_allowlist(bank, *full_world)
@@ -446,10 +446,12 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         for number in range(1, 5):
             history.extend(exchange(f"I check step {number}.", f"Step {number} remains quiet."))
         self.reply = "The Warden stands beside me."
+        self.capture_replies.add(self.reply)
         current_action = action("I tell The Warden these details: " + "x " * 13_000)
         result = await self.chat([*history, current_action], settings={"context_tokens": 4_000})
         call, = result["context"]["writing_calls"]
         self.assertGreater(call["estimated_input_tokens"], 12_000)
+        self.assertEqual(call["estimated_retrieval_tokens"], 0)
         self.assertEqual(result["context"]["retrieval_limit"], 4_000)
         self.assertEqual(call["messages"][-4], {**current_action, "content": current_action["content"].rstrip()})
         self.assertEqual(result["inner_self"]["scene_memories"], [
@@ -460,8 +462,48 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
             [call["kind"] for call in result["context"]["usage"]["calls"]],
             ["narrator", "discovery", "presence", "thoughts", "scene_memory"],
         )
+        state = await self.world.inner_self.load(self.story_id, [*history, current_action, result["message"]])
+        self.assertEqual(state.scene_memories[0].summary, self.summary)
+        self.assertEqual(state.scoped_brains["warden"].thoughts, {"vow": self.thought})
+        self.assertEqual([event.content for event in state.turn_observations.events], [self.reply])
 
-    async def test_recall_timeouts_keep_bounded_recent_context_and_log_both_operations(self):
+    async def test_ready_recall_decides_optional_lore_and_history(self):
+        visible = "The Warden stands by the closed window."
+        history = exchange("I enter the room.", visible)
+        await self.seed_observation(history, 1, visible, thought=self.thought)
+        await self.resume(history)
+        world_bank = self.bank()
+        adventure_bank = self.bank(story_id=self.story_id)
+        self.rank(world_bank, self.indexed_id(world_bank, "Medium card detail."))
+        self.rank(adventure_bank, self.indexed_id(adventure_bank, self.thought))
+        messages = [*history, action("I ask The Warden who is at Dawn City Gate.")]
+
+        result = await self.chat(messages, settings={"context_tokens": 4_000})
+        call, = result["context"]["writing_calls"]
+        self.assertEqual(call["retrieval"], "ready")
+        preamble = call["messages"][0]["content"]
+        self.assertIn("Medium card detail.", preamble)
+        self.assertIn(self.thought, preamble)
+        self.assertNotIn("green lantern", preamble)
+        self.assertNotIn("Privately protects", preamble)
+        self.assertNotIn(visible, preamble)
+        self.assertIn(visible, self.recall_payload(adventure_bank)["query"])
+
+        self.timeout = world_bank
+        result = await self.chat(messages, settings={"context_tokens": 4_000})
+        call, = result["context"]["writing_calls"]
+        self.assertEqual(call["recall_status"], "partial")
+        preamble = call["messages"][0]["content"]
+        self.assertIn(self.thought, preamble)
+        self.assertNotIn("green lantern", preamble)
+        self.assertNotIn("Medium card detail.", preamble)
+        self.assertNotIn(visible, preamble)
+
+    def test_recall_can_search_every_eligible_document(self):
+        sources = {str(i): Source(str(i), "lore", "A setting detail.") for i in range(600)}
+        self.assertCountEqual(server.recall_tags(sources), [f"scope-doc-{key}" for key in sources])
+
+    async def test_recall_timeouts_send_no_optional_context_and_still_write_memories(self):
         history = exchange("I hear an old rumor.", "This unrelated old rumor is far away.")
         for number in range(2, 6):
             history.extend(exchange(f"I check step {number}.", f"Step {number} remains quiet."))
@@ -469,18 +511,19 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         history[-3]["content"] += " Archived fallback. " + "x " * 2_100
         # The transcript edit invalidates the latest two old capture keys.
         await self.seed_observation(history, 5, history[-1]["content"])
+        self.reply = "The Warden folds the dispatch."
+        self.capture_replies.add(self.reply)
         self.timeout = True
-        result = await self.chat([
+        messages = [
             *history, action("I look at Dawn City Gate and Dawn City Vault. I ask The Warden to follow."),
-        ], settings={"context_tokens": 4_000})
+        ]
+        result = await self.chat(messages, settings={"context_tokens": 4_000})
         context = result["context"]
-        self.assertEqual(context["writing_calls"][0]["retrieval"], "fallback")
-        contents = str(self.narrations[-1]["messages"])
-        self.assertIn("green lantern", contents)
-        self.assertIn("Medium card detail.", contents)
-        self.assertIn("Step 5 remains quiet.", contents)
-        self.assertNotIn("Archived fallback.", contents)
-        self.assertNotIn("unrelated old rumor", contents)
+        call, = context["writing_calls"]
+        self.assertEqual(call["retrieval"], "unavailable")
+        self.assertEqual(call["context_sources"], [])
+        self.assertEqual(call["estimated_retrieval_tokens"], 0)
+        self.assertEqual(call["messages"][-4]["content"].split(), messages[-1]["content"].split())
         self.assertCountEqual(
             [(event["scope"], event["status"]) for event in context["usage"]["hindsight"]["operations"]],
             [("world", "timeout"), ("adventure", "timeout")],
@@ -489,8 +532,26 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         totals = (await self.http.get("/api/usage")).json()["hindsight"]
         self.assertGreaterEqual(totals["totals"]["operation_count"], 4)
         self.assertTrue(any(event["kind"] == "index" for event in totals["operations"]))
+        state = await self.world.inner_self.load(self.story_id, [*messages, result["message"]])
+        self.assertEqual([event.content for event in state.turn_observations.events], [self.reply])
+        self.assertEqual(state.scoped_brains["warden"].thoughts, {"vow": self.thought})
+        self.assertEqual(state.scene_memories[0].summary, self.summary)
 
-    async def test_resumed_group_preindexes_verified_history_and_keeps_it_on_timeout(self):
+    async def test_cold_adventure_indexes_history_without_sending_it_before_recall(self):
+        visible = "The Warden stands at the ticket booth."
+        history = exchange("I step inside.", visible)
+        await self.seed_observation(history, 1, visible)
+        result = await self.chat([*history, action("I ask The Warden who is waiting for us.")])
+        call, = result["context"]["writing_calls"]
+        self.assertEqual(call["retrieval"], "indexing")
+        self.assertEqual(call["context_sources"], [])
+        self.assertNotIn(visible, call["messages"][0]["content"])
+        bank = self.bank(story_id=self.story_id)
+        self.assertIn(visible, self.recall_payload(bank)["query"])
+        await self.drain_index()
+        self.assertTrue(self.indexed_id(bank, visible))
+
+    async def test_resumed_group_preindexes_verified_history_for_hindsight(self):
         public_line = '"The market opens at dawn," The Warden says to Inez.'
         history = exchange(
             "I silently remember the private kitchen conversation.",
@@ -510,12 +571,12 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
                 result = await self.chat([*history, action(spoken)])
                 call, = result["context"]["writing_calls"]
                 self.assertEqual(call["messages"][-4]["content"], spoken)
-                self.assertIn(public_line, call["messages"][0]["content"])
+                self.assertEqual(public_line in call["messages"][0]["content"], not timeout)
                 self.assertNotIn("private kitchen", call["messages"][0]["content"])
                 self.assertIn("market opens at dawn", self.recall_payload(bank)["query"])
                 self.assertTrue(any(key.removeprefix("scope-doc-") in indexed for key in self.recall_payload(bank)["tags"]))
                 self.assertEqual(call["recall_status"], "unavailable" if timeout else "ready")
-                self.assertTrue(any(section["kind"] == "recent_scene" for section in call["context_sources"]))
+                self.assertEqual(any(section["kind"] == "recent_scene" for section in call["context_sources"]), not timeout)
 
     def test_recent_scene_budget_leaves_space_for_older_recall(self):
         audience = ("warden",)

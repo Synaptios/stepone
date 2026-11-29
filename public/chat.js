@@ -107,13 +107,15 @@ const promptLayerIds = ['master_prompt', 'world_prompt', 'prose_layer'];
 const systemSectionIds = ['instructions', 'plot', 'lore', 'narration', 'retry', 'inner_self', 'scene_memories', ...promptLayerIds];
 const retrievalLabels = {
   ready: 'Hindsight recall complete.',
-  partial: 'Hindsight used available results and fallback context.',
-  fallback: 'Hindsight used fallback context.',
+  indexing: 'The Hindsight index was still catching up.',
+  partial: 'Hindsight retrieval was incomplete.',
+  unavailable: 'Hindsight recall was unavailable.',
+  fallback: 'This saved turn used local context.',
 };
 const recallStatusLabels = {
   ready: 'Hindsight recall completed.',
-  partial: 'One Hindsight recall was unavailable. Local context was available.',
-  unavailable: 'Hindsight recall unavailable. Using local context.',
+  partial: 'One Hindsight search was unavailable.',
+  unavailable: 'Hindsight recall was unavailable.',
 };
 const contextSourceLabels = {
   recent_scene: 'Recent scene excerpts',
@@ -276,8 +278,8 @@ for (const event of ['wheel', 'pointerdown', 'touchmove']) {
 }
 for (const panel of [innerSelfPanel, sceneMemoriesPanel]) {
   panel.addEventListener('toggle', () => {
-    const refreshThoughts = panel === innerSelfPanel && history.length && !sending && !recoveringSceneMemoryEnd;
-    if (panel.open && !innerSelfLoading && (!innerSelf || refreshThoughts)) loadInnerSelf();
+    const refreshMemories = history.length > 0 && !sending && !recoveringSceneMemoryEnd;
+    if (panel.open && !innerSelfLoading && (!innerSelf || refreshMemories)) loadInnerSelf();
   });
 }
 recoverSceneMemoryButton.addEventListener('click', recoverSceneMemory);
@@ -1896,7 +1898,7 @@ function renderWritingCalls(context) {
     const input = renderContextSection({ id: 'writing-call', messages: call.messages });
     const usage = document.createElement('p');
     usage.className = 'context-usage-note';
-    const recall = recallStatusLabels[call.recall_status] ?? retrievalLabels[call.retrieval] ?? '';
+    const recall = retrievalLabels[call.retrieval] ?? recallStatusLabels[call.recall_status] ?? '';
     usage.textContent = `${counts(call.prompt_tokens)} input tokens · ${counts(call.completion_tokens)} output tokens. ${recall}`;
     const notes = [usage];
     if (call.context_sources) {

@@ -32,7 +32,7 @@ from inner_self_store import SCENE_MEMORY_INTERVAL, InnerSelfStore, MemoryState,
 from knowledge_lore import reserved_canon
 from narrative_scope import TurnPlan, accept_handoff, handoff_instruction, plan_turn, receiver_plan, writer_instruction
 from narrator_context import (
-    CONTEXT_DEFAULT, CONTEXT_MAX, CONTEXT_MIN, CONTEXT_STEP, RECALL_CANDIDATE_TOKENS, WORLD_SHARED_TAG, Source,
+    CONTEXT_DEFAULT, CONTEXT_MAX, CONTEXT_MIN, CONTEXT_STEP, WORLD_SHARED_TAG, Source,
     eligible_sources, pack_scoped_prompt, recent_recall_context, scoped_adventure_sources, scoped_recall_query,
     scoped_world_sources, world_card_content,
 )
@@ -60,8 +60,6 @@ CHAT_STREAM_TYPE = "application/x-ndjson"
 MAX_BODY_BYTES = 4 * 1024 * 1024
 OBSERVATION_RESUME_BATCH = 3
 OBSERVATION_JOB_LIMIT = 16
-RECALL_DOCUMENT_LIMIT = 512
-RECALL_SEARCH_TERM = re.compile(r"[\w'-]{3,}")
 MAX_CHARACTER_NAME_LENGTH = 80
 MAX_CUSTOM_GENDER_LENGTH = 50
 SCHOOL_LEVELS = {"university": "University", "high_school": "High school"}
@@ -542,19 +540,14 @@ async def run_index_worker(app: Starlette) -> None:
             queue.task_done()
 
 
-def recall_tags(sources: dict[str, Source], query: str) -> tuple[str, ...]:
-    if len(sources) <= RECALL_DOCUMENT_LIMIT:
-        return tuple(f"scope-doc-{key}" for key in sources)
-    terms = set(RECALL_SEARCH_TERM.findall(query.casefold()))
-    ranked = sorted(sources.values(), key=lambda source: (
-        len(terms.intersection(RECALL_SEARCH_TERM.findall(source.content.casefold()))), source.order or 0,
-    ), reverse=True)
-    return tuple(f"scope-doc-{source.id}" for source in ranked[:RECALL_DOCUMENT_LIMIT])
+def recall_tags(sources: dict[str, Source]) -> tuple[str, ...]:
+    return tuple(f"scope-doc-{key}" for key in sources) or ("no-eligible-documents",)
 
 
 async def ranked_context_sources(
     app: Starlette, world: World, story_id: str | None, plan: TurnPlan, memories: MemoryState | None,
-    character_context, *, completed: list[dict[str, str]], opening: bool, turn_number: int, report,
+    character_context, *, completed: list[dict[str, str]], opening: bool, turn_number: int, retrieval_limit: int,
+    report,
 ) -> tuple[list[Source], str, str]:
     catalog = getattr(app.state, "hindsight_catalogs", {}).get(world.id)
     if catalog is None:
@@ -580,91 +573,38 @@ async def ranked_context_sources(
         # Even an empty projection is queried under a tag no indexed source can possess.
         # An empty, unfiltered Recall request would search the whole bank.
         async def recall(bank, sources, scope):
-            tags = recall_tags(sources, query) or ("no-eligible-documents",)
-            ids = await hindsight.recall(bank, query, RECALL_CANDIDATE_TOKENS, scope=scope, report=report, tags=tags)
-            return None if ids is None else [source_id for source_id in ids if f"scope-doc-{source_id}" in tags]
+            return await hindsight.recall(
+                bank, query, retrieval_limit, scope=scope, report=report, tags=recall_tags(sources),
+            )
 
+        world_pending = hindsight.needs_index(world_bank, eligible_catalog)
         world_recall = recall(world_bank, eligible_catalog, "world")
         if story_id:
             story_bank = bank_id(app, world.id, story_id)
-            if hindsight.needs_index(story_bank, adventure):
+            adventure_pending = hindsight.needs_index(story_bank, adventure)
+            if adventure_pending:
                 queue_index(app, IndexJob(world.id, story_id, turn_number, adventure), report=report)
             world_ids, adventure_ids = await asyncio.gather(
                 world_recall, recall(story_bank, adventure, "adventure"),
             )
-            adventure_pending = hindsight.needs_index(story_bank, adventure)
+            adventure_pending |= hindsight.needs_index(story_bank, adventure)
         else:
             world_ids = await world_recall
-        world_pending = hindsight.needs_index(world_bank, catalog)
-        if world_pending:
+        world_pending |= hindsight.needs_index(world_bank, eligible_catalog)
+        if hindsight.needs_index(world_bank, catalog):
             queue_index(app, IndexJob(world.id, None, 0, catalog), report=report)
 
-    named_locations = {
-        source.id for source in eligible_catalog.values()
-        if source.category == "locations" and source.pattern and source.pattern.search(query)
-    }
-    anchored_lore = [
-        source for source in eligible_catalog.values()
-        if source.category == "characters" and source.reference_id in plan.speakers
-    ]
-    anchored_lore.extend(source for source in eligible_catalog.values() if source.id in named_locations)
-    world_matches = [
-        source for key in world_ids or () if (source := eligible_catalog.get(key)) and (
-            source.category != "locations" or not named_locations or source.id in named_locations
-        )
-    ]
+    world_matches = [eligible_catalog[key] for key in world_ids or () if key in eligible_catalog]
     adventure_matches = [adventure[key] for key in adventure_ids or () if key in adventure]
-    # Only public opening references can seed retrieval from profile choices.
-    profile_patterns = [
-        pattern for section, record_id, _, pattern in world.references
-        if section in {"schools", "locations"} and record_id in selected.get(section, {})
-    ]
-    fallback = [
-        source for source in eligible_catalog.values()
-        if (world_pending or not world_matches) and source.pattern
-        and (source.pattern.search(query) or source.pattern in profile_patterns)
-    ]
-    if adventure_pending or not adventure_matches:
-        relevant = set(RECALL_SEARCH_TERM.findall(query.casefold()))
-        older = sorted(adventure.values(), key=lambda source: len(
-            relevant.intersection(RECALL_SEARCH_TERM.findall(source.content.casefold()))
-        ), reverse=True)
-        fallback.extend(source for source in older[:8] if relevant.intersection(
-            RECALL_SEARCH_TERM.findall(source.content.casefold())
-        ))
     ranked = [
         source for pair in zip_longest(adventure_matches, world_matches)
         for source in pair if source is not None
     ]
-    ranked[:0] = anchored_lore
-    if not plan.departed:
-        latest = sorted(
-            (source for source in adventure.values() if source.kind == "observations" and source.order is not None),
-            key=lambda source: source.order, reverse=True,
-        )[:3]
-        excerpts = sorted(
-            (source for source in adventure.values() if source.kind == "recent_scene"),
-            key=lambda source: source.order, reverse=True,
-        )
-        ranked[:0] = [*excerpts, *latest]
-    if opening and world.schools:
-        ranked[:0] = [
-            source for source in eligible_catalog.values()
-            if source.category == "schools" and source.pattern in profile_patterns
-        ]
-    recall_ok = world_ids is not None and (adventure_ids is not None or not story_id)
-    if recall_ok and not fallback:
-        status = "ready"
-    elif world_matches or adventure_matches or recall_ok:
-        status = "partial"
-    else:
-        status = "fallback"
-    recall_status = "unavailable"
-    if recall_ok:
-        recall_status = "ready"
-    elif world_ids is not None or adventure_ids is not None:
-        recall_status = "partial"
-    return [*ranked, *fallback], status, recall_status
+    if world_ids is not None and (adventure_ids is not None or not story_id):
+        return ranked, "indexing" if world_pending or adventure_pending else "ready", "ready"
+    if world_ids is not None or adventure_ids is not None:
+        return ranked, "partial", "partial"
+    return ranked, "unavailable", "unavailable"
 
 
 @asynccontextmanager
@@ -969,6 +909,11 @@ def memory_report(
     return report
 
 
+def first_missing_scene_end(turn_count: int, saved_ends: set[int]) -> int | None:
+    return next((end for end in range(SCENE_MEMORY_INTERVAL, turn_count + 1, SCENE_MEMORY_INTERVAL)
+                 if end not in saved_ends), None)
+
+
 async def update_memories(
     app: Starlette,
     world: World,
@@ -997,10 +942,7 @@ async def update_memories(
         with_scene_summary and turn_number % SCENE_MEMORY_INTERVAL == 0 and turn_number not in saved_scene_ends
     ) else None
     if scene_end is None and with_scene_summary and catch_up_scene_memories:
-        scene_end = next((
-            end for end in range(SCENE_MEMORY_INTERVAL, turn_number + 1, SCENE_MEMORY_INTERVAL)
-            if end not in saved_scene_ends
-        ), None)
+        scene_end = first_missing_scene_end(turn_number, saved_scene_ends)
     quiet = quiet_gm_turn(conversation[-1])
     needs_npc_update = (
         not current.recorded or current.status != "ready"
@@ -1081,6 +1023,7 @@ def note_observation_branch(app: Starlette, world: World, story_id: str, message
 def queue_observation_replay(
     app: Starlette, world: World, story_id: str, messages: list[dict[str, str]],
     player_name: str | None, *, limit: int, thought_words: int, exclude_latest: bool = False,
+    scene_memory_words: int | None = None,
 ) -> None:
     jobs = getattr(app.state, "observation_jobs", None)
     if jobs is None or not messages:
@@ -1094,12 +1037,43 @@ def queue_observation_replay(
         return
     job = jobs[key] = ObservationReplay(keys)
 
+    async def current(number: int) -> bool:
+        if job.active_keys[:number] != keys[:number]:
+            return False
+        if world.schools:
+            try:
+                save = await load_school_save(world, story_id)
+            except HTTPException:
+                return False
+            return save["messages"][:number * 2] == messages[:number * 2]
+        return True
+
+    async def recover_summary(state: MemoryState, word_limit: int) -> bool:
+        end = first_missing_scene_end(len(keys), {memory.end_turn for memory in state.scene_memories})
+        if end is None or not await current(end):
+            return False
+
+        async def check_branch():
+            if not await current(end):
+                raise HTTPException(409, "The adventure changed during scene memory recovery.")
+
+        try:
+            async with app.state.usage_log.record(
+                operation="scene_memory_recovery", world_id=world.id, story_id=story_id, turn_number=end,
+            ):
+                await write_scene_memory(app, world, story_id, messages[:2 * end], word_limit, check_branch)
+        except HTTPException as error:
+            LOGGER.info("Scene memory recovery will retry later (%s)", error.status_code)
+            return False
+        return True
+
     async def replay():
         try:
             async with app.state.observation_slots:
                 state = await load_memories(world, story_id, messages)
                 if state is None:
                     return
+                recovered_summary = scene_memory_words is not None and await recover_summary(state, scene_memory_words)
                 eligible = list(enumerate(keys[:-1] if exclude_latest else keys, 1))
                 missing = [
                     (number, turn_key) for number, turn_key in eligible
@@ -1116,29 +1090,18 @@ def queue_observation_replay(
                     )
                 for number, _ in batch:
                     prefix = messages[:number * 2]
-                    expected_keys = keys[:number]
 
-                    async def current():
-                        if job.active_keys[:number] != expected_keys:
-                            return False
-                        if world.schools:
-                            try:
-                                save = await load_school_save(world, story_id)
-                            except HTTPException:
-                                return False
-                            return save["messages"][:number * 2] == prefix
-                        return True
-
-                    if not await current():
+                    if not await current(number):
                         break
                     async with app.state.usage_log.record(
                         operation="observation_backfill", world_id=world.id, story_id=story_id, turn_number=number,
                     ):
                         await update_memories(
                             app, world, story_id, prefix, player_name, None, thought_words=thought_words,
-                            scene_memory_words=SCENE_MEMORY_WORDS_DEFAULT, with_scene_summary=False, still_current=current,
+                            scene_memory_words=SCENE_MEMORY_WORDS_DEFAULT, with_scene_summary=False,
+                            still_current=lambda: current(number),
                         )
-                if batch and job.active_keys[:len(keys)] == keys:
+                if (batch or recovered_summary) and job.active_keys[:len(keys)] == keys:
                     await queue_adventure_snapshot(app, world, story_id, messages)
         except (OSError, ValueError, HTTPException) as error:
             LOGGER.warning("Could not backfill observations (%s)", type(error).__name__)
@@ -1186,7 +1149,7 @@ async def inner_self(request: Request) -> JSONResponse:
         if resume:
             queue_observation_replay(
                 request.app, world, story_id, conversation, character_context[0]["name"] if character_context else None,
-                limit=OBSERVATION_RESUME_BATCH, thought_words=thought_words,
+                limit=OBSERVATION_RESUME_BATCH, thought_words=thought_words, scene_memory_words=scene_memory_words,
             )
     return JSONResponse(report, headers={"Cache-Control": "no-store"})
 
@@ -1194,6 +1157,23 @@ async def inner_self(request: Request) -> JSONResponse:
 async def check_current_school_transcript(world: World, story_id: str, conversation: list[dict[str, str]]) -> None:
     if world.schools and (await load_school_save(world, story_id))["messages"] != conversation:
         raise HTTPException(409, "This adventure changed in another tab. Resume it again to load the saved version.")
+
+
+async def write_scene_memory(
+    app: Starlette, world: World, story_id: str, prefix: list[dict[str, str]], word_limit: int,
+    check_branch: Callable[[], Awaitable[None]],
+) -> None:
+    summary = await build_scene_memory(
+        app.state.openrouter, prefix[-2 * SCENE_MEMORY_INTERVAL :], word_limit=word_limit,
+    )
+    if summary is None:
+        raise HTTPException(502, "Could not recover this scene memory. Try again.")
+    await check_branch()
+    try:
+        await world.inner_self.save_turn(story_id, prefix, MemoryTurn((), {}, "unavailable", scene_summary=summary))
+    except (OSError, ValueError) as error:
+        LOGGER.warning("Could not save recovered scene memory (%s)", type(error).__name__)
+        raise HTTPException(503, "The recovered scene memory could not be saved. Try again.") from None
 
 
 async def recover_scene_memory(request: Request) -> JSONResponse:
@@ -1219,19 +1199,10 @@ async def recover_scene_memory(request: Request) -> JSONResponse:
     async with app.state.usage_log.record(
         operation="scene_memory_recovery", world_id=world.id, story_id=story_id, turn_number=end_turn,
     ) as attempt:
-        summary = await build_scene_memory(
-            app.state.openrouter, prefix[-2 * SCENE_MEMORY_INTERVAL :], word_limit=word_limit,
+        await write_scene_memory(
+            app, world, story_id, prefix, word_limit,
+            lambda: check_current_school_transcript(world, story_id, conversation),
         )
-        if summary is None:
-            raise HTTPException(502, "Could not recover this scene memory. Try again.")
-        await check_current_school_transcript(world, story_id, conversation)
-        try:
-            await world.inner_self.save_turn(
-                story_id, prefix, MemoryTurn((), {}, "unavailable", scene_summary=summary),
-            )
-        except (OSError, ValueError) as error:
-            LOGGER.warning("Could not save recovered scene memory (%s)", type(error).__name__)
-            raise HTTPException(503, "The recovered scene memory could not be saved. Try again.") from None
         state = await load_memories(world, story_id, conversation)
         if state is None:
             raise HTTPException(503, "Scene memories could not be loaded. Try again.")
@@ -1423,7 +1394,7 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
                 ranked, retrieval, recall_status = await ranked_context_sources(
                     app, world, story_id, view, memories, character_context,
                     completed=completed, opening=turn_number == 1 and not writing_calls, turn_number=turn_number,
-                    report=attempt.record_hindsight,
+                    retrieval_limit=retrieval_limit, report=attempt.record_hindsight,
                 )
                 instructions = writer_instruction(view)
                 if view.owner and reserved_canon(world.references, view.owner, view.current):

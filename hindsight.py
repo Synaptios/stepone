@@ -14,7 +14,6 @@ RECALL_TIMEOUT = 2.0
 INDEX_TIMEOUT = 15.0
 INDEX_BATCH_SIZE = 16
 INDEX_CACHE_SIZE = 8_192
-MAX_RECALLED_DOCUMENTS = 64
 MIN_SEMANTIC_SIMILARITY = 0.60
 MIN_KEYWORD_SCORE = 0.35
 
@@ -79,8 +78,6 @@ class Hindsight:
                 document_id = result.get("document_id")
                 if isinstance(document_id, str) and document_id:
                     document_ids.setdefault(document_id, None)
-                    if len(document_ids) == MAX_RECALLED_DOCUMENTS:
-                        break
             status = "ok"
             return list(document_ids)
         except (TimeoutError, httpx.TimeoutException):

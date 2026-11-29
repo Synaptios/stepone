@@ -218,3 +218,30 @@ class SceneMemoryRecoveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(list(state.observation_statuses.values()).count("ready"), 3)
         records = [json.loads(line) for line in self.usage_path.read_text(encoding="utf-8").splitlines()]
         self.assertEqual([row["turn_number"] for row in records if row["operation"] == "observation_backfill"], [6, 5, 1])
+
+    async def test_resume_recovers_a_missed_summary_from_its_original_five_turns(self):
+        history = completed_turns(7)
+        world = self.app.state.worlds["dc_world"]
+        self.app.state.observation_jobs = {}
+        self.app.state.observation_slots = asyncio.Semaphore(1)
+        for turn in range(1, 8):
+            await world.inner_self.save_turn(self.story, history[:2 * turn], MemoryTurn(
+                (), {}, observations=ObservationCapture("ready"),
+            ))
+        response = await self.http.post("/api/inner-self", json={
+            "story_id": self.story, "messages": history, "resume": True,
+            "settings": {"context_tokens": 4_000, "scene_memory_words": 80},
+        })
+        self.assertEqual(response.status_code, 200, response.text)
+        job = self.app.state.observation_jobs.get((world.id, self.story))
+        if job:
+            await asyncio.wait_for(job.task, 4)
+
+        state = await world.inner_self.load(self.story, history)
+        self.assertEqual([(row.end_turn, row.summary) for row in state.scene_memories], [(5, self.summary)])
+        request, = self.requests
+        self.assertIn("80 words", request["messages"][0]["content"])
+        self.assertEqual(yaml.safe_load(request["messages"][1]["content"]), {"turns": [
+            {"player_action": action["content"], "narrated_scene": reply["content"]}
+            for action, reply in zip(history[:10:2], history[1:10:2], strict=True)
+        ]})

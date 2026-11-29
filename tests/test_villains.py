@@ -204,7 +204,7 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual([row["turn_count"] for row in summary], [1, 0])
             self.assertEqual([row["id"] for row in summary], [first["id"], second["id"]])
 
-    async def test_chat_uses_saved_level_and_scopes_hindsight_and_fallback(self):
+    async def test_chat_uses_saved_level_and_scopes_hindsight(self):
         low = await self.create(school_level="high_school")
         high = await self.create(context_scope="high")
         ids = {record: self.card_id(record) for record in (DOMINIC, TRAYDEN, OFFICER)}
@@ -245,9 +245,9 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(call["estimated_input_tokens"], estimate_input(messages))
                 self.assertLessEqual(call["estimated_retrieval_tokens"], cap)
                 self.assertEqual(self.indexed[self.world_bank], full_world)
-                self.assertEqual(call["retrieval"], "fallback" if timeout else "ready")
-                self.assertIn("Dominic", messages[0]["content"])
-                self.assertIn("Officer Chuck Bailey", messages[0]["content"])
+                self.assertEqual(call["retrieval"], "unavailable" if timeout else "ready")
+                self.assertEqual("Dominic" in messages[0]["content"], not timeout)
+                self.assertEqual("Officer Chuck Bailey" in messages[0]["content"], not timeout)
                 self.assertEqual("Trayden" in messages[0]["content"], scope == "high")
                 self.assertIn(APEX_NAME, messages[0]["content"])
                 self.assertNotIn("Untrusted client name", messages[0]["content"])
@@ -256,7 +256,7 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn("name: Ari Vale", plot)
                 self.assertIn("school_level: " + ("High school" if scope == "low" else "University"), plot)
                 query = [payload for bank, payload in self.recalls if bank == self.world_bank][-1]
-                self.assertEqual(query["max_tokens"], 12_000)
+                self.assertEqual(query["max_tokens"], cap)
                 self.assertIn(f"scope-doc-{ids[DOMINIC]}", query["tags"])
                 self.assertEqual(f"scope-doc-{ids[TRAYDEN]}" in query["tags"], scope == "high")
                 self.assertEqual(query.get("tags_match"), "any_strict")
