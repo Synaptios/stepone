@@ -276,7 +276,8 @@ for (const event of ['wheel', 'pointerdown', 'touchmove']) {
 }
 for (const panel of [innerSelfPanel, sceneMemoriesPanel]) {
   panel.addEventListener('toggle', () => {
-    if (panel.open && !innerSelf && !innerSelfLoading) loadInnerSelf();
+    const refreshThoughts = panel === innerSelfPanel && history.length && !sending && !recoveringSceneMemoryEnd;
+    if (panel.open && !innerSelfLoading && (!innerSelf || refreshThoughts)) loadInnerSelf();
   });
 }
 recoverSceneMemoryButton.addEventListener('click', recoverSceneMemory);
@@ -743,7 +744,7 @@ function setInnerSelf(value) {
 async function loadInnerSelf(refresh = false, { resume = false } = {}) {
   if (!selectedWorld) return;
   const revision = ++innerSelfRevision;
-  innerSelf = null;
+  if (refresh || resume) innerSelf = null;
   innerSelfLoading = true;
   renderInnerSelf();
 
@@ -772,7 +773,7 @@ async function loadInnerSelf(refresh = false, { resume = false } = {}) {
   }
 
   if (revision === innerSelfRevision) {
-    setInnerSelf(result ?? { status: 'unavailable', characters: [], scene_memory_status: 'unavailable' });
+    setInnerSelf(result ?? innerSelf ?? { status: 'unavailable', characters: [], scene_memory_status: 'unavailable' });
     const context = contexts.at(-1);
     if (refresh && context && usage) {
       context.edit_usage = usage;

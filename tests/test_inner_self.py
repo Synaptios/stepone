@@ -10,7 +10,7 @@ from uuid import uuid4
 import httpx
 import yaml
 
-from inner_self import Candidate, build_scene_memory, build_turn_memories, generate_thoughts
+from inner_self import THOUGHT_TOKEN_HEADROOM, Candidate, build_scene_memory, build_turn_memories, generate_thoughts
 from inner_self_store import InnerSelfStore
 from knowledge_lore import project_lore, reserved_canon
 from observations import PLAYER_ID, Identity, project_observations
@@ -120,6 +120,8 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
             return completion(reply)
         if system.startswith("Inner Self private thoughts"):
             self.thought_requests.append(payload)
+            if callable(self.thoughts):
+                return self.thoughts(payload)
             if isinstance(self.thoughts, dict):
                 data = yaml.safe_load(payload["messages"][1]["content"])
                 reply = self.thoughts[data["npc"]["name"]]
@@ -166,7 +168,7 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.names(result["inner_self"]), ["Batman", "Mira Vale"])
         self.assertEqual(self.gate_requests[0]["model"], "typesafe/jev-1.14")
         self.assertEqual(len(self.thought_requests), 2)
-        self.assertTrue(all(request["reasoning"] == {"enabled": False} for request in self.thought_requests))
+        self.assertTrue(all(request["reasoning"] == {"effort": "none"} for request in self.thought_requests))
         for character in result["inner_self"]["characters"]:
             self.assertTrue(yaml.safe_load(character["yaml"])["trust"].startswith("I can"))
         self.assertEqual(len(list(self.memory_dir.glob("*.yaml"))), 1)
@@ -642,8 +644,27 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         after = await self.turn([*first, before["message"], action("I wait for a reply.")])
         self.assertEqual(after["inner_self"]["status"], "partial")
         self.assertEqual(after["inner_self"]["characters"], before["inner_self"]["characters"])
-        self.assertEqual(self.thought_requests[-2]["max_tokens"], 512 + 6 * 120)
+        self.assertEqual(self.thought_requests[-2]["max_tokens"], THOUGHT_TOKEN_HEADROOM + 6 * 120)
         self.assertGreater(self.thought_requests[-1]["max_tokens"], self.thought_requests[-2]["max_tokens"])
+
+    async def test_short_thought_updates_allow_routed_provider_overhead(self):
+        self.decisions = {"Batman": "present", "Mira Vale": "absent", "Superman": "absent"}
+
+        def routed_thought(payload):
+            if payload["max_tokens"] < 1_800:
+                return completion("", finish_reason="length")
+            return completion('thoughts: {resolve: "I should verify the lead before I act."}')
+
+        self.thoughts = routed_thought
+        first = [action("I tell Batman that the clue came from the harbor.")]
+        result = await self.turn(first, settings={"thought_words": 40})
+        report = result["inner_self"]
+        self.assertEqual(self.names(report), ["Batman"])
+        self.assertEqual(yaml.safe_load(report["characters"][0]["yaml"]), {
+            "resolve": "I should verify the lead before I act.",
+        })
+        self.assertEqual(len(self.thought_requests), 1)
+        self.assertEqual(await self.memories([*first, result["message"]]), report)
 
     async def test_thought_word_limits_preserve_whole_prioritized_entries_on_turn_and_retry(self):
         self.decisions = {"Batman": "present", "Mira Vale": "absent", "Superman": "absent"}
@@ -671,7 +692,7 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.memories([*first, low["message"]]), low["inner_self"])
         self.assertEqual(len(self.thought_requests), 2)
         for request, limit in zip(self.thought_requests, (40, 400), strict=True):
-            self.assertEqual(request["max_tokens"], 512 + 6 * limit)
+            self.assertEqual(request["max_tokens"], THOUGHT_TOKEN_HEADROOM + 6 * limit)
             prompt = request["messages"][0]["content"].lower()
             self.assertIn(f"{limit} words", prompt)
             self.assertIn("across all thought values", prompt)
@@ -692,7 +713,7 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
             [*history, {"role": "assistant", "content": "Batman leaves the fifth entry unread."}],
             refresh=True, settings={"thought_words": 40},
         )
-        self.assertEqual(self.thought_requests[-2]["max_tokens"], 512 + 6 * 40)
+        self.assertEqual(self.thought_requests[-2]["max_tokens"], THOUGHT_TOKEN_HEADROOM + 6 * 40)
         self.assertIn("40 words", self.thought_requests[-1]["messages"][0]["content"].lower())
         self.assertEqual(edited["characters"], before["inner_self"]["characters"])
         self.assertEqual(len(self.scene_memory_requests), 2)

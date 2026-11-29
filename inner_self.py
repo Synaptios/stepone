@@ -33,6 +33,7 @@ THOUGHT_TIMEOUT = 25
 SCENE_MEMORY_TIMEOUT = 25
 THOUGHT_CONCURRENCY = 4
 MEMORY_RETRY_TOKEN_HEADROOM = 1_024
+THOUGHT_TOKEN_HEADROOM = 2_048
 MAX_NAME_CHARS = 120
 MAX_ALIASES = 12
 MAX_MODEL_YAML_CHARS = 16_000
@@ -412,9 +413,10 @@ async def generate_yaml[T](
         "plugins": [{"id": "context-compression", "enabled": False}],
         "reasoning": {"enabled": False},
     }
+    if kind in ("discovery", "thoughts"):
+        payload["reasoning"] = {"effort": "none"}
     if kind == "discovery":
-        # Routed providers can count reasoning against max_tokens even with effort disabled.
-        payload.update(reasoning={"effort": "none"}, temperature=0.1)
+        payload["temperature"] = 0.1
     for retry in range(1 if kind == "discovery" else 2):
         if retry:
             payload["messages"][0]["content"] += "\nReturn a complete YAML document in the requested format."
@@ -699,8 +701,8 @@ async def generate_thoughts(
         "combine overlapping observations, and use short, complete sentences. "
         "Keep only details that could affect this NPC's future actions."
     )
-    # Leave room for YAML keys and any reasoning tokens used by the routed model.
-    max_tokens = 512 + 6 * word_limit
+    # Some routed providers count reasoning despite the effort setting. The word limit is enforced on the YAML.
+    max_tokens = THOUGHT_TOKEN_HEADROOM + 6 * word_limit
 
     async def update(npc_id: str):
         candidate = selected[npc_id]

@@ -267,7 +267,9 @@ def _project(turns: dict[str, MemoryTurn], keys: list[str], scenes: list[dict[st
             present = turn.present if turn else ()
         if turn is None:
             continue
-        brains.update(turn.updates)
+        # A scoped update has a legacy mirror. Display that update only after its basis is validated.
+        brains.update({character_id: brain for character_id, brain in turn.updates.items()
+                       if character_id not in turn.scoped_updates})
         identities.update(turn.identities)
         if turn.scene_summary is not None and number % SCENE_MEMORY_INTERVAL == 0:
             scene_memories.append(SceneMemory(number - SCENE_MEMORY_INTERVAL + 1, number, turn.scene_summary))
@@ -288,6 +290,7 @@ def _project(turns: dict[str, MemoryTurn], keys: list[str], scenes: list[dict[st
                 continue
             valid_updates.add(character_id)
             scoped_brains[character_id] = update.brain
+            brains[character_id] = update.brain
             if number == len(keys):
                 latest_scoped_updates[character_id] = update
         if turn.observations is not None and (

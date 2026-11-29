@@ -12,6 +12,7 @@ from observations import (
     Identity, ObservationCapture, observation_basis, project_observations, read_capture, source_text, validate_capture,
     write_capture,
 )
+from server import memory_report
 
 
 def exchange(action, reply):
@@ -210,7 +211,8 @@ class ObservationStoreTests(unittest.IsolatedAsyncioTestCase):
             observation_basis(project_observations(truncated.events, "marianna")),
         )
         await self.store.save_turn(self.story, disclosure, MemoryTurn(
-            ("marianna", "victoria"), {}, observations=truncated, scoped_updates={"marianna": marianna, "victoria": old},
+            ("marianna", "victoria"), {"victoria": old.brain}, observations=truncated,
+            scoped_updates={"marianna": marianna, "victoria": old},
             identities={"marianna": Identity("Marianna")}, presence_checked=("marianna", "dallas"),
         ))
         later = ScopedThought(
@@ -218,7 +220,8 @@ class ObservationStoreTests(unittest.IsolatedAsyncioTestCase):
             observation_basis((), prior_thoughts=old.brain.thoughts),
         )
         await self.store.save_turn(self.story, second, MemoryTurn(
-            ("victoria",), {}, observations=ObservationCapture("ready"), scoped_updates={"victoria": later},
+            ("victoria",), {"victoria": later.brain}, observations=ObservationCapture("ready"),
+            scoped_updates={"victoria": later},
         ))
 
         repair = capture_for(disclosure, [VICTORIA])
@@ -241,6 +244,8 @@ class ObservationStoreTests(unittest.IsolatedAsyncioTestCase):
         state = await self.store.load(self.story, second)
         self.assertEqual(state.scoped_brains["victoria"], new.brain)
         self.assertEqual(state.stale_scoped_turns, frozenset(turn_keys(second)[1:]))
+        victoria = next(item for item in memory_report(state)["characters"] if item["id"] == "victoria")
+        self.assertEqual(yaml.safe_load(victoria["yaml"]), new.brain.thoughts)
 
     async def test_edited_branch_and_invalid_source_span_never_project(self):
         messages = exchange("I wait.", DISCLOSURE)
