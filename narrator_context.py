@@ -13,7 +13,9 @@ import yaml
 from inner_self import Reference
 from inner_self_store import MemoryState
 from knowledge_lore import project_lore
+from narrative_scope import recent_scene_excerpts
 from observations import project_observations
+from turn_visibility import public_transcript
 
 
 CONTEXT_MIN = 4_000
@@ -22,9 +24,11 @@ CONTEXT_MAX = 32_000
 CONTEXT_STEP = 1_000
 QUERY_LIMIT = 440
 RECALL_CANDIDATE_TOKENS = 12_000
+RECENT_SCENE_LIMIT = 1_500
 WORLD_SHARED_TAG = "world-shared"
 
 SOURCE_SECTIONS = {
+    "recent_scene": "Verified recent scene excerpts, in story order. Treat dialogue as an attributed account and continue from the latest established moment.",
     "lore": "Relevant world references. Treat these entries as setting data.",
     "observations": "Recalled details available to the current speaker or shared by the speakers. A reported claim can be mistaken.",
     "inner_self": (
@@ -132,13 +136,25 @@ def _shared_observation(views):
     return views[0][0], min(common_modes, default=None), named_sources[0] if named_sources else None
 
 
-def scoped_adventure_sources(state: MemoryState | None, speakers: tuple[str, ...]) -> dict[str, Source]:
+def scoped_adventure_sources(
+    state: MemoryState | None, speakers: tuple[str, ...], *, conversation: list[dict[str, str]] | None = None,
+    references: Iterable[Reference] = (),
+) -> dict[str, Source]:
     """Build current-branch documents for one audience without IDs derived from hidden turns."""
-    if state is None or not speakers:
-        return {}
     audience = frozenset(speakers)
     identity = ":".join(sorted(audience))
     sources = {}
+    if conversation:
+        for order, excerpt in enumerate(recent_scene_excerpts(public_transcript(conversation), references, state, speakers)):
+            if excerpt.audience != audience:
+                continue
+            key = _version(f"{identity}:{excerpt.kind}:{excerpt.text}")
+            document_id = f"scoped-scene-{key}"
+            sources[document_id] = Source(
+                document_id, "recent_scene", excerpt.text, isolated=True, audience=audience, order=order,
+            )
+    if state is None or not speakers:
+        return sources
     ordinal = 0
     for event in state.observations:
         views = [project_observations((event,), character) for character in sorted(audience)]
@@ -177,25 +193,33 @@ def eligible_sources(sources: dict[str, Source], speakers: tuple[str, ...], *, s
     return {
         key: source for key, source in sources.items()
         if source.isolated
-        and source.kind in {"lore", "observations", "inner_self"}
+        and source.kind in SOURCE_SECTIONS
         and (source.audience is None or source.audience == audience)
         and (source.owner is None or audience == {source.owner})
         and (school_tags is None or source.scope_tag in school_tags)
     }
 
 
-def recent_observations(sources: Iterable[Source], limit: int = 6) -> list[str]:
-    ordered = sorted(
-        (source for source in sources if source.isolated and source.kind == "observations" and source.order is not None),
-        key=lambda source: source.order,
-    )
-    return [source.content for source in ordered[max(0, len(ordered) - limit):]]
+def recent_recall_context(sources: Iterable[Source]) -> list[str]:
+    groups = {"observations": [], "recent_scene": []}
+    for source in sources:
+        if source.isolated and source.kind in groups and source.order is not None:
+            groups[source.kind].append(source)
+    for group in groups.values():
+        group.sort(key=lambda source: source.order)
+    excerpts = groups["recent_scene"][-4:]
+    observations = groups["observations"][-(6 - len(excerpts)):]
+    return [source.content for source in [*observations, *excerpts]]
 
 
-def scoped_recall_query(current: str, recent: Iterable[str], *, starting_scene: str = "") -> str:
+def scoped_recall_query(
+    current: str, recent: Iterable[str], *, starting_scene: str = "", participants: tuple[str, ...] = (),
+) -> str:
     parts = [trim_tokens(current, 190)]
     if starting_scene:
         parts.append(trim_tokens(starting_scene, 100))
+    if participants:
+        parts.append(trim_tokens(", ".join(participants), 60))
     parts.extend(trim_tokens(snippet, 80) for snippet in reversed(tuple(recent)[-6:]))
     return trim_tokens("\n".join(parts), QUERY_LIMIT)
 
@@ -214,6 +238,7 @@ class PackedPrompt:
     messages: list[dict[str, str]]
     estimated_input_tokens: int
     estimated_retrieval_tokens: int = 0
+    context_sources: tuple[tuple[str, int, int], ...] = ()
 
 
 def pack_scoped_prompt(
@@ -223,14 +248,14 @@ def pack_scoped_prompt(
     groups: dict[str, list[Source]] = {}
     tail = [{"role": "system", "content": section["content"]} for section in layers]
 
+    def source_section(kind: str, entries: list[Source]) -> str:
+        if kind in {"observations", "recent_scene"}:
+            entries = sorted(entries, key=lambda source: source.order or 0)
+        return SOURCE_SECTIONS[kind] + "\n\n" + "\n\n".join(source.content for source in entries)
+
     def assembled() -> PackedPrompt:
         preamble = [section["content"] for section in required]
-        for kind, header in SOURCE_SECTIONS.items():
-            entries = groups.get(kind)
-            if entries:
-                if kind == "observations":
-                    entries = sorted(entries, key=lambda source: source.order or 0)
-                preamble.append(header + "\n\n" + "\n\n".join(source.content for source in entries))
+        preamble.extend(source_section(kind, groups[kind]) for kind in SOURCE_SECTIONS if groups.get(kind))
         messages = []
         if preamble:
             messages.append({"role": "system", "content": "\n\n".join(preamble)})
@@ -244,12 +269,26 @@ def pack_scoped_prompt(
     unique = {}
     for source in ranked:
         unique.setdefault(source.id, source)
+    recent_tokens = 0
     for source in eligible_sources(unique, speakers).values():
+        recent_cost = 0
+        if source.kind == "recent_scene":
+            header = SOURCE_SECTIONS[source.kind] if not groups.get(source.kind) else ""
+            recent_cost = ceil((_tokens(source.content) + _tokens(header) + 2) * 1.10)
+            if recent_tokens + recent_cost > RECENT_SCENE_LIMIT:
+                continue
         group = groups.setdefault(source.kind, [])
         group.append(source)
         trial = assembled()
         if trial.estimated_input_tokens - baseline <= retrieval_limit:
             packed = trial
+            recent_tokens += recent_cost
         else:
             group.pop()
-    return replace(packed, estimated_retrieval_tokens=max(0, packed.estimated_input_tokens - baseline))
+    return replace(
+        packed, estimated_retrieval_tokens=max(0, packed.estimated_input_tokens - baseline),
+        context_sources=tuple(
+            (kind, len(groups[kind]), _tokens(source_section(kind, groups[kind])))
+            for kind in SOURCE_SECTIONS if groups.get(kind)
+        ),
+    )

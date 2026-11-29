@@ -104,7 +104,23 @@ def _event_order(event: ObservationEvent) -> tuple[int, int, int, str]:
 
 def _find_span(
     source: object, scene: Mapping[str, str], messages: tuple[str, ...],
+    numbered: Mapping[int, SourceSpan],
 ) -> SourceSpan | None:
+    if type(source) is int or (isinstance(source, dict) and "span" in source):
+        index = source if type(source) is int else source["span"]
+        span = numbered.get(index) if type(index) is int else None
+        if span is None or span.message not in messages:
+            return None
+        text = source_text(scene, span)
+        if type(source) is int:
+            return span if _text(text, MAX_TEXT, multiline=True) else None
+        quote = source.get("quote")
+        if source.keys() != {"span", "quote"} or not _text(quote, MAX_TEXT, multiline=True):
+            return None
+        start = text.find(quote)
+        if start == -1 or text.find(quote, start + 1) != -1:
+            return None
+        return SourceSpan(span.message, span.start + start, span.start + start + len(quote))
     if isinstance(source, dict):
         message = source.get("message")
         if message not in messages:
@@ -148,7 +164,7 @@ def _source_label_supported(
 
 def _validate_grant(
     raw: object, scene: Mapping[str, str], actor: str | None, resolve: Callable[[str], str | None],
-    source: SourceSpan,
+    source: SourceSpan, numbered: Mapping[int, SourceSpan],
 ) -> tuple[ObservationGrant | None, bool]:
     if not isinstance(raw, dict) or not _text(raw.get("character"), MAX_NAME):
         return None, True
@@ -162,7 +178,7 @@ def _validate_grant(
     evidence = evidence if isinstance(evidence, list) else [evidence]
     if not evidence or len(evidence) > MAX_EVIDENCE_SPANS:
         return None, True
-    spans = [source if item == "source" else _find_span(item, scene, MESSAGES) for item in evidence]
+    spans = [source if item == "source" else _find_span(item, scene, MESSAGES, numbered) for item in evidence]
     if any(span is None for span in spans) or all(span.message == "previous_scene" for span in spans):
         return None, True
     spans = tuple(sorted(set(spans), key=_span_order))
@@ -175,19 +191,20 @@ def _validate_grant(
 
 def validate_capture(
     turn_key: str, scene: Mapping[str, str], events: object, resolve_character: Callable[[str], str | None],
-    *, truncated: bool = False,
+    *, truncated: bool = False, numbered: Mapping[int, SourceSpan] | None = None,
 ) -> ObservationCapture:
     """Resolve identities and exact evidence spans before the caller adjudicates access."""
     if not isinstance(events, list):
         return ObservationCapture("unavailable")
     accepted = ObservationCapture("partial")
     rejected = max(0, len(events) - MAX_EVENTS)
+    numbered = numbered or {}
     for raw in events[:MAX_EVENTS]:
         if not isinstance(raw, dict):
             rejected += 1
             continue
         kind, content = raw.get("kind"), raw.get("content")
-        source = _find_span(raw.get("source"), scene, CURRENT_MESSAGES)
+        source = _find_span(raw.get("source"), scene, CURRENT_MESSAGES, numbered)
         if "content" not in raw and source is not None:
             content = source_text(scene, source)
         grants = raw.get("recipients")
@@ -204,7 +221,7 @@ def validate_capture(
         unique = {}
         rejected += max(0, len(grants) - MAX_GRANTS)
         for raw_grant in grants[:MAX_GRANTS]:
-            grant, invalid = _validate_grant(raw_grant, scene, actor, resolve_character, source)
+            grant, invalid = _validate_grant(raw_grant, scene, actor, resolve_character, source, numbered)
             rejected += invalid
             if grant is None:
                 continue

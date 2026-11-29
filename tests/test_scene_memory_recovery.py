@@ -211,10 +211,10 @@ class SceneMemoryRecoveryTests(unittest.IsolatedAsyncioTestCase):
             finish.set()
             await asyncio.wait_for(job.task, 4)
 
-        self.assertEqual(visited, [history[:2], history[:4], history[:6]])
+        self.assertEqual(visited, [history[:12], history[:10], history[:2]])
         self.assertEqual(self.requests, [])
         state = await world.inner_self.load(self.story, history)
         self.assertEqual([(row.end_turn, row.summary) for row in state.scene_memories], [(5, "Prior summary.")])
         self.assertEqual(list(state.observation_statuses.values()).count("ready"), 3)
         records = [json.loads(line) for line in self.usage_path.read_text(encoding="utf-8").splitlines()]
-        self.assertEqual([row["turn_number"] for row in records if row["operation"] == "observation_backfill"], [1, 2, 3])
+        self.assertEqual([row["turn_number"] for row in records if row["operation"] == "observation_backfill"], [6, 5, 1])

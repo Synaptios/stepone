@@ -1,5 +1,6 @@
 import asyncio
 import hashlib
+import json
 import os
 import re
 from dataclasses import dataclass, field, replace
@@ -14,6 +15,7 @@ from observations import (
     PLAYER_ID, Identity, ObservationCapture, ObservationEvent, check_capture_spans, is_character_id,
     merge_captures, observation_basis, project_observations, read_capture, write_capture,
 )
+from turn_visibility import public_transcript, quiet_gm_turn
 
 
 TURN_KEY = re.compile(r"[a-f0-9]{64}")
@@ -91,16 +93,25 @@ def turn_keys(messages: list[dict[str, str]]) -> list[str]:
             content = message["content"].encode("utf-8", errors="surrogatepass")
             digest.update(len(content).to_bytes(8, byteorder="big"))
             digest.update(content)
+            if "gm_public" in message:
+                data = json.dumps(message["gm_public"], sort_keys=True).encode("ascii")
+                digest.update(b"stepone-gm-public\x00")
+                digest.update(len(data).to_bytes(8, byteorder="big"))
+                digest.update(data)
         keys.append(digest.hexdigest())
     return keys
 
 
-def _completed_scenes(messages: list[dict[str, str]]) -> list[dict[str, str]]:
+def _completed_scenes(messages: list[dict]) -> list[dict[str, str]]:
+    projected = public_transcript(messages)
     return [
         {
-            "previous_scene": messages[index - 1]["content"] if index else "",
-            "player_action": messages[index]["content"],
-            "narrated_scene": messages[index + 1]["content"],
+            "previous_scene": projected[index - 1]["content"] if index else "",
+            "player_action": projected[index]["content"],
+            "narrated_scene": projected[index + 1]["content"],
+            "retain_presence": "yes" if (
+                quiet_gm_turn(messages[index + 1]) and messages[index + 1]["gm_public"]["keeps_scene"]
+            ) else "",
         }
         for index in range(0, len(messages) - 1, 2)
     ]
@@ -249,8 +260,11 @@ def _project(turns: dict[str, MemoryTurn], keys: list[str], scenes: list[dict[st
     latest_scoped_updates = {}
     stale_scoped_turns = set()
     identities = {}
+    present = ()
     for number, (key, scene) in enumerate(zip(keys, scenes, strict=True), start=1):
         turn = turns.get(key)
+        if not scene["retain_presence"]:
+            present = turn.present if turn else ()
         if turn is None:
             continue
         brains.update(turn.updates)
@@ -284,7 +298,7 @@ def _project(turns: dict[str, MemoryTurn], keys: list[str], scenes: list[dict[st
     latest = turns.get(keys[-1]) if keys else None
     return MemoryState(
         brains=brains,
-        present=latest.present if latest else (),
+        present=present,
         status=latest.status if latest else "ready",
         recorded=latest is not None,
         scene_memories=tuple(scene_memories),

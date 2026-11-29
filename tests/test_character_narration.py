@@ -51,6 +51,7 @@ class CharacterNarrationTests(unittest.IsolatedAsyncioTestCase):
             base_url="http://localhost:3000", transport=httpx.ASGITransport(app=self.app),
         ))
         self.calls, self.recalls, self.thoughts = [], [], []
+        self.discovery_scenes = []
         self.choices = []
         self.timeout = False
 
@@ -87,7 +88,9 @@ class CharacterNarrationTests(unittest.IsolatedAsyncioTestCase):
             return httpx.Response(200, json={"answers": answers, "usage": {"cost": 0.001}})
         system = payload["messages"][0]["content"]
         if system.startswith("Inner Self NPC discovery"):
-            scene = yaml.safe_load(payload["messages"][1]["content"])
+            numbered = yaml.safe_load(payload["messages"][1]["content"])["transcript"]
+            scene = {key: " ".join(text for _, text in spans) for key, spans in numbered.items()}
+            self.discovery_scenes.append(scene)
             answer = json.dumps({"characters": [], "events": self.extract(scene)}, ensure_ascii=False)
         elif system.startswith("Inner Self private thoughts"):
             self.thoughts.append(payload["messages"])
@@ -192,6 +195,31 @@ class CharacterNarrationTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(calls[1]["status"], "failed" if response is None else "ok")
             self.assertIn('"I brought him coffee."', result["message"]["content"])
             self.assertEqual(len(save["messages"]), 4)
+
+    async def test_saved_private_reply_stays_out_of_future_narration_and_memory(self):
+        save, _ = await self.turn(await self.new_save(), QUESTION, [ANSWER])
+        private_action = "I secretly use my psionics to read Victoria's mind."
+        private_reply = 'Victoria says, "The crown is behind the screen."'
+        public_reply = "Victoria rubs her temple."
+        saved_reply = {
+            "role": "assistant", "content": f"{private_reply}\n\n{public_reply}",
+            "gm_public": {"action": "", "reply": public_reply, "keeps_scene": True},
+        }
+        save = await self.world.save_store.update(save["id"], save["revision"], [
+            *save["messages"], {"role": "user", "content": private_action}, saved_reply,
+        ], [*save["contexts"], None])
+        response = await self.http.post("/api/inner-self", json={
+            "world_id": self.world.id, "story_id": save["id"], "messages": save["messages"], "refresh": True,
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.discovery_scenes[-1]["narrated_scene"], public_reply)
+        self.assertEqual(self.discovery_scenes[-1]["player_action"], "")
+        self.assertEqual((await self.world.save_store.load(save["id"]))["messages"][-1], saved_reply)
+        start = len(self.recalls)
+        _, reply = await self.turn(save, QUESTION, [ANSWER])
+        call, = reply["context"]["writing_calls"]
+        self.assertNotIn("The crown is behind the screen", str(call["messages"]))
+        self.assertNotIn("The crown is behind the screen", str(self.recalls[start:]))
 
 
 if __name__ == "__main__":

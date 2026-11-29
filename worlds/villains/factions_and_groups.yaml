@@ -6,7 +6,8 @@ schools:
       - (A)
     type: School
     school_id: apex
-    public_lore: A Vista Valley university that trains villains. The colors are red and silver, the mascot is a dragon, and uniforms are red and gray.
+    public_lore: |-
+      The Vista Valley school trains aspiring villains. Its colors are red and silver, its mascot is a dragon, and its uniforms are red and gray. Students compete as the Dragons in PowerBall. The school calendar includes the Villain Recruitment Fair, The Tyrant's Requiem, the Villain Showcase, the Blood Moon Masquerade, and the Grand Heist.
     description: The villains' academy. Ambitious students learn to take what they want and answer to no one.
     entry: |-
       Apex Institute for Villainous Arts is a university that trains villains. The school colors of Apex Institute for Villainous Arts are red and silver, the mascot is a Dragon, and students wear red and gray uniforms.
@@ -24,7 +25,8 @@ schools:
       - (P)
     type: School
     school_id: paragon
-    public_lore: A Vista Valley university that trains heroes. The colors are blue and gold, the mascot is a griffin, and uniforms are blue and gray.
+    public_lore: |-
+      The Vista Valley school trains heroes and shares a campus with Paragon Institute for Auxiliary Arts. Its colors are blue and gold, its mascot is a griffin, and its uniforms are blue and gray. The Griffins play PowerBall. The school calendar includes Agency Day, Skyward!, the Paragon Spotlight, the Griffin Ball, and the Rankings Gala.
     description: The heroes' academy. Train to defend Vista Valley and live up to the glory and duty of being a
       hero.
     entry: |-
@@ -44,6 +46,8 @@ schools:
       - Polytechnic
     type: School
     school_id: primal
+    public_lore: |-
+      The school trains Primal Protectors to wield the Primal Power and pilot Primalzords. Each class year fields a team of five cadets. Red trains leaders, blue trains strategists, green trains guardians, yellow trains scouts, and pink trains support specialists. The mascot is a raptor, and cadets wear black uniforms with accents in their path color. The school calendar includes Legacy Day, the Nexus Ball, and the Primal Trials.
     description: Cadets chosen by the Primal Force train in five-color teams, morph into defenders, and pilot Primalzords.
     entry: |-
       Primal Protectors Polytechnic Academy is a university built over the Primal Nexus to train the next generation of Primal Protectors. The school colors of Primal Protectors Polytechnic Academy are black and the five path colors, the mascot is a Raptor, and cadets wear black uniforms accented with their path color. Cadets are chosen by the Nexus, wield the Primal Power, and pilot giant robots called Primalzords. Cadets are sorted into five color paths: red is the vanguard and leader path, blue is the strategist and specialist path, green is the guardian and heavy path, yellow is the scout and skirmisher path, and pink is the support, precision, and ranged path. Each class year fields one cadet of each path as a team.
@@ -61,6 +65,8 @@ schools:
       - (M)
     type: School
     school_id: meridian
+    public_lore: |-
+      Meridian Institute for the Extraordinary is Vista Valley's sanctuary school for young mutants. Students learn to control their powers and are grouped by class year and control. The school stays neutral between Paragon Institute for Heroic Arts and Apex Institute for Villainous Arts. Its colors are green and white, its mascot is a minotaur, and its uniforms are green. The school calendar includes Open House, the Control Recital, the Moonlight Mixer, and Beacon Night.
     description: A sanctuary for mutants where unusual powers are welcomed and students learn to live with them
       safely.
     entry: |-
@@ -80,6 +86,8 @@ schools:
       - Auxiliary Arts
     type: School
     school_id: auxiliary
+    public_lore: |-
+      The school shares a campus with Paragon Institute for Heroic Arts and trains sidekicks to handle rescues, investigations, and fieldwork. Students practice emergency response before choosing a field, operations, or support track. Its colors and uniforms are blue and gold, and its mascot is a pegasus. The school calendar includes Draft Day, the annual play Second Billing, the Backstage Ball, and Crisis Night.
     description: The sidekicks' academy. Train to back up heroes in the fight, on the comms, and wherever a mission
       needs you.
     entry: |-
@@ -99,6 +107,8 @@ schools:
       - (B)
     type: School
     school_id: bastion
+    public_lore: |-
+      The Nightwarden founded Bastion Tactical Academy to train unpowered heroes on a fortified campus at the edge of Vista Valley. Cadets train in tactics, forensics, marksmanship, and engineering and join strike, recon, investigation, engineering, or command. Training emphasizes preparation. The school's colors are gray and black, and its mascot is a gargoyle. The school calendar includes Placement Day, Skills Night, the Commandant's Ball, and the Crucible.
     description: An academy for unpowered tactical specialists who train in planning, teamwork, and fieldcraft.
     entry: |-
       Bastion Tactical Academy is a private university on a fortified campus at the edge of Vista Valley that trains heroes with no powers, and the Nightwarden founded, funds, and chairs it. The school colors of Bastion Tactical Academy are gray and black, the mascot is a Gargoyle, and cadets wear gray military prep uniforms. Cadets rise before dawn and train in tactics, forensics, marksmanship, and engineering. Bastion Tactical Academy teaches that preparation beats power, holds Paragon Institute for Heroic Arts in contempt, and studies Apex Institute for Villainous Arts as a live threat. Cadets are assigned to five divisions: strike, recon, investigation, engineering, and command.
@@ -116,6 +126,7 @@ factions_and_groups:
       - supervillain
     type: Faction
     character_creation: false
+    public_lore: Vista Valley frequently sees battles between heroes and villains. Queen Tiara, Mr. Tycoon, and Vaquero are among the supervillains active around town.
     entry: |-
       Supervillains and major antagonists active around Vista Valley include Malakar, Thanatos, Savage Mandible, the Acatsuki, Queen Tiara, Mr. Tycoon, Vaquero, Siphoness, Lodestar, Deadline, Sovereign, Emperor Vorzakh, Empress Ruvalia, the Void Keeper, Shepherd, Lucian Pryce, Dr. Awesome, the Magpie, Vitruvian, and Zulu-Zero.
   pro_heroes:
@@ -124,6 +135,7 @@ factions_and_groups:
       - pro hero
     type: Faction
     character_creation: false
+    public_lore: Alpha Force, Titaniumman, Ghost Wing, Commander Vanguard, Cool Guy, Master Nimbus, Flaming Jager, and the Nightwarden visit Vista Valley.
     entry: |-
       Pro heroes who visit Vista Valley are Alpha Force, Titaniumman, Ghost Wing, Commander Vanguard, Cool Guy, Master Nimbus, Flaming Jager, and the Nightwarden.
   the_primal_nexus:
@@ -134,6 +146,7 @@ factions_and_groups:
     type: Faction
     character_creation: false
     school_id: primal
+    public_lore: Cadets at Primal Protectors Polytechnic Academy are chosen by the Nexus to wield the Primal Power.
     entry: |-
       The Primal Nexus is an ancient wellspring of the earth's defensive force, buried beneath Primal Protectors Polytechnic Academy at the edge of Vista Valley. The Nexus grants the Primal Power to cadets it judges worthy and revokes it from anyone who uses it on the innocent. Only Headmaster Okafor can hear the Nexus, and nobody knows what it wants.
   primalzords:
@@ -144,6 +157,7 @@ factions_and_groups:
     type: Faction
     character_creation: false
     school_id: primal
+    public_lore: The cadets of Primal Protectors Polytechnic Academy pilot giant animal-shaped mecha. Each Primalzord matches its pilot's color path, and five can combine into a larger machine.
     entry: |-
       Primalzords are the giant animal-shaped mecha piloted by Primal Protectors Polytechnic Academy cadets and powered by the Primal Nexus. Each Primalzord bonds to one pilot and matches that pilot's color path, and five Primalzords can combine into one larger war machine. Dr. Mokoena and the green path maintain them.
   the_hollow_crown_empire:
@@ -155,6 +169,7 @@ factions_and_groups:
     type: Faction
     character_creation: false
     school_id: primal
+    public_lore: The alien empire is ruled by Emperor Vorzakh and Empress Ruvalia. It sends monsters and faceless gray foot soldiers known as Hollow Husks against Vista Valley.
     entry: |-
       The Hollow Crown Empire is an alien empire ruled by Emperor Vorzakh and Empress Ruvalia from a palace on the moon, and it wants the Primal Nexus as a power source. Every week the Empire sends a new monster to attack Vista Valley, backed by Hollow Husks, faceless gray foot soldiers, and when the monster is defeated, Vorzakh makes it absorb power from a nearby object, vehicle or animal to grow giant, forcing the Primal Protectors Polytechnic Academy cadets into their Primalzords. The Void Keeper is not a member, but he sometimes takes the Empire's deals.
 media:

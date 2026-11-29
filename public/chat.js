@@ -110,6 +110,18 @@ const retrievalLabels = {
   partial: 'Hindsight used available results and fallback context.',
   fallback: 'Hindsight used fallback context.',
 };
+const recallStatusLabels = {
+  ready: 'Hindsight recall completed.',
+  partial: 'One Hindsight recall was unavailable. Local context was available.',
+  unavailable: 'Hindsight recall unavailable. Using local context.',
+};
+const contextSourceLabels = {
+  recent_scene: 'Recent scene excerpts',
+  lore: 'Lore',
+  observations: 'Observations',
+  inner_self: 'NPC thoughts',
+  gm_history: 'GM-only scene history',
+};
 const storyIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const worldIdPattern = /^[a-z0-9]+(?:[_-][a-z0-9]+)*$/;
 const numberFormat = new Intl.NumberFormat();
@@ -118,7 +130,7 @@ const costFormat = new Intl.NumberFormat(undefined, {
   style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 8,
 });
 const callKindLabels = {
-  narrator: 'Narrator', discovery: 'NPC discovery', presence: 'Presence check', thoughts: 'NPC thoughts',
+  narrator: 'Narrator', gm_narrator: 'GM resolution', discovery: 'NPC discovery', presence: 'Presence check', thoughts: 'NPC thoughts',
   scene_memory: 'Scene memory',
 };
 const textEncoder = new TextEncoder();
@@ -503,7 +515,13 @@ function openReplyEditor({ editDraft } = {}) {
     }
 
     closeReplyEditor();
-    const reply = replaceLastReply({ role: 'assistant', content: input.value });
+    const edited = { role: 'assistant', content: input.value };
+    const visibility = history.at(-1).gm_public;
+    if (visibility) {
+      const publicReply = visibility.reply && input.value.endsWith(`\n\n${visibility.reply}`) ? visibility.reply : '';
+      edited.gm_public = { ...visibility, reply: publicReply };
+    }
+    const reply = replaceLastReply(edited);
     const context = contexts.at(-1);
     if (context) {
       context.edited = true;
@@ -1473,6 +1491,14 @@ function normalizeContext(value) {
         label: call.label, model: call.model, status: call.status,
         messages: call.messages.map(({ role, content }) => ({ role, content })),
         retrieval: Object.hasOwn(retrievalLabels, call.retrieval) ? call.retrieval : null,
+        recall_status: Object.hasOwn(recallStatusLabels, call.recall_status) ? call.recall_status : null,
+        context_sources: Array.isArray(call.context_sources) ? call.context_sources
+          .filter((source) => Object.hasOwn(contextSourceLabels, source?.kind))
+          .map(({ kind, count, tokens }) => ({ kind, count: usageCount(count), tokens: usageCount(tokens) })) : null,
+        history_coverage: {
+          completed_turns: usageCount(call.history_coverage?.completed_turns),
+          complete_captures: usageCount(call.history_coverage?.complete_captures),
+        },
         prompt_tokens: usageCount(call.prompt_tokens), completion_tokens: usageCount(call.completion_tokens),
         estimated_retrieval_tokens: usageCount(call.estimated_retrieval_tokens),
         estimated_input_tokens: usageCount(call.estimated_input_tokens),
@@ -1869,8 +1895,27 @@ function renderWritingCalls(context) {
     const input = renderContextSection({ id: 'writing-call', messages: call.messages });
     const usage = document.createElement('p');
     usage.className = 'context-usage-note';
-    usage.textContent = `${counts(call.prompt_tokens)} input tokens · ${counts(call.completion_tokens)} output tokens. ${retrievalLabels[call.retrieval] ?? ''}`;
-    input.prepend(usage);
+    const recall = recallStatusLabels[call.recall_status] ?? retrievalLabels[call.retrieval] ?? '';
+    usage.textContent = `${counts(call.prompt_tokens)} input tokens · ${counts(call.completion_tokens)} output tokens. ${recall}`;
+    const notes = [usage];
+    if (call.context_sources) {
+      const breakdown = document.createElement('p');
+      breakdown.className = 'context-usage-note';
+      breakdown.textContent = call.context_sources.length ? call.context_sources.map(({ kind, count, tokens }) =>
+        `${contextSourceLabels[kind]} (${counts(count)}, ≈${counts(tokens)} tokens)`
+      ).join(' · ') : 'No retrieved excerpts were sent.';
+      notes.push(breakdown);
+    }
+    const { completed_turns, complete_captures } = call.history_coverage;
+    if (completed_turns && complete_captures !== null) {
+      const coverage = document.createElement('p');
+      coverage.className = 'context-usage-note';
+      const hasHistory = call.context_sources?.some(({ kind }) => ['recent_scene', 'observations'].includes(kind));
+      const prefix = call.context_sources && !hasHistory ? 'Limited verified history for this exchange. ' : '';
+      coverage.textContent = `${prefix}Observation captures complete on ${counts(complete_captures)} of ${counts(completed_turns)} prior turns.`;
+      notes.push(coverage);
+    }
+    input.prepend(...notes);
     details.append(summary, input);
     contextSections.append(details);
   }

@@ -15,6 +15,7 @@ from uuid import uuid4
 import yaml
 
 from inner_self_store import is_story_id
+from turn_visibility import valid_gm_public
 
 
 LOGGER = logging.getLogger(__name__)
@@ -62,6 +63,7 @@ def _valid_save(save: object, story_id: str) -> bool:
         not isinstance(message, dict)
         or message.get("role") != ("assistant" if index % 2 else "user")
         or not _has_text(message.get("content"))
+        or ("gm_public" in message and not valid_gm_public(message))
         for index, message in enumerate(messages)
     ):
         return False

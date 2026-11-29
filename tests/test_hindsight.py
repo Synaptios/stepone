@@ -14,7 +14,7 @@ from starlette.applications import Starlette
 import server
 from hindsight import Hindsight
 from inner_self_store import Brain, InnerSelfStore, MemoryTurn, ScopedThought, turn_keys
-from narrator_context import SOURCE_SECTIONS, estimate_input, scoped_world_sources
+from narrator_context import RECENT_SCENE_LIMIT, SOURCE_SECTIONS, Source, estimate_input, pack_scoped_prompt, scoped_world_sources
 from observations import (
     ObservationCapture, ObservationEvent, ObservationGrant, SourceSpan,
     observation_basis, observation_event_id, project_observations,
@@ -36,6 +36,7 @@ def setting(root, world_id, name):
             "public_lore": f"The green lantern of {name} marks the secret alley.",
         }),
         ("characters", "warden", {"name": "The Warden", "owner_lore": f"Privately protects {name}."}),
+        ("characters", "inez", {"name": "Inez"}),
         ("factions_and_groups", "guard", {"name": f"{name} Guard"}),
         ("races_and_peoples", "human", {"name": "Human"}),
         ("classes", "scout", {"name": "Scout"}),
@@ -148,7 +149,8 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
             }})
         system = payload["messages"][0]["content"]
         if system.startswith("Inner Self NPC discovery"):
-            scene = yaml.safe_load(payload["messages"][1]["content"])["narrated_scene"]
+            transcript = yaml.safe_load(payload["messages"][1]["content"])["transcript"]
+            scene = " ".join(text for _, text in transcript["narrated_scene"])
             events = []
             if scene in self.capture_replies:
                 evidence = {"message": "narrated_scene", "quote": scene}
@@ -487,3 +489,44 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         totals = (await self.http.get("/api/usage")).json()["hindsight"]
         self.assertGreaterEqual(totals["totals"]["operation_count"], 4)
         self.assertTrue(any(event["kind"] == "index" for event in totals["operations"]))
+
+    async def test_resumed_group_preindexes_verified_history_and_keeps_it_on_timeout(self):
+        public_line = '"The market opens at dawn," The Warden says to Inez.'
+        history = exchange(
+            "I silently remember the private kitchen conversation.",
+            f"The Warden and Inez stand beside you. {public_line}",
+        )
+        await self.world.inner_self.save_turn(self.story_id, history, MemoryTurn(("warden", "inez"), {}))
+        await self.resume(history)
+        bank = self.bank(story_id=self.story_id)
+        indexed = [key for key, row in self.indexed[bank].items() if "market opens at dawn" in row["content"]]
+        self.assertTrue(indexed)
+        self.rank(bank, *indexed)
+
+        for timeout in (False, True):
+            with self.subTest(timeout=timeout):
+                self.timeout = timeout
+                spoken = 'I say, "Who is minding the stall?"'
+                result = await self.chat([*history, action(spoken)])
+                call, = result["context"]["writing_calls"]
+                self.assertEqual(call["messages"][-4]["content"], spoken)
+                self.assertIn(public_line, call["messages"][0]["content"])
+                self.assertNotIn("private kitchen", call["messages"][0]["content"])
+                self.assertIn("market opens at dawn", self.recall_payload(bank)["query"])
+                self.assertTrue(any(key.removeprefix("scope-doc-") in indexed for key in self.recall_payload(bank)["tags"]))
+                self.assertEqual(call["recall_status"], "unavailable" if timeout else "ready")
+                self.assertTrue(any(section["kind"] == "recent_scene" for section in call["context_sources"]))
+
+    def test_recent_scene_budget_leaves_space_for_older_recall(self):
+        audience = ("warden",)
+        excerpts = [
+            Source(str(i), "recent_scene", f"Verified stage {i}. " + "Visible action. " * 100,
+                   isolated=True, audience=frozenset(audience), order=i)
+            for i in range(15)
+        ]
+        lore = Source("lore", "lore", "Longer eligible world lore. " * 450, isolated=True)
+        packed = pack_scoped_prompt([], "Continue", [*excerpts, lore], 10_000, layers=[], speakers=audience)
+        totals = {kind: tokens for kind, _, tokens in packed.context_sources}
+        self.assertLessEqual(totals["recent_scene"], RECENT_SCENE_LIMIT)
+        self.assertGreater(totals["lore"], RECENT_SCENE_LIMIT)
+        self.assertLessEqual(packed.estimated_retrieval_tokens, 10_000)

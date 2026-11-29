@@ -6,7 +6,8 @@ locations:
       - town you're in
       - town you are in
     type: Location
-    public_lore: A small town built around six schools for heroes, villains, and other extraordinary students. Battles between heroes and villains are frequent.
+    public_lore: |-
+      A small town built around six schools for heroes, villains, and other extraordinary students. Battles between heroes and villains are frequent, and both visit often. The Civic Center District houses town government. The Historic Downtown Core, the College Town District, and the Riverside Arts District are distinct gathering places. The Edges hold shuttered factories on the outskirts.
     character_creation: false
     entry: |-
       Vista Valley is a small town built around six schools: Paragon Institute for Heroic Arts, Apex Institute for Villainous Arts, Primal Protectors Polytechnic Academy, Meridian Institute for the Extraordinary, Paragon Institute for Auxiliary Arts, and Bastion Tactical Academy. Hero and villain battles are frequent, and pro heroes and supervillains visit often. The districts of Vista Valley are the Civic Center District, the Historic Downtown Core, The Heights, the Riverside Arts District, the College Town District, The Commons, the Market District, the Medical Quarter, the Innovation District, the Industrial Park, and the Edges.
@@ -17,6 +18,7 @@ locations:
       - outskirts of town
     type: Location
     character_creation: false
+    public_lore: The outskirts of Vista Valley include shuttered factories, decaying buildings, and low-income housing. The Wreckage is a complex of abandoned industrial buildings in the district.
     entry: |-
       The Edges are the outskirts of Vista Valley, full of shuttered factories, decaying buildings, low-income housing, homeless encampments, and open crime. Landmarks include The Wreckage, a set of abandoned buildings, and The Underground, a network of maintenance tunnels. Regulars include Liam, Jade, and Brett Paragon Institute for Heroic Arts; Danny, Jeremy, Vincent, and Samuel Apex Institute for Villainous Arts; Maddie and Mateo Primal Protectors Polytechnic Academy; Saoirse and Jonah Meridian Institute for the Extraordinary; Dmitri, Mikkel, and Rafa Paragon Institute for Auxiliary Arts; Jackson, Imogen, and Margot Bastion Tactical Academy.
   the_historic_downtown_core:
@@ -26,6 +28,7 @@ locations:
       - Historic District
     type: Location
     character_creation: false
+    public_lore: Vista Valley's historic center has nineteenth-century and Art Deco buildings with vintage shops and cafes. Landmarks include Victory Coffee & Tea House, the Golden Age Cinema, Identity Outfitters, and the Old Town Bank Building.
     entry: |-
       The Historic Downtown Core is the heritage shopping center of Vista Valley, with 19th-century and Art Deco buildings holding vintage shops, cafes, and student retail. Landmarks include Victory Coffee & Tea House, The Golden Age Cinema, Identity Outfitters, Ben Bistro, and The Old Town Bank Building. Regulars include Alyssa, Nina, Tiffany, and Poppy Paragon Institute for Heroic Arts; Marianna, Carmilla, Mercedes, and Dallas Apex Institute for Villainous Arts; Rinko and Beatriz Primal Protectors Polytechnic Academy; Rosalie, Maeve, and Solveig Meridian Institute for the Extraordinary; Tobias, Juno, Lucia, and Franky Paragon Institute for Auxiliary Arts; Cordelia, Anjali, and Wendell Bastion Tactical Academy.
   the_heights:
@@ -51,6 +54,7 @@ locations:
       - College Town
     type: Location
     character_creation: false
+    public_lore: The student neighborhood has bookstores, convenience stores, and late-night eateries. Common stops include the Academic Arsenal bookstore, Midnight Break Cafe, Heroes' Pizza, and the Super Grind diner.
     entry: |-
       The College Town District is the student neighborhood of Vista Valley, with late-night eateries, bookstores, and convenience stores. Landmarks include Academic Arsenal bookstore, Midnight Break Cafe, Alter-Ego Accessories, Underground Study Lounge, Spin Cycle Laundry, Heroes' Pizza, and The Super Grind diner. Regulars include Scotty, Poppy, Felix, and Farah Paragon Institute for Heroic Arts; Marianna, Marcus, and Lancer Apex Institute for Villainous Arts; Maddie, Mateo, and Amira Primal Protectors Polytechnic Academy; Wyatt, Everett, and Naomi Meridian Institute for the Extraordinary; Kendra, Rafa, and Deshawn Paragon Institute for Auxiliary Arts; Ratna, Colton, and Ramiro Bastion Tactical Academy.
   the_commons:
@@ -142,6 +146,7 @@ locations:
       - The Wreck
     type: Location
     character_creation: false
+    public_lore: A complex of abandoned factories and warehouses in the Edges on the outskirts of Vista Valley.
     entry: |-
       The Wreckage is a set of abandoned factories and warehouses in the Edges used for power demonstrations and underground fights. Regulars include Trayden and Johnny Paragon Institute for Heroic Arts; Dominic, Louis, and Lancer Apex Institute for Villainous Arts; Daichi and Sunwoo Primal Protectors Polytechnic Academy; Paloma and Declan Meridian Institute for the Extraordinary; Imani, Selina, and Kendra Paragon Institute for Auxiliary Arts; Ratna, Hugo, and Blake Bastion Tactical Academy.
   the_underground:

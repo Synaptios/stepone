@@ -33,10 +33,12 @@ from knowledge_lore import reserved_canon
 from narrative_scope import TurnPlan, accept_handoff, handoff_instruction, plan_turn, receiver_plan, writer_instruction
 from narrator_context import (
     CONTEXT_DEFAULT, CONTEXT_MAX, CONTEXT_MIN, CONTEXT_STEP, RECALL_CANDIDATE_TOKENS, WORLD_SHARED_TAG, Source,
-    eligible_sources, pack_scoped_prompt, recent_observations, scoped_adventure_sources, scoped_recall_query,
+    eligible_sources, pack_scoped_prompt, recent_recall_context, scoped_adventure_sources, scoped_recall_query,
     scoped_world_sources, world_card_content,
 )
+from observations import ObservationCapture
 from turn_usage import UsageLog, post_model, record_model_result, record_observation_capture, token_count, track_model_call
+from turn_visibility import quiet_gm_turn, valid_gm_public
 from world_saves import SaveConflict, SaveNotFound, SaveUnavailable, WorldSaveStore
 
 ROOT = Path(__file__).resolve().parent
@@ -552,12 +554,14 @@ def recall_tags(sources: dict[str, Source], query: str) -> tuple[str, ...]:
 
 async def ranked_context_sources(
     app: Starlette, world: World, story_id: str | None, plan: TurnPlan, memories: MemoryState | None,
-    character_context, *, opening: bool, turn_number: int, report,
-) -> tuple[list[Source], str]:
+    character_context, *, completed: list[dict[str, str]], opening: bool, turn_number: int, report,
+) -> tuple[list[Source], str, str]:
     catalog = getattr(app.state, "hindsight_catalogs", {}).get(world.id)
     if catalog is None:
         catalog = scoped_world_sources(world.references)
-    adventure = eligible_sources(scoped_adventure_sources(memories, plan.speakers), plan.speakers)
+    adventure = eligible_sources(scoped_adventure_sources(
+        memories, plan.speakers, conversation=completed if not plan.departed else None, references=world.references,
+    ), plan.speakers)
     hindsight = getattr(app.state, "hindsight", None)
     world_ids, adventure_ids = None, None
     profile, selected = character_context or ({}, {})
@@ -568,8 +572,8 @@ async def ranked_context_sources(
     starting_scene = ""
     if opening and profile:
         starting_scene = profile["school"] if world.schools else profile.get("starting_location", "")
-    recent = recent_observations(adventure.values())
-    query = scoped_recall_query(plan.current, recent, starting_scene=starting_scene)
+    recent = recent_recall_context(adventure.values()) if not plan.departed else []
+    query = scoped_recall_query(plan.current, recent, starting_scene=starting_scene, participants=plan.speaker_names)
     world_pending = adventure_pending = False
     if hindsight:
         world_bank = bank_id(app, world.id)
@@ -599,6 +603,11 @@ async def ranked_context_sources(
         source.id for source in eligible_catalog.values()
         if source.category == "locations" and source.pattern and source.pattern.search(query)
     }
+    anchored_lore = [
+        source for source in eligible_catalog.values()
+        if source.category == "characters" and source.reference_id in plan.speakers
+    ]
+    anchored_lore.extend(source for source in eligible_catalog.values() if source.id in named_locations)
     world_matches = [
         source for key in world_ids or () if (source := eligible_catalog.get(key)) and (
             source.category != "locations" or not named_locations or source.id in named_locations
@@ -615,7 +624,7 @@ async def ranked_context_sources(
         if (world_pending or not world_matches) and source.pattern
         and (source.pattern.search(query) or source.pattern in profile_patterns)
     ]
-    if adventure_pending or adventure_ids is None:
+    if adventure_pending or not adventure_matches:
         relevant = set(RECALL_SEARCH_TERM.findall(query.casefold()))
         older = sorted(adventure.values(), key=lambda source: len(
             relevant.intersection(RECALL_SEARCH_TERM.findall(source.content.casefold()))
@@ -627,10 +636,17 @@ async def ranked_context_sources(
         source for pair in zip_longest(adventure_matches, world_matches)
         for source in pair if source is not None
     ]
-    ranked[:0] = sorted(
-        (source for source in adventure.values() if source.order is not None),
-        key=lambda source: source.order, reverse=True,
-    )[:3]
+    ranked[:0] = anchored_lore
+    if not plan.departed:
+        latest = sorted(
+            (source for source in adventure.values() if source.kind == "observations" and source.order is not None),
+            key=lambda source: source.order, reverse=True,
+        )[:3]
+        excerpts = sorted(
+            (source for source in adventure.values() if source.kind == "recent_scene"),
+            key=lambda source: source.order, reverse=True,
+        )
+        ranked[:0] = [*excerpts, *latest]
     if opening and world.schools:
         ranked[:0] = [
             source for source in eligible_catalog.values()
@@ -643,7 +659,12 @@ async def ranked_context_sources(
         status = "partial"
     else:
         status = "fallback"
-    return [*ranked, *fallback], status
+    recall_status = "unavailable"
+    if recall_ok:
+        recall_status = "ready"
+    elif world_ids is not None or adventure_ids is not None:
+        recall_status = "partial"
+    return [*ranked, *fallback], status, recall_status
 
 
 @asynccontextmanager
@@ -709,7 +730,7 @@ async def read_chat_payload(request: Request) -> dict:
     return payload
 
 
-def read_conversation(payload: dict, *, completed: bool = False) -> list[dict[str, str]]:
+def read_conversation(payload: dict, *, completed: bool = False) -> list[dict]:
     messages = payload.get("messages")
     invalid_conversation = (
         "Send only completed turns." if completed else "Send a conversation ending in a user message."
@@ -726,7 +747,12 @@ def read_conversation(payload: dict, *, completed: bool = False) -> list[dict[st
         content = message.get("content")
         if not isinstance(content, str) or not content.strip():
             raise HTTPException(400, invalid_conversation)
-        conversation.append({"role": role, "content": content})
+        normalized = {"role": role, "content": content}
+        if "gm_public" in message:
+            if not valid_gm_public(message):
+                raise HTTPException(400, "The saved GM turn has invalid visibility data.")
+            normalized["gm_public"] = message["gm_public"]
+        conversation.append(normalized)
     return conversation
 
 
@@ -907,10 +933,12 @@ async def queue_adventure_snapshot(
     if not getattr(app.state, "hindsight_jobs", None) or not conversation:
         return
     state = await load_memories(world, story_id, conversation)
-    audiences = {(), *((npc_id,) for npc_id in state.present)} if state else {()}
+    audiences = {(), tuple(state.present), *((npc_id,) for npc_id in state.present)} if state else {()}
     sources = {
         key: source for audience in sorted(audiences)
-        for key, source in scoped_adventure_sources(state, audience).items()
+        for key, source in eligible_sources(scoped_adventure_sources(
+            state, audience, conversation=conversation, references=world.references,
+        ), audience).items()
     }
     if app.state.hindsight.needs_index(bank_id(app, world.id, story_id), sources):
         queue_index(app, IndexJob(world.id, story_id, len(conversation) // 2, sources), report=report)
@@ -973,19 +1001,23 @@ async def update_memories(
             end for end in range(SCENE_MEMORY_INTERVAL, turn_number + 1, SCENE_MEMORY_INTERVAL)
             if end not in saved_scene_ends
         ), None)
+    quiet = quiet_gm_turn(conversation[-1])
     needs_npc_update = (
         not current.recorded or current.status != "ready"
         or current.turn_observations is None or current.turn_observations.status != "ready"
-        or bool(set(current.present) - current.turn_scoped_updates.keys())
-        or bool(current.turn_identities.keys() - set(current.turn_presence_checked))
     )
+    if not quiet:
+        needs_npc_update |= bool(
+            set(current.present) - current.turn_scoped_updates.keys()
+            or current.turn_identities.keys() - set(current.turn_presence_checked)
+        )
     if scene_end is None and not needs_npc_update:
         return memory_report(current)
 
     scene_prefix = conversation[:2 * scene_end] if scene_end is not None else []
     npc_update = scene_update = None
     async with asyncio.TaskGroup() as tasks:
-        if needs_npc_update:
+        if needs_npc_update and not quiet:
             npc_update = tasks.create_task(build_turn_memories(
                 app.state.openrouter, app.state.model, conversation, world.references,
                 player_name, prior.scoped_brains, prior.present,
@@ -1000,7 +1032,12 @@ async def update_memories(
                 app.state.openrouter, scene_prefix[-2 * SCENE_MEMORY_INTERVAL :], word_limit=scene_memory_words,
             ))
 
-    turn = npc_update.result() if npc_update else MemoryTurn(current.present, {}, current.status)
+    if npc_update:
+        turn = npc_update.result()
+    elif quiet and needs_npc_update:
+        turn = MemoryTurn((), {}, observations=ObservationCapture("ready"))
+    else:
+        turn = MemoryTurn(current.present, {}, current.status)
     if turn.observations is not None:
         capture = turn.observations
         record_observation_capture(capture.status, len(capture.events), capture.rejected_grants)
@@ -1064,11 +1101,20 @@ def queue_observation_replay(
                 if state is None:
                     return
                 eligible = list(enumerate(keys[:-1] if exclude_latest else keys, 1))
-                missing = sorted([
+                missing = [
                     (number, turn_key) for number, turn_key in eligible
                     if state.observation_statuses.get(turn_key) != "ready" or turn_key in state.stale_scoped_turns
-                ], key=lambda item: (state.observation_statuses.get(item[1]) not in (None, "unprocessed"), item[0]))[:limit]
-                for number, _ in sorted(missing):
+                ]
+                if limit == OBSERVATION_RESUME_BATCH:
+                    batch = [*reversed(missing[-2:]), *missing[:-2][:1]]
+                else:
+                    unprocessed = [
+                        item for item in missing if state.observation_statuses.get(item[1], "unprocessed") == "unprocessed"
+                    ]
+                    batch = unprocessed[:limit] or (
+                        [missing[len(keys) % len(missing)]] if missing else []
+                    )
+                for number, _ in batch:
                     prefix = messages[:number * 2]
                     expected_keys = keys[:number]
 
@@ -1092,7 +1138,7 @@ def queue_observation_replay(
                             app, world, story_id, prefix, player_name, None, thought_words=thought_words,
                             scene_memory_words=SCENE_MEMORY_WORDS_DEFAULT, with_scene_summary=False, still_current=current,
                         )
-                if missing and job.active_keys[:len(keys)] == keys:
+                if batch and job.active_keys[:len(keys)] == keys:
                     await queue_adventure_snapshot(app, world, story_id, messages)
         except (OSError, ValueError, HTTPException) as error:
             LOGGER.warning("Could not backfill observations (%s)", type(error).__name__)
@@ -1368,14 +1414,15 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
             operation="retry" if revision else "turn", world_id=world.id,
             story_id=story_id, turn_number=turn_number,
         ) as attempt:
-            memories = await load_memories(world, story_id, conversation[:-1]) if story_id else None
+            completed = conversation[:-1]
+            memories = await load_memories(world, story_id, completed) if story_id else None
             plan = plan_turn(conversation[-1]["content"], world.references, memories)
             writing_calls = []
 
             async def prepare(view: TurnPlan, *, handoff: bool = False):
-                ranked, retrieval = await ranked_context_sources(
+                ranked, retrieval, recall_status = await ranked_context_sources(
                     app, world, story_id, view, memories, character_context,
-                    opening=turn_number == 1 and not writing_calls, turn_number=turn_number,
+                    completed=completed, opening=turn_number == 1 and not writing_calls, turn_number=turn_number,
                     report=attempt.record_hindsight,
                 )
                 instructions = writer_instruction(view)
@@ -1391,6 +1438,16 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
                     "label": ", ".join(view.speaker_names) or "Public scene",
                     "model": app.state.model, "status": "failed", "messages": prompt.messages,
                     "prompt_tokens": None, "completion_tokens": None, "retrieval": retrieval,
+                    "recall_status": recall_status,
+                    "context_sources": [
+                        {"kind": kind, "count": count, "tokens": tokens}
+                        for kind, count, tokens in prompt.context_sources
+                    ],
+                    "history_coverage": {
+                        "completed_turns": len(completed) // 2,
+                        "complete_captures": sum(status == "ready" for status in memories.observation_statuses.values())
+                        if memories else 0,
+                    },
                     "estimated_retrieval_tokens": prompt.estimated_retrieval_tokens,
                     "estimated_input_tokens": prompt.estimated_input_tokens,
                 }
@@ -1458,17 +1515,17 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
             }
             if story_id:
                 player_name = character_context[0]["name"] if character_context else None
-                completed = [*conversation, reply]
-                note_observation_branch(app, world, story_id, completed)
+                completed_turns = [*conversation, reply]
+                note_observation_branch(app, world, story_id, completed_turns)
                 response_body["inner_self"] = await update_memories(
-                    app, world, story_id, completed, player_name, memories,
+                    app, world, story_id, completed_turns, player_name, memories,
                     thought_words=thought_words, scene_memory_words=scene_memory_words,
                     catch_up_scene_memories=revision is None,
                 )
-                await queue_adventure_snapshot(app, world, story_id, completed, report=attempt.record_hindsight)
+                await queue_adventure_snapshot(app, world, story_id, completed_turns, report=attempt.record_hindsight)
                 if revision is None:
                     queue_observation_replay(
-                        app, world, story_id, completed, player_name,
+                        app, world, story_id, completed_turns, player_name,
                         limit=1, thought_words=thought_words, exclude_latest=True,
                     )
         response_body["context"]["usage"] = attempt.report

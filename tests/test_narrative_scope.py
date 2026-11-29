@@ -3,9 +3,9 @@ import re
 import unittest
 
 from inner_self_store import Brain, MemoryState
-from narrative_scope import accept_handoff, plan_turn, receiver_plan
+from narrative_scope import accept_handoff, attributed_scene_speech, plan_turn, receiver_plan, recent_scene_excerpts
 from narrator_context import (
-    Source, eligible_sources, estimate_input, pack_scoped_prompt, recent_observations,
+    Source, eligible_sources, estimate_input, pack_scoped_prompt, recent_recall_context,
     scoped_adventure_sources, scoped_recall_query, scoped_world_sources,
 )
 from observations import Identity, ObservationEvent, ObservationGrant, SourceSpan
@@ -30,6 +30,26 @@ def event(id, detail, *audience):
 
 
 class NarrativeScopeTests(unittest.TestCase):
+    def test_normal_quoted_speech_survives_in_a_group_without_sharing_other_channels(self):
+        state = MemoryState({}, ("marianna", "victoria"), "ready", True)
+        dialogue = 'I say “Can we try the east door?”'
+        action = f'I silently remember the coffee. I raise my hand. {dialogue} I look at the door.'
+        plan = plan_turn(action, REFERENCES, state)
+        self.assertEqual(plan.speakers, state.present)
+        self.assertEqual(plan.current, f'I raise my hand.\n{dialogue}\nI look at the door.')
+        for restricted in ('I say to my phone, “It is open.”', 'I say, “It is open,” into my phone.',
+                           'I try to say, “It is open.”', 'I say, “It is open,” to myself.'):
+            with self.subTest(action=restricted):
+                self.assertNotIn("It is open", plan_turn(restricted, REFERENCES, state).current)
+
+    def test_a_scene_change_clears_addressed_context_before_the_new_exchange(self):
+        state = MemoryState({}, ("marianna", "victoria"), "ready", True)
+        action = 'I tell Victoria, "The locker code is 234." I walk into the gym. I ask Dallas, "Are you ready?"'
+        plan = plan_turn(action, REFERENCES, state)
+        self.assertTrue(plan.departed)
+        self.assertEqual(plan.speakers, ("dallas",))
+        self.assertEqual(plan.current, 'I walk into the gym.\nI ask Dallas, "Are you ready?"')
+
     def test_current_action_projects_unquoted_speech_and_visible_movement(self):
         template = "I silently remember the {} Marianna brought me and ask Victoria if Dallas is here. I set my bag down."
         coffee = plan_turn(template.format("coffee"), REFERENCES)
@@ -142,6 +162,53 @@ class NarrativeScopeTests(unittest.TestCase):
 
 
 class ScopedContextTests(unittest.TestCase):
+    def test_recent_exact_excerpts_respect_arrival_and_departure(self):
+        conversation = [
+            {"role": "user", "content": "I wait."},
+            {"role": "assistant", "content": 'Marianna and Victoria stand beside you. "Need a key?" Marianna says to Victoria. '
+             'The door opens. Dallas arrives. Dallas says, "I just got here." Victoria leaves. '
+             'The lights flicker.'},
+        ]
+        pair = recent_scene_excerpts(conversation, REFERENCES, None, ("marianna", "victoria"))
+        self.assertEqual([row.text for row in pair], [
+            "Marianna and Victoria stand beside you.", '"Need a key?" Marianna says to Victoria.',
+            "The door opens.", "Dallas arrives.", 'Dallas says, "I just got here."', "Victoria leaves.",
+        ])
+        newcomer = recent_scene_excerpts(conversation, REFERENCES, None, ("dallas",))
+        self.assertEqual([row.text for row in newcomer], [
+            "Dallas arrives.", 'Dallas says, "I just got here."', "Victoria leaves.", "The lights flicker.",
+        ])
+
+    def test_recent_history_cannot_move_a_private_detail_into_a_new_scene(self):
+        replies = (
+            'Marianna sits at the kitchen table. Marianna says to you, "I brought the {}."',
+            'Victoria sits beside you. Dallas stands beside you. "Where is the ball?" Dallas asks Victoria.',
+        )
+        for detail in ("coffee", "book"):
+            with self.subTest(private_detail=detail):
+                conversation = [
+                    {"role": "user", "content": "I wait."}, {"role": "assistant", "content": replies[0].format(detail)},
+                    {"role": "user", "content": "I walk into the gym."}, {"role": "assistant", "content": replies[1]},
+                ]
+                excerpts = recent_scene_excerpts(conversation, REFERENCES, None, ("victoria",))
+                self.assertEqual([row.text for row in excerpts], [
+                    "Victoria sits beside you.", "Dallas stands beside you.", '"Where is the ball?" Dallas asks Victoria.',
+                ])
+
+    def test_attribution_rejects_nested_quotes_and_private_channels(self):
+        reply = ('The note reads: “Dallas says, ‘Keep the password.’” '
+                 '"The ball is here," Dallas says into the radio. '
+                 '"We can play," Dallas says, whispering so only Victoria can hear. '
+                 'Dallas says, “The game begins.” Victoria stands up. '
+                 '"I am ready," Victoria says to Dallas.')
+        speech = attributed_scene_speech(reply, {"dallas": "dallas", "victoria": "victoria"})
+        self.assertEqual([(line.quote, line.addressee) for line in speech], [
+            ("The game begins.", None), ("I am ready,", "dallas"),
+        ])
+        for line in speech:
+            self.assertEqual(reply[line.start:line.end], line.clause)
+            self.assertEqual(reply[line.quote_start:line.quote_end], line.quote)
+
     def test_hidden_branch_content_and_insertions_do_not_change_visible_documents(self):
         disclosure = event("validated", "I saw the gym door close.", ("victoria", "heard", "Marianna"))
         visible = []
@@ -149,7 +216,7 @@ class ScopedContextTests(unittest.TestCase):
             hidden = tuple(event(detail, detail, ("marianna", "said", "Marianna")) for detail in objects)
             state = MemoryState({}, (), "ready", True, observations=(*hidden, disclosure))
             docs = scoped_adventure_sources(state, ("victoria",))
-            visible.append((list(docs), [source.index_record() for source in docs.values()], recent_observations(docs.values())))
+            visible.append((list(docs), [source.index_record() for source in docs.values()], recent_recall_context(docs.values())))
         self.assertEqual(visible[0], visible[1])
         identifier, = visible[0][0]
         self.assertIn(f"scope-doc-{identifier}", visible[0][1][0]["tags"])

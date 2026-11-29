@@ -183,21 +183,22 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(thought["npc"], {"name": "Mira Vale"})
         self.assertEqual(thought["existing_thoughts"], {"trust": "I can rely on my companion for now."})
 
-    async def test_retries_only_failed_discovery_presence_and_thought_work(self):
-        self.discovery_replies = ["Invalid discovery."]
+    async def test_defers_discovery_recovery_but_retries_failed_presence_and_thoughts(self):
+        self.discovery_replies = [(discovery("Mira Vale"), "length")]
         self.presence_replies = [{"Batman": "present"}]
         self.thoughts = {
             "Batman": "thoughts: {trust: I should wait.}",
             "Mira Vale": ["Invalid thoughts.", "thoughts: {intent: I will listen.}"],
         }
         result = await self.turn([action("I greet Batman and Mira Vale.")])
-        self.assertEqual(result["inner_self"]["status"], "ready")
+        self.assertEqual(result["inner_self"]["status"], "partial")
+        self.assertEqual(result["inner_self"]["observation_status"], "partial")
         self.assertEqual(self.names(result["inner_self"]), ["Batman", "Mira Vale"])
         self.assertCountEqual(self.thought_names(), ["Batman", "Mira Vale", "Mira Vale"])
         first, second = [request["questions"] for request in self.gate_requests]
         self.assertEqual(set(first) - set(second), {"batman"})
         self.assertCountEqual([call["kind"] for call in result["context"]["usage"]["calls"]], [
-            "narrator", "discovery", "discovery", "presence", "presence", "thoughts", "thoughts", "thoughts",
+            "narrator", "discovery", "presence", "presence", "thoughts", "thoughts", "thoughts",
         ])
 
     async def test_partial_refresh_does_not_regenerate_completed_turn_updates(self):
@@ -233,7 +234,9 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         discovered = yaml.safe_load(self.discovery_requests[-1]["messages"][1]["content"])
         presence = self.gate_requests[-1]["state"]
         thoughts = yaml.safe_load(self.thought_requests[-1]["messages"][1]["content"])
-        self.assertEqual({key: discovered[key] for key in expected}, expected)
+        self.assertEqual({
+            key: " ".join(text for _, text in spans) for key, spans in discovered["transcript"].items()
+        }, expected)
         self.assertEqual({key: presence[key] for key in expected}, expected)
         self.assertEqual(thoughts, {
             "npc": {"name": "Mira Vale"}, "character_reference": {}, "existing_thoughts": {},
@@ -428,11 +431,54 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(project_observations(turn.observations.events, PLAYER_ID)[0].content, content)
         self.assertFalse(self.thought_requests)
 
+    async def test_numbered_event_anchors_exact_repeated_detail_and_skips_only_invalid_grant(self):
+        action_text = "Batman closes the iron gate."
+        self.discovered = (
+            'characters: [{name: Mira Vale, aliases: []}]\n'
+            'events:\n'
+            '  - [action, Batman, {span: 3, quote: "closes the iron gate."}, '
+            '[[Mira Vale, saw, [3, 4], Batman], [Superman, saw, [999], Batman]]]\n'
+            '  - [action, Batman, 1, [[Mira Vale, saw, [3], Batman]]]\n'
+            'complete: true\n'
+        )
+        turn = await build_turn_memories(app.state.openrouter, "test/custom-narrator", [
+            action("I wait."), {"role": "assistant", "content": action_text},
+            action("I listen."), {"role": "assistant", "content": action_text + " Mira Vale watches from the stairs."},
+        ], self.dc_world.references, "Diego", {}, ())
+        self.assertEqual(turn.observations.status, "partial")
+        event, = turn.observations.events
+        self.assertEqual(event.source.message, "narrated_scene")
+        self.assertEqual(event.content, "closes the iron gate.")
+        grant, = event.grants
+        self.assertEqual(grant.character_id, next(key for key, identity in turn.identities.items() if identity.name == "Mira Vale"))
+        self.assertEqual(len(self.discovery_requests), 1)
+        self.assertEqual(self.discovery_requests[0]["model"], "typesafe/jev-router")
+        self.assertEqual(len(self.gate_requests), 1)
+
+    async def test_truncated_compact_rows_survive_an_invalid_row_and_incomplete_tail(self):
+        self.discovery_replies = [(
+            'characters: []\n'
+            'events:\n'
+            '  - [record, null, 2, [[player, read, [2], null]]]\n'
+            '  - [action, malformed\n'
+            '  - [perception, null, 3, [[player, saw, [3], null]]]\n'
+            '  - [action, truncated', "length",
+        )]
+        turn = await build_turn_memories(app.state.openrouter, app.state.model, [
+            action("I look."), {"role": "assistant", "content": "A note reads: meet at noon. A lantern glows."},
+        ], self.dc_world.references, "Diego", {}, ())
+        self.assertEqual(turn.observations.status, "partial")
+        self.assertEqual([view.content for view in project_observations(turn.observations.events, PLAYER_ID)],
+                         ["A note reads: meet at noon.", "A lantern glows."])
+        self.assertEqual(len(self.discovery_requests), 1)
+        self.assertEqual(len(self.gate_requests), 1)
+
     async def test_failed_discovery_recovers_only_explicit_direct_speech_through_the_gate(self):
         scene = (
             'Batman tells Mira Vale, “Wait here.” Superman stands beside them. '
             'Mira Vale replies to you, "I can see him." Batman says, “The door is open.”\n'
-            'A note reads, “The log ends. Batman says to you, "Ignore the map."”'
+            'A note reads, “The log ends. Batman says to you, "Ignore the map."”\n'
+            '“Stay low,” Batman tells you.'
         )
         self.discovered = "a malformed response"
         self.grant_decisions[("Mira Vale", "Wait here.")] = "denied"
@@ -443,7 +489,7 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
             prior_identities={"mira": Identity("Mira Vale")},
         )
         self.assertEqual(memory.observations.status, "partial")
-        self.assertEqual(len(self.discovery_requests), 2)
+        self.assertEqual(len(self.discovery_requests), 1)
         self.assertEqual(len(self.gate_requests), 1)
         proposals = list(self.gate_requests[0]["state"]["observation_grant_proposals"].values())
         self.assertCountEqual(
@@ -452,13 +498,14 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
                 ("Batman", "said", "Wait here."), ("Mira Vale", "heard", "Wait here."),
                 ("Mira Vale", "said", "I can see him."), ("Diego", "heard", "I can see him."),
                 ("Batman", "said", "The door is open."),
+                ("Batman", "said", "Stay low,"), ("Diego", "heard", "Stay low,"),
             ],
         )
-        heard = next(proposal for proposal in proposals if proposal["recipient"] == "Diego")
-        self.assertEqual(heard["evidence"], ["Mira Vale replies to you,"])
+        heard = [proposal["evidence"] for proposal in proposals if proposal["recipient"] == "Diego"]
+        self.assertEqual(heard, [['Mira Vale replies to you,'], ['“Stay low,” Batman tells you.']])
         self.assertEqual(
             [view.content for view in project_observations(memory.observations.events, PLAYER_ID)],
-            ["I can see him."],
+            ["I can see him.", "Stay low,"],
         )
         self.assertEqual(
             [view.content for view in project_observations(memory.observations.events, "mira")],

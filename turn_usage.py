@@ -142,7 +142,7 @@ def _hosting_estimates(narrated_turns: int) -> dict:
 def _is_recent_narration(entry: dict, calls: list[dict], since: datetime, now: datetime) -> bool:
     if entry.get("operation") not in ("turn", "retry") or entry.get("status") != "ok":
         return False
-    if not any(call.get("kind") == "narrator" and call.get("status") in ("ok", "truncated") for call in calls):
+    if not any(call.get("kind") in ("narrator", "gm_narrator") and call.get("status") in ("ok", "truncated") for call in calls):
         return False
     timestamp = entry.get("recorded_at")
     if not isinstance(timestamp, str):

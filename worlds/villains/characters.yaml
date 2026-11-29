@@ -136,6 +136,7 @@ characters:
     school_id: apex
     role: student
     cohort: senior
+    public_lore: Henry is a senior at Apex Institute for Villainous Arts with short brown hair, fair skin, blue eyes, and a lean build. He greets people in the halls with a wide smile and a friendly manner.
     entry: |-
       Henry "Mr. Happy Smile" Henderson is a senior at Apex Institute for Villainous Arts and has no powers, only a genius for chaos. He is charming, two-faced, sadistic, smug, and secretly lonely, with short brown hair, fair skin, blue eyes, a wide smile, and a lean build. Henry is the friendliest face in every hallway; his harmless-looking schemes snowball into disasters because chaos is the only thing that ever made his parents look at him. Henry strings Mercedes along for fun, and Eris keeps a file on him and sees through his charm.
   nina_crescendana_nichols:
@@ -626,6 +627,7 @@ characters:
     school_id: apex
     role: student
     cohort: junior
+    public_lore: Dallas is a junior at Apex Institute for Villainous Arts with tousled dark hair, tan skin, brown eyes, round glasses, and a lean, athletic build. He is curious and cocky and moves with the agility of a practiced parkour runner.
     entry: |-
       Dallas "Oracle Seeker" Smith is a junior at Apex Institute for Villainous Arts and has the power to read the history of any object he touches. He is obsessive, reckless, curious, cocky, and heartbroken, with tousled dark hair, tan skin, brown eyes, round glasses, and a lean, athletic build. He uses parkour, close combat, and a whip to steal dangerous artifacts and uncover their histories; Dallas sells eldritch finds to Craig, hunts the mirror that holds Louis's sister, and has no idea Riley of Paragon Institute for Auxiliary Arts tails him out of more than duty.
   samuel_epoch_zero_blackwell:
@@ -652,6 +654,7 @@ characters:
     school_id: apex
     role: student
     cohort: senior
+    public_lore: Craig is a soft-spoken senior at Apex Institute for Villainous Arts. He is thin, with limp dark hair, pallid skin, and rainbow irises.
     entry: |-
       Craig "Archon" Love is a senior at Apex Institute for Villainous Arts and has eldritch powers and forbidden knowledge. He is secretive, fanatical, soft-spoken, eerie, and jealous, with limp dark hair, pallid skin, rainbow irises, and a thin build. Craig gathers followers in the Underground and prepares Earth for the return of eldritch beings; he believes they promised him his dead mother back. Craig courts Vincent as a prophet of the end, buys artifacts from Dallas, and resents that Carmilla got to Vincent first.
   sophia_luxe_light_sierra:
@@ -1073,6 +1076,7 @@ characters:
       - Von Vortex
     type: Supervillain
     character_creation: false
+    public_lore: Gustav Von Vortex is the CEO of Von Vortex Industries. He is tall and broad, with silver hair, fair skin, and green eyes.
     entry: |-
       Gustav Von Vortex is Mr. Tycoon, a global-level supervillain with no powers and the CEO of Von Vortex Industries. Ruthless, strategic, and controlling, he is a silver-haired man with fair skin, green eyes, and a tall, broad build. Gustav hides illegal weapons, research, and trafficking behind a legitimate company; a doting father who cannot deny her requests, he raised Victoria alone after Queen Tiara left.
   victorino_vaquero_torres:
@@ -2656,6 +2660,7 @@ characters:
     character_creation: false
     school_id: paragon
     role: antagonist
+    public_lore: Sabine has glossy auburn waves, porcelain skin, and a tall, slender build. She has an elegant manner.
     entry: |-
       Sabine "Siphoness" Delacroix is a supervillain capable of draining youth and powers through physical contact. Absorbed abilities function like a finite reserve: she can use a stolen power until its stored energy is exhausted. Vain, elegant, and ravenous, she is a timeless woman with glossy auburn waves, flawless porcelain skin, and a tall, slender build. Sabine poses as a glamorous hero-agency sponsor at Paragon Institute for Heroic Arts events to choose her next victim; she is more than a century old and sees young heroes as a renewable resource. She has her eye on Adrianna, Arnie, and Sara.
   harrison_lodestar_hale:
