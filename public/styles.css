@@ -854,8 +854,7 @@ body:has(> .page-shell > #story-view:not([hidden])) {
   font-weight: 400;
 }
 
-.school-plot-facts dd,
-.plot-roster-member p {
+.school-plot-facts dd {
   white-space: pre-wrap;
 }
 
@@ -884,20 +883,119 @@ body:has(> .page-shell > #story-view:not([hidden])) {
   border-top: 1px solid var(--border);
 }
 
-.plot-roster-year,
-.plot-roster-member {
+.plot-roster-year {
   margin-inline-start: 0.55rem;
 }
 
-.plot-roster-year > summary,
-.plot-roster-member {
+.plot-roster-year > summary {
   color: var(--muted);
   font-size: 0.85rem;
 }
 
-.plot-roster-member p {
-  padding: 0 0.35rem 0.55rem;
-  line-height: 1.55;
+.plot-roster-member {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 2.55rem;
+  padding: 0.43rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  color: var(--muted);
+  background: var(--field);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.plot-roster-member + .plot-roster-member {
+  margin-top: 0.35rem;
+}
+
+.plot-roster-member:hover,
+.plot-roster-member:focus-visible {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface-raised);
+}
+
+.plot-roster-member:focus-visible {
+  outline-offset: 1px;
+}
+
+.plot-roster-member.has-thoughts {
+  border-color: var(--border-strong);
+  color: var(--accent-bright);
+  font-weight: 650;
+}
+
+.plot-roster-thought-indicator {
+  flex: none;
+  width: 0.47rem;
+  height: 0.47rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.npc-profile-dialog {
+  max-height: min(88dvh, 44rem);
+}
+
+#npc-profile-school,
+#npc-profile-aliases,
+#npc-profile-thought-status {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.npc-profile-scroll > p + #npc-profile-aliases {
+  margin-top: 0.25rem;
+}
+
+#npc-profile-entry {
+  white-space: pre-wrap;
+}
+
+.npc-profile-thoughts {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.npc-profile-thoughts h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1rem;
+}
+
+#npc-profile-thought-status:empty + #npc-profile-thoughts {
+  margin-top: 0;
+}
+
+#npc-profile-thoughts {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+#npc-profile-thoughts li {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--field);
+}
+
+#npc-profile-thoughts h4 {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: 0.79rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#npc-profile-thoughts dd {
+  white-space: pre-wrap;
 }
 
 .narration-settings {
@@ -981,12 +1079,6 @@ body:has(> .page-shell > #story-view:not([hidden])) {
   margin-bottom: 0.9rem;
 }
 
-.inner-self-memories {
-  display: grid;
-  gap: 0.65rem;
-  min-width: 0;
-}
-
 .inner-self-status {
   color: var(--muted);
   font-size: 0.85rem;
@@ -994,29 +1086,6 @@ body:has(> .page-shell > #story-view:not([hidden])) {
 
 .inner-self-status:empty {
   display: none;
-}
-
-.inner-self-status:not(:empty) + .inner-self-memories {
-  margin-top: 0.68rem;
-}
-
-#inner-self-yaml {
-  max-height: 16rem;
-  margin: 0;
-  padding: 0.65rem 0.75rem;
-  overflow: auto;
-  overscroll-behavior: contain;
-  overflow-wrap: anywhere;
-  border: 1px solid var(--border);
-  border-radius: 0.55rem;
-  color: var(--accent-bright);
-  background: var(--field);
-  font-size: 0.8rem;
-  white-space: pre-wrap;
-}
-
-#inner-self-copy {
-  justify-self: start;
 }
 
 .memory-count {
@@ -1711,7 +1780,7 @@ body:has(> .page-shell > #story-view:not([hidden])) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .primary-button, .secondary-button, .choice-card, .choice-card-select, .choice-card-details, .gender-choice {
+  .primary-button, .secondary-button, .choice-card, .choice-card-select, .choice-card-details, .gender-choice, .plot-roster-member {
     transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
   }
 

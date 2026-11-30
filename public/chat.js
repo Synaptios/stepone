@@ -44,20 +44,21 @@ const storyPlot = document.querySelector('#story-plot');
 const plotSidebar = document.querySelector('#story-plot-panel');
 const storyLayout = document.querySelector('.story-layout');
 const togglePlotSidebar = document.querySelector('#toggle-story-plot');
-const innerSelfPanel = document.querySelector('#inner-self');
-const innerSelfCount = document.querySelector('#inner-self-count');
-const innerSelfStatus = document.querySelector('#inner-self-status');
-const innerSelfMemories = document.querySelector('#inner-self-memories');
-const innerSelfCharacter = document.querySelector('#inner-self-character');
-const innerSelfYaml = document.querySelector('#inner-self-yaml');
-const copyInnerSelf = document.querySelector('#inner-self-copy');
-const innerSelfCopyStatus = document.querySelector('#inner-self-copy-status');
+const npcProfileDialog = document.querySelector('#npc-profile-dialog');
+const npcProfileTitle = document.querySelector('#npc-profile-title');
+const npcProfileClose = document.querySelector('#npc-profile-close');
+const npcProfileSchool = document.querySelector('#npc-profile-school');
+const npcProfileAliases = document.querySelector('#npc-profile-aliases');
+const npcProfileEntry = document.querySelector('#npc-profile-entry');
+const npcProfileThoughtStatus = document.querySelector('#npc-profile-thought-status');
+const npcProfileThoughts = document.querySelector('#npc-profile-thoughts');
 const sceneMemoriesPanel = document.querySelector('#scene-memories');
 const sceneMemoriesStatus = document.querySelector('#scene-memories-status');
 const sceneMemoriesList = document.querySelector('#scene-memories-list');
 const sceneMemoryCount = document.querySelector('#scene-memory-count');
 const recoverSceneMemoryButton = document.querySelector('#recover-scene-memory');
 const replyLengthControl = document.querySelector('#reply-length');
+const jevCostTierControl = document.querySelector('#jev-cost-tier');
 const contextTokensControl = document.querySelector('#context-tokens');
 const thoughtWordsControl = document.querySelector('#thought-words');
 const sceneMemoryWordsControl = document.querySelector('#scene-memory-words');
@@ -166,7 +167,8 @@ const emptyInnerSelf = { status: 'ready', characters: [] };
 let innerSelf = emptyInnerSelf;
 let innerSelfLoading = false;
 let innerSelfRevision = 0;
-let innerSelfSelectedId = '';
+let activeNpcProfile;
+let npcThoughtRequest;
 let recoveringSceneMemoryEnd = 0;
 let sceneMemoryRecoveryError = '';
 let recordedUsageRequest = 0;
@@ -195,17 +197,14 @@ updatePlotCard();
 const savedSidebarOpen = readLocal(plotSidebarKey) ?? readSession(plotSidebarKey);
 setPlotSidebarOpen(savedSidebarOpen !== false);
 if (typeof savedSidebarOpen === 'boolean') savePreference(plotSidebarKey, savedSidebarOpen);
-renderInnerSelf();
+renderSceneMemories();
 const savedNarration = readNarrationPreferences();
-const savedReplyLength = savedNarration?.reply_length;
-if (Array.from(replyLengthControl.options).some(({ value }) => value === savedReplyLength)) {
-  replyLengthControl.value = savedReplyLength;
-}
+initNarrationSelect(replyLengthControl, 'reply_length', savedNarration.reply_length);
+initNarrationSelect(jevCostTierControl, 'jev_cost_tier', savedNarration.jev_cost_tier);
 initNarrationRange(contextTokensControl, 'tokens', 'context_tokens', savedNarration.context_tokens);
 initNarrationRange(thoughtWordsControl, 'words', 'thought_words', savedNarration.thought_words);
 initNarrationRange(sceneMemoryWordsControl, 'words', 'scene_memory_words', savedNarration.scene_memory_words);
 if (Object.keys(savedNarration).length) savePreference(narrationSettingsKey, getNarrationSettings());
-replyLengthControl.addEventListener('change', () => saveNarrationPreference('reply_length', replyLengthControl.value));
 if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
 initializeView();
 updateTurnActions();
@@ -262,29 +261,18 @@ plotSidebar.addEventListener('click', followSidebarDisclosure);
 for (const event of ['wheel', 'pointerdown', 'touchmove']) {
   plotSidebar.addEventListener(event, cancelSidebarReveal, { passive: true });
 }
-for (const panel of [innerSelfPanel, sceneMemoriesPanel]) {
-  panel.addEventListener('toggle', () => {
-    if (panel.open && !innerSelf && !innerSelfLoading) loadInnerSelf();
-  });
-}
-recoverSceneMemoryButton.addEventListener('click', recoverSceneMemory);
-innerSelfCharacter.addEventListener('change', () => {
-  innerSelfSelectedId = innerSelfCharacter.value;
-  renderSelectedMemory();
+sceneMemoriesPanel.addEventListener('toggle', () => {
+  if (sceneMemoriesPanel.open && !innerSelf && !innerSelfLoading) loadInnerSelf();
 });
-copyInnerSelf.addEventListener('click', async () => {
-  const characterId = innerSelfSelectedId;
-  const revision = innerSelfRevision;
-  try {
-    await navigator.clipboard.writeText(innerSelfYaml.textContent);
-    if (revision === innerSelfRevision && characterId === innerSelfSelectedId) {
-      innerSelfCopyStatus.textContent = 'YAML copied.';
-    }
-  } catch {
-    if (revision === innerSelfRevision && characterId === innerSelfSelectedId) {
-      innerSelfCopyStatus.textContent = 'Clipboard unavailable. You can select and copy the YAML above.';
-    }
-  }
+recoverSceneMemoryButton.addEventListener('click', recoverSceneMemory);
+npcProfileClose.addEventListener('click', () => npcProfileDialog.close());
+npcProfileDialog.addEventListener('close', () => {
+  if (npcProfileDialog.open) return;
+  npcThoughtRequest?.abort();
+  npcThoughtRequest = undefined;
+  const trigger = activeNpcProfile?.trigger;
+  activeNpcProfile = undefined;
+  if (currentView === 'story' && trigger?.isConnected) trigger.focus({ preventScroll: true });
 });
 beginAdventure.addEventListener('click', beginOpeningTurn);
 takeTurn.addEventListener('click', () => openTurnComposer('take'));
@@ -350,7 +338,6 @@ newChat.addEventListener('click', () => {
   history = [];
   contexts = [];
   storyId = null;
-  innerSelfSelectedId = '';
   messages.replaceChildren();
   turnDrafts.take = '';
   turnDrafts.retry = '';
@@ -711,8 +698,22 @@ function setInnerSelf(value) {
   innerSelf = value;
   innerSelfLoading = false;
   sceneMemoryRecoveryError = '';
-  renderInnerSelf();
-  if (!innerSelf && (innerSelfPanel.open || sceneMemoriesPanel.open)) loadInnerSelf();
+  updateRosterThoughts();
+  renderSceneMemories();
+  if (npcProfileDialog.open) loadNpcThoughtHistory();
+  if (!innerSelf && (activeSchoolSave || sceneMemoriesPanel.open)) loadInnerSelf();
+}
+
+async function requestInnerSelf(payload, signal) {
+  const response = await fetch('/api/inner-self', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    signal,
+  });
+  const body = await response.json();
+  if (!response.ok) throw new Error(body?.error || 'Couldn’t load NPC thoughts.');
+  return body;
 }
 
 async function loadInnerSelf(refresh = false) {
@@ -720,7 +721,7 @@ async function loadInnerSelf(refresh = false) {
   const revision = ++innerSelfRevision;
   innerSelf = null;
   innerSelfLoading = true;
-  renderInnerSelf();
+  renderSceneMemories();
 
   let result;
   let usage;
@@ -731,16 +732,9 @@ async function loadInnerSelf(refresh = false) {
       payload.settings = getNarrationSettings();
       if (profile && !activeSchoolSave) payload.character = profile.character;
     }
-    const response = await fetch('/api/inner-self', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (response.ok) {
-      const body = await response.json();
-      result = normalizeInnerSelf(body);
-      if (refresh) usage = normalizeCallUsage(body.usage);
-    }
+    const body = await requestInnerSelf(payload);
+    result = normalizeInnerSelf(body);
+    if (refresh) usage = normalizeCallUsage(body.usage);
   } catch {
     // A memory request can fail independently of the story.
   }
@@ -823,31 +817,80 @@ async function recoverSceneMemory() {
   }
 }
 
-function renderInnerSelf() {
-  const characters = innerSelf?.characters ?? [];
-  innerSelfCount.hidden = characters.length === 0;
-  innerSelfCount.textContent = `${numberFormat.format(characters.length)} ${characters.length === 1 ? 'character' : 'characters'}`;
-  innerSelfMemories.hidden = characters.length === 0;
-  innerSelfCharacter.replaceChildren(...characters.map(({ name, id }) => new Option(name, id)));
-  if (characters.some(({ id }) => id === innerSelfSelectedId)) {
-    innerSelfCharacter.value = innerSelfSelectedId;
-  } else if (characters.length) {
-    innerSelfSelectedId = innerSelfCharacter.value;
+function updateRosterThoughts() {
+  if (!innerSelf || (innerSelf.status === 'unavailable' && !innerSelf.thought_character_ids?.length)) return;
+  const thoughtIds = new Set(innerSelf.thought_character_ids ?? []);
+  for (const button of storyPlot.querySelectorAll('[data-npc-id]')) {
+    const hasThoughts = thoughtIds.has(button.dataset.npcId);
+    button.classList.toggle('has-thoughts', hasThoughts);
+    button.querySelector('.plot-roster-thought-indicator').hidden = !hasThoughts;
+    if (hasThoughts) button.setAttribute('aria-description', 'Has saved thoughts');
+    else button.removeAttribute('aria-description');
   }
-  innerSelfStatus.textContent = '';
-  if (!innerSelf) {
-    innerSelfStatus.textContent = 'Loading memories…';
-  } else if (innerSelf.status === 'partial') {
-    innerSelfStatus.textContent = 'Some memories couldn’t be updated for this turn.';
-  } else if (innerSelf.status === 'unavailable') {
-    innerSelfStatus.textContent = characters.length
-      ? 'Inner Self couldn’t update this turn. Showing saved memories.'
-      : 'Memories are unavailable right now.';
-  } else if (!characters.length) {
-    innerSelfStatus.textContent = 'No character memories yet.';
+}
+
+function openNpcProfile(member, schoolName, groupLabel, trigger) {
+  activeNpcProfile = { member, trigger };
+  npcProfileTitle.textContent = member.name;
+  npcProfileSchool.textContent = `${schoolName} · ${groupLabel}`;
+  npcProfileSchool.hidden = false;
+  npcProfileAliases.hidden = !member.aliases?.length;
+  npcProfileAliases.textContent = member.aliases?.length ? `Also known as ${member.aliases.join(', ')}` : '';
+  npcProfileEntry.textContent = member.entry;
+  npcProfileDialog.showModal();
+  npcProfileEntry.closest('.npc-profile-scroll').scrollTop = 0;
+  loadNpcThoughtHistory();
+}
+
+async function loadNpcThoughtHistory() {
+  npcThoughtRequest?.abort();
+  const profile = activeNpcProfile;
+  npcProfileThoughts.replaceChildren();
+  npcProfileThoughts.hidden = true;
+  if (!history.length) {
+    npcProfileThoughtStatus.textContent = 'No thoughts yet.';
+    return;
   }
-  renderSelectedMemory();
-  renderSceneMemories();
+  if (activeSchoolSave.pending) {
+    npcProfileThoughtStatus.textContent = 'Waiting for the story to save…';
+    return;
+  }
+  if (activeSchoolSave.failure) {
+    npcProfileThoughtStatus.textContent = 'Resolve the story’s save error to load its latest thoughts.';
+    return;
+  }
+
+  const request = new AbortController();
+  npcThoughtRequest = request;
+  npcProfileThoughtStatus.textContent = 'Loading thoughts…';
+  try {
+    const report = await requestInnerSelf({
+      story_id: getStoryId(), world_id: selectedWorld.id, messages: history, character_id: profile.member.id,
+    }, request.signal);
+    if (request.signal.aborted || !npcProfileDialog.open) return;
+    if (!Array.isArray(report.thought_history)) throw new Error('NPC thoughts are unavailable. Reopen this profile to try again.');
+    const groups = [...report.thought_history].reverse().map(({ turn, thoughts }) => {
+      const item = document.createElement('li');
+      const heading = document.createElement('h4');
+      heading.textContent = `Turn ${numberFormat.format(turn)}`;
+      const entries = document.createElement('dl');
+      for (const { label, text } of thoughts) {
+        const term = document.createElement('dt');
+        const content = document.createElement('dd');
+        term.textContent = label.replaceAll('_', ' ');
+        content.textContent = text;
+        entries.append(term, content);
+      }
+      item.append(heading, entries);
+      return item;
+    });
+    npcProfileThoughts.replaceChildren(...groups);
+    npcProfileThoughts.hidden = !groups.length;
+    npcProfileThoughtStatus.textContent = groups.length ? '' : 'No thoughts yet.';
+  } catch (failure) {
+    if (request.signal.aborted || !npcProfileDialog.open) return;
+    npcProfileThoughtStatus.textContent = failure instanceof TypeError ? 'Couldn’t reach Step One. Reopen this profile to try again.' : failure.message;
+  }
 }
 
 function renderSceneMemories() {
@@ -887,16 +930,10 @@ function renderSceneMemories() {
   }
 }
 
-function renderSelectedMemory() {
-  const character = innerSelf?.characters.find(({ id }) => id === innerSelfCharacter.value);
-  innerSelfYaml.textContent = character?.yaml ?? '';
-  innerSelfCopyStatus.textContent = '';
-}
-
 function updatePlotCard() {
   if (activeSchoolSave) {
     storyHeading.textContent = profile.character.name;
-    plotReady = renderSchoolPlot(storyPlot, selectedWorld.id, profile);
+    plotReady = renderSchoolPlot(storyPlot, selectedWorld.id, profile, openNpcProfile).then(updateRosterThoughts);
     return;
   }
   plotReady = null;
@@ -954,10 +991,18 @@ function followSidebarDisclosure(event) {
 function getNarrationSettings() {
   return {
     reply_length: replyLengthControl.value,
+    jev_cost_tier: jevCostTierControl.value,
     context_tokens: contextTokensControl.valueAsNumber,
     thought_words: thoughtWordsControl.valueAsNumber,
     scene_memory_words: sceneMemoryWordsControl.valueAsNumber,
   };
+}
+
+function initNarrationSelect(control, setting, savedValue) {
+  if (Array.from(control.options).some(({ value }) => value === savedValue)) {
+    control.value = savedValue;
+  }
+  control.addEventListener('change', () => saveNarrationPreference(setting, control.value));
 }
 
 function initNarrationRange(control, unit, setting, savedValue) {
@@ -1055,6 +1100,7 @@ function selectWorld(world) {
 
 function renderActiveAdventure() {
   closeTurnEditors();
+  if (npcProfileDialog.open) npcProfileDialog.close();
   messages.replaceChildren();
   for (let index = 0; index < history.length; index += 2) {
     const turn = appendTurn(history[index], index / 2 + 1);
@@ -1064,9 +1110,7 @@ function renderActiveAdventure() {
   turnDrafts.take = '';
   turnDrafts.retry = '';
   error.textContent = '';
-  innerSelfPanel.open = false;
   sceneMemoriesPanel.open = false;
-  innerSelfSelectedId = '';
   setInnerSelf(history.length ? null : emptyInnerSelf);
   updatePlotCard();
   updateTurnActions();
@@ -1272,7 +1316,7 @@ function rememberView() {
   if (currentView === 'story') {
     Object.assign(state, {
       storyId, scrollTop: scrollArea.scrollTop, atLatest: isNearLatest(), sidebarScrollTop: plotSidebar.scrollTop,
-      innerSelfOpen: innerSelfPanel.open, sceneMemoriesOpen: sceneMemoriesPanel.open, innerSelfSelectedId,
+      sceneMemoriesOpen: sceneMemoriesPanel.open,
       turnCount: history.length / 2, revision: activeSchoolSave?.revision ?? null, turnMode,
       drafts: turnDrafts, editDraft: replyEditor?.input.value,
     });
@@ -1294,9 +1338,7 @@ function rememberView() {
 function restoreStoryView(resume) {
   const sameStory = resume?.worldId === selectedWorld.id && (resume.storyId === undefined || resume.storyId === storyId);
   if (sameStory) {
-    innerSelfPanel.open = resume.innerSelfOpen === true;
     sceneMemoriesPanel.open = resume.sceneMemoriesOpen === true;
-    if (typeof resume.innerSelfSelectedId === 'string') innerSelfSelectedId = resume.innerSelfSelectedId;
     if (resume.turnCount === history.length / 2 && resume.revision === (activeSchoolSave?.revision ?? null)) {
       for (const mode of Object.keys(turnDrafts)) {
         if (typeof resume.drafts?.[mode] === 'string') turnDrafts[mode] = resume.drafts[mode];
@@ -1335,7 +1377,10 @@ function openView(view, { focus = false, section = null, resume = null, remember
   if (remember) pendingView = null;
   currentView = view;
   restoreViewStatus.hidden = true;
-  if (!inStory) closeTurnEditors();
+  if (!inStory) {
+    closeTurnEditors();
+    if (npcProfileDialog.open) npcProfileDialog.close();
+  }
   creatorView.hidden = inStory;
   storyView.hidden = !inStory;
   const draft = view === 'creator' && resume ? readSession(worldStorageKey(creatorDraftKey, selectedWorld.id)) : null;
@@ -1442,6 +1487,7 @@ async function flushSchoolSave() {
     if (save === activeSchoolSave) {
       updateTurnActions();
       if (!save.failure && save.dirtyFrom !== null) flushSchoolSave();
+      else if (npcProfileDialog.open) loadNpcThoughtHistory();
     }
   }
 }

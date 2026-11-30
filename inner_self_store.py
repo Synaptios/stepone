@@ -1,7 +1,9 @@
 import asyncio
 import hashlib
+import json
 import os
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -40,6 +42,18 @@ class SceneMemory:
 
 
 @dataclass(frozen=True)
+class ThoughtEntry:
+    label: str
+    text: str
+
+
+@dataclass(frozen=True)
+class ThoughtHistoryTurn:
+    turn: int
+    thoughts: tuple[ThoughtEntry, ...]
+
+
+@dataclass(frozen=True)
 class MemoryState:
     brains: dict[str, Brain]
     present: tuple[str, ...]
@@ -47,6 +61,8 @@ class MemoryState:
     recorded: bool
     scene_memories: tuple[SceneMemory, ...] = ()
     turn_updates: dict[str, Brain] = field(default_factory=dict)
+    thought_character_ids: tuple[str, ...] = ()
+    thought_history: tuple[ThoughtHistoryTurn, ...] = ()
 
 
 def is_story_id(value: object) -> bool:
@@ -59,7 +75,7 @@ def is_story_id(value: object) -> bool:
     return identifier.version == 4 and str(identifier) == value
 
 
-def turn_keys(messages: list[dict[str, str]]) -> list[str]:
+def turn_keys(messages: list[dict]) -> list[str]:
     digest = hashlib.sha256(b"stepone-inner-self-v1\x00")
     keys = []
     for index in range(0, len(messages) - 1, 2):
@@ -67,11 +83,21 @@ def turn_keys(messages: list[dict[str, str]]) -> list[str]:
             content = message["content"].encode("utf-8", errors="surrogatepass")
             digest.update(len(content).to_bytes(8, byteorder="big"))
             digest.update(content)
+            if "gm_public" in message:
+                data = json.dumps(message["gm_public"], sort_keys=True).encode("ascii")
+                digest.update(b"stepone-gm-public\x00")
+                digest.update(len(data).to_bytes(8, byteorder="big"))
+                digest.update(data)
+            if "resolution" in message:
+                data = json.dumps(message["resolution"], sort_keys=True).encode("ascii")
+                digest.update(b"stepone-resolution\x00")
+                digest.update(len(data).to_bytes(8, byteorder="big"))
+                digest.update(data)
         keys.append(digest.hexdigest())
     return keys
 
 
-def _is_character_id(value: object) -> bool:
+def is_character_id(value: object) -> bool:
     return isinstance(value, str) and CHARACTER_ID.fullmatch(value) is not None
 
 
@@ -105,7 +131,7 @@ def _read_turn(record: object) -> MemoryTurn:
     scene_summary = record.get("scene_summary")
     if not (
         isinstance(present, list)
-        and all(_is_character_id(character_id) for character_id in present)
+        and all(is_character_id(character_id) for character_id in present)
         and len(set(present)) == len(present)
         and isinstance(updates, dict)
         and updates.keys() <= set(present)
@@ -136,29 +162,61 @@ def _write_turn(turn: MemoryTurn) -> dict:
     return record
 
 
-def _project(turns: dict[str, MemoryTurn], keys: list[str]) -> MemoryState:
+def _project(
+    turns: dict[str, MemoryTurn], keys: list[str], character_id: str | None = None,
+    *, resolve_profile_id: Callable[[str, set[str]], str] | None = None,
+) -> MemoryState:
+    active_turns = [(number, turns[key]) for number, key in enumerate(keys, start=1) if key in turns]
+    profile_ids = {}
+    if resolve_profile_id is not None:
+        labels: dict[str, set[str]] = {}
+        for _, turn in active_turns:
+            for npc_id, brain in turn.updates.items():
+                labels.setdefault(npc_id, set()).update((brain.name, *brain.aliases))
+        profile_ids = {npc_id: resolve_profile_id(npc_id, names) for npc_id, names in labels.items()}
+
+    selected_profile = profile_ids.get(character_id, character_id)
     brains: dict[str, Brain] = {}
     scene_memories = []
-    for number, key in enumerate(keys, start=1):
-        turn = turns.get(key)
-        if turn is None:
-            continue
+    thought_character_ids = set()
+    thought_history = []
+    previous: set[tuple[str, str]] = set()
+    for number, turn in active_turns:
+        snapshot: dict[tuple[str, str], None] | None = None
+        for npc_id, brain in turn.updates.items():
+            profile_id = profile_ids.get(npc_id, npc_id)
+            if brain.thoughts:
+                thought_character_ids.add(profile_id)
+            if profile_id == selected_profile:
+                if snapshot is None:
+                    snapshot = {}
+                snapshot.update(dict.fromkeys(brain.thoughts.items()))
+        if snapshot is not None:
+            changes = tuple(ThoughtEntry(label, text) for label, text in snapshot if (label, text) not in previous)
+            if changes:
+                thought_history.append(ThoughtHistoryTurn(number, changes))
+            previous = set(snapshot)
         brains.update(turn.updates)
         if turn.scene_summary is not None and number % SCENE_MEMORY_INTERVAL == 0:
             scene_memories.append(SceneMemory(number - SCENE_MEMORY_INTERVAL + 1, number, turn.scene_summary))
     latest = turns.get(keys[-1]) if keys else None
-    if latest is None:
-        return MemoryState(brains, (), "ready", False, tuple(scene_memories))
-    return MemoryState(brains, latest.present, latest.status, True, tuple(scene_memories), latest.updates)
+    return MemoryState(
+        brains=brains, present=latest.present if latest else (), status=latest.status if latest else "ready",
+        recorded=latest is not None, scene_memories=tuple(scene_memories), turn_updates=latest.updates if latest else {},
+        thought_character_ids=tuple(sorted(thought_character_ids)), thought_history=tuple(thought_history),
+    )
 
 
 class InnerSelfStore:
-    def __init__(self, directory: Path):
+    def __init__(self, directory: Path, *, resolve_profile_id: Callable[[str, set[str]], str] | None = None):
         self._directory = directory
+        self._resolve_profile_id = resolve_profile_id
         self._lock = Lock()
 
-    async def load(self, story_id: str, messages: list[dict[str, str]]) -> MemoryState:
-        return await asyncio.to_thread(self._load, self._path(story_id), turn_keys(messages))
+    async def load(
+        self, story_id: str, messages: list[dict[str, str]], *, character_id: str | None = None,
+    ) -> MemoryState:
+        return await asyncio.to_thread(self._load, self._path(story_id), turn_keys(messages), character_id)
 
     async def save_turn(
         self, story_id: str, messages: list[dict[str, str]], turn: MemoryTurn
@@ -174,22 +232,29 @@ class InnerSelfStore:
             raise ValueError("Invalid Inner Self story ID.")
         return self._directory / f"{story_id}.yaml"
 
-    def _load(self, path: Path, keys: list[str]) -> MemoryState:
+    def _load(self, path: Path, keys: list[str], character_id: str | None) -> MemoryState:
         if not keys:
             return _project({}, keys)
         with self._lock:
-            return _project(self._read_file(path), keys)
+            _, turns = self._read_file(path)
+            return _project(turns, keys, character_id, resolve_profile_id=self._resolve_profile_id)
 
     def _save_turn(self, path: Path, keys: list[str], turn: MemoryTurn) -> MemoryState:
         _read_turn(_write_turn(turn))
         with self._lock:
-            turns = self._read_file(path)
+            document, turns = self._read_file(path)
             key = keys[-1]
             previous = turns.get(key)
             if previous is not None:
                 scene_summary = previous.scene_summary or turn.scene_summary
                 if previous.status == "ready" or turn.status == "unavailable":
                     turn = replace(previous, scene_summary=scene_summary)
+                elif document["version"] == 2:
+                    # An observation-aware writer may have saved these thoughts with a separate basis.
+                    turn = replace(
+                        turn, present=tuple(dict.fromkeys((*previous.present, *turn.present))),
+                        updates=turn.updates | previous.updates, scene_summary=scene_summary,
+                    )
                 else:
                     retained = {
                         character_id: previous.updates[character_id]
@@ -198,32 +263,40 @@ class InnerSelfStore:
                     }
                     turn = replace(turn, updates=retained | turn.updates, scene_summary=scene_summary)
                 if previous == turn:
-                    return _project(turns, keys)
+                    return _project(turns, keys, resolve_profile_id=self._resolve_profile_id)
             turns[key] = turn
-            self._write_file(path, turns)
-            return _project(turns, keys)
+            if document["version"] == 1:
+                document = {"version": 1, "turns": {anchor: _write_turn(value) for anchor, value in turns.items()}}
+            else:
+                # Main only owns the shared fields. Pass through observation captures, scoped
+                # thought bases, and any other extension data without interpreting them.
+                previous_record = document["turns"].get(key, {})
+                record = _write_turn(turn)
+                record["updates"].update(previous_record.get("updates", {}))
+                document["turns"][key] = {**previous_record, **record}
+            self._write_file(path, document)
+            return _project(turns, keys, resolve_profile_id=self._resolve_profile_id)
 
-    def _read_file(self, path: Path) -> dict[str, MemoryTurn]:
+    def _read_file(self, path: Path) -> tuple[dict, dict[str, MemoryTurn]]:
         try:
             with path.open(encoding="utf-8") as source:
                 document = yaml.safe_load(source)
         except FileNotFoundError:
-            return {}
+            return {"version": 1, "turns": {}}, {}
         except (yaml.YAMLError, UnicodeError, RecursionError):
             raise ValueError("Invalid Inner Self YAML.") from None
 
-        if not isinstance(document, dict) or type(document.get("version")) is not int or document["version"] != 1:
+        if not isinstance(document, dict) or type(document.get("version")) is not int or document["version"] not in (1, 2):
             raise ValueError("Invalid Inner Self file version.")
         turns = document.get("turns")
         if not isinstance(turns, dict) or any(
             not isinstance(key, str) or not TURN_KEY.fullmatch(key) for key in turns
         ):
             raise ValueError("Invalid Inner Self turn history.")
-        return {key: _read_turn(record) for key, record in turns.items()}
+        return document, {key: _read_turn(record) for key, record in turns.items()}
 
-    def _write_file(self, path: Path, turns: dict[str, MemoryTurn]) -> None:
+    def _write_file(self, path: Path, document: dict) -> None:
         self._directory.mkdir(parents=True, exist_ok=True)
-        document = {"version": 1, "turns": {key: _write_turn(turn) for key, turn in turns.items()}}
         temporary_path = None
         try:
             with NamedTemporaryFile(

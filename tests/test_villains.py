@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import json
 import tempfile
 import unittest
@@ -14,6 +15,7 @@ from starlette.applications import Starlette
 
 import server
 from hindsight import Hindsight
+from inner_self_store import Brain, MemoryTurn
 from narrator_context import estimate_input
 
 
@@ -23,6 +25,7 @@ APEX_NAME = "Apex Institute for Villainous Arts"
 DOMINIC = "dominic_huntsman_hawthorne"
 TRAYDEN = "trayden_titan_boy_thompson"
 OFFICER = "officer_chuck_bailey"
+VICTORIA = "victoria_iron_countess_von_vortex"
 
 
 def character(**overrides):
@@ -150,6 +153,13 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
                 ]
                 self.assertIn('Dominic "Huntsman" Hawthorne', names)
                 self.assertEqual('Trayden "Titan Boy" Thompson' in names, scope == "high")
+                victoria = next(member for member in schools[0]["groups"][0]["members"] if member["id"] == VICTORIA)
+                card = next(record for section, record_id, record, _ in world.references
+                            if section == "characters" and record_id == VICTORIA)
+                self.assertEqual(victoria["entry"], card["entry"])
+                self.assertEqual(victoria["aliases"], card["aliases"])
+                self.assertEqual((victoria["type"], victoria["role"], victoria["cohort"]),
+                                 ("Apex Student", "student", "freshman"))
                 if scope == "high":
                     self.assertEqual(len(names), 192)
 
@@ -203,6 +213,191 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
             summary = (await self.http.get(SAVES)).json()["saves"]
             self.assertEqual([row["turn_count"] for row in summary], [1, 0])
             self.assertEqual([row["id"] for row in summary], [first["id"], second["id"]])
+
+    async def test_version_two_thoughts_survive_resume_and_the_next_turn(self):
+        save = await self.create()
+        story_id = save["id"]
+        path = f"{SAVES}/{story_id}"
+        world = self.app.state.worlds["villains"]
+        completed = exchange("I ask Victoria to keep the invitation.", "Victoria folds the invitation.")
+        resolution = {
+            "version": 1, "ref": "a" * 64, "keeps_scene": False,
+            "beats": [{"id": "b1", "start": 0, "end": len(completed[1]["content"]), "scope": "public"}],
+        }
+        accepted = [completed[0], {**completed[1], "resolution": resolution}]
+        await world.save_store.update(story_id, save["revision"], accepted, [None])
+
+        # Compute the historical key using the feature branch format, independent of main's implementation.
+        digest = hashlib.sha256(b"stepone-inner-self-v1\x00")
+        for message in completed:
+            content = message["content"].encode("utf-8")
+            digest.update(len(content).to_bytes(8, "big"))
+            digest.update(content)
+        encoded = json.dumps(resolution, sort_keys=True).encode("ascii")
+        digest.update(b"stepone-resolution\x00")
+        digest.update(len(encoded).to_bytes(8, "big"))
+        digest.update(encoded)
+        key = digest.hexdigest()
+        victoria_id = "victoria"
+        existing_thoughts = {"invitation": "I should keep the invitation somewhere safe."}
+        existing_turn = {
+            "status": "ready", "present": [victoria_id],
+            "updates": {
+                victoria_id: {"name": "Victoria", "aliases": ["Iron Countess"], "thoughts": existing_thoughts},
+            },
+            "observations": {"status": "ready", "events": []},
+            "presence_checked": [victoria_id],
+        }
+        memory_path = self.root / ".inner_self" / "villains" / f"{story_id}.yaml"
+        memory_path.parent.mkdir(parents=True)
+        memory_path.write_text(
+            yaml.safe_dump({"version": 2, "turns": {key: existing_turn}}), encoding="utf-8",
+        )
+
+        body = {"world_id": "villains", "story_id": story_id}
+        before = await self.http.post("/api/inner-self", json={**body, "messages": completed})
+        self.assertEqual(before.status_code, 200, before.text)
+        self.assertEqual(before.json()["status"], "ready")
+        self.assertEqual(before.json()["characters"][0]["id"], victoria_id)
+        self.assertEqual(yaml.safe_load(before.json()["characters"][0]["yaml"]), existing_thoughts)
+        self.assertEqual(before.json()["thought_character_ids"], [VICTORIA])
+        self.assertNotIn("thought_history", before.json())
+        history = await self.http.post("/api/inner-self", json={**body, "messages": completed, "character_id": VICTORIA})
+        self.assertEqual(history.status_code, 200, history.text)
+        self.assertEqual(history.json()["thought_history"], [{
+            "turn": 1, "thoughts": [{"label": "invitation", "text": existing_thoughts["invitation"]}],
+        }])
+
+        thought_requests = []
+        new_thoughts = {"library": "I can show Ari the library."}
+
+        def provider(request):
+            payload = json.loads(request.content)
+            if request.url.path.endswith("/decisions"):
+                return httpx.Response(200, json={"answers": {
+                    key: {"type": "choice", "choice": "present" if "Marianna" in question["instructions"] else "absent"}
+                    for key, question in payload["questions"].items()
+                }})
+            system = payload["messages"][0]["content"]
+            if system.startswith("Inner Self NPC discovery"):
+                content = "- name: Marianna\n"
+            elif system.startswith("Inner Self private thoughts"):
+                thought_requests.append(yaml.safe_load(payload["messages"][1]["content"]))
+                content = yaml.safe_dump({"thoughts": new_thoughts})
+            else:
+                self.narrations.append(payload["messages"])
+                content = "Marianna offers to show Ari the library."
+            return httpx.Response(200, json={
+                "model": "test/model",
+                "choices": [{"message": {"content": content}, "finish_reason": "stop"}],
+            })
+
+        self.app.state.openrouter = await self.enterAsyncContext(httpx.AsyncClient(
+            transport=httpx.MockTransport(provider),
+        ))
+        action = {"role": "user", "content": "I ask Marianna about the library."}
+        response = await self.http.post("/api/chat", json={**body, "messages": [*completed, action]})
+        self.assertEqual(response.status_code, 200, response.text)
+        result = response.json()
+        self.assertEqual(len(thought_requests), 1)
+        self.assertIn("Marianna", thought_requests[0]["npc"]["name"])
+        self.assertTrue(all(set(message) == {"role", "content"} for message in self.narrations[0]))
+        self.assertNotIn(resolution["ref"], json.dumps(self.narrations[0]))
+
+        appended = await self.http.put(path, json={
+            "revision": 2, "from_turn": 1, "messages": [action, result["message"]], "contexts": [result["context"]],
+        })
+        self.assertEqual(appended.json(), {"revision": 3})
+        reloaded = (await self.http.get(path)).json()
+        self.assertEqual(reloaded["messages"], [*accepted, action, result["message"]])
+        after = await self.http.post("/api/inner-self", json={
+            **body, "messages": [*completed, action, result["message"]],
+        })
+        self.assertEqual(after.status_code, 200, after.text)
+        self.assertEqual(
+            [yaml.safe_load(entry["yaml"]) for entry in after.json()["characters"]], [new_thoughts, existing_thoughts],
+        )
+        stored = yaml.safe_load(memory_path.read_text(encoding="utf-8"))
+        self.assertEqual(stored["version"], 2)
+        self.assertEqual(stored["turns"][key], existing_turn)
+        self.assertEqual(len(stored["turns"]), 2)
+
+    async def test_thought_history_preserves_changes_and_follows_the_accepted_branch(self):
+        save = await self.create()
+        story_id = save["id"]
+        path = f"{SAVES}/{story_id}"
+        memory = self.app.state.worlds["villains"].inner_self
+        first = exchange("I show the ledger.", "Victoria studies it.")
+        second = exchange("I ask what Victoria noticed.", "Victoria points to the date.")
+        third = exchange("I put the ledger away.", "Victoria goes to class.")
+        history = [*first, *second, *third]
+        still = "I should watch the ledger."
+        initial = "I trust its date."
+        revised = "The date may have been changed."
+        extra = "The missing page matters."
+        ambiguous_id = "ambiguous_peer"
+        unknown_id = "unlisted_librarian"
+        snapshots = [
+            {
+                "victoria": Brain("Victoria", {"ledger": still, "date": initial}),
+                ambiguous_id: Brain("Aiden", {"secret": "Keep this thought distinct."}, ("Victoria",)),
+                unknown_id: Brain("Asha Brindle", {"book": "One copy is missing."}),
+            },
+            {
+                "victoria": Brain("Victoria", {"ledger": still, "date": revised}),
+                VICTORIA: Brain("Victoria von Vortex", {"ledger": still, "date": revised, "page": extra}),
+            },
+            {"victoria": Brain("Victoria", {}), VICTORIA: Brain("Victoria von Vortex", {})},
+        ]
+        for number, updates in enumerate(snapshots, start=1):
+            await memory.save_turn(story_id, history[:number * 2], MemoryTurn(
+                tuple(updates), updates,
+            ))
+        accepted = await self.http.put(path, json={
+            "revision": 1, "from_turn": 0, "messages": history, "contexts": [None, None, None],
+        })
+        self.assertEqual(accepted.status_code, 200, accepted.text)
+        body = {"world_id": "villains", "story_id": story_id, "messages": history}
+        index = await self.http.post("/api/inner-self", json=body)
+        self.assertEqual(index.status_code, 200, index.text)
+        self.assertEqual({row["id"] for row in index.json()["characters"]}, {ambiguous_id, unknown_id})
+        self.assertEqual(index.json()["thought_character_ids"], sorted([ambiguous_id, unknown_id, VICTORIA]))
+        with patch("server.queue_adventure_snapshot") as queue:
+            lookup = await self.http.post("/api/inner-self", json={**body, "character_id": VICTORIA})
+            queue.assert_not_awaited()
+        self.assertEqual(lookup.status_code, 200, lookup.text)
+        self.assertEqual(lookup.json(), {"thought_history": [
+            {"turn": 1, "thoughts": [{"label": "ledger", "text": still}, {"label": "date", "text": initial}]},
+            {"turn": 2, "thoughts": [{"label": "date", "text": revised}, {"label": "page", "text": extra}]},
+        ]})
+        with patch("server.load_memories", return_value=None):
+            unavailable = await self.http.post("/api/inner-self", json={**body, "character_id": VICTORIA})
+        self.assertEqual(unavailable.status_code, 503, unavailable.text)
+        self.assertIn("Try again", unavailable.json()["error"])
+        for payload in ({"character_id": "../private"}, {"character_id": VICTORIA, "refresh": True}):
+            invalid = await self.http.post("/api/inner-self", json={**body, **payload})
+            self.assertEqual(invalid.status_code, 400, invalid.text)
+
+        alternative = exchange("I ask what Victoria noticed.", "Victoria points to the signature.")
+        replacement = [*first, *alternative]
+        signature = "The signature looks familiar."
+        await memory.save_turn(story_id, replacement, MemoryTurn(
+            (VICTORIA,), {VICTORIA: Brain("Victoria", {"ledger": still, "signature": signature})},
+        ))
+        changed = await self.http.put(path, json={
+            "revision": 2, "from_turn": 1, "messages": alternative, "contexts": [None],
+        })
+        self.assertEqual(changed.status_code, 200, changed.text)
+        stale = await self.http.post("/api/inner-self", json={**body, "character_id": VICTORIA})
+        self.assertEqual(stale.status_code, 409, stale.text)
+        refreshed = await self.http.post("/api/inner-self", json={
+            **body, "messages": replacement, "character_id": VICTORIA,
+        })
+        self.assertEqual(refreshed.status_code, 200, refreshed.text)
+        self.assertEqual(refreshed.json()["thought_history"], [
+            {"turn": 1, "thoughts": [{"label": "ledger", "text": still}, {"label": "date", "text": initial}]},
+            {"turn": 2, "thoughts": [{"label": "signature", "text": signature}]},
+        ])
 
     async def test_chat_uses_saved_level_and_scopes_hindsight_and_fallback(self):
         low = await self.create(school_level="high_school")

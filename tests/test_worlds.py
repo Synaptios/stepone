@@ -132,7 +132,7 @@ class WorldTests(unittest.IsolatedAsyncioTestCase):
         history = {"story_id": common["story_id"], "messages": [action, dc["message"]]}
         other_history = {**history, "world_id": "glass_harbor"}
         empty = await self.http.post("/api/inner-self", json=other_history)
-        self.assertEqual(empty.json(), {"status": "ready", "characters": []})
+        self.assertEqual(empty.json(), {"status": "ready", "characters": [], "thought_character_ids": []})
 
         harbor = await self.http.post("/api/chat", json={**common, "world_id": "glass_harbor"})
         self.assertEqual(harbor.status_code, 200, harbor.text)

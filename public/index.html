@@ -257,6 +257,15 @@
                 </select>
               </div>
               <div class="narration-field">
+                <label for="jev-cost-tier">Jev cost tier</label>
+                <select id="jev-cost-tier">
+                  <option value="default">Default · Jev decides</option>
+                  <option value="low">Low · Prioritize lower cost</option>
+                  <option value="medium">Medium · Balance cost and capability</option>
+                  <option value="high">High · Favor stronger models</option>
+                </select>
+              </div>
+              <div class="narration-field">
                 <div class="narration-range-label">
                   <label for="context-tokens">Hindsight context</label>
                   <output id="context-tokens-value" for="context-tokens">10,000 tokens</output>
@@ -264,34 +273,16 @@
                 <input id="context-tokens" type="range" min="4000" max="32000" step="1000" value="10000" aria-describedby="context-tokens-help">
                 <span id="context-tokens-help">Caps selected turns, lore, NPC thoughts, and memories sent to the narrator.</span>
               </div>
-            </section>
-            <details id="inner-self" class="inner-self">
-              <summary class="inner-self-summary">
-                <span>Inner Self</span>
-                <span id="inner-self-count" class="memory-count" hidden></span>
-              </summary>
-              <div class="inner-self-body">
-                <div class="narration-field inner-self-length">
-                  <div class="narration-range-label">
-                    <label for="thought-words">Thought length</label>
-                    <output id="thought-words-value" for="thought-words">120 words</output>
-                  </div>
-                  <input id="thought-words" type="range" min="40" max="400" step="20" value="120"
-                    aria-describedby="thought-words-help">
-                  <span id="thought-words-help">Maximum per NPC on future thought updates.</span>
+              <div class="narration-field">
+                <div class="narration-range-label">
+                  <label for="thought-words">NPC thought length</label>
+                  <output id="thought-words-value" for="thought-words">120 words</output>
                 </div>
-                <p id="inner-self-status" class="inner-self-status" role="status"></p>
-                <div id="inner-self-memories" class="inner-self-memories" hidden>
-                  <div class="narration-field">
-                    <label for="inner-self-character">Character</label>
-                    <select id="inner-self-character"></select>
-                  </div>
-                  <pre id="inner-self-yaml" tabindex="0" role="region" aria-label="Character memories in YAML"></pre>
-                  <button id="inner-self-copy" class="secondary-button" type="button">Copy YAML</button>
-                  <p id="inner-self-copy-status" class="inner-self-status" role="status"></p>
-                </div>
+                <input id="thought-words" type="range" min="40" max="400" step="20" value="120"
+                  aria-describedby="thought-words-help">
+                <span id="thought-words-help">Maximum per NPC on future thought updates.</span>
               </div>
-            </details>
+            </section>
             <details id="scene-memories" class="inner-self">
               <summary class="inner-self-summary">
                 <span>Scene Memories</span>
@@ -315,6 +306,23 @@
           </aside>
         </div>
       </div>
+
+      <dialog id="npc-profile-dialog" class="option-dialog npc-profile-dialog" aria-labelledby="npc-profile-title">
+        <header class="option-dialog-header">
+          <h2 id="npc-profile-title"></h2>
+          <button id="npc-profile-close" class="secondary-button" type="button" aria-label="Close character profile" autofocus>×</button>
+        </header>
+        <div class="option-detail npc-profile-scroll" role="region" aria-label="Character profile and thoughts" tabindex="0">
+          <p id="npc-profile-school" hidden></p>
+          <p id="npc-profile-aliases" hidden></p>
+          <div id="npc-profile-entry"></div>
+          <section class="npc-profile-thoughts" aria-labelledby="npc-profile-thoughts-title">
+            <h3 id="npc-profile-thoughts-title">Thoughts</h3>
+            <p id="npc-profile-thought-status" role="status"></p>
+            <ol id="npc-profile-thoughts" role="list"></ol>
+          </section>
+        </div>
+      </dialog>
 
       <dialog id="context-dialog" class="option-dialog context-dialog" aria-labelledby="context-title">
         <header class="option-dialog-header">

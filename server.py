@@ -4,7 +4,7 @@ import logging
 import os
 import re
 import unicodedata
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Callable
 from contextlib import aclosing, asynccontextmanager
 from dataclasses import asdict, dataclass, replace
 from itertools import zip_longest
@@ -26,9 +26,9 @@ from hindsight import Hindsight
 from inner_self import (
     JEV_ROUTER_MODEL, SCENE_MEMORY_WORDS_DEFAULT, SCENE_MEMORY_WORDS_MAX, SCENE_MEMORY_WORDS_MIN,
     SCENE_MEMORY_WORDS_STEP, THOUGHT_WORDS_DEFAULT, THOUGHT_WORDS_MAX, THOUGHT_WORDS_MIN, THOUGHT_WORDS_STEP,
-    Reference, build_scene_memory, build_turn_memories,
+    Reference, build_scene_memory, build_turn_memories, name_key,
 )
-from inner_self_store import SCENE_MEMORY_INTERVAL, InnerSelfStore, MemoryState, MemoryTurn, is_story_id
+from inner_self_store import SCENE_MEMORY_INTERVAL, InnerSelfStore, MemoryState, MemoryTurn, is_character_id, is_story_id
 from narrator_context import (
     CONTEXT_DEFAULT, CONTEXT_MAX, CONTEXT_MIN, CONTEXT_STEP, RECALL_CANDIDATE_TOKENS, WORLD_SHARED_TAG, Source,
     adventure_sources, fallback_sources, pack_prompt, recall_query, school_tag, world_card_content, world_sources,
@@ -179,6 +179,25 @@ def build_character_catalog(references):
     }
 
 
+def thought_profile_resolver(references: list[Reference]) -> Callable[[str, set[str]], str]:
+    names: dict[str, set[str]] = {}
+    catalog_ids = set()
+    for section, record_id, card, _ in references:
+        if section != "characters":
+            continue
+        catalog_ids.add(record_id)
+        for label in (card["name"], *card.get("aliases", ())):
+            names.setdefault(name_key(label), set()).add(record_id)
+
+    def resolve(npc_id: str, labels: set[str]) -> str:
+        if npc_id in catalog_ids:
+            return npc_id
+        matches = {candidate for label in labels for candidate in names.get(name_key(label), ())}
+        return next(iter(matches)) if len(matches) == 1 else npc_id
+
+    return resolve
+
+
 def load_worlds(worlds_dir: Path, memory_dir: Path) -> dict[str, World]:
     shared_prompt_file = worlds_dir / "master_prompt.yaml"
     with shared_prompt_file.open(encoding="utf-8") as source:
@@ -241,7 +260,7 @@ def load_worlds(worlds_dir: Path, memory_dir: Path) -> dict[str, World]:
             prose_layer=prose_layer,
             references=references,
             character_catalog=catalog,
-            inner_self=InnerSelfStore(world_memory_dir),
+            inner_self=InnerSelfStore(world_memory_dir, resolve_profile_id=thought_profile_resolver(references)),
             schools=schools,
             save_store=save_store,
         )
@@ -365,6 +384,13 @@ def narration_guidance(settings: dict) -> str:
         raise HTTPException(400, "Choose a valid reply length.")
 
     return REPLY_LENGTH_GUIDANCE[length]
+
+
+def jev_cost_tier(settings: dict) -> str:
+    tier = settings.get("jev_cost_tier", "default")
+    if tier not in ("default", "low", "medium", "high"):
+        raise HTTPException(400, "Choose Default, Low, Medium, or High for the Jev cost tier.")
+    return tier
 
 
 def retrieval_context_limit(settings: dict) -> int:
@@ -692,6 +718,16 @@ def read_conversation(payload: dict, *, completed: bool = False) -> list[dict[st
     return conversation
 
 
+def restore_saved_history(conversation: list[dict], saved: list[dict]) -> list[dict]:
+    """Keep server-owned turn metadata on the unchanged transcript prefix."""
+    matching = 0
+    for message, accepted in zip(conversation, saved):
+        if (message["role"], message["content"]) != (accepted["role"], accepted["content"]):
+            break
+        matching += 1
+    return [*saved[:matching], *conversation[matching:]]
+
+
 async def list_worlds(request: Request) -> JSONResponse:
     worlds = []
     for world_id, world in request.app.state.worlds.items():
@@ -741,14 +777,14 @@ async def school_roster(request: Request) -> JSONResponse:
     scope = school_context_scope(request.query_params.get("context_scope"))
     school_ids = [selected] if scope == "low" else [selected, *(key for key in world.schools if key != selected)]
     grouped = {school_id: {year: [] for year in SCHOOL_YEARS} for school_id in school_ids}
-    for section, _, record, _ in world.references:
+    for section, record_id, record, _ in world.references:
         school_id = record.get("school_id")
         if section != "characters" or school_id not in grouped:
             continue
         role = record.get("role")
         year = record["cohort"] if role == "student" else role
         if year in SCHOOL_YEARS:
-            grouped[school_id][year].append({"name": record["name"], "entry": record["entry"]})
+            grouped[school_id][year].append({**world_card_content(record), "id": record_id})
     roster = [
         {
             "id": school_id,
@@ -813,8 +849,9 @@ async def school_save(request: Request) -> JSONResponse:
         ):
             raise HTTPException(400, "Send one context snapshot for each completed turn.")
         try:
+            history = restore_saved_history([*save["messages"][:start * 2], *messages], save["messages"])
             updated = await world.save_store.update(
-                story_id, revision, [*save["messages"][:start * 2], *messages],
+                story_id, revision, history,
                 [*save["contexts"][:start], *contexts],
             )
         except SaveConflict:
@@ -827,9 +864,8 @@ async def school_save(request: Request) -> JSONResponse:
     return JSONResponse(save, headers={"Cache-Control": "no-store"})
 
 
-async def resolve_adventure_character(world: World, story_id: str | None, payload: dict):
-    if world.schools:
-        saved = await load_school_save(world, story_id)
+def resolve_adventure_character(world: World, payload: dict, saved: dict | None):
+    if saved is not None:
         character = normalize_school_character(saved["character"], world.schools)
         return resolve_school_character(character, world.schools)
     return resolve_character(payload["character"], world.character_catalog) if "character" in payload else None
@@ -853,10 +889,10 @@ def read_story_id(payload: dict) -> str:
 
 
 async def load_memories(
-    world: World, story_id: str, conversation: list[dict[str, str]]
+    world: World, story_id: str, conversation: list[dict[str, str]], *, character_id: str | None = None,
 ) -> MemoryState | None:
     try:
-        return await world.inner_self.load(story_id, conversation)
+        return await world.inner_self.load(story_id, conversation, character_id=character_id)
     except (OSError, ValueError) as error:
         LOGGER.warning("Could not load Inner Self memories (%s)", type(error).__name__)
         return None
@@ -874,12 +910,13 @@ async def queue_adventure_snapshot(
 
 
 def memory_report(
-    state: MemoryState | None, *, status: str | None = None, scene_memory_failed: bool = False
+    state: MemoryState | None, *, status: str | None = None, scene_memory_failed: bool = False,
 ) -> dict:
     if state is None:
-        return {"status": "unavailable", "characters": []}
+        return {"status": "unavailable", "characters": [], "thought_character_ids": []}
     report = {
         "status": status or state.status,
+        "thought_character_ids": list(state.thought_character_ids),
         "characters": [
             {
                 "id": character_id,
@@ -976,13 +1013,28 @@ async def inner_self(request: Request) -> JSONResponse:
     refresh = payload.get("refresh", False)
     if not isinstance(refresh, bool):
         raise HTTPException(400, "Send a valid refresh preference.")
+    if "character_id" in payload:
+        character_id = payload["character_id"]
+        if not is_character_id(character_id):
+            raise HTTPException(400, "Send a valid character identifier.")
+        if refresh:
+            raise HTTPException(400, "Read character thought history without refreshing memories.")
+        conversation = await current_school_transcript(world, story_id, conversation)
+        state = await load_memories(world, story_id, conversation, character_id=character_id)
+        if state is None:
+            raise HTTPException(503, "Character thoughts could not be loaded. Try again.")
+        return JSONResponse({"thought_history": [asdict(turn) for turn in state.thought_history]},
+                            headers={"Cache-Control": "no-store"})
     if refresh:
         settings = payload.get("settings", {})
         thought_words = thought_word_limit(settings)
         scene_memory_words = scene_memory_word_limit(settings)
     character_context = None
-    if world.schools or (refresh and conversation):
-        character_context = await resolve_adventure_character(world, story_id, payload)
+    saved = await load_school_save(world, story_id) if world.schools else None
+    if saved is not None:
+        conversation = restore_saved_history(conversation, saved["messages"])
+    if saved is not None or (refresh and conversation):
+        character_context = resolve_adventure_character(world, payload, saved)
     if refresh and conversation:
         player_name = character_context[0]["name"] if character_context else None
         async with request.app.state.usage_log.record(
@@ -1003,9 +1055,13 @@ async def inner_self(request: Request) -> JSONResponse:
     return JSONResponse(report, headers={"Cache-Control": "no-store"})
 
 
-async def check_current_school_transcript(world: World, story_id: str, conversation: list[dict[str, str]]) -> None:
-    if world.schools and (await load_school_save(world, story_id))["messages"] != conversation:
+async def current_school_transcript(world: World, story_id: str, conversation: list[dict]) -> list[dict]:
+    if not world.schools:
+        return conversation
+    saved = (await load_school_save(world, story_id))["messages"]
+    if restore_saved_history(conversation, saved) != saved:
         raise HTTPException(409, "This adventure changed in another tab. Resume it again to load the saved version.")
+    return saved
 
 
 async def recover_scene_memory(request: Request) -> JSONResponse:
@@ -1020,7 +1076,7 @@ async def recover_scene_memory(request: Request) -> JSONResponse:
     if type(end_turn) is not int or not 1 <= end_turn <= len(conversation) // 2 or end_turn % SCENE_MEMORY_INTERVAL:
         raise HTTPException(400, f"Choose a completed {SCENE_MEMORY_INTERVAL}-turn scene memory block.")
 
-    await check_current_school_transcript(world, story_id, conversation)
+    conversation = await current_school_transcript(world, story_id, conversation)
     current = await load_memories(world, story_id, conversation)
     if current is None:
         raise HTTPException(503, "Scene memories could not be loaded. Try again.")
@@ -1036,7 +1092,8 @@ async def recover_scene_memory(request: Request) -> JSONResponse:
         )
         if summary is None:
             raise HTTPException(502, "Could not recover this scene memory. Try again.")
-        await check_current_school_transcript(world, story_id, conversation)
+        if await current_school_transcript(world, story_id, conversation) != conversation:
+            raise HTTPException(409, "This adventure changed in another tab. Resume it again to load the saved version.")
         try:
             await world.inner_self.save_turn(
                 story_id, prefix, MemoryTurn((), {}, "unavailable", scene_summary=summary),
@@ -1067,11 +1124,14 @@ def check_openrouter_error(status_code: int, error: object) -> None:
         raise HTTPException(429 if code == "429" else 502, detail)
 
 
-def narration_payload(model: str, messages: list[dict[str, str]]) -> dict:
+def narration_payload(model: str, messages: list[dict[str, str]], *, cost_tier: str) -> dict:
+    plugins = [{"id": "context-compression", "enabled": False}]
+    if model == JEV_ROUTER_MODEL and cost_tier != "default":
+        plugins.append({"id": "jev-router", "cost_tier": cost_tier})
     return {
         "model": model,
         "messages": messages,
-        "plugins": [{"id": "context-compression", "enabled": False}],
+        "plugins": plugins,
     }
 
 
@@ -1202,10 +1262,13 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
     story_id = read_story_id(payload) if "story_id" in payload else None
     settings = payload.get("settings", {})
     narration = narration_guidance(settings)
+    cost_tier = jev_cost_tier(settings)
     retrieval_limit = retrieval_context_limit(settings)
     thought_words = thought_word_limit(settings)
     scene_memory_words = scene_memory_word_limit(settings)
-    character_context = await resolve_adventure_character(world, story_id, payload)
+    saved = await load_school_save(world, story_id) if world.schools else None
+    character_context = resolve_adventure_character(world, payload, saved)
+    memory_history = restore_saved_history(conversation, saved["messages"]) if saved is not None else conversation
     revision = retry_section(payload["retry"]) if "retry" in payload else None
     app = request.app
     required = build_system_sections(world, character_context, narration=narration)
@@ -1217,13 +1280,13 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
             operation="retry" if revision else "turn", world_id=world.id,
             story_id=story_id, turn_number=(len(conversation) + 1) // 2,
         ) as attempt:
-            memories = await load_memories(world, story_id, conversation[:-1]) if story_id else None
+            memories = await load_memories(world, story_id, memory_history[:-1]) if story_id else None
             ranked, retrieval = await ranked_context_sources(
-                app, world, story_id, conversation, memories, character_context,
+                app, world, story_id, memory_history, memories, character_context,
                 report=attempt.record_hindsight,
             )
             prompt = pack_prompt(required, conversation, ranked, retrieval_limit, layers=layers)
-            model_payload = narration_payload(app.state.model, prompt.messages)
+            model_payload = narration_payload(app.state.model, prompt.messages, cost_tier=cost_tier)
             if stream:
                 async with aclosing(narrate_stream(app.state.openrouter, model_payload)) as parts:
                     async for part in parts:
@@ -1254,7 +1317,7 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
             }
             if story_id:
                 player_name = character_context[0]["name"] if character_context else None
-                completed = [*conversation, reply]
+                completed = [*memory_history, reply]
                 response_body["inner_self"] = await update_memories(
                     app, world, story_id, completed, player_name, memories,
                     thought_words=thought_words, scene_memory_words=scene_memory_words,

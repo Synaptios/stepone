@@ -255,7 +255,7 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.names(edited_result), ["Batman", "Mira Vale", "Superman"])
         self.assertEqual(await self.memories(history), before["inner_self"])
         self.story = str(uuid4())
-        self.assertEqual(await self.memories(history), {"status": "ready", "characters": []})
+        self.assertEqual(await self.memories(history), {"status": "ready", "characters": [], "thought_character_ids": []})
 
     async def test_failures_preserve_narration_and_valid_thoughts(self):
         first = [action("I greet everyone.")]
@@ -280,7 +280,7 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         self.discovered = "- name: Bruce Wayne\n- name: Superman\n"
         self.decisions = {"Batman": "absent", "Superman": "absent"}
         result = await self.turn([action("I listen to the recording.")])
-        self.assertEqual(result["inner_self"], {"status": "ready", "characters": []})
+        self.assertEqual(result["inner_self"], {"status": "ready", "characters": [], "thought_character_ids": []})
         self.assertEqual(len(self.gate_requests), 1)
         self.assertFalse(self.thought_requests)
 

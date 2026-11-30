@@ -50,7 +50,7 @@ export function renderSchoolSaves(container, saves, onChoose) {
   container.hidden = !items.length;
 }
 
-export function renderSchoolPlot(container, worldId, { character, schoolName }) {
+export function renderSchoolPlot(container, worldId, { character, schoolName }, onProfile) {
   const intro = document.createElement('p');
   intro.className = 'plot-intro';
   intro.textContent = `You are ${character.name}, also known as ${character.alias}.`;
@@ -82,7 +82,7 @@ export function renderSchoolPlot(container, worldId, { character, schoolName }) 
 
   const params = new URLSearchParams({ school_id: character.school_id, context_scope: character.context_scope });
   async function loadRoster() {
-    roster.querySelector('button')?.remove();
+    roster.querySelector('.secondary-button')?.remove();
     status.textContent = 'Loading school rosters…';
     try {
       const { schools } = await requestWorldData(worldId, `/roster?${params}`);
@@ -93,10 +93,19 @@ export function renderSchoolPlot(container, worldId, { character, schoolName }) 
         for (const group of school.groups) {
           const year = rosterGroup(`${group.label} (${group.members.length})`, 'plot-roster-year');
           for (const member of group.members) {
-            const person = rosterGroup(member.name, 'plot-roster-member');
-            const description = document.createElement('p');
-            description.textContent = member.entry;
-            person.append(description);
+            const person = document.createElement('button');
+            person.type = 'button';
+            person.className = 'plot-roster-member';
+            person.dataset.npcId = member.id;
+            person.setAttribute('aria-haspopup', 'dialog');
+            const name = document.createElement('span');
+            name.textContent = member.name;
+            const indicator = document.createElement('span');
+            indicator.className = 'plot-roster-thought-indicator';
+            indicator.setAttribute('aria-hidden', 'true');
+            indicator.hidden = true;
+            person.append(name, indicator);
+            person.addEventListener('click', () => onProfile(member, school.name, group.label, person));
             year.append(person);
           }
           schoolDetails.append(year);

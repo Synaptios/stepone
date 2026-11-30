@@ -49,6 +49,7 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.path = root / "usage" / "turns.jsonl"
         self.fail = False
+        self.narrator_payloads = []
         self.stream_chunks = None
         self.story_id = str(uuid4())
         self.action = {"role": "user", "content": "I greet Batman and Superman. Private story test line."}
@@ -74,6 +75,7 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
     def openrouter(self, request):
         payload = json.loads(request.content)
         if payload.get("stream"):
+            self.narrator_payloads.append(payload)
             self.assertEqual(request.headers["accept"], "text/event-stream")
             self.assertTrue(payload["stream_options"]["include_usage"])
             self.assertEqual(payload["messages"][-4:], [
@@ -100,7 +102,34 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
             return completion("test/discovery-model", "thoughts: {trust: 'I am listening.'}", 45, 23)
         if self.fail:
             return httpx.Response(503, json={"error": {"code": 503, "message": "Private error body."}})
+        self.narrator_payloads.append(payload)
         return completion("test/narrator-model", "Batman and Superman greet me.", 100, 40, 0.01)
+
+    async def test_jev_cost_tier_applies_only_to_routed_narration(self):
+        compression = {"id": "context-compression", "enabled": False}
+        for tier in (None, "default", "low", "medium", "high"):
+            with self.subTest(tier=tier):
+                settings = {} if tier is None else {"jev_cost_tier": tier}
+                expected = [compression]
+                if tier in ("low", "medium", "high"):
+                    expected.append({"id": "jev-router", "cost_tier": tier})
+                response = await self.http.post("/api/chat", json={"messages": [self.action], "settings": settings})
+                self.assertEqual(response.status_code, 200, response.text)
+                self.assertEqual(self.narrator_payloads[-1]["plugins"], expected)
+
+        sent = len(self.narrator_payloads)
+        invalid = await self.http.post("/api/chat", json={
+            "messages": [self.action], "settings": {"jev_cost_tier": "maximum"},
+        })
+        self.assertEqual(invalid.status_code, 400)
+        self.assertEqual(len(self.narrator_payloads), sent)
+
+        self.app.state.model = "test/fixed-model"
+        fixed = await self.http.post("/api/chat", json={
+            "messages": [self.action], "settings": {"jev_cost_tier": "high"},
+        })
+        self.assertEqual(fixed.status_code, 200, fixed.text)
+        self.assertEqual(self.narrator_payloads[-1]["plugins"], [compression])
 
     async def test_stream_releases_text_before_completion_and_reports_usage_and_memories(self):
         first_delta = asyncio.Event()
@@ -121,7 +150,9 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
             yield b"data: [DONE]\r\n\r\n"
 
         self.stream_chunks = chunks()
-        body = json.dumps({"story_id": self.story_id, "messages": [self.action]}).encode("utf-8")
+        body = json.dumps({
+            "story_id": self.story_id, "messages": [self.action], "settings": {"jev_cost_tier": "medium"},
+        }).encode("utf-8")
         events = []
 
         async def receive():
@@ -146,6 +177,10 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
                         (b"accept", b"application/x-ndjson")],
         }, receive, send)
 
+        self.assertEqual(self.narrator_payloads[0]["plugins"], [
+            {"id": "context-compression", "enabled": False},
+            {"id": "jev-router", "cost_tier": "medium"},
+        ])
         self.assertEqual(events[:-1], [
             {"type": "delta", "text": "Batman and "},
             {"type": "delta", "text": "Superman greet me."},
