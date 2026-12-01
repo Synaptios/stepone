@@ -12,7 +12,7 @@ import yaml
 from starlette.applications import Starlette
 
 import server
-from hindsight import Hindsight
+from hindsight import Hindsight, NO_CANDIDATES_TAG
 from inner_self_store import Brain, InnerSelfStore, MemoryTurn
 from narrator_context import estimate_input, world_sources
 
@@ -71,9 +71,10 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         self.story_id = str(uuid4())
         self.indexed = {}
         self.ranks = {}
+        self.filtered_limit = None
         self.recalls = []
         self.narrations = []
-        self.timeout = False
+        self.timed_out_banks = set()
         self.recall_barrier = None
         self.reply = "The light changes."
         self.summary = "The group completes its work."
@@ -115,15 +116,23 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         bank = request.url.path.split("/")[4]
         if request.url.path.endswith("/recall"):
             self.recalls.append((bank, payload))
-            if self.timeout:
+            if bank in self.timed_out_banks:
                 raise httpx.ReadTimeout("Simulated recall timeout.", request=request)
             if self.recall_barrier:
                 if len(self.recalls) == 2:
                     self.recall_barrier.set()
                 await self.recall_barrier.wait()
             if bank not in self.indexed and bank not in self.ranks:
-                return httpx.Response(404, json={})
-            return httpx.Response(200, json={"results": self.ranks.get(bank, [])})
+                return httpx.Response(404, json={"detail": f"Bank '{bank}' not found"})
+            ranked = self.ranks.get(bank, [])
+            if self.filtered_limit is not None:
+                documents = self.indexed.get(bank, {})
+                self.assertEqual(payload.get("tags_match"), "any_strict")
+                eligible = set(payload["tags"])
+                ranked = [hit for hit in ranked if eligible.intersection(
+                    documents.get(hit["document_id"], {}).get("tags", [])
+                )][:self.filtered_limit]
+            return httpx.Response(200, json={"results": ranked})
         records = self.indexed.setdefault(bank, {})
         records.update({item["document_id"]: item for item in payload["items"]})
         return httpx.Response(200, json={"success": True, "items_count": len(payload["items"])})
@@ -200,7 +209,8 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
     async def test_first_turn_recalls_world_and_cold_adventure_in_parallel(self):
         world_bank = self.bank()
         adventure_bank = self.bank(story_id=self.story_id)
-        self.assertEqual(len(self.indexed[world_bank]), len(world_sources(self.world.references)))
+        catalog = world_sources(self.world.references, world_id=self.world.id)
+        self.assertEqual(len(self.indexed[world_bank]), len(catalog))
         self.rank(
             world_bank,
             self.indexed_id(world_bank, "green lantern"),
@@ -208,7 +218,7 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         )
         self.ranks[world_bank].append({
             "document_id": self.indexed_id(world_bank, "unrelated desert"),
-            "scores": {"keyword": 0.4, "semantic": 0.6},
+            "scores": {"keyword": 0.1, "semantic": 0.5},
         })
         self.recall_barrier = asyncio.Event()
         result = await self.chat([action("I look for the alley.")], character={
@@ -216,52 +226,128 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
             "class": "scout", "faction": "guard", "alignment": "neutral",
         })
         self.assertCountEqual([bank for bank, _ in self.recalls], [world_bank, adventure_bank])
+        requests = dict(self.recalls)
+        self.assertCountEqual(requests[world_bank]["tags"], [source.recall_tag for source in catalog.values()])
+        self.assertEqual(requests[adventure_bank]["tags"], [NO_CANDIDATES_TAG])
+        self.assertTrue(all(payload["tags_match"] == "any_strict" for payload in requests.values()))
         self.assertEqual(result["context"]["retrieval"], "ready")
         self.assertEqual(result["context"]["retrieval_limit"], 10_000)
         self.assertEqual(result["context"]["adventure_indices"], [0])
         system = self.narrations[-1]["messages"][0]["content"]
         self.assertIn("green lantern of Dawn City", system)
         self.assertIn("name: Ari", system)
-        self.assertNotIn("unrelated desert", system)
+        self.assertIn("unrelated desert", system)
         self.assertNotIn("Glass Harbor", system)
         self.assertEqual(len(result["context"]["usage"]["hindsight"]["operations"]), 2)
         await self.drain_index()
         self.assertIn(adventure_bank, self.indexed)
 
-    async def test_resumed_adventure_recalls_old_promise_and_private_thought(self):
-        history = exchange("I promise to return through the gate.", "The Warden accepts the promise.")
-        for number in range(2, 7):
-            history.extend(exchange(f"I inspect crate {number}.", f"Nothing moves around crate {number}."))
-        await self.world.inner_self.save_turn(
-            self.story_id, history[:10], MemoryTurn(
-                ("warden",), {"warden": Brain("The Warden", {"offer": "I intend to honor the promise."})},
-                scene_summary="A promise to return through the gate was made.",
-            ),
-        )
-        adventure_bank = self.bank(story_id=self.story_id)
-        await self.resume(history)
-        self.assertEqual(len(self.indexed[adventure_bank]), 8)
+    async def test_world_recall_excludes_stale_and_removed_cards_before_ranking(self):
+        bank = self.bank()
+        indexed = self.indexed[bank]
+        gate_id = self.indexed_id(bank, "green lantern")
+        dunes_id = self.indexed_id(bank, "unrelated desert")
+        warden_id = self.indexed_id(bank, "The Warden")
+        self.rank(bank, dunes_id, gate_id, warden_id)
+        self.filtered_limit = 1
 
+        updated = []
+        for section, key, record, matcher in self.world.references:
+            if key == "dunes":
+                continue
+            if key == "gate":
+                record = {**record, "description": "A new bell replaces the old lantern."}
+            updated.append((section, key, record, matcher))
+        catalog = world_sources(updated, world_id=self.world.id)
+        self.app.state.hindsight_catalogs[self.world.id] = catalog
+        self.assertIn(gate_id, catalog)
+        self.assertNotIn(dunes_id, catalog)
+        self.assertNotIn(catalog[gate_id].recall_tag, indexed[gate_id]["tags"])
+        # The remote index still holds the old gate and the removed card during catch-up.
+        with patch("server.queue_index"):
+            result = await self.chat([action("I ask after the gate.")])
+        lore = next(section["content"] for section in result["context"]["sections"] if section["id"] == "lore")
+        self.assertIn("The Warden", lore)
+        self.assertNotIn("bell", lore)
+        self.assertNotIn("lantern", lore)
+        self.assertNotIn("unrelated desert", lore)
+        request = next(payload for request_bank, payload in self.recalls if request_bank == bank)
+        self.assertCountEqual(request["tags"], [source.recall_tag for source in catalog.values()])
+
+    async def test_recall_sees_ten_full_turns_and_older_summaries_but_only_its_choices_reach_narrator(self):
+        history = exchange("I promise to return through the gate.", "The Warden accepts the promise.")
+        for number in range(2, 17):
+            history.extend(exchange(f"I inspect crate {number}.", f"Nothing moves around crate {number}."))
+        history[12]["content"] += " " + "bell " * 100 + "An inscription appears on its handle."
+        history[13]["content"] += " " + "echo " * 100 + "The clock strikes thirteen."
+        summaries = ("A promise to return through the gate was made.", "The patrol missed a crate.", "The lid is red.")
+        updates = {"warden": Brain("The Warden", {"offer": "I intend to honor the promise."})}
+        for end_turn, summary in zip((5, 10, 15), summaries, strict=True):
+            await self.world.inner_self.save_turn(self.story_id, history[:end_turn * 2], MemoryTurn(
+                ("warden",), updates, scene_summary=summary,
+            ))
+        adventure_bank = self.bank(story_id=self.story_id)
+        await self.resume(history[:10])
+        stale_raw_id = self.indexed_id(adventure_bank, "I promise to return through the gate.")
+        await self.resume(history)
+        records = self.indexed[adventure_bank]
+        turn = records[self.indexed_id(adventure_bank, "I inspect crate 7.")]
+        self.assertIn("Player: " + history[12]["content"], turn["content"])
+        self.assertIn("Narrator: " + history[13]["content"], turn["content"])
+        self.assertEqual(turn["metadata"]["turn"], "7")
+        summary = records[self.indexed_id(adventure_bank, summaries[0])]
+        self.assertEqual((summary["metadata"]["start_turn"], summary["metadata"]["end_turn"]), ("1", "5"))
+        thought = records[self.indexed_id(adventure_bank, "I intend to honor the promise.")]
+        self.assertEqual((thought["metadata"]["npc_id"], thought["metadata"]["thought_key"]), ("warden", "offer"))
+        for record in (turn, summary, thought):
+            self.assertEqual(record["timestamp"], "unset")
+            self.assertTrue(record["context"].strip())
         self.rank(
             adventure_bank,
-            self.indexed_id(adventure_bank, "I promise to return through the gate."),
-            self.indexed_id(adventure_bank, "Turns 1"),
+            stale_raw_id,
+            self.indexed_id(adventure_bank, summaries[0]),
             self.indexed_id(adventure_bank, "I intend to honor the promise."),
+            self.indexed_id(adventure_bank, "I inspect crate 7."),
         )
-        self.ranks[adventure_bank].append({
-            "document_id": self.indexed_id(adventure_bank, "I inspect crate 2."),
-            "scores": {"keyword": None, "semantic": 0.57},
-        })
-        result = await self.chat([*history, action("Continue")])
-        self.assertEqual(result["context"]["adventure_indices"], [0, 1, 10, 11, 12])
+        player = action("I return to the gate. " + "tick " * 200 + "Then I sign the register.")
+        result = await self.chat([*history, player])
+        self.assertEqual(result["context"]["adventure_indices"], [12, 13, 32])
         sections = {section["id"]: section["content"] for section in result["context"]["sections"]}
-        self.assertIn("promise to return", sections["scene_memories"])
+        self.assertIn(summaries[0], sections["scene_memories"])
+        self.assertNotIn(summaries[1], sections["scene_memories"])
         self.assertIn("The Warden", sections["inner_self"])
         self.assertIn("only for its owner", sections["inner_self"])
-        query = self.recalls[-1][1]["query"]
-        self.assertIn("Continue", query)
-        self.assertIn("crate 6", query)
-        self.assertNotIn("promise", query)
+        for bank in (self.bank(), adventure_bank):
+            requests = [payload for request_bank, payload in self.recalls if request_bank == bank]
+            query = "".join(payload["query"] for payload in requests)
+            for message in [*history[-20:], player]:
+                self.assertIn(message["content"], query)
+            positions = [query.index(message["content"]) for message in history[-20:]]
+            self.assertEqual(positions, sorted(positions))
+            for message in history[:-20]:
+                self.assertNotIn(message["content"], query)
+            self.assertIn(summaries[0], query)
+            self.assertIn(summaries[1], query)
+            self.assertNotIn(summaries[2], query)
+            if bank == adventure_bank:
+                for request in requests:
+                    self.assertNotIn(stale_raw_id, request["tags"])
+                    self.assertIn(self.indexed_id(bank, summaries[0]), request["tags"])
+
+    async def test_raw_history_expires_after_ten_turns_even_when_a_summary_is_missing(self):
+        history = [message for turn in range(1, 12) for message in exchange(f"Action [{turn}]", f"Reply [{turn}]")]
+        for turns in (10, 11):
+            with self.subTest(completed=turns):
+                self.recalls.clear()
+                story_id = str(uuid4())
+                messages = [*history[:turns * 2], action("Continue")]
+                result = await self.chat(messages, story_id=story_id)
+                self.assertEqual(result["context"]["adventure_indices"], [turns * 2])
+                self.assertEqual(result["context"]["estimated_retrieval_tokens"], 0)
+                query = "".join(payload["query"] for bank, payload in self.recalls if bank == self.bank())
+                self.assertEqual("Reply [1]" in query, turns == 10)
+                self.assertIn("Reply [2]", query)
+                self.assertIn(f"Reply [{turns}]", query)
 
     async def test_retry_edit_erase_and_new_adventure_reject_stale_index_results(self):
         prefix = []
@@ -299,7 +385,7 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         self.reply = "The papers are filed."
         result = await self.chat([*edited, action("Continue")])
         system = self.narrations[-1]["messages"][0]["content"]
-        self.assertIn("The final star was selected.", system)
+        self.assertIn(edited[-1], self.narrations[-1]["messages"])
         self.assertIn("I trust the final star.", system)
         self.assertNotIn("revised diamond", system)
         self.assertNotIn("rejected spiral", system)
@@ -321,7 +407,8 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
     async def test_retrieval_slider_uses_one_budget_without_restricting_either_bank(self):
         bank = self.bank()
         adventure_bank = self.bank(story_id=self.story_id)
-        full_world = {key: source.index_record() for key, source in world_sources(self.world.references).items()}
+        catalog = world_sources(self.world.references, world_id=self.world.id)
+        full_world = {key: source.index_record() for key, source in catalog.items()}
         history = [
             *exchange("I decode the archive.", "Archived dispatch. " + "x " * 2_100),
             *exchange("I check the beacon.", "The newest signal stays steady."),
@@ -342,7 +429,7 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
                 result = await self.chat(messages, settings={"context_tokens": cap})
                 context = result["context"]
                 self.assertEqual(context["retrieval_limit"], cap)
-                self.assertEqual(context["adventure_indices"], [0, 1, 2, 3, 4])
+                self.assertEqual(context["adventure_indices"], [0, 1, 4])
                 self.assertGreater(context["estimated_retrieval_tokens"], 2_000)
                 packed = self.narrations[-1]["messages"]
                 system = packed[0]["content"]
@@ -350,10 +437,8 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn("green lantern", system)
                 self.assertNotIn("Oversized catalog detail.", system)
                 self.assertEqual("Medium card detail." in system, cap == 32_000)
-                self.assertCountEqual(
-                    [(bank_id, payload["max_tokens"]) for bank_id, payload in self.recalls[-2:]],
-                    [(bank, 12_000), (adventure_bank, 12_000)],
-                )
+                self.assertEqual({bank_id for bank_id, _ in self.recalls}, {bank, adventure_bank})
+                self.assertTrue(all(payload["max_tokens"] == 12_000 for _, payload in self.recalls))
                 self.assertEqual(self.indexed[bank], full_world)
 
     async def test_newest_exchange_is_skipped_when_it_would_exceed_the_retrieval_limit(self):
@@ -382,7 +467,9 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
         result = await self.chat([*history, current_action], settings={"context_tokens": 4_000})
         self.assertGreater(result["context"]["estimated_input_tokens"], 12_000)
         self.assertEqual(result["context"]["retrieval_limit"], 4_000)
-        self.assertEqual(self.narrations[-1]["messages"][-6:-3], [*history[-2:], current_action])
+        self.assertEqual(result["context"]["retrieval"], "empty")
+        self.assertEqual(result["context"]["adventure_indices"], [len(history)])
+        self.assertEqual(self.narrations[-1]["messages"][-4], current_action)
         self.assertEqual(result["inner_self"]["scene_memories"], [
             {"start_turn": 1, "end_turn": 5, "summary": self.summary},
         ])
@@ -392,28 +479,30 @@ class HindsightNarrationTests(unittest.IsolatedAsyncioTestCase):
             ["narrator", "discovery", "presence", "thoughts", "scene_memory"],
         )
 
-    async def test_recall_timeouts_keep_bounded_recent_context_and_log_both_operations(self):
-        history = exchange("I hear an old rumor.", "This unrelated old rumor is far away.")
-        for number in range(2, 6):
-            history.extend(exchange(f"I check step {number}.", f"Step {number} remains quiet."))
-        history[-3]["content"] += " Archived fallback. " + "x " * 2_100
-        self.timeout = True
-        result = await self.chat([
-            *history, action("I look at Dawn City Gate and Dawn City Vault."),
-        ], settings={"context_tokens": 4_000})
-        context = result["context"]
-        self.assertEqual(context["retrieval"], "fallback")
-        contents = str(self.narrations[-1]["messages"])
-        self.assertIn("green lantern", contents)
-        self.assertIn("Medium card detail.", contents)
-        self.assertIn("Step 5 remains quiet.", contents)
-        self.assertNotIn("Archived fallback.", contents)
-        self.assertNotIn("unrelated old rumor", contents)
+    async def test_recall_outage_stops_before_narration_or_memory_writes_and_preserves_retry(self):
+        messages = [*exchange("I enter the archive.", "The Warden greets me."), action("I inspect Dawn City Gate.")]
+        world_bank = self.bank()
+        adventure_bank = self.bank(story_id=self.story_id)
+        self.rank(world_bank, self.indexed_id(world_bank, "green lantern"))
+        for bank in (world_bank, adventure_bank):
+            with self.subTest(failed_bank=bank):
+                self.timed_out_banks = {bank}
+                response = await self.http.post("/api/chat", json={"story_id": self.story_id, "messages": messages})
+                self.assertEqual(response.status_code, 503, response.text)
+                self.assertIn("Hindsight", response.json()["error"])
+                self.assertEqual(self.narrations, [])
+                self.assertFalse(list((self.root / "memories").rglob("*.yaml")))
+        totals = (await self.http.get("/api/usage")).json()["hindsight"]
         self.assertCountEqual(
-            [(event["scope"], event["status"]) for event in context["usage"]["hindsight"]["operations"]],
-            [("world", "timeout"), ("adventure", "timeout")],
+            [event["scope"] for event in totals["operations"] if event["status"] == "timeout"],
+            ["world", "adventure"],
         )
         await self.drain_index()
-        totals = (await self.http.get("/api/usage")).json()["hindsight"]
-        self.assertGreaterEqual(totals["totals"]["operation_count"], 4)
-        self.assertTrue(any(event["kind"] == "index" for event in totals["operations"]))
+        with patch.object(self.app.state, "hindsight", None):
+            offline = await self.http.post("/api/chat", json={"story_id": self.story_id, "messages": messages})
+        self.assertEqual(offline.status_code, 503, offline.text)
+        self.assertEqual(self.narrations, [])
+        self.timed_out_banks.clear()
+        result = await self.chat(messages)
+        self.assertEqual(result["context"]["adventure_indices"], [2])
+        self.assertEqual(len(self.narrations), 1)

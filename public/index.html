@@ -257,13 +257,19 @@
                 </select>
               </div>
               <div class="narration-field">
-                <label for="jev-cost-tier">Jev cost tier</label>
-                <select id="jev-cost-tier">
+                <label for="jev-cost-tier">Narration cost tier</label>
+                <select id="jev-cost-tier"></select>
+                <template id="jev-cost-options">
                   <option value="default">Default · Jev decides</option>
                   <option value="low">Low · Prioritize lower cost</option>
                   <option value="medium">Medium · Balance cost and capability</option>
                   <option value="high">High · Favor stronger models</option>
-                </select>
+                </template>
+              </div>
+              <div class="narration-field">
+                <label for="npc-jev-cost-tier">NPC cost tier</label>
+                <select id="npc-jev-cost-tier" aria-describedby="npc-jev-cost-help"></select>
+                <span id="npc-jev-cost-help">Used for NPC discovery and private thoughts.</span>
               </div>
               <div class="narration-field">
                 <div class="narration-range-label">

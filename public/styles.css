@@ -176,7 +176,6 @@ button:disabled {
   background:
     radial-gradient(ellipse at 50% 47%, #120b21 9%, #120b21e0 26%, #120b2162 65%, #140d2652),
     linear-gradient(0deg, #100b1d, #100b1d00 74%),
-    url('/cityscape.jpg') center 52% / cover no-repeat,
     var(--surface-raised);
 }
 

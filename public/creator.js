@@ -20,15 +20,6 @@ const stepTitles = {
   location: 'Choose your starting location',
   alignment: 'Choose your alignment',
 };
-const dcQuickstartOptions = {
-  gender: 'unspecified',
-  race: 'human',
-  class: 'detective',
-  faction: 'justice_league',
-  location: 'gotham_city',
-  alignment: 'hero',
-};
-
 
 export function renderPlotEssentials(container, labels = {}) {
   const facts = document.createElement('dl');
@@ -438,16 +429,14 @@ export function initCreator({ onBack, onCreate, onDraftChange }) {
       throw new Error('Couldn’t load character options. Try Quickstart again.');
     }
 
-    const preferred = worldId === 'dc_world' ? dcQuickstartOptions : { gender: 'unspecified' };
-    const preset = { name: 'Avery Vale' };
-    for (const [key] of optionFields) {
-      const option = options[key].find((entry) => entry.id === preferred[key])
-        ?? options[key].find((entry) => key !== 'gender' || entry.id !== 'custom');
-      if (!option) throw new Error('Choose Create a character to start.');
-      preset[key] = option.id;
+    const preset = options.quickstart;
+    if (typeof preset?.name !== 'string' || !validField(cleanField(preset.name), 80)
+      || !optionFields.every(([key]) => options[key].some(({ id }) => id === preset[key]))
+      || (preset.gender === 'custom' && (typeof preset.custom_gender !== 'string'
+        || !validField(cleanField(preset.custom_gender), 50)))) {
+      throw new Error('This world has an invalid Quickstart character.');
     }
-
-    selected = preset;
+    selected = { ...preset };
     nameInput.value = preset.name;
     complete();
   }

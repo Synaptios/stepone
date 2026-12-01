@@ -26,12 +26,12 @@ from hindsight import Hindsight
 from inner_self import (
     JEV_ROUTER_MODEL, SCENE_MEMORY_WORDS_DEFAULT, SCENE_MEMORY_WORDS_MAX, SCENE_MEMORY_WORDS_MIN,
     SCENE_MEMORY_WORDS_STEP, THOUGHT_WORDS_DEFAULT, THOUGHT_WORDS_MAX, THOUGHT_WORDS_MIN, THOUGHT_WORDS_STEP,
-    Reference, build_scene_memory, build_turn_memories, name_key,
+    Reference, build_scene_memory, build_turn_memories, chat_plugins, name_key,
 )
 from inner_self_store import SCENE_MEMORY_INTERVAL, InnerSelfStore, MemoryState, MemoryTurn, is_character_id, is_story_id
 from narrator_context import (
     CONTEXT_DEFAULT, CONTEXT_MAX, CONTEXT_MIN, CONTEXT_STEP, RECALL_CANDIDATE_TOKENS, WORLD_SHARED_TAG, Source,
-    adventure_sources, fallback_sources, pack_prompt, recall_query, school_tag, world_card_content, world_sources,
+    adventure_sources, pack_prompt, recall_query, school_tag, world_card_content, world_sources,
 )
 from turn_usage import UsageLog, post_model, record_model_result, token_count, track_model_call
 from world_saves import SaveConflict, SaveNotFound, SaveUnavailable, WorldSaveStore
@@ -39,16 +39,7 @@ from world_saves import SaveConflict, SaveNotFound, SaveUnavailable, WorldSaveSt
 ROOT = Path(__file__).resolve().parent
 LOGGER = logging.getLogger(__name__)
 WORLDS_DIR = ROOT / "worlds"
-DEFAULT_WORLD_ID = "dc_world"
 WORLD_ID_PATTERN = re.compile(r"[a-z0-9]+(?:[_-][a-z0-9]+)*")
-WORLD_REFERENCE_FILES = (
-    "characters.yaml",
-    "factions_and_groups.yaml",
-    "races_and_peoples.yaml",
-    "classes_and_alignments.yaml",
-    "items.yaml",
-    "locations.yaml",
-)
 HOST = "127.0.0.1"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 CHAT_STREAM_TYPE = "application/x-ndjson"
@@ -99,10 +90,13 @@ ASSETS = {
     "/school-creator.js": ("school-creator.js", "text/javascript"),
     "/school-adventures.js": ("school-adventures.js", "text/javascript"),
     "/world-gallery.js": ("world-gallery.js", "text/javascript"),
-    "/cityscape.jpg": ("cityscape.jpg", "image/jpeg"),
-    "/vista-valley-at-dusk.jpg": ("vista-valley-at-dusk.jpg", "image/jpeg"),
     "/multiverse-horizon.webp": ("multiverse-horizon.webp", "image/webp"),
     "/space-grotesk.woff2": ("space-grotesk.woff2", "font/woff2"),
+}
+PUBLIC_DIR = ROOT / "public"
+ARTWORK_TYPES = {
+    ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+    ".webp": "image/webp", ".gif": "image/gif", ".avif": "image/avif",
 }
 UPSTREAM_ERRORS = {
     "400": "OpenRouter rejected the conversation. It may exceed the model’s context limit.",
@@ -130,6 +124,10 @@ class World:
     inner_self: InnerSelfStore
     schools: dict | None = None
     save_store: WorldSaveStore | None = None
+    image_path: Path | None = None
+    is_default: bool = False
+    legacy_unscoped_storage: bool = False
+    quickstart: dict[str, str] | None = None
 
 
 def load_api_key() -> str:
@@ -148,15 +146,25 @@ def load_api_key() -> str:
     raise RuntimeError("Set OPENROUTER_API_KEY or add your OpenRouter key to .credentials.")
 
 
-def load_world_reference(directory: Path | None = None) -> list[Reference]:
-    if directory is None:
-        directory = WORLDS_DIR / DEFAULT_WORLD_ID
+def load_world_reference(directory: Path) -> list[Reference]:
     references = []
-    for filename in WORLD_REFERENCE_FILES:
-        with (directory / filename).open(encoding="utf-8") as source:
+    seen = set()
+    for path in sorted(directory.iterdir()):
+        if path.name == "master_prompt.yaml" or path.suffix.lower() not in {".yaml", ".yml"} or not path.is_file():
+            continue
+        with path.open(encoding="utf-8") as source:
             sections = yaml.safe_load(source)
+        if not isinstance(sections, dict):
+            raise ValueError(f"Expected a mapping of lore sections in {path}.")
         for section, records in sections.items():
+            if not isinstance(section, str) or not isinstance(records, dict):
+                raise ValueError(f"Invalid lore section {section!r} in {path}.")
             for record_id, record in records.items():
+                if not isinstance(record_id, str) or not isinstance(record, dict) or not isinstance(record.get("name"), str):
+                    raise ValueError(f"Expected a named card in {path}, section {section!r}, key {record_id!r}.")
+                if (section, record_id) in seen:
+                    raise ValueError(f"Duplicate lore card {section}/{record_id} in {path}.")
+                seen.add((section, record_id))
                 names = [record["name"], *record.get("aliases", [])]
                 for landmark in record.get("landmarks", {}).values():
                     names.extend([landmark["name"], *landmark.get("aliases", [])])
@@ -175,8 +183,24 @@ def build_character_catalog(references):
 
     return {
         "gender": {record_id: {"name": name} for record_id, name in GENDER_LABELS.items()},
-        **{field: by_section[section] for field, section in CHARACTER_SECTIONS.items()},
+        **{field: by_section.get(section, {}) for field, section in CHARACTER_SECTIONS.items()},
     }
+
+
+def catalog_quickstart(preset: object, catalog: dict, path: Path) -> dict[str, str]:
+    if not isinstance(preset, dict) or preset.keys() - (catalog.keys() | {"name", "custom_gender"}):
+        raise ValueError(f"Set world.quickstart to a mapping of character fields in {path}.")
+    character = {"name": "Avery Vale", "gender": "unspecified", **preset}
+    for field, options in catalog.items():
+        if not options:
+            raise ValueError(f"Quickstart needs at least one selectable {field} in {path.parent}.")
+        if field not in character:
+            character[field] = min(options, key=lambda key: options[key]["name"].casefold())
+    try:
+        resolve_character(character, catalog)
+    except HTTPException as error:
+        raise ValueError(f"Invalid world.quickstart in {path}: {error.detail}") from error
+    return character
 
 
 def thought_profile_resolver(references: list[Reference]) -> Callable[[str, set[str]], str]:
@@ -196,6 +220,24 @@ def thought_profile_resolver(references: list[Reference]) -> Callable[[str, set[
         return next(iter(matches)) if len(matches) == 1 else npc_id
 
     return resolve
+
+
+def world_artwork(directory: Path, image: object) -> tuple[str | None, Path | None]:
+    if image is None:
+        return None, None
+    error = f"Set world.image to an existing local raster image in {directory / 'master_prompt.yaml'}."
+    if not isinstance(image, str) or any(char in '\\:?#%' or ord(char) < 32 for char in image):
+        raise ValueError(error)
+    public = image.startswith("/")
+    parts = image.removeprefix("/").split("/")
+    if any(part in {"", ".", ".."} for part in parts) or (public and len(parts) != 1):
+        raise ValueError(error)
+    base = (PUBLIC_DIR if public else directory).resolve()
+    path = base.joinpath(*parts).resolve()
+    if (Path(parts[-1]).suffix.lower() not in ARTWORK_TYPES or path.suffix.lower() not in ARTWORK_TYPES
+            or not path.is_relative_to(base) or not path.is_file()):
+        raise ValueError(error)
+    return (image if public else f"/api/worlds/{directory.name}/artwork"), path
 
 
 def load_worlds(worlds_dir: Path, memory_dir: Path) -> dict[str, World]:
@@ -223,22 +265,28 @@ def load_worlds(worlds_dir: Path, memory_dir: Path) -> dict[str, World]:
             continue
         if not isinstance(metadata, dict):
             raise ValueError(f"Invalid world metadata in {world_prompt_file}.")
+        is_default = metadata.get("default", False)
+        legacy_storage = metadata.get("legacy_unscoped_storage", False)
+        if not isinstance(is_default, bool) or not isinstance(legacy_storage, bool):
+            raise ValueError(f"Set world.default and world.legacy_unscoped_storage to booleans in {world_prompt_file}.")
+        if is_default and any(world.is_default for world in worlds.values()):
+            raise ValueError(f"Only one world can declare world.default: true ({world_prompt_file}).")
+        if legacy_storage and any(world.legacy_unscoped_storage for world in worlds.values()):
+            raise ValueError(f"Only one world can declare world.legacy_unscoped_storage: true ({world_prompt_file}).")
         name = metadata.get("name")
         description = metadata.get("description")
         world_prompt = definition.get("world_prompt", definition.get("prompt"))
         if not all(isinstance(value, str) and value.strip() for value in (name, description, world_prompt)):
             raise ValueError(f"Set world.name, world.description, and world_prompt in {world_prompt_file}.")
-        image = metadata.get("image")
-        if image is not None and (
-            not isinstance(image, str) or image not in ASSETS or not ASSETS[image][1].startswith("image/")
-        ):
-            raise ValueError(f"Set world.image to a served local image in {world_prompt_file}.")
+        image, image_path = world_artwork(directory, metadata.get("image"))
         references = load_world_reference(directory)
         creator = metadata.get("creator", "catalog")
         if creator not in ("catalog", "school"):
             raise ValueError(f"Unknown character creator in {world_prompt_file}.")
         schools = save_store = None
         if creator == "school":
+            if "quickstart" in metadata:
+                raise ValueError(f"world.quickstart applies to the catalog creator in {world_prompt_file}.")
             schools = {record_id: record for section, record_id, record, _ in references if section == "schools"}
             if not schools or any(
                 not isinstance(record.get("description"), str) or not record["description"].strip()
@@ -249,12 +297,13 @@ def load_worlds(worlds_dir: Path, memory_dir: Path) -> dict[str, World]:
             validate_school_references(directory, references, schools)
             save_store = WorldSaveStore(memory_dir.parent / ".saves" / directory.name)
         catalog = {} if schools else build_character_catalog(references)
-        world_memory_dir = memory_dir if directory.name == DEFAULT_WORLD_ID else memory_dir / directory.name
+        world_memory_dir = memory_dir if legacy_storage else memory_dir / directory.name
         worlds[directory.name] = World(
             id=directory.name,
             name=name.strip(),
             description=description.strip(),
             image=image,
+            image_path=image_path,
             master_prompt=master_prompt,
             world_prompt=world_prompt,
             prose_layer=prose_layer,
@@ -263,10 +312,14 @@ def load_worlds(worlds_dir: Path, memory_dir: Path) -> dict[str, World]:
             inner_self=InnerSelfStore(world_memory_dir, resolve_profile_id=thought_profile_resolver(references)),
             schools=schools,
             save_store=save_store,
+            is_default=is_default,
+            legacy_unscoped_storage=legacy_storage,
+            quickstart=catalog_quickstart(metadata.get("quickstart", {}), catalog, world_prompt_file) if catalog else None,
         )
     if not worlds:
         raise ValueError(f"No playable world definitions found in {worlds_dir}.")
-    return worlds
+    # The first world is used by clients without a prior selection.
+    return dict(sorted(worlds.items(), key=lambda entry: not entry[1].is_default))
 
 
 def validate_school_references(directory: Path, references: list[Reference], schools: dict) -> None:
@@ -286,7 +339,7 @@ def validate_school_references(directory: Path, references: list[Reference], sch
 def select_world(app: Starlette, world_id: object = None) -> World:
     worlds = app.state.worlds
     if world_id is None:
-        world_id = DEFAULT_WORLD_ID if DEFAULT_WORLD_ID in worlds else next(iter(worlds))
+        world_id = next(iter(worlds))
     if not isinstance(world_id, str):
         raise HTTPException(400, "Send a valid world identifier.")
     world = worlds.get(world_id)
@@ -386,10 +439,11 @@ def narration_guidance(settings: dict) -> str:
     return REPLY_LENGTH_GUIDANCE[length]
 
 
-def jev_cost_tier(settings: dict) -> str:
-    tier = settings.get("jev_cost_tier", "default")
+def jev_cost_tier(settings: dict, *, npc: bool = False) -> str:
+    key, label = ("npc_jev_cost_tier", "NPC") if npc else ("jev_cost_tier", "narration")
+    tier = settings.get(key, "default")
     if tier not in ("default", "low", "medium", "high"):
-        raise HTTPException(400, "Choose Default, Low, Medium, or High for the Jev cost tier.")
+        raise HTTPException(400, f"Choose Default, Low, Medium, or High for the {label} cost tier.")
     return tier
 
 
@@ -507,7 +561,8 @@ class IndexJob:
 def bank_id(app: Starlette, world_id: str, story_id: str | None = None) -> str:
     namespace = getattr(app.state, "hindsight_namespace", "stepone")
     if story_id:
-        return f"{namespace}-adventure-{world_id}-{story_id}"
+        # Rebuild role-labelled exchanges and their source metadata from the existing save.
+        return f"{namespace}-adventure-v3-{world_id}-{story_id}"
     return f"{namespace}-world-{world_id}"
 
 
@@ -544,7 +599,7 @@ async def run_index_worker(app: Starlette) -> None:
             ) as attempt:
                 await app.state.hindsight.index(
                     bank_id(app, job.world_id, job.story_id),
-                    [source.index_record() for source in job.sources.values()],
+                    job.sources.values(),
                     scope="adventure" if job.story_id else "world", report=attempt.record_hindsight,
                 )
         finally:
@@ -555,12 +610,13 @@ async def ranked_context_sources(
     app: Starlette, world: World, story_id: str | None, conversation: list[dict[str, str]],
     memories: MemoryState | None, character_context, *, report,
 ) -> tuple[list[Source], str]:
+    hindsight = getattr(app.state, "hindsight", None)
+    if hindsight is None:
+        raise HTTPException(503, "Hindsight is unavailable. Connect the Hindsight service and retry this turn.")
     catalog = getattr(app.state, "hindsight_catalogs", {}).get(world.id)
     if catalog is None:
-        catalog = world_sources(world.references, scoped=bool(world.schools))
+        catalog = world_sources(world.references, world_id=world.id, scoped=bool(world.schools))
     adventure = adventure_sources(conversation, memories)
-    hindsight = getattr(app.state, "hindsight", None)
-    world_ids, adventure_ids = None, None
     profile, selected = character_context or ({}, {})
     scope_tags = ()
     if profile.get("context_scope") == "low":
@@ -576,67 +632,37 @@ async def ranked_context_sources(
         starting_scene = profile["school"] if world.schools else ", ".join(
             profile[key] for key in ("starting_location", "faction", "race", "class")
         )
-    query = recall_query(conversation, starting_scene=starting_scene)
-    world_pending = adventure_pending = False
-    if hindsight:
-        world_bank = bank_id(app, world.id)
-        world_recall = hindsight.recall(
-            world_bank, query, RECALL_CANDIDATE_TOKENS, scope="world", report=report, tags=scope_tags,
+    query = recall_query(conversation, adventure.values(), starting_scene=starting_scene)
+    world_bank = bank_id(app, world.id)
+    if hindsight.needs_index(world_bank, catalog.values()):
+        queue_index(app, IndexJob(world.id, None, 0, catalog), report=report)
+    world_recall = hindsight.recall(
+        world_bank, query, RECALL_CANDIDATE_TOKENS, scope="world", report=report,
+        tags=tuple(source.recall_tag for source in eligible_catalog.values()),
+    )
+    adventure_ids = []
+    if story_id:
+        story_bank = bank_id(app, world.id, story_id)
+        if hindsight.needs_index(story_bank, adventure.values()):
+            queue_index(app, IndexJob(world.id, story_id, len(conversation) // 2, adventure), report=report)
+        world_ids, adventure_ids = await asyncio.gather(
+            world_recall,
+            hindsight.recall(
+                story_bank, query, RECALL_CANDIDATE_TOKENS, scope="adventure", report=report, tags=tuple(adventure),
+            ),
         )
-        if story_id:
-            story_bank = bank_id(app, world.id, story_id)
-            if hindsight.needs_index(story_bank, adventure):
-                queue_index(app, IndexJob(world.id, story_id, len(conversation) // 2, adventure), report=report)
-            world_ids, adventure_ids = await asyncio.gather(
-                world_recall,
-                hindsight.recall(story_bank, query, RECALL_CANDIDATE_TOKENS, scope="adventure", report=report),
-            )
-            adventure_pending = hindsight.needs_index(story_bank, adventure)
-        else:
-            world_ids = await world_recall
-        world_pending = hindsight.needs_index(world_bank, catalog)
-        if world_pending:
-            queue_index(app, IndexJob(world.id, None, 0, catalog), report=report)
+    else:
+        world_ids = await world_recall
+    if world_ids is None or adventure_ids is None:
+        raise HTTPException(503, "Hindsight could not finish retrieving context. Retry this turn.")
 
-    named_locations = {
-        source.id for source in eligible_catalog.values()
-        if source.category == "locations" and source.pattern and source.pattern.search(query)
-    }
-    world_matches = [
-        source for key in world_ids or () if (source := eligible_catalog.get(key)) and (
-            source.category != "locations" or not named_locations or source.id in named_locations
-        )
-    ]
-    adventure_matches = [adventure[key] for key in adventure_ids or () if key in adventure]
-    profile_patterns = [
-        pattern for section, record_id, _, pattern in world.references
-        if record_id in selected.get(section, {})
-    ]
-    fallback = list(fallback_sources(
-        eligible_catalog, adventure, conversation, profile_patterns, memories,
-        use_world=world_pending or not world_matches,
-        use_adventure=adventure_pending or adventure_ids is None,
-    ))
+    world_matches = (eligible_catalog[key] for key in world_ids if key in eligible_catalog)
+    adventure_matches = (adventure[key] for key in adventure_ids if key in adventure)
     ranked = [
         source for pair in zip_longest(adventure_matches, world_matches)
         for source in pair if source is not None
     ]
-    latest_exchange = next((source for source in reversed(adventure.values()) if source.pair_index is not None), None)
-    if latest_exchange is not None:
-        ranked.insert(0, latest_exchange)
-    if opening and world.schools:
-        ranked[:0] = [
-            source for source in eligible_catalog.values()
-            if source.category == "schools" and source.pattern in profile_patterns
-        ]
-    recall_ok = world_ids is not None and (adventure_ids is not None or not story_id)
-    if recall_ok and not fallback:
-        status = "ready"
-    elif world_matches or adventure_matches or recall_ok:
-        status = "partial"
-    else:
-        status = "fallback"
-    return [*ranked, *fallback], status
+    return ranked, "ready" if ranked else "empty"
 
 
 @asynccontextmanager
@@ -650,7 +676,7 @@ async def lifespan(app: Starlette):
     app.state.hindsight = None
     app.state.hindsight_jobs = None
     app.state.hindsight_catalogs = {
-        world.id: world_sources(world.references, scoped=bool(world.schools))
+        world.id: world_sources(world.references, world_id=world.id, scoped=bool(world.schools))
         for world in app.state.worlds.values()
     }
     async with httpx.AsyncClient(timeout=15) as hindsight_client, httpx.AsyncClient(
@@ -736,6 +762,8 @@ async def list_worlds(request: Request) -> JSONResponse:
             entry["image"] = world.image
         if world.schools:
             entry["creator"] = "school"
+        if world.legacy_unscoped_storage:
+            entry["legacy_unscoped_storage"] = True
         worlds.append(entry)
     return JSONResponse({"worlds": worlds}, headers={"Cache-Control": "no-store"})
 
@@ -761,7 +789,7 @@ async def character_options(request: Request) -> JSONResponse:
             }
             for record_id, record in ordered_records
         ]
-    return JSONResponse(options, headers={"Cache-Control": "no-store"})
+    return JSONResponse({**options, "quickstart": world.quickstart}, headers={"Cache-Control": "no-store"})
 
 
 def select_school_world(request: Request) -> World:
@@ -812,7 +840,7 @@ async def school_saves(request: Request) -> JSONResponse:
         character = normalize_school_character(payload.get("character"), world.schools)
         save = await store.create(character, world.schools[character["school_id"]]["name"])
     except SaveUnavailable:
-        raise HTTPException(503, "Villains saves are temporarily unavailable.") from None
+        raise HTTPException(503, f"{world.name} saves are temporarily unavailable.") from None
     return JSONResponse(save, status_code=201, headers={"Cache-Control": "no-store"})
 
 
@@ -905,7 +933,7 @@ async def queue_adventure_snapshot(
         return
     state = await load_memories(world, story_id, conversation)
     sources = adventure_sources(conversation, state)
-    if app.state.hindsight.needs_index(bank_id(app, world.id, story_id), sources):
+    if app.state.hindsight.needs_index(bank_id(app, world.id, story_id), sources.values()):
         queue_index(app, IndexJob(world.id, story_id, len(conversation) // 2, sources), report=report)
 
 
@@ -944,6 +972,7 @@ async def update_memories(
     *,
     thought_words: int,
     scene_memory_words: int,
+    npc_cost_tier: str,
     catch_up_scene_memories: bool = False,
 ) -> dict:
     if prior is None:
@@ -973,7 +1002,7 @@ async def update_memories(
             npc_update = tasks.create_task(build_turn_memories(
                 app.state.openrouter, app.state.model, conversation, world.references,
                 player_name, prior.brains, prior.present,
-                thought_words=thought_words, completed_updates=current.turn_updates,
+                thought_words=thought_words, cost_tier=npc_cost_tier, completed_updates=current.turn_updates,
             ))
         if scene_end is not None:
             scene_update = tasks.create_task(build_scene_memory(
@@ -1029,6 +1058,7 @@ async def inner_self(request: Request) -> JSONResponse:
         settings = payload.get("settings", {})
         thought_words = thought_word_limit(settings)
         scene_memory_words = scene_memory_word_limit(settings)
+        npc_cost_tier = jev_cost_tier(settings, npc=True)
     character_context = None
     saved = await load_school_save(world, story_id) if world.schools else None
     if saved is not None:
@@ -1043,7 +1073,7 @@ async def inner_self(request: Request) -> JSONResponse:
             prior = await load_memories(world, story_id, conversation[:-2])
             report = await update_memories(
                 request.app, world, story_id, conversation, player_name, prior,
-                thought_words=thought_words, scene_memory_words=scene_memory_words,
+                thought_words=thought_words, scene_memory_words=scene_memory_words, npc_cost_tier=npc_cost_tier,
             )
             await queue_adventure_snapshot(
                 request.app, world, story_id, conversation, report=attempt.record_hindsight,
@@ -1125,13 +1155,10 @@ def check_openrouter_error(status_code: int, error: object) -> None:
 
 
 def narration_payload(model: str, messages: list[dict[str, str]], *, cost_tier: str) -> dict:
-    plugins = [{"id": "context-compression", "enabled": False}]
-    if model == JEV_ROUTER_MODEL and cost_tier != "default":
-        plugins.append({"id": "jev-router", "cost_tier": cost_tier})
     return {
         "model": model,
         "messages": messages,
-        "plugins": plugins,
+        "plugins": chat_plugins(model, cost_tier),
     }
 
 
@@ -1262,7 +1289,8 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
     story_id = read_story_id(payload) if "story_id" in payload else None
     settings = payload.get("settings", {})
     narration = narration_guidance(settings)
-    cost_tier = jev_cost_tier(settings)
+    narration_cost_tier = jev_cost_tier(settings)
+    npc_cost_tier = jev_cost_tier(settings, npc=True)
     retrieval_limit = retrieval_context_limit(settings)
     thought_words = thought_word_limit(settings)
     scene_memory_words = scene_memory_word_limit(settings)
@@ -1286,7 +1314,7 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
                 report=attempt.record_hindsight,
             )
             prompt = pack_prompt(required, conversation, ranked, retrieval_limit, layers=layers)
-            model_payload = narration_payload(app.state.model, prompt.messages, cost_tier=cost_tier)
+            model_payload = narration_payload(app.state.model, prompt.messages, cost_tier=narration_cost_tier)
             if stream:
                 async with aclosing(narrate_stream(app.state.openrouter, model_payload)) as parts:
                     async for part in parts:
@@ -1320,7 +1348,7 @@ async def chat(request: Request) -> JSONResponse | StreamingResponse:
                 completed = [*memory_history, reply]
                 response_body["inner_self"] = await update_memories(
                     app, world, story_id, completed, player_name, memories,
-                    thought_words=thought_words, scene_memory_words=scene_memory_words,
+                    thought_words=thought_words, scene_memory_words=scene_memory_words, npc_cost_tier=npc_cost_tier,
                     catch_up_scene_memories=revision is None,
                 )
                 await queue_adventure_snapshot(app, world, story_id, completed, report=attempt.record_hindsight)
@@ -1351,8 +1379,25 @@ async def usage_totals(request: Request) -> JSONResponse:
 async def serve_asset(request: Request) -> FileResponse:
     filename, media_type = ASSETS[request.url.path]
     return FileResponse(
-        ROOT / "public" / filename,
+        PUBLIC_DIR / filename,
         media_type=media_type,
+        headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff"},
+    )
+
+
+async def serve_world_artwork(request: Request) -> FileResponse:
+    if "world_id" in request.path_params:
+        world = select_world(request.app, request.path_params["world_id"])
+    else:
+        world = next((w for w in request.app.state.worlds.values() if w.image == request.url.path), None)
+    if world is None or world.image_path is None:
+        raise HTTPException(404, "That artwork is not available.")
+    path = world.image_path
+    if path.resolve() != path or not path.is_file():
+        raise HTTPException(404, "That artwork is not available.")
+    return FileResponse(
+        path,
+        media_type=ARTWORK_TYPES[path.suffix.lower()],
         headers={"Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff"},
     )
 
@@ -1373,10 +1418,12 @@ app = Starlette(
         Route("/api/inner-self/recover", recover_scene_memory, methods=["POST"]),
         Route("/api/usage", usage_totals, methods=["GET"]),
         Route("/api/worlds", list_worlds, methods=["GET"]),
+        Route("/api/worlds/{world_id}/artwork", serve_world_artwork, methods=["GET"]),
         Route("/api/character-options", character_options, methods=["GET"]),
         Route("/api/worlds/{world_id}/roster", school_roster, methods=["GET"]),
         Route("/api/worlds/{world_id}/saves", school_saves, methods=["GET", "POST"]),
         Route("/api/worlds/{world_id}/saves/{story_id}", school_save, methods=["GET", "PUT"]),
+        Route("/{filename}", serve_world_artwork, methods=["GET"]),
     ],
     middleware=[Middleware(TrustedHostMiddleware, allowed_hosts=[HOST, "localhost"])],
     exception_handlers={HTTPException: http_error},

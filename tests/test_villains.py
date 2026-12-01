@@ -399,13 +399,13 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
             {"turn": 2, "thoughts": [{"label": "signature", "text": signature}]},
         ])
 
-    async def test_chat_uses_saved_level_and_scopes_hindsight_and_fallback(self):
+    async def test_chat_uses_saved_level_and_scopes_recalled_cards(self):
         low = await self.create(school_level="high_school")
         high = await self.create(context_scope="high")
         ids = {record: self.card_id(record) for record in (DOMINIC, TRAYDEN, OFFICER)}
         self.recalled_cards = (ids[TRAYDEN], ids[DOMINIC], ids[OFFICER])
-        self.assertEqual(self.indexed[self.world_bank][ids[DOMINIC]]["tags"], ["lore", "school-apex"])
-        self.assertEqual(self.indexed[self.world_bank][ids[OFFICER]]["tags"], ["lore", "world-shared"])
+        self.assertIn("school-apex", self.indexed[self.world_bank][ids[DOMINIC]]["tags"])
+        self.assertIn("world-shared", self.indexed[self.world_bank][ids[OFFICER]]["tags"])
         body = {
             "world_id": "villains",
             "messages": [{"role": "user", "content": "I look for Dominic, Trayden, and Officer Chuck Bailey."}],
@@ -420,12 +420,10 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
         ]
         tail = [{"role": "system", "content": content} for _, content in layers]
         full_world = self.indexed[self.world_bank].copy()
-        for scope, save, timeout, cap in (
-            ("low", low, False, 4_000), ("low", low, False, 32_000),
-            ("high", high, False, 4_000), ("low", low, True, 4_000),
+        for scope, save, cap in (
+            ("low", low, 4_000), ("low", low, 32_000), ("high", high, 4_000),
         ):
-            with self.subTest(scope=scope, timeout=timeout, cap=cap):
-                self.timeout = timeout
+            with self.subTest(scope=scope, cap=cap):
                 response = await self.http.post("/api/chat", json={
                     **body, "story_id": save["id"], "settings": {"context_tokens": cap},
                 })
@@ -442,7 +440,7 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(context["estimated_input_tokens"], estimate_input(messages))
                 self.assertLessEqual(context["estimated_retrieval_tokens"], cap)
                 self.assertEqual(self.indexed[self.world_bank], full_world)
-                self.assertEqual(context["retrieval"], "fallback" if timeout else "ready")
+                self.assertEqual(context["retrieval"], "ready")
                 self.assertIn(DOMINIC, messages[0]["content"])
                 self.assertIn(OFFICER, messages[0]["content"])
                 self.assertEqual(TRAYDEN in messages[0]["content"], scope == "high")
@@ -454,13 +452,39 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn("school_level: " + ("High school" if scope == "low" else "University"), plot)
                 query = [payload for bank, payload in self.recalls if bank == self.world_bank][-1]
                 self.assertEqual(query["max_tokens"], 12_000)
-                self.assertEqual(query.get("tags"), ["world-shared", "school-apex"] if scope == "low" else None)
-                self.assertEqual(query.get("tags_match"), "any_strict" if scope == "low" else None)
-                if timeout:
-                    self.assertCountEqual(
-                        [(event["scope"], event["status"]) for event in context["usage"]["hindsight"]["operations"]],
-                        [("world", "timeout"), ("adventure", "timeout")],
-                    )
+                self.assertEqual(query["tags_match"], "any_strict")
+                eligible_ids = {
+                    key for key, card in full_world.items()
+                    if scope == "high" or {"world-shared", "school-apex"}.intersection(card["tags"])
+                }
+                catalog = self.app.state.hindsight_catalogs["villains"]
+                self.assertCountEqual(query["tags"], [catalog[key].recall_tag for key in eligible_ids])
+                rankable = {key for key, card in full_world.items() if set(query["tags"]).intersection(card["tags"])}
+                self.assertEqual(rankable, eligible_ids)
+                self.assertIn(ids[DOMINIC], rankable)
+                self.assertIn(ids[OFFICER], rankable)
+                self.assertEqual(ids[TRAYDEN] in rankable, scope == "high")
+        self.recalled_cards = ()
+        empty = await self.http.post("/api/chat", json={**body, "story_id": high["id"]})
+        self.assertEqual(empty.status_code, 200, empty.text)
+        context = empty.json()["context"]
+        self.assertEqual(context["retrieval"], "empty")
+        self.assertEqual(context["estimated_retrieval_tokens"], 0)
+        self.assertFalse(any(section["id"] == "lore" for section in context["sections"]))
+        self.assertIn(APEX_NAME, self.narrations[-1][0]["content"])
+        self.assertIn(APEX_NAME, self.recalls[-2][1]["query"])
+
+        before = (await self.http.get(f"{SAVES}/{low['id']}")).json()
+        self.timeout = True
+        narration_count = len(self.narrations)
+        response = await self.http.post("/api/chat", headers={"Accept": "application/x-ndjson"}, json={
+            **body, "story_id": low["id"],
+        })
+        events = [json.loads(line) for line in response.text.splitlines()]
+        self.assertEqual([event.get("type") for event in events], ["error"])
+        self.assertIn("Hindsight", events[0]["error"])
+        self.assertEqual(len(self.narrations), narration_count)
+        self.assertEqual((await self.http.get(f"{SAVES}/{low['id']}")).json(), before)
         self.assertEqual(
             (await self.http.post("/api/chat", json={**body, "story_id": str(uuid4())})).status_code, 404,
         )

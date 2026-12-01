@@ -1,5 +1,11 @@
+# Parent IDs describe containment. Movement uses connections, including across rooms within one building.
+# Town and campus links are schematic routes. District nodes serve as arrival points within a district.
+# Missing travel times are unspecified. A missing connection means the route has yet to be defined.
+# A location's entry describes lore. Current occupants and changing access belong in the adventure save.
 locations:
   vista_valley:
+    parent_id: null
+    connections: []
     name: Vista Valley
     aliases:
       - Vista Valley
@@ -10,6 +16,10 @@ locations:
     entry: |-
       Vista Valley is a small town built around six schools: Paragon Institute for Heroic Arts, Apex Institute for Villainous Arts, Primal Protectors Polytechnic Academy, Meridian Institute for the Extraordinary, Paragon Institute for Auxiliary Arts, and Bastion Tactical Academy. Hero and villain battles are frequent, and pro heroes and supervillains visit often. The districts of Vista Valley are the Civic Center District, the Historic Downtown Core, The Heights, the Riverside Arts District, the College Town District, The Commons, the Market District, the Medical Quarter, the Innovation District, the Industrial Park, and the Edges.
   the_edges:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
+      - to: the_wreckage
     name: The Edges
     aliases:
       - The Edges
@@ -19,6 +29,9 @@ locations:
     entry: |-
       The Edges are the outskirts of Vista Valley, full of shuttered factories, decaying buildings, low-income housing, homeless encampments, and open crime. Landmarks include The Wreckage, a set of abandoned buildings, and The Underground, a network of maintenance tunnels. Regulars include Liam, Jade, and Brett Paragon Institute for Heroic Arts; Danny, Jeremy, Vincent, and Samuel Apex Institute for Villainous Arts; Maddie and Mateo Primal Protectors Polytechnic Academy; Saoirse and Jonah Meridian Institute for the Extraordinary; Dmitri, Mikkel, and Rafa Paragon Institute for Auxiliary Arts; Jackson, Imogen, and Margot Bastion Tactical Academy.
   the_historic_downtown_core:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
     name: The Historic Downtown Core
     aliases:
       - Historic Downtown
@@ -28,6 +41,9 @@ locations:
     entry: |-
       The Historic Downtown Core is the heritage shopping center of Vista Valley, with 19th-century and Art Deco buildings holding vintage shops, cafes, and student retail. Landmarks include Victory Coffee & Tea House, The Golden Age Cinema, Identity Outfitters, Ben Bistro, and The Old Town Bank Building. Regulars include Alyssa, Nina, Tiffany, and Poppy Paragon Institute for Heroic Arts; Marianna, Carmilla, Mercedes, and Dallas Apex Institute for Villainous Arts; Rinko and Beatriz Primal Protectors Polytechnic Academy; Rosalie, Maeve, and Solveig Meridian Institute for the Extraordinary; Tobias, Juno, Lucia, and Franky Paragon Institute for Auxiliary Arts; Cordelia, Anjali, and Wendell Bastion Tactical Academy.
   the_heights:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
     name: The Heights
     aliases:
       - The Heights
@@ -36,6 +52,9 @@ locations:
     entry: |-
       The Heights is the wealthy northern hillside of Vista Valley, with gated estates and converted mansions with heavy security. Landmarks include the Ridgeline Club, Overlook Gardens, Eclipse Design & Security, Hillside Botanical Park, and Pinnacle Recreation Center. Regulars include Veronica, Brittany, Arnie, and Sophia Paragon Institute for Heroic Arts; Marcus, Holly, Regina, and Harmon Apex Institute for Villainous Arts; Minseo and Rinko Primal Protectors Polytechnic Academy; Saoirse and Nadya Meridian Institute for the Extraordinary; Chloe, Harlow, and Sydney Paragon Institute for Auxiliary Arts; Vesper, Anjali, and Augusta Bastion Tactical Academy.
   the_riverside_arts_district:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
     name: The Riverside Arts District
     aliases:
       - Arts District
@@ -45,6 +64,11 @@ locations:
     entry: |-
       The Riverside Arts District is the riverfront cultural zone of Vista Valley, with renovated warehouses holding public art, performance venues, and studios. Landmarks include Depot Stage, Soundwave Hall, Looking Glass Studios, Creative Corner Supply, and the Waterfront Walk. Regulars include Alyssa, Brittany, Wes, and Melodie Paragon Institute for Heroic Arts; Anita, Louis, Craig, and Nico Apex Institute for Villainous Arts; Hanako and Jessie Primal Protectors Polytechnic Academy; Oskar, Solveig, and Naomi Meridian Institute for the Extraordinary; Omar, Sydney, and Lucia Paragon Institute for Auxiliary Arts; Vesper, Enzo, and Margot Bastion Tactical Academy.
   the_college_town_district:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
+      - to: heroes_pizza
+      - to: the_super_grind
     name: The College Town District
     aliases:
       - College Town
@@ -53,6 +77,9 @@ locations:
     entry: |-
       The College Town District is the student neighborhood of Vista Valley, with late-night eateries, bookstores, and convenience stores. Landmarks include Academic Arsenal bookstore, Midnight Break Cafe, Alter-Ego Accessories, Underground Study Lounge, Spin Cycle Laundry, Heroes' Pizza, and The Super Grind diner. Regulars include Scotty, Poppy, Felix, and Farah Paragon Institute for Heroic Arts; Marianna, Marcus, and Lancer Apex Institute for Villainous Arts; Maddie, Mateo, and Amira Primal Protectors Polytechnic Academy; Wyatt, Everett, and Naomi Meridian Institute for the Extraordinary; Kendra, Rafa, and Deshawn Paragon Institute for Auxiliary Arts; Ratna, Colton, and Ramiro Bastion Tactical Academy.
   the_commons:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
     name: The Commons
     aliases:
       - The Commons
@@ -61,6 +88,10 @@ locations:
     entry: |-
       The Commons is a mixed-use district of Vista Valley with mid-rise apartments above shops and offices. Landmarks include Corner Market, Bean Scene Cafe, Quicksilver Alterations, the Vista Valley Dispatch office, Central Square, Vista Valley Public Library, Community Recreation Center, and Pete's Drinks and Eats, a local bar. Regulars include Hiro, Jade, Zax'thor, and Sophia Paragon Institute for Heroic Arts; Henry, Carmilla, Suzu, and Eris Apex Institute for Villainous Arts; Cody, Sayo, and Jessie Primal Protectors Polytechnic Academy; Winona, Emilio, and Everett Meridian Institute for the Extraordinary; Zain, Brooke, Willa, and Franky Paragon Institute for Auxiliary Arts; Noor, Augusta, and Dakota Bastion Tactical Academy.
   the_market_district:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
+      - to: quantum_comics_games
     name: The Market District
     aliases:
       - Market District
@@ -69,6 +100,9 @@ locations:
     entry: |-
       The Market District is the retail hub of Vista Valley, built around an open-air marketplace of local vendors. Landmarks include Open Air Exchange, Artisan Hall, Powered Provisions, Trade Square, Specialty Spice House, Vista Valley Grocery, Power-Safe Hardware, and Quantum Comics & Games. Regulars include Clayton, Veronica, Zax'thor, and Felix Paragon Institute for Heroic Arts; Dominic, Danny, Holly, and Cosmo Apex Institute for Villainous Arts; Ingrid, Alyson, and Kelechi Primal Protectors Polytechnic Academy; Chidera, Owen, and Aaron Meridian Institute for the Extraordinary; Zain, Tobias, Nia, and Deshawn Paragon Institute for Auxiliary Arts; Wendell, Otis, Ramiro, and Gabriel Bastion Tactical Academy.
   the_medical_quarter:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
     name: The Medical Quarter
     aliases:
       - Medical Quarter
@@ -77,6 +111,9 @@ locations:
     entry: |-
       The Medical Quarter is the healthcare hub of Vista Valley, centered on a hospital with specialized treatment wings and surrounded by medical offices and research facilities. Landmarks include Zenith Medical Center, Restoration Plaza, Accelerated Healing Institute, Quantum Care Center, and Recovery Zone. Regulars include Sara, Adrianna, and Farah Paragon Institute for Heroic Arts; Diana, Vincent, and Quintus Apex Institute for Villainous Arts; Minseo, Haoyu, and Beatriz Primal Protectors Polytechnic Academy; Chidera, Rosalie, and Nadine Meridian Institute for the Extraordinary; Selina, Omar, Maren, and Willa Paragon Institute for Auxiliary Arts; Blake, Tunde, and Yuki Bastion Tactical Academy.
   the_innovation_district:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
     name: The Innovation District
     aliases:
       - Innovation District
@@ -86,6 +123,9 @@ locations:
     entry: |-
       The Innovation District is the tech hub of Vista Valley, with firms, labs, and shared workspaces in converted industrial buildings. Landmarks include Creation Hub, Workshop Commons, Gadget Lab, Nemesis Tech Supply, Blueprint Studios, and Darling Designs. Regulars include Ezra and Dexter Paragon Institute for Heroic Arts; Diana, Aiden, and Christina Apex Institute for Villainous Arts; Kexin and Kelechi Primal Protectors Polytechnic Academy; Reese and Brandon Meridian Institute for the Extraordinary; Micah, Charlie, and Kaito Paragon Institute for Auxiliary Arts; Imogen, Otis, and Sana Bastion Tactical Academy.
   the_industrial_park:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
     name: The Industrial Park
     aliases:
       - Industrial Park
@@ -96,6 +136,9 @@ locations:
     entry: |-
       The Industrial Park holds the power, manufacturing, and warehouse facilities of Vista Valley on the eastern edge of town, separated from housing by green space. Landmarks include Quantum Core Energy Facility, Central Distribution, Sunrise Logistics, Reinforced Materials Plant, Greenway Trail, and Secured Storage Solutions. Regulars include Ashton, Clayton, Arnie, and Wes Paragon Institute for Heroic Arts; Victoria, Dallas, Quintus, and Harmon Apex Institute for Villainous Arts; Kexin, Hanako, and Sunwoo Primal Protectors Polytechnic Academy; Paloma, Declan, and Brandon Meridian Institute for the Extraordinary; Micah, Beckett, Dmitri, and Nia Paragon Institute for Auxiliary Arts; Dagny, Jackson, Tunde, and Leonid Bastion Tactical Academy.
   civic_center_district:
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
     name: Civic Center District
     aliases:
       - Civic Center
@@ -109,6 +152,10 @@ locations:
     entry: |-
       The Civic Center District holds the government and emergency response of Vista Valley in reinforced buildings with power-dampening technology and heavy security. City Hall is the office of Mayor Winslow. The Vista Valley Police Department has a power response unit, is run by Chief Redding, and is patrolled by Officer Bailey. The Municipal Court is where Slick Danforth and Rachel Cross work. The district also holds an Emergency Response Center with power containment and a Fire & Rescue Station. Regulars include Scotty, Sara, Adrianna, and Melodie Paragon Institute for Heroic Arts; Victoria, Mercedes, Jeremy, and Samuel Apex Institute for Villainous Arts; Cody, Sloane, and Amira Primal Protectors Polytechnic Academy; Aaron, Reese, and Nadya Meridian Institute for the Extraordinary; Beckett, Brooke, Juno, and Priya Paragon Institute for Auxiliary Arts; Cordelia, Sana, Dakota, and Vlad Bastion Tactical Academy.
   heroes_pizza:
+    parent_id: the_college_town_district
+    connections:
+      - to: the_college_town_district
+    access: public
     name: Heroes' Pizza
     aliases:
       - Heroes' Pizza
@@ -117,6 +164,10 @@ locations:
     entry: |-
       Heroes' Pizza is a pizzeria and student hangout in College Town with arcade games and weekend karaoke, and students claim its booths as social territory. Regulars include Trayden, Nina, Tiffany, and Johnny Paragon Institute for Heroic Arts; Henry, Anita, Regina, and Nico Apex Institute for Villainous Arts; Daichi, Ingrid, and Alyson Primal Protectors Polytechnic Academy; Emilio and Jonah Meridian Institute for the Extraordinary; Maren, Mikkel, Kaito, and Priya Paragon Institute for Auxiliary Arts; Dagny, Bryce, and Hugo Bastion Tactical Academy.
   quantum_comics_games:
+    parent_id: the_market_district
+    connections:
+      - to: the_market_district
+    access: public
     name: Quantum Comics & Games
     aliases:
       - Quantum Comics & Games
@@ -127,6 +178,10 @@ locations:
     entry: |-
       Quantum Comics & Games is a store in the Market District that sells hero and villain memorabilia and hosts tabletop tournaments, and its most popular game is BattleForce: Surge! Regulars include Ezra, Hiro, and Milo Paragon Institute for Heroic Arts; Aiden and Suzu Apex Institute for Villainous Arts; Haoyu and Elijah Primal Protectors Polytechnic Academy; Wyatt Meridian Institute for the Extraordinary; Charlie Paragon Institute for Auxiliary Arts; Bryce and Yuki Bastion Tactical Academy.
   the_super_grind:
+    parent_id: the_college_town_district
+    connections:
+      - to: the_college_town_district
+    access: public
     name: The Super Grind
     aliases:
       - Super Grind
@@ -135,6 +190,9 @@ locations:
     entry: |-
       The Super Grind is a 24-hour diner in College Town where students study late, eat, and recover after training. Regulars include Liam, Milo, and Brett Paragon Institute for Heroic Arts; Eris Apex Institute for Villainous Arts; Elijah, Haeun, and Sayo Primal Protectors Polytechnic Academy; Winona, Nadine, and Maeve Meridian Institute for the Extraordinary; Imani, Chloe, and Riley Paragon Institute for Auxiliary Arts; Enzo, Vlad, and Gabriel Bastion Tactical Academy.
   the_wreckage:
+    parent_id: the_edges
+    connections:
+      - to: the_edges
     name: The Wreckage
     aliases:
       - The Wreckage
@@ -144,6 +202,8 @@ locations:
     entry: |-
       The Wreckage is a set of abandoned factories and warehouses in the Edges used for power demonstrations and underground fights. Regulars include Trayden and Johnny Paragon Institute for Heroic Arts; Dominic, Louis, and Lancer Apex Institute for Villainous Arts; Daichi and Sunwoo Primal Protectors Polytechnic Academy; Paloma and Declan Meridian Institute for the Extraordinary; Imani, Selina, and Kendra Paragon Institute for Auxiliary Arts; Ratna, Hugo, and Blake Bastion Tactical Academy.
   the_underground:
+    parent_id: vista_valley
+    connections: []
     name: The Underground
     aliases:
       - The Underground
@@ -151,6 +211,354 @@ locations:
     character_creation: false
     entry: |-
       The Underground is a network of maintenance tunnels beneath Vista Valley used in secret by students of every school. Regulars include Ashton and Dexter Paragon Institute for Heroic Arts; Christina, Craig, and Cosmo Apex Institute for Villainous Arts; Sloane and Haeun Primal Protectors Polytechnic Academy; Owen and Oskar Meridian Institute for the Extraordinary; Harlow and Riley Paragon Institute for Auxiliary Arts; Colton, Noor, and Leonid Bastion Tactical Academy.
+  vista_valley_streets:
+    name: Vista Valley Streets
+    aliases: []
+    type: Location
+    character_creation: false
+    parent_id: vista_valley
+    connections:
+      - to: the_edges
+      - to: the_historic_downtown_core
+      - to: the_heights
+      - to: the_riverside_arts_district
+      - to: the_college_town_district
+      - to: the_commons
+      - to: the_market_district
+      - to: the_medical_quarter
+      - to: the_innovation_district
+      - to: the_industrial_park
+      - to: civic_center_district
+      - to: apex_campus
+      - to: paragon_campus
+      - to: primal_campus
+      - to: meridian_campus
+      - to: bastion_campus
+    access: public
+    entry: |-
+      The town's road and pedestrian network links the districts and campus entrances.
+  apex_campus:
+    name: Apex Campus
+    aliases:
+      - Apex grounds
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
+      - to: apex_quad
+      - to: apex_grand_atrium
+    entry: |-
+      The grounds of Apex Institute for Villainous Arts, reached through the main gates.
+  apex_quad:
+    name: Apex Quad
+    aliases:
+      - Apex quadrangle
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_campus
+      - to: apex_east_stair_landing
+      - to: apex_refectory
+      - to: apex_iron_auditorium
+      - to: apex_tower_one
+      - to: apex_tower_two
+      - to: apex_tower_three
+      - to: apex_tower_four
+      - to: apex_long_gallery
+    entry: |-
+      A broad gravel quadrangle with a fountain and towers around it.
+  apex_grand_atrium:
+    name: Grand Atrium
+    aliases: []
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_campus
+      - to: apex_atrium_service_hall
+    entry: |-
+      A tall assembly hall with dark marble, red windows and room for rows of folding chairs.
+  apex_atrium_service_hall:
+    name: Atrium Service Hall
+    aliases:
+      - passage behind the tapestry
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_grand_atrium
+      - to: apex_east_stair_landing
+    entry: |-
+      A narrow service passage behind the dragon tapestry in the Grand Atrium. It leads to the upper landing of the east stair.
+  apex_east_stair_landing:
+    name: East Stair Upper Landing
+    aliases:
+      - east stair landing
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_atrium_service_hall
+      - to: apex_quad
+    entry: |-
+      A gallery above the east stair with a glass-fronted board for notices and placement timetables.
+  apex_iron_auditorium:
+    name: Iron Auditorium
+    aliases: []
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_quad
+    entry: |-
+      A sloping auditorium behind tall iron-banded doors.
+  apex_refectory:
+    name: Apex Refectory
+    aliases:
+      - refectory
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_quad
+    entry: |-
+      A dining hall with long tables, a stone floor and west-facing windows.
+  apex_tower_one:
+    name: Tower One
+    aliases:
+      - Tower 1
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_quad
+      - to: apex_uniform_fitting
+      - to: apex_tower_three
+        travel_minutes: 11
+    entry: |-
+      Tower One contains the uniform fitting room on its ground floor. The walking route to Tower Three goes around the fountain.
+  apex_uniform_fitting:
+    name: Uniform Fitting Room
+    aliases: []
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_tower_one
+    connections:
+      - to: apex_tower_one
+    entry: |-
+      A ground-floor room with a counter and fitting mirror. Students line up here for issued uniforms.
+  apex_tower_two:
+    name: Tower Two
+    aliases:
+      - Tower 2
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_quad
+      - to: apex_observation_gallery
+    entry: |-
+      Tower Two contains the old observation gallery on its third floor.
+  apex_observation_gallery:
+    name: Old Observation Gallery
+    aliases:
+      - observation gallery
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_tower_two
+    connections:
+      - to: apex_tower_two
+    entry: |-
+      A third-floor gallery accessed through a door with chipped paint.
+  apex_tower_three:
+    name: Tower Three
+    aliases:
+      - Tower 3
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_quad
+      - to: apex_tower_three_ninth_floor
+      - to: apex_tower_one
+        travel_minutes: 11
+    entry: |-
+      The entry arch leads to the stairwell serving Tower Three's upper floors.
+  apex_tower_three_ninth_floor:
+    name: Tower Three Ninth-Floor Corridor
+    aliases:
+      - ninth-floor corridor
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_tower_three
+    connections:
+      - to: apex_tower_three
+      - to: apex_room_9
+    entry: |-
+      A ninth-floor corridor with a row of chairs outside Room 9.
+  apex_room_9:
+    name: Room 9
+    aliases:
+      - Room Nine
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_tower_three
+    connections:
+      - to: apex_tower_three_ninth_floor
+    access: restricted
+    entry: |-
+      A windowless room used for placement assessments, with a table and a lamp.
+  apex_tower_four:
+    name: Tower Four
+    aliases:
+      - Tower 4
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_quad
+      - to: apex_armoury
+    entry: |-
+      Steps on the north side descend to the undercroft.
+  apex_armoury:
+    name: Apex Armoury
+    aliases:
+      - Armoury
+      - Tower Four undercroft
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_tower_four
+    connections:
+      - to: apex_tower_four
+    access: restricted
+    entry: |-
+      The vaulted Tower Four undercroft contains kit issue, practice equipment and space for safety lectures.
+  apex_long_gallery:
+    name: Long Gallery
+    aliases:
+      - north gallery
+      - north end of the long gallery
+    type: Location
+    character_creation: false
+    school_id: apex
+    parent_id: apex_campus
+    connections:
+      - to: apex_quad
+    entry: |-
+      The gallery's north end has portraits of the founders along the wall.
+  paragon_campus:
+    name: Paragon Campus
+    aliases: []
+    type: Location
+    character_creation: false
+    school_id: paragon
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
+      - to: paragon_auditorium
+    entry: |-
+      Paragon Institute for Heroic Arts shares the campus with Paragon Institute for Auxiliary Arts.
+  paragon_auditorium:
+    name: Paragon Auditorium
+    aliases:
+      - Paragon Institute for Heroic Arts auditorium
+    type: Location
+    character_creation: false
+    school_id: paragon
+    parent_id: paragon_campus
+    connections:
+      - to: paragon_campus
+    entry: |-
+      The auditorium at Paragon Institute for Heroic Arts hosts the Auxiliary Arts Backstage Pass showcase after hours.
+  primal_campus:
+    name: Primal Campus
+    aliases: []
+    type: Location
+    character_creation: false
+    school_id: primal
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
+      - to: primalzord_hangar
+    entry: |-
+      The grounds of Primal Protectors Polytechnic Academy in Vista Valley.
+  primalzord_hangar:
+    name: Primalzord Hangar
+    aliases: []
+    type: Location
+    character_creation: false
+    school_id: primal
+    parent_id: primal_campus
+    connections:
+      - to: primal_campus
+    entry: |-
+      The academy hangar hosts the Nexus Ball under the glow of the Nexus.
+  meridian_campus:
+    name: Meridian Campus
+    aliases: []
+    type: Location
+    character_creation: false
+    school_id: meridian
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
+      - to: meridian_lakeshore
+      - to: meridian_greenhouse
+    entry: |-
+      The grounds of Meridian Institute for the Extraordinary in Vista Valley.
+  meridian_lakeshore:
+    name: Meridian Lakeshore
+    aliases:
+      - Meridian lake
+    type: Location
+    character_creation: false
+    school_id: meridian
+    parent_id: meridian_campus
+    connections:
+      - to: meridian_campus
+    entry: |-
+      The lakeshore where students launch lanterns during Beacon Night.
+  meridian_greenhouse:
+    name: Meridian Greenhouse
+    aliases:
+      - Meridian's greenhouse
+    type: Location
+    character_creation: false
+    school_id: meridian
+    parent_id: meridian_campus
+    connections:
+      - to: meridian_campus
+    entry: |-
+      The greenhouse hosts the Moonlight Mixer under glowing vines.
+  bastion_campus:
+    name: Bastion Campus
+    aliases: []
+    type: Location
+    character_creation: false
+    school_id: bastion
+    parent_id: vista_valley
+    connections:
+      - to: vista_valley_streets
+    entry: |-
+      The fortified grounds of Bastion Tactical Academy at the edge of Vista Valley.
 events:
   powerball:
     name: PowerBall
@@ -324,6 +732,7 @@ events:
     entry: |-
       Second Billing is Paragon Institute for Auxiliary Arts's annual play, a comedy about a sidekick who saves the day while her hero takes the credit, written and produced by Sydney. Mikkel stars, Maren plays his love interest, and Juno and Tobias play bickering villains and are the only ones not acting. Riley films everything, and Paragon Institute for Auxiliary Arts students run both their own play and Paragon Institute for Heroic Arts's musical, Skyward!, in the same week, so the tech crew threatens to strike every year.
   backstage_pass:
+    location_id: paragon_auditorium
     name: Backstage Pass
     aliases:
       - Backstage Pass
@@ -408,6 +817,7 @@ events:
     entry: |-
       The Primal Trials is Primal Protectors Polytechnic Academy's signature annual event, an interclass tournament where each year's team battles in combined Primalzords before the Nexus. The seniors are favored but barely functioning since Minseo left Cody for Daichi, the juniors are fighting over Mateo's leadership, the sophomores are distracted by Elijah, and the freshmen under Amira want to upset everyone. Vorzakh and the Void Keeper have both used the Trials to attack teams when they are exhausted.
   the_nexus_ball:
+    location_id: primalzord_hangar
     name: The Nexus Ball
     aliases:
       - Nexus Ball
@@ -462,6 +872,7 @@ events:
     entry: |-
       The Control Recital is Meridian Institute for the Extraordinary's annual talent show, where students show how far their control has come. Naomi opens with a sound sculpture, Emilio performs a comedy sketch with his copies, Paloma turns reflected light into a show, Brandon shapes metal sculptures, and Declan attempts a fire dance that always ends with an extinguisher. Uncontrolled students may perform if they choose, and Chidera has never been brave enough.
   beacon_night:
+    location_id: meridian_lakeshore
     name: Beacon Night
     aliases:
       - Beacon Night
@@ -471,6 +882,7 @@ events:
     entry: |-
       Beacon Night is Meridian Institute for the Extraordinary's signature annual event, a lantern festival honoring every student the Meridian Beacon has found. Each student lights a lantern on the lake, and extra lanterns are lit for those who were lost or taken. Silas returns for the night, Dr. Mercier gives the only speech she gives all year, and Maeve lights a lantern for the girl she made disappear. Shepherd sends invitations to his commune every Beacon Night.
   the_moonlight_mixer:
+    location_id: meridian_greenhouse
     name: The Moonlight Mixer
     aliases:
       - Moonlight Mixer

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import AsyncMock, Mock, patch
 from uuid import uuid4
 
 import httpx
@@ -12,6 +12,7 @@ import yaml
 
 from inner_self import Candidate, build_scene_memory, build_turn_memories, generate_thoughts
 from inner_self_store import InnerSelfStore
+from narrator_context import adventure_sources
 from server import ROOT, WORLDS_DIR, app, load_worlds
 from turn_usage import UsageLog
 
@@ -56,6 +57,10 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         )}
         app.state.usage_log = UsageLog(self.memory_dir / "usage.jsonl")
         app.state.model = "typesafe/jev-router"
+        self.recall = AsyncMock(return_value=[])
+        self.enterContext(patch.object(app.state, "hindsight", Mock(
+            recall=self.recall, needs_index=Mock(return_value=False),
+        ), create=True))
         app.state.openrouter = await self.enterAsyncContext(httpx.AsyncClient(
             transport=httpx.MockTransport(self.mock_openrouter),
         ))
@@ -140,6 +145,8 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         self.scene = "Mira looks up and agrees."
         self.discovered = "- name: Mira\n"
         self.decisions = {"Mira Vale": "present", "Batman": "absent", "Superman": "absent"}
+        memory = await app.state.worlds["dc_world"].inner_self.load(self.story, history)
+        self.recall.return_value = list(adventure_sources(history, memory))
         result = await self.turn([*history, action("I continue.")])
         self.assertEqual(len(self.thought_requests), 3)
         self.assertEqual(self.names(result["inner_self"]), ["Batman", "Mira Vale"])
@@ -236,7 +243,7 @@ class InnerSelfTests(unittest.IsolatedAsyncioTestCase):
         retry_messages = self.story_requests[-1]["messages"]
         self.assertEqual(retry_messages[0]["role"], "system")
         self.assertIn("Keep Superman away.", retry_messages[0]["content"])
-        self.assertEqual(retry_messages[1:-3], second)
+        self.assertEqual(retry_messages[1:-3], [second[-1]])
         layer_ids = ("master_prompt", "world_prompt", "prose_layer")
         world = app.state.worlds["dc_world"]
         self.assertEqual(retry_messages[-3:], [

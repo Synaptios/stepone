@@ -4,11 +4,17 @@ A local, turn-based RPG with a character creator and a story view. Choose a sett
 
 Each world has its own character and adventure in the current browser tab. Reloading reopens the current view and restores your place in the story or unfinished character creator. In the **Worlds** menu, choose **Resume story** to return to a saved adventure or **New story** to start over with the current character.
 
-Every narrator request ends with three verbatim prompt layers in this order: `master_prompt`, `world_prompt`, and `prose_layer`. The shared file `worlds/master_prompt.yaml` contains `master_prompt` and `prose_layer`. The selected world provides `world_prompt`. Plot Essentials and the current player action go before those layers. Step One asks Hindsight for relevant lore, earlier exchanges, scene summaries, and NPC thoughts using the current action and recent exchanges. World lore is indexed at startup. Completed adventures begin indexing as they are played or resumed. Scene summaries and NPC thoughts reach the index after they are saved. Restart the server after editing the world YAML files.
+Every narrator request ends with the verbatim `master_prompt`, `world_prompt`, and `prose_layer`, in that order. The shared file `worlds/master_prompt.yaml` contains `master_prompt` and `prose_layer`. The selected world provides `world_prompt`. Plot Essentials and the current player action go before those layers.
 
-In the story sidebar, **Narration** lets you choose a target reply length and a **Hindsight context** budget from **4,000 to 32,000 tokens**, with **10,000** as the default. Narration settings, thought length, scene summary length, and sidebar visibility are saved in your browser and shared across its Step One tabs. The budget limits the estimated tokens that selected turns, world lore, NPC thoughts, and scene memories add to each narrator request. The latest completed exchange is preferred when it fits. The shared and world prompts are sent verbatim. Plot Essentials and the current action are included separately. World indexing and memory generation use their own inputs.
+Hindsight chooses which optional context reaches the narrator. It receives the current player action, the full actions and replies from the ten most recent completed turns, and saved scene summaries covering earlier turns. Long inputs are sent in smaller Recall requests so the search includes the whole text. Step One combines the rankings returned by Hindsight. It searches world lore and the adventure’s recent turns, earlier summaries, and NPC thoughts.
 
-**View Context** shows the exact system sections and selected exchanges sent to OpenRouter for the last successful reply. It includes the Hindsight budget, the estimated recalled and total input, the provider’s token counts, and the recall outcome. During an outage or initial indexing, Step One uses bounded recent history and matching lore. The snapshot survives reloads in the same tab and clears when you start a new story.
+World lore is indexed at startup. The adventure index updates during play and on resume. A saved five-turn summary becomes eligible as soon as its first turn leaves the ten-turn window. Restart the server after editing the world YAML files.
+
+Keep a world card’s section and YAML key stable when editing it. Hindsight can then update that card in place. Recall uses the current catalog revision and, for a school-scoped adventure, the selected school and shared lore. Each adventure has a separate bank. Indexed turns identify the player and narrator and retain the original wording. Turn numbers establish story chronology across edits and retries.
+
+In the story sidebar, **Narration** lets you choose a target reply length and a **Hindsight context** budget from **4,000 to 32,000 tokens**, with **10,000** as the default. The **Narration cost tier** sets Jev Router’s preference for story replies. The **NPC cost tier** sets it independently for character discovery and private thoughts. Each offers Default, Low, Medium, and High. Narration settings, thought length, scene summary length, and sidebar visibility are saved in your browser and shared across its Step One tabs. The budget limits the estimated tokens that recalled turns, world lore, NPC thoughts, and scene memories add to each narrator request. Plot Essentials, the current action, and the prompt layers are included separately. World indexing and memory generation use their own inputs.
+
+**View Context** shows the exact system sections and selected exchanges sent to OpenRouter for the last successful reply. It includes the Hindsight budget, the estimated recalled and total input, the provider’s token counts, and the recall outcome. When Recall finds no eligible matches, the narrator receives only the required input. If a lookup fails, the game keeps your draft so you can retry. The snapshot survives reloads in the same tab and clears when you start a new story.
 
 Open **Call usage** in **View Context** to see tokens, reported cost in USD, and latency for each model call and turn. Step One writes the records to `.usage/turns.jsonl`. Hindsight recall and background indexing also record duration, outcome, and document counts. **Recorded usage** shows estimated Replit and AWS compute and cost per 1,000 narrated turns from the last 30 days. These estimates are separate from provider charges and missing-cost indicators.
 
@@ -22,7 +28,11 @@ NPC thoughts and scene summaries are stored in one local YAML file per adventure
 
 ## Add a world
 
-Use `worlds/dc_world/` as the template for a new setting folder. The folder name is the world ID. In its `master_prompt.yaml`, add a `world` mapping with `name` and `description` alongside `world_prompt`. Give the setting its own characters, factions, races, classes and alignments, items, and locations in the corresponding YAML files. Restart Step One to load the new setting into **Worlds**.
+Create `worlds/<world_id>/master_prompt.yaml` with a `world` mapping containing `name` and `description`, and a top-level `world_prompt`. Set `world.creator` to `catalog` (the default) or `school`. Both use the shared turn, Hindsight, and memory pipelines.
+
+Place lore in any other `.yaml` or `.yml` file directly in the world folder. Each file maps sections to named cards. A card's section and key identify it across edits. Catalog worlds need selectable entries in `races_and_peoples`, `classes`, `factions_and_groups`, `locations`, and `alignments`. Use `world.quickstart` to specify a character name and preferred option IDs. School worlds define their own `schools` cards and set `school_id` on school-specific lore. Cards without a school are shared within that world.
+
+An optional `world.image` can name a raster image inside the world folder. Set `world.default: true` on at most one world to make it first. Omit `legacy_unscoped_storage` when adding a world: that flag identifies the sole owner of saves created before the app supported multiple worlds. Restart Step One to discover the folder and index its lore.
 
 ## Run locally
 
@@ -34,6 +44,10 @@ uv run server.py
 ```
 
 Open [Step One](http://127.0.0.1:3000). uv sets up the Python environment. The local Hindsight service uses one vCPU, a 4 GiB limit, local embeddings, retrieval-only chunk mode, and a persistent development database.
+
+Gameplay Recall combines semantic and keyword search. Hindsight fuses their rankings directly. The Compose settings skip date analysis, graph traversal, and a second reranking pass for this chunk-only store. [Hindsight recall pipeline stages](https://hindsight.vectorize.io/developer/configuration#recall-pipeline-stages)
+
+To inspect any world's Hindsight activity, request `/v1/default/banks/<bank_id>/llm-requests/stats?period=1d` on the game Hindsight service. The default world bank ID is `stepone-world-<world_id>`. Use the adventure’s bank ID for private retrieval activity. Set `call_type=embedding` or `call_type=llm` to count those operations separately. The response reports its retention window (`retention_days`, one day by default). For Jev’s charges, use **View Context → Call usage**. [Hindsight request statistics](https://docs.hindsight.vectorize.io/api-reference/llm-request-stats/)
 
 The server reads the key from the git-ignored `.credentials` file. You can also set `OPENROUTER_API_KEY` in your environment. The browser receives the assistant’s reply and keeps the transcript in session storage.
 

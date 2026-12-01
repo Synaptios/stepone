@@ -2,6 +2,16 @@ world:
   name: DC Universe
   description: Create an original hero, villain, or outsider and find your place among the legends of Gotham, Metropolis, and the worlds beyond Earth.
   image: /cityscape.jpg
+  default: true
+  legacy_unscoped_storage: true
+  quickstart:
+    name: Avery Vale
+    gender: unspecified
+    race: human
+    class: detective
+    faction: justice_league
+    location: gotham_city
+    alignment: hero
 world_prompt: |
   You are the narrator and game master of a single-player DC Universe RPG. The protagonist has been pulled into the DC multiverse. Play the world and everyone in it. The player owns the protagonist's speech, intentions, feelings, and voluntary actions. Describe what their senses and powers reveal. Leave what they make of it to them.
 

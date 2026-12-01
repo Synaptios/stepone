@@ -276,9 +276,16 @@ async def post_json(
         return None, True
 
 
+def chat_plugins(model: str, cost_tier: str) -> list[dict]:
+    plugins = [{"id": "context-compression", "enabled": False}]
+    if model == JEV_ROUTER_MODEL and cost_tier != "default":
+        plugins.append({"id": "jev-router", "cost_tier": cost_tier})
+    return plugins
+
+
 async def generate_yaml[T](
     client: httpx.AsyncClient, model: str, instruction: str, data: dict, timeout: int, max_tokens: int,
-    *, kind: str, validate: Callable[[object, bool], T | None],
+    *, kind: str, validate: Callable[[object, bool], T | None], cost_tier: str = "default",
 ) -> T | None:
     payload = {
         "model": model,
@@ -287,7 +294,7 @@ async def generate_yaml[T](
             {"role": "user", "content": yaml.safe_dump(data, allow_unicode=True, sort_keys=False)},
         ],
         "max_tokens": max_tokens,
-        "plugins": [{"id": "context-compression", "enabled": False}],
+        "plugins": chat_plugins(model, cost_tier),
     }
     if kind in ("scene_memory", "thoughts"):
         payload["reasoning"] = {"enabled": False}
@@ -412,6 +419,7 @@ async def generate_thoughts(
     present: tuple[str, ...],
     brains: Mapping[str, Brain],
     word_limit: int,
+    *, cost_tier: str = "default",
 ) -> dict[str, Brain]:
     slots = asyncio.Semaphore(THOUGHT_CONCURRENCY)
     updates = {}
@@ -434,7 +442,7 @@ async def generate_thoughts(
                 "character_reference": candidate.lore or {},
                 "existing_thoughts": brain.thoughts if brain else {},
                 **scene,
-            }, THOUGHT_TIMEOUT, max_tokens, kind="thoughts",
+            }, THOUGHT_TIMEOUT, max_tokens, kind="thoughts", cost_tier=cost_tier,
                 validate=lambda result, _: validate_thoughts(result, word_limit),
             )
         if thoughts is not None:
@@ -454,6 +462,7 @@ async def build_turn_memories(
     previous_present: Sequence[str],
     *,
     thought_words: int = THOUGHT_WORDS_DEFAULT,
+    cost_tier: str = "default",
     completed_updates: Mapping[str, Brain] | None = None,
 ) -> MemoryTurn:
     """Check the completed scene and return updates without changing the saved minds."""
@@ -487,7 +496,7 @@ async def build_turn_memories(
             {"name": candidate.name, "aliases": list(candidate.aliases)}
             for candidate in selected.values()
         ],
-    }, DISCOVERY_TIMEOUT, 1_400, kind="discovery", validate=accept_discovery)
+    }, DISCOVERY_TIMEOUT, 1_400, kind="discovery", validate=accept_discovery, cost_tier=cost_tier)
     if not selected:
         return MemoryTurn((), {}, "ready" if discovery_ok else "unavailable")
 
@@ -496,7 +505,9 @@ async def build_turn_memories(
     if not answered and not completed:
         return MemoryTurn((), {}, "unavailable")
 
-    updates = await generate_thoughts(client, model, scene, selected, needs_thoughts, brains, thought_words)
+    updates = await generate_thoughts(
+        client, model, scene, selected, needs_thoughts, brains, thought_words, cost_tier=cost_tier,
+    )
     present = tuple(npc_id for npc_id in selected if npc_id in completed or npc_id in needs_thoughts)
     status = "ready" if discovery_ok and answered == len(unchecked) and len(updates) == len(needs_thoughts) else "partial"
     return MemoryTurn(present, updates, status)

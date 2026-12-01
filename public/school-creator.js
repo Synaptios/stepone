@@ -2,12 +2,12 @@ const contextScopes = [
   {
     id: 'low',
     name: 'Low',
-    description: 'The narrator can draw from the students and faculty at your chosen school, along with shared city lore.',
+    description: 'The narrator can draw from the students and faculty at your chosen school, along with shared world lore.',
   },
   {
     id: 'high',
     name: 'High',
-    description: 'The narrator can draw from the students and faculty at all six schools, along with shared city lore.',
+    description: 'The narrator can draw from the students and faculty at every school in this world, along with shared world lore.',
   },
 ];
 

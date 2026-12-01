@@ -136,7 +136,11 @@ class SceneMemoryRecoveryTests(unittest.IsolatedAsyncioTestCase):
         narration = AsyncMock()
         history = completed_turns(18)
         blocks = (range(11, 16), range(1, 6), range(6, 11))
-        with patch.object(server, "narrate", narration), patch.object(server, "build_turn_memories", memory_call):
+        with (
+            patch.object(server, "narrate", narration),
+            patch.object(server, "build_turn_memories", memory_call),
+            patch.object(server, "ranked_context_sources", return_value=([], "empty")),
+        ):
             for turn, expected in enumerate(([15], [5, 15], [5, 10, 15], [5, 10, 15]), start=15):
                 narration.return_value = (history[2 * turn - 1]["content"], {})
                 response = await self.http.post("/api/chat", json={

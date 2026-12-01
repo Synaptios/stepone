@@ -5,7 +5,7 @@ from functools import lru_cache
 from hashlib import sha256
 from math import ceil
 from typing import Iterable
-import re
+from urllib.parse import quote
 
 import tiktoken
 import yaml
@@ -18,7 +18,7 @@ CONTEXT_MIN = 4_000
 CONTEXT_DEFAULT = 10_000
 CONTEXT_MAX = 32_000
 CONTEXT_STEP = 1_000
-QUERY_LIMIT = 440
+RECENT_TURNS = 10
 RECALL_CANDIDATE_TOKENS = 12_000
 WORLD_SHARED_TAG = "world-shared"
 
@@ -56,38 +56,31 @@ def _tokens(value: str) -> int:
     return len(encoding.encode_ordinary(value))
 
 
-def trim_tokens(value: str, limit: int) -> str:
-    encoding = _tokenizer()
-    if encoding is None:
-        return value.encode("utf-8", errors="replace")[:limit * 2].decode("utf-8", errors="ignore").rstrip()
-    tokens = encoding.encode_ordinary(value)
-    if len(tokens) <= limit:
-        return value
-    return encoding.decode(tokens[:limit]).rstrip("\ufffd").rstrip()
-
-
-def recall_query(conversation: list[dict[str, str]], *, starting_scene: str = "") -> str:
-    parts = [trim_tokens(conversation[-1]["content"], 190)]
-    if starting_scene:
-        parts.append(trim_tokens(starting_scene, 100))
-    parts.extend(trim_tokens(message["content"], 80) for message in reversed(conversation[-7:-1]))
-    return trim_tokens("\n".join(parts), QUERY_LIMIT)
-
-
 @dataclass(frozen=True)
 class Source:
     id: str
     kind: str
     content: str
+    context: str
+    metadata: dict[str, str]
     pair_index: int | None = None
-    owner: str | None = None
-    pattern: re.Pattern | None = None
-    category: str | None = None
     scope_tag: str | None = None
+    revision: str | None = None
+
+    @property
+    def recall_tag(self) -> str:
+        return self.revision or self.id
 
     def index_record(self) -> dict:
-        tags = [self.kind, self.scope_tag] if self.scope_tag else [self.kind]
-        return {"document_id": self.id, "content": self.content, "tags": tags}
+        tags = [self.kind]
+        if self.scope_tag:
+            tags.append(self.scope_tag)
+        return {
+            "document_id": self.id, "content": self.content, "context": self.context,
+            "metadata": self.metadata, "tags": [*tags, self.recall_tag],
+            # These sources have in-story chronology, not a wall-clock event date.
+            "timestamp": "unset",
+        }
 
 
 def _version(content: str) -> str:
@@ -102,9 +95,9 @@ def school_tag(school_id: str) -> str:
     return f"school-{school_id}"
 
 
-def world_sources(references: list[Reference], *, scoped: bool = False) -> dict[str, Source]:
+def world_sources(references: list[Reference], *, world_id: str, scoped: bool = False) -> dict[str, Source]:
     sources = {}
-    for section, record_id, record, pattern in references:
+    for section, record_id, record, _ in references:
         card = world_card_content(record)
         if section == "schools":
             card.pop("aliases", None)
@@ -113,9 +106,12 @@ def world_sources(references: list[Reference], *, scoped: bool = False) -> dict[
         if scoped:
             school_id = record.get("school_id")
             scope_tag = school_tag(school_id) if school_id else WORLD_SHARED_TAG
-        document_id = f"lore-{_version(content if scope_tag is None else scope_tag + ':' + content)}"
+        document_id = f"lore:{world_id}:{quote(section, safe='')}:{quote(record_id, safe='')}"
+        revision = "revision:" + _version(f"{document_id}\n{scope_tag or ''}\n{content}")
         sources[document_id] = Source(
-            document_id, "lore", content, pattern=pattern, category=section, scope_tag=scope_tag,
+            document_id, "lore", content, f"{world_id} world catalog, {section} card {record_id}",
+            {"world_id": world_id, "section": section, "card_id": record_id},
+            scope_tag=scope_tag, revision=revision,
         )
     return sources
 
@@ -123,44 +119,49 @@ def world_sources(references: list[Reference], *, scoped: bool = False) -> dict[
 def adventure_sources(conversation: list[dict[str, str]], state: MemoryState | None) -> dict[str, Source]:
     sources = {}
     keys = turn_keys(conversation)
-    for index, key in enumerate(keys):
+    older_turns = max(0, len(keys) - RECENT_TURNS)
+    for index in range(older_turns, len(keys)):
         player, reply = conversation[index * 2:index * 2 + 2]
-        document_id = f"turn-{key}"
-        content = f"{player['content']}\n\n{reply['content']}"
-        sources[document_id] = Source(document_id, "adventure", content, pair_index=index * 2)
+        document_id = f"turn-{keys[index]}"
+        turn = index + 1
+        content = f"Turn {turn}\nPlayer: {player['content']}\nNarrator: {reply['content']}"
+        sources[document_id] = Source(
+            document_id, "adventure", content, f"Completed player and narrator exchange, turn {turn}",
+            {"turn": str(turn)}, pair_index=index * 2,
+        )
     if state is not None:
         for memory in state.scene_memories:
-            if not 0 < memory.end_turn <= len(keys):
+            # A five-turn summary can straddle the boundary when the window moves one turn.
+            if not (1 <= memory.start_turn <= older_turns and memory.start_turn <= memory.end_turn <= len(keys)):
                 continue
             content = f"Turns {memory.start_turn}–{memory.end_turn}: {memory.summary}"
             document_id = f"scene-{keys[memory.end_turn - 1]}-{_version(content)}"
-            sources[document_id] = Source(document_id, "scene_memories", content)
+            sources[document_id] = Source(
+                document_id, "scene_memories", content,
+                f"Scene summary of completed turns {memory.start_turn}–{memory.end_turn}",
+                {"start_turn": str(memory.start_turn), "end_turn": str(memory.end_turn)},
+            )
         for npc_id, brain in state.brains.items():
             for key, thought in brain.thoughts.items():
                 content = yaml.safe_dump(
                     {brain.name: {key: thought}}, allow_unicode=True, sort_keys=False,
                 ).rstrip()
                 document_id = f"thought-{_version(npc_id + ':' + content)}"
-                sources[document_id] = Source(document_id, "inner_self", content, owner=npc_id)
+                sources[document_id] = Source(
+                    document_id, "inner_self", content, f"Private thought of {brain.name}",
+                    {"npc_id": npc_id, "thought_key": key},
+                )
     return sources
 
 
-def fallback_sources(
-    world: dict[str, Source], adventure: dict[str, Source], conversation: list[dict[str, str]],
-    profile_patterns: list[re.Pattern], state: MemoryState | None, *, use_world: bool, use_adventure: bool,
-) -> Iterable[Source]:
-    if use_world:
-        for source in world.values():
-            if source.pattern in profile_patterns or any(
-                source.pattern and source.pattern.search(message["content"]) for message in conversation[-7:]
-            ):
-                yield source
-    if use_adventure:
-        present = set(state.present) if state else set()
-        recent_pairs = {index for index in range(max(0, len(conversation) - 7), len(conversation) - 1, 2)}
-        for source in reversed(adventure.values()):
-            if source.pair_index in recent_pairs or source.owner in present:
-                yield source
+def recall_query(conversation: list[dict[str, str]], adventure: Iterable[Source], *, starting_scene: str) -> str:
+    parts = [f"Current player action:\n{conversation[-1]['content']}"]
+    if starting_scene:
+        parts.append(f"Opening setting:\n{starting_scene}")
+    for source in adventure:
+        if source.kind in {"adventure", "scene_memories"}:
+            parts.append(source.content)
+    return "\n\n".join(parts)
 
 
 def _message_tokens(message: dict[str, str]) -> int:

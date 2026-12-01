@@ -8,7 +8,6 @@ const selectedWorldKey = 'stepone.world.v1';
 const activeSchoolSaveKey = 'stepone.active-school-save.v1';
 const viewKey = 'stepone.view.v1';
 const creatorDraftKey = 'stepone.creator-draft.v1';
-const legacyWorldId = 'dc_world';
 const plotSidebarKey = 'stepone.plot-sidebar-open.v1';
 const narrationSettingsKey = 'stepone.narration.v1';
 const sceneMemoryInterval = 5;
@@ -58,7 +57,8 @@ const sceneMemoriesList = document.querySelector('#scene-memories-list');
 const sceneMemoryCount = document.querySelector('#scene-memory-count');
 const recoverSceneMemoryButton = document.querySelector('#recover-scene-memory');
 const replyLengthControl = document.querySelector('#reply-length');
-const jevCostTierControl = document.querySelector('#jev-cost-tier');
+const narrationCostControl = document.querySelector('#jev-cost-tier');
+const npcCostControl = document.querySelector('#npc-jev-cost-tier');
 const contextTokensControl = document.querySelector('#context-tokens');
 const thoughtWordsControl = document.querySelector('#thought-words');
 const sceneMemoryWordsControl = document.querySelector('#scene-memory-words');
@@ -108,6 +108,7 @@ const promptLayerIds = ['master_prompt', 'world_prompt', 'prose_layer'];
 const systemSectionIds = ['instructions', 'plot', 'lore', 'narration', 'retry', 'inner_self', 'scene_memories', ...promptLayerIds];
 const retrievalLabels = {
   ready: 'Hindsight recall complete.',
+  empty: 'Hindsight found no matching context for this turn.',
   partial: 'Hindsight used available results and fallback context.',
   fallback: 'Hindsight used fallback context.',
 };
@@ -143,6 +144,7 @@ const turnModes = {
 };
 const turnDrafts = { take: '', retry: '' };
 const worldSaves = new Map();
+let legacyWorldId;
 let selectedWorld;
 let previewWorld;
 let previewTrigger;
@@ -200,7 +202,12 @@ if (typeof savedSidebarOpen === 'boolean') savePreference(plotSidebarKey, savedS
 renderSceneMemories();
 const savedNarration = readNarrationPreferences();
 initNarrationSelect(replyLengthControl, 'reply_length', savedNarration.reply_length);
-initNarrationSelect(jevCostTierControl, 'jev_cost_tier', savedNarration.jev_cost_tier);
+const costOptions = document.querySelector('#jev-cost-options').content;
+for (const control of [narrationCostControl, npcCostControl]) {
+  control.append(costOptions.cloneNode(true));
+}
+initNarrationSelect(narrationCostControl, 'jev_cost_tier', savedNarration.jev_cost_tier);
+initNarrationSelect(npcCostControl, 'npc_jev_cost_tier', savedNarration.npc_jev_cost_tier);
 initNarrationRange(contextTokensControl, 'tokens', 'context_tokens', savedNarration.context_tokens);
 initNarrationRange(thoughtWordsControl, 'words', 'thought_words', savedNarration.thought_words);
 initNarrationRange(sceneMemoryWordsControl, 'words', 'scene_memory_words', savedNarration.scene_memory_words);
@@ -991,7 +998,8 @@ function followSidebarDisclosure(event) {
 function getNarrationSettings() {
   return {
     reply_length: replyLengthControl.value,
-    jev_cost_tier: jevCostTierControl.value,
+    jev_cost_tier: narrationCostControl.value,
+    npc_jev_cost_tier: npcCostControl.value,
     context_tokens: contextTokensControl.valueAsNumber,
     thought_words: thoughtWordsControl.valueAsNumber,
     scene_memory_words: sceneMemoryWordsControl.valueAsNumber,
@@ -1042,9 +1050,11 @@ async function loadWorlds() {
     }
 
     const savedWorld = resume?.worldId ?? readSession(selectedWorldKey);
-    const hasLegacySave = Boolean(loadProfile(legacyWorldId) || loadStory(legacyWorldId).history.length);
+    const legacyWorld = worlds.find((world) => world.legacy_unscoped_storage === true);
+    legacyWorldId = legacyWorld?.id;
+    const hasLegacySave = legacyWorld && (loadProfile(legacyWorld.id) || loadStory(legacyWorld.id).history.length);
     const world = worlds.find(({ id }) => id === savedWorld)
-      ?? (hasLegacySave && worlds.find(({ id }) => id === legacyWorldId));
+      ?? (hasLegacySave && legacyWorld);
     worldGallery.setWorlds(worlds, resume?.galleryWorldId ?? world?.id);
     if (world) {
       selectWorld(world);
@@ -1296,8 +1306,9 @@ function initializeView() {
     pendingView = saved;
   } else {
     const worldId = readSession(selectedWorldKey);
-    if (worldId || loadProfile(legacyWorldId) || loadStory(legacyWorldId).history.length) {
-      pendingView = { view: 'story', worldId: worldId || legacyWorldId };
+    if (worldId || readSession(characterKey) || readSession(historyKey)) {
+      // The world catalog identifies the owner of pre-world session keys.
+      pendingView = { view: 'story', worldId };
     }
   }
 

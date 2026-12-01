@@ -50,6 +50,9 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
         self.path = root / "usage" / "turns.jsonl"
         self.fail = False
         self.narrator_payloads = []
+        self.npc_payloads = []
+        self.presence_payloads = []
+        self.scene_memory_payloads = []
         self.stream_chunks = None
         self.story_id = str(uuid4())
         self.action = {"role": "user", "content": "I greet Batman and Superman. Private story test line."}
@@ -58,6 +61,7 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
             "world_prompt": "\nDC campaign instructions.",
             "prose_layer": "Prose instructions.\n\n",
         }
+        self.enterContext(patch.object(server, "ranked_context_sources", return_value=([], "empty")))
         app = Starlette(routes=server.app.routes, exception_handlers=server.app.exception_handlers)
         app.state.worlds = {"dc_world": replace(
             self.world, inner_self=InnerSelfStore(root / "memory"), **self.prompt_layers,
@@ -86,6 +90,7 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
                 stream=NarrationStream(self.stream_chunks),
             )
         if request.url.path.endswith("/decisions"):
+            self.presence_payloads.append(payload)
             return httpx.Response(200, json={
                 "model": "typesafe/jev-1.14-20261014",
                 "answers": {key: {"type": "choice", "choice": "present"} for key in payload["questions"]},
@@ -94,18 +99,23 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
         messages = payload["messages"]
         system = messages[0]["content"]
         if system.startswith("Inner Self NPC discovery"):
+            self.npc_payloads.append(payload)
             return completion("test/discovery-model", "[]", 29, 11, 0.002)
         if system.startswith("Inner Self private thoughts"):
+            self.npc_payloads.append(payload)
             subject = yaml.safe_load(messages[1]["content"])["npc"]["name"]
             if subject == "Batman":
                 return completion("test/narrator-model", "thoughts: {trust: 'I should wait.'}", 35, 20, 0.004)
             return completion("test/discovery-model", "thoughts: {trust: 'I am listening.'}", 45, 23)
+        if system.startswith("Inner Self scene memory"):
+            self.scene_memory_payloads.append(payload)
+            return completion("test/summary-model", 'summary: "Batman and Superman greeted us."', 55, 15)
         if self.fail:
             return httpx.Response(503, json={"error": {"code": 503, "message": "Private error body."}})
         self.narrator_payloads.append(payload)
         return completion("test/narrator-model", "Batman and Superman greet me.", 100, 40, 0.01)
 
-    async def test_jev_cost_tier_applies_only_to_routed_narration(self):
+    async def test_legacy_jev_cost_tier_applies_only_to_routed_narration(self):
         compression = {"id": "context-compression", "enabled": False}
         for tier in (None, "default", "low", "medium", "high"):
             with self.subTest(tier=tier):
@@ -113,9 +123,13 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
                 expected = [compression]
                 if tier in ("low", "medium", "high"):
                     expected.append({"id": "jev-router", "cost_tier": tier})
-                response = await self.http.post("/api/chat", json={"messages": [self.action], "settings": settings})
+                self.npc_payloads.clear()
+                response = await self.http.post("/api/chat", json={
+                    "story_id": str(uuid4()), "messages": [self.action], "settings": settings,
+                })
                 self.assertEqual(response.status_code, 200, response.text)
                 self.assertEqual(self.narrator_payloads[-1]["plugins"], expected)
+                self.assertEqual([p["plugins"] for p in self.npc_payloads], [[compression]] * 3)
 
         sent = len(self.narrator_payloads)
         invalid = await self.http.post("/api/chat", json={
@@ -125,11 +139,58 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(self.narrator_payloads), sent)
 
         self.app.state.model = "test/fixed-model"
+        self.npc_payloads.clear()
         fixed = await self.http.post("/api/chat", json={
-            "messages": [self.action], "settings": {"jev_cost_tier": "high"},
+            "story_id": self.story_id, "messages": [self.action],
+            "settings": {"jev_cost_tier": "high", "npc_jev_cost_tier": "low"},
         })
         self.assertEqual(fixed.status_code, 200, fixed.text)
         self.assertEqual(self.narrator_payloads[-1]["plugins"], [compression])
+        self.assertEqual([p["plugins"] for p in self.npc_payloads], [[compression]] * 3)
+
+    async def test_npc_routing_is_independent_on_turns_and_edits(self):
+        compression = {"id": "context-compression", "enabled": False}
+        previous = []
+        for turn in range(4):
+            previous.extend([
+                {"role": "user", "content": f"I wait at post {turn}."},
+                {"role": "assistant", "content": "The square is quiet."},
+            ])
+        fifth = [*previous, self.action]
+        result = await self.http.post("/api/chat", json={
+            "story_id": self.story_id, "messages": fifth, "settings": {"npc_jev_cost_tier": "low"},
+        })
+        self.assertEqual(result.status_code, 200, result.text)
+        self.assertEqual(self.narrator_payloads[0]["plugins"], [compression])
+        self.assertEqual([p["plugins"] for p in self.npc_payloads], [
+            [compression, {"id": "jev-router", "cost_tier": "low"}]
+        ] * 3)
+        self.npc_payloads.clear()
+        edited = await self.http.post("/api/inner-self", json={
+            "story_id": self.story_id, "refresh": True,
+            "messages": [*fifth, {"role": "assistant", "content": "Batman and Superman return a wave."}],
+            "settings": {"npc_jev_cost_tier": "medium", "jev_cost_tier": "high"},
+        })
+        self.assertEqual(edited.status_code, 200, edited.text)
+        self.assertEqual([p["plugins"] for p in self.npc_payloads], [
+            [compression, {"id": "jev-router", "cost_tier": "medium"}]
+        ] * 3)
+        self.assertEqual([p["plugins"] for p in self.scene_memory_payloads], [[compression]] * 2)
+        self.assertEqual([p["model"] for p in self.presence_payloads], ["typesafe/jev-1.14"] * 2)
+        for payload in self.presence_payloads:
+            self.assertNotIn("jev-router", [plugin["id"] for plugin in payload.get("plugins", [])])
+        self.assertEqual(len(self.narrator_payloads), 1)
+
+    async def test_invalid_npc_routing_tier_is_rejected_before_calls_or_writes(self):
+        data = {"story_id": self.story_id, "settings": {"npc_jev_cost_tier": "expensive"}}
+        turn = await self.http.post("/api/chat", json={**data, "messages": [self.action]})
+        edit = await self.http.post("/api/inner-self", json={
+            **data, "refresh": True,
+            "messages": [self.action, {"role": "assistant", "content": "Batman and Superman greet me."}],
+        })
+        self.assertEqual((turn.status_code, edit.status_code), (400, 400))
+        self.assertFalse(self.narrator_payloads or self.npc_payloads or self.presence_payloads)
+        self.assertFalse(self.path.exists())
 
     async def test_stream_releases_text_before_completion_and_reports_usage_and_memories(self):
         first_delta = asyncio.Event()
@@ -151,7 +212,8 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
 
         self.stream_chunks = chunks()
         body = json.dumps({
-            "story_id": self.story_id, "messages": [self.action], "settings": {"jev_cost_tier": "medium"},
+            "story_id": self.story_id, "messages": [self.action],
+            "settings": {"jev_cost_tier": "medium", "npc_jev_cost_tier": "high"},
         }).encode("utf-8")
         events = []
 
@@ -181,6 +243,9 @@ class TurnUsageTests(unittest.IsolatedAsyncioTestCase):
             {"id": "context-compression", "enabled": False},
             {"id": "jev-router", "cost_tier": "medium"},
         ])
+        self.assertEqual([p["plugins"] for p in self.npc_payloads], [[
+            {"id": "context-compression", "enabled": False}, {"id": "jev-router", "cost_tier": "high"},
+        ]] * 3)
         self.assertEqual(events[:-1], [
             {"type": "delta", "text": "Batman and "},
             {"type": "delta", "text": "Superman greet me."},
