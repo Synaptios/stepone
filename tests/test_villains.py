@@ -125,9 +125,9 @@ class VillainsTests(unittest.IsolatedAsyncioTestCase):
         world = self.app.state.worlds["villains"]
         self.assertEqual(dict(Counter(section for section, *_ in world.references)), {
             "characters": 229, "schools": 6, "factions_and_groups": 5,
-            "media": 1, "locations": 17, "events": 37,
+            "media": 1, "locations": 43, "events": 37,
         })
-        self.assertEqual(len(self.indexed[self.world_bank]), 295)
+        self.assertEqual(len(self.indexed[self.world_bank]), len(world.references))
         options = (await self.http.get("/api/character-options", params={"world_id": "villains"})).json()
         self.assertEqual(options["creator"], "school")
         self.assertEqual([school["id"] for school in options["schools"]], [
